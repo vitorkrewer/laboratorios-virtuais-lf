@@ -19,11 +19,12 @@ MATH.catalog = [
         topics: ['Movimento', 'Leis de Newton', 'Atrito', 'Energia', 'Queda livre', 'Colisões', 'Lançamentos', 'Torque', 'Fluidos']
     },
     {
-        id: 'ondas', path: 'ondas/', status: 'planejado', storage: 'fis.ond', chapters: 0,
-        title: 'Oscilações e ondas', short: 'MHS, ressonância, ondas e som',
+        id: 'ondas', path: 'ondas/', status: 'disponivel', storage: 'fis.ond', chapters: 14,
+        title: 'Oscilações e ondas', short: 'Pêndulos, ressonância, cordas, som e Doppler',
         icon: 'fa-wave-square', color: 'sky', requires: ['mecanica'], col: 1, row: 0,
-        desc: 'Movimento harmônico simples, oscilações amortecidas e forçadas, ondas mecânicas, interferência e acústica.',
-        topics: ['MHS', 'Ressonância', 'Ondas', 'Som']
+        ext: [{ title: 'Funções', href: '../matematica/funcoes/', icon: 'fa-chart-line', color: 'emerald', short: 'Seno, cosseno e logaritmo (senoides e decibéis)' }],
+        desc: 'Em três voltas: primeiro ver e ouvir (o que oscila, o que é uma onda, o som, a ressonância), depois medir e prever (pêndulo e mola, energia e amortecimento, v = λf, cordas e tubos, decibéis), por fim analisar e criar (interferência e batimentos, Doppler, difração, terremotos e ultrassom, projetos). Com seis simuladores, dois deles com som.',
+        topics: ['Pêndulo e mola', 'Ressonância', 'Ondas', 'Som', 'Harmônicos', 'Decibéis', 'Interferência', 'Doppler', 'Difração', 'Ondas sísmicas']
     },
     {
         id: 'termodinamica', path: 'termodinamica/', status: 'planejado', storage: 'fis.term', chapters: 0,
@@ -89,6 +90,9 @@ MATH.routes = [
     { icon: 'fa-circle', color: 'rose', title: 'Pulsares, buracos negros e o Big Bang',
       text: 'Direto aos objetos extremos: a morte das estrelas, pulsares e magnetares, buracos negros, quasares e a história do universo. Os simuladores mostram cada um em movimento.',
       steps: [{ b: 'cosmologia', label: 'Diagnóstico de Astrofísica e Cosmologia', href: 'cosmologia/#/trilhas' }, { b: 'cosmologia', label: 'Pulsar', href: 'cosmologia/#/lab/pulsar' }, { b: 'cosmologia', label: 'Buraco negro', href: 'cosmologia/#/lab/buraco' }, { b: 'cosmologia', label: 'Universo em expansão', href: 'cosmologia/#/lab/expansao' }] },
+    { icon: 'fa-music', color: 'violet', title: 'Som e música',
+      text: 'A física por trás dos instrumentos: o que oscila, o som, cordas e tubos, decibéis e batimentos, com simuladores que tocam.',
+      steps: [{ b: 'ondas', label: 'O som: o que é e como ouvimos', href: 'ondas/#/teoria/som-conceito' }, { b: 'ondas', label: 'Simulador de som', href: 'ondas/#/lab/som' }, { b: 'ondas', label: 'Cordas e tubos', href: 'ondas/#/teoria/cordas-tubos' }, { b: 'ondas', label: 'Interferência e batimentos', href: 'ondas/#/teoria/interferencia' }] },
     { icon: 'fa-graduation-cap', color: 'sky', title: 'Física básica da graduação',
       text: 'Mecânica primeiro, com as voltas 2 e 3 e Cálculo I em paralelo. Depois ondas, termodinâmica e eletromagnetismo.',
       steps: [{ b: 'mecanica', label: 'Mecânica', href: 'mecanica/' }, { b: 'ondas', label: 'Oscilações e ondas', href: 'ondas/' }, { b: 'termodinamica', label: 'Termodinâmica', href: 'termodinamica/' }, { b: 'eletromagnetismo', label: 'Eletromagnetismo', href: 'eletromagnetismo/' }] }
