@@ -25,7 +25,9 @@ MATH.glossaryCats = [
     { id: 'calor', title: 'Calor e temperatura', icon: 'fa-temperature-half', color: 'rose' },
     { id: 'leis', title: 'Gases e leis da termodinâmica', icon: 'fa-gear', color: 'amber' },
     { id: 'eletr', title: 'Eletricidade e circuitos', icon: 'fa-bolt', color: 'sky' },
-    { id: 'magn', title: 'Magnetismo e ondas eletromagnéticas', icon: 'fa-magnet', color: 'indigo' }
+    { id: 'magn', title: 'Magnetismo e ondas eletromagnéticas', icon: 'fa-magnet', color: 'indigo' },
+    { id: 'raios', title: 'Raios, espelhos e lentes', icon: 'fa-glasses', color: 'amber' },
+    { id: 'luzonda', title: 'Cores e luz como onda', icon: 'fa-rainbow', color: 'rose' }
 ];
 
 const G = MATH.glossary = [];
@@ -249,7 +251,7 @@ G.push(
   d: R`Menor ângulo (em radianos) que um telescópio de diâmetro $D$ consegue separar, limitado pela difração. Espelhos maiores e comprimentos de onda menores dão mais detalhe.`,
   e: R`Telescópio de 2,4 m em luz de 550 nm: cerca de $0{,}06''$.`,
   m: R`O que importa num telescópio é o diâmetro, não a "ampliação".`,
-  x: R`1\{,\}22`, k: ['comprimento-onda', 'segundo-arco'], mm: { radiano: 'Radiano' }, l: ['astronomia/luz-telescopios'] }
+  x: R`1\{,\}22`, k: ['comprimento-onda', 'segundo-arco'], mm: { radiano: 'Radiano' }, l: ['astronomia/luz-telescopios', 'optica/difracao-luz'] }
 );
 
 /* ===================== DISTÂNCIAS E BRILHO ===================== */
@@ -278,7 +280,7 @@ G.push(
   d: R`Deslocamento aparente de uma estrela próxima contra o fundo distante, causado pelo movimento da Terra em volta do Sol. Com a paralaxe $p$ em segundos de arco, a distância em parsecs é $d = \frac1p$.`,
   e: R`Proxima Centauri: $p = 0{,}768''$, $d = 1{,}30$ pc.`,
   m: R`Polegar à frente do rosto, alternando os olhos: quanto mais perto, mais ele "pula".`,
-  x: R`\\frac\{1\}\{p|d\s*\(\\text\{pc\}\)`, k: ['parsec', 'segundo-arco'], mm: { tangente: 'Tangente', radiano: 'Radiano' }, l: ['astronomia/distancias'] },
+  x: R`\\frac\{1\}\{p\\,|d\s*\(\\text\{pc\}\)`, k: ['parsec', 'segundo-arco'], mm: { tangente: 'Tangente', radiano: 'Radiano' }, l: ['astronomia/distancias'] },
 { id: 'segundo-arco', c: 'distancias', s: R`1''`, t: 'Minuto e segundo de arco', r: 'um segundo de arco',
   a: 'arcsec arcmin angulo pequeno grau',
   d: R`Subdivisões do grau: $1^\circ = 60'$ (minutos de arco) e $1' = 60''$ (segundos de arco). Um segundo de arco é $\frac{1}{3600}$ de grau, ou $\frac{1}{206\,265}$ radiano.`,
@@ -1118,7 +1120,7 @@ G.push(
   d: R`Ondas que se encontram se **somam**. Crista com crista: interferência **construtiva**. Crista com vale: **destrutiva**. Duas fontes em sintonia criam máximos nas direções em que a diferença de caminho é um número inteiro de comprimentos de onda.`,
   e: R`Fones com cancelamento ativo emitem a onda invertida do ruído.`,
   m: R`A energia não some nas faixas escuras: vai para as claras.`,
-  x: R`d\\?,?\s*\\text\{sen\}\\?,?\s*\\theta\s*=\s*m`, k: ['batimento', 'difracao', 'superposicao'], mm: { seno: 'Seno', theta: 'Teta (θ)' }, l: ['ondas/interferencia'] },
+  x: R`d\\?,?\s*\\text\{sen\}\\?,?\s*\\theta\s*=\s*m`, k: ['batimento', 'difracao', 'superposicao'], mm: { seno: 'Seno', theta: 'Teta (θ)' }, l: ['ondas/interferencia', 'optica/interferencia-luz'] },
 { id: 'batimento', c: 'ondas', s: R`f_\text{bat} = \lvert f_1 - f_2 \rvert`, t: 'Batimento', r: '',
   a: 'afinar pulsar duas notas proximas tremido',
   d: R`Duas notas de frequências quase iguais tocadas juntas fazem o volume pulsar, na frequência da diferença entre elas.`,
@@ -1136,7 +1138,7 @@ G.push(
   d: R`Espalhamento de uma onda ao passar por uma abertura ou borda. É forte quando o comprimento de onda é comparável ou maior que a abertura, e fraco quando é muito menor.`,
   e: R`A voz (λ de ~1 m) contorna a porta; a luz (λ de 0,0005 mm) faz sombra nítida.`,
   m: R`Fenda menor, leque mais aberto.`,
-  x: R`\\text\{sen\}\\?,?\s*\\theta\s*=\s*\\frac\{\\lambda\}`, k: ['interferencia', 'resolucao', 'refracao-onda'], mm: { seno: 'Seno' }, l: ['ondas/reflexao-difracao'] },
+  x: R`\\text\{sen\}\\?,?\s*\\theta\s*=\s*\\frac\{\\lambda\}|a\\?,?\s*\\text\{sen\}\\?,?\s*\\theta\s*=`, k: ['interferencia', 'resolucao', 'refracao-onda'], mm: { seno: 'Seno' }, l: ['ondas/reflexao-difracao', 'optica/difracao-luz'] },
 { id: 'refracao-onda', c: 'ondas', s: '', t: 'Reflexão, eco e refração', r: '',
   a: 'eco reverberacao reflexao mudar de direcao agua rasa praia som a noite',
   d: R`Na **reflexão**, a onda volta ao bater numa superfície; o eco é o som refletido que chega separado do original. Na **refração**, a onda muda de direção ao entrar inclinada num meio onde anda com outra velocidade.`,
@@ -1419,10 +1421,126 @@ G.push(
   k: ['onda-em', 'foton', 'comprimento-onda'], l: ['eletromagnetismo/ondas-em', 'eletromagnetismo/eletricidade-vida'] }
 );
 
+/* ===================== ÓPTICA: RAIOS, ESPELHOS E LENTES ===================== */
+G.push(
+{ id: 'propagacao-retilinea', c: 'raios', s: '', t: 'Propagação retilínea, sombra e penumbra', r: '',
+  a: 'raio de luz linha reta sombra penumbra eclipse camara escura fonte primaria corpo iluminado opaco transparente translucido',
+  d: R`Num meio homogêneo e transparente, a luz anda em linha reta. Um objeto opaco deixa atrás de si uma **sombra**; com fonte grande, aparece em volta uma **penumbra**, onde chega luz de só parte da fonte. Enxergamos porque a luz chega aos olhos, nunca o contrário.`,
+  e: R`A câmara escura forma imagem invertida porque os raios cruzam no furo.`,
+  m: R`Eclipses são sombras em escala astronômica: da Lua na Terra (do Sol) ou da Terra na Lua (da Lua).`,
+  k: ['lei-reflexao', 'velocidade-luz'], l: ['optica/luz-sombra'] },
+{ id: 'lei-reflexao', c: 'raios', s: R`\theta_r = \theta_i`, t: 'Reflexão e espelho plano', r: 'teta erre igual a teta i',
+  a: 'normal angulo de incidencia reflexao regular especular difusa imagem virtual simetrica espelho plano periscopio',
+  d: R`O raio refletido sai do outro lado da **normal** com ângulo igual ao de incidência. Em superfícies lisas a reflexão é **regular** e forma imagem; em superfícies ásperas é **difusa** e espalha a luz. O espelho plano forma imagem **virtual, direita, do mesmo tamanho** e tão atrás do espelho quanto o objeto está à frente.`,
+  e: R`Para se ver de corpo inteiro basta um espelho com metade da sua altura, a qualquer distância.`,
+  m: R`O espelho não troca esquerda e direita: troca frente e trás.`,
+  k: ['espelho-esferico', 'propagacao-retilinea'], l: ['optica/reflexao'] },
+{ id: 'espelho-esferico', c: 'raios', s: R`f = \frac{R}{2}`, t: 'Espelhos côncavos e convexos', r: 'éfe igual a erre sobre dois',
+  a: 'concavo convexo foco centro de curvatura raios principais imagem real virtual retrovisor maquiagem farol parabolica',
+  d: R`O **côncavo** junta raios paralelos no foco $F$; o **convexo** os espalha como se viessem de um foco atrás dele. A distância focal é metade do raio de curvatura. A posição da imagem segue a mesma equação das lentes.`,
+  e: R`Côncavo de $f = 10$ cm com objeto a 5 cm: imagem virtual, direita e 2 vezes maior (espelho de maquiagem).`,
+  m: R`O convexo sempre dá imagem virtual, direita e menor: amplia o campo de visão dos retrovisores.`,
+  x: R`f\s*=\s*R\s*/\s*2|f\s*=\s*\\frac\{R\}\{2\}`, k: ['equacao-lentes', 'lei-reflexao'], mm: { fracao: 'Fração' }, l: ['optica/espelhos-curvos'] },
+{ id: 'indice-refracao', c: 'raios', s: R`n = \frac{c}{v}`, t: 'Índice de refração', r: 'ene igual a cê sobre vê',
+  a: 'refracao velocidade da luz no meio agua 1,33 vidro 1,5 diamante 2,42 normal aproxima afasta canudo quebrado piscina rasa profundidade aparente miragem',
+  d: R`Quantas vezes a luz é mais lenta num meio do que no vácuo. Ao entrar num meio de $n$ maior, o raio se aproxima da normal; ao sair para $n$ menor, se afasta. Isso explica o canudo "quebrado", a piscina que parece mais rasa e as miragens.`,
+  e: R`Água: $n = 1{,}33$, a luz anda a 225 000 km/s. Uma piscina de 2 m parece ter cerca de 1,5 m vista de cima.`,
+  m: R`Perpendicular à superfície, a luz muda de velocidade mas não de direção.`,
+  x: R`n\s*=\s*c\s*/\s*v|n\s*=\s*\\frac\{c\}\{v\}`, k: ['lei-snell', 'dispersao-luz'], mm: { fracao: 'Fração' }, l: ['optica/refracao-conceito', 'optica/snell'] },
+{ id: 'lei-snell', c: 'raios', s: R`n_1\,\text{sen}\,\theta_1 = n_2\,\text{sen}\,\theta_2`, t: 'Lei de Snell', r: 'ene um seno de teta um igual a ene dois seno de teta dois',
+  a: 'refracao angulo de refracao snell descartes',
+  d: R`Relaciona os ângulos (medidos da normal) de um raio que passa de um meio a outro. Dá o ângulo exato de refração.`,
+  e: R`Do ar para a água a 40°: $\text{sen}\,\theta_2 = 0{,}643/1{,}33$, $\theta_2 \approx 29°$.`,
+  m: R`Um pouco de luz sempre reflete na fronteira: cerca de 4% num vidro, na incidência perpendicular.`,
+  x: R`n_1\\?,?\s*\\text\{sen\}`, k: ['indice-refracao', 'reflexao-total'], mm: { seno: 'Seno', theta: 'Teta (θ)' }, l: ['optica/snell'] },
+{ id: 'reflexao-total', c: 'raios', s: R`\text{sen}\,\theta_L = \frac{n_2}{n_1}`, t: 'Ângulo limite e reflexão total', r: 'seno de teta ele igual a ene dois sobre ene um',
+  a: 'angulo limite angulo critico fibra optica diamante prisma binoculo janela de snell',
+  d: R`Indo de um meio de $n$ maior para um de $n$ menor, acima do **ângulo limite** nenhuma luz atravessa: toda ela é refletida. Água/ar: 48,8°; vidro/ar: 41,8°; diamante/ar: 24,4°.`,
+  e: R`Fibras ópticas prendem a luz por reflexão total e levam a internet entre continentes.`,
+  m: R`Não acontece indo do ar para o vidro: só do meio mais lento para o mais rápido.`,
+  x: R`\\theta_L`, k: ['lei-snell', 'laser'], mm: { seno: 'Seno' }, l: ['optica/snell', 'optica/optica-ceu'] },
+{ id: 'dispersao-luz', c: 'luzonda', s: '', t: 'Dispersão e arco-íris', r: '',
+  a: 'prisma arco iris arco-iris cores espectro newton violeta vermelho 42 graus gotas',
+  d: R`O índice de refração depende um pouco da cor: no vidro e na água é maior para o violeta. Um prisma abre a luz branca num leque de cores. Nas gotas de chuva, a luz refrata, reflete dentro e refrata de novo, formando o **arco-íris**, a cerca de 42° do ponto oposto ao Sol, com o vermelho por fora.`,
+  e: R`Arco-íris só aparece com o Sol às costas e a menos de 42° de altura.`,
+  m: R`O arco secundário, mais fraco e a uns 51°, tem as cores invertidas.`,
+  k: ['indice-refracao', 'mistura-cores'], l: ['optica/refracao-conceito'] },
+{ id: 'mistura-cores', c: 'luzonda', s: '', t: 'Mistura de cores: RGB e CMY', r: '',
+  a: 'cor rgb cmyk aditiva subtrativa ciano magenta amarelo vermelho verde azul cones pigmento tinta filtro daltonismo luz branca',
+  d: R`Luzes somam (**aditiva**): vermelho + verde = amarelo; as três juntas, branco. Tintas e filtros subtraem (**subtrativa**): ciano tira o vermelho, magenta o verde, amarelo o azul; as três juntas, escuro. A cor de um objeto é a parte da luz que ele reflete.`,
+  e: R`Uma camiseta vermelha sob luz só azul parece quase preta.`,
+  m: R`O olho tem três tipos de cone; por isso três cores básicas bastam para as telas.`,
+  k: ['dispersao-luz', 'comprimento-onda'], l: ['optica/cores'] },
+{ id: 'equacao-lentes', c: 'raios', s: R`\frac{1}{f} = \frac{1}{p} + \frac{1}{p'}`, t: 'Equação das lentes e dos espelhos', r: 'um sobre éfe igual a um sobre pê mais um sobre pê linha',
+  a: 'lente convergente divergente foco imagem real virtual aumento invertida direita raios principais gauss',
+  d: R`Relaciona a distância focal $f$, a distância do objeto $p$ e a da imagem $p'$. O aumento é $A = -p'/p$. Convenção: $f > 0$ convergente (ou côncavo), $f < 0$ divergente (ou convexo); $p' > 0$ imagem real, $p' < 0$ virtual; $A < 0$ invertida.`,
+  e: R`Lente de $f = 10$ cm e objeto a 25 cm: $p' \approx 16{,}7$ cm, imagem real, invertida e menor.`,
+  m: R`Tampar metade da lente não corta a imagem: ela fica inteira, só mais escura.`,
+  x: R`\\frac\{1\}\{p'\}|\\frac\{1\}\{p\}\s*\+|1/p'`, k: ['vergencia', 'espelho-esferico', 'aumento-angular'], mm: { fracao: 'Fração' }, l: ['optica/lentes', 'optica/espelhos-curvos'] },
+{ id: 'vergencia', c: 'raios', s: R`V = \frac{1}{f}`, t: 'Vergência (dioptria, o "grau")', r: 'vê igual a um sobre éfe',
+  a: 'dioptria grau oculos potencia da lente receita esferico',
+  d: R`O inverso da distância focal em metros, medido em **dioptrias** (D). Positiva para convergentes, negativa para divergentes. Lentes encostadas somam as vergências.`,
+  e: R`Óculos de −2 graus: lente divergente de $f = -0{,}5$ m.`,
+  m: R`O olho humano tem cerca de 60 D.`,
+  x: R`V\s*=\s*\\frac\{1\}\{f\}|V\s*=\s*1\s*/\s*f`, k: ['equacao-lentes', 'defeitos-visao'], mm: { fracao: 'Fração' }, l: ['optica/lentes', 'optica/olho-oculos'] },
+{ id: 'defeitos-visao', c: 'raios', s: '', t: 'Olho: acomodação e defeitos da visão', r: '',
+  a: 'olho cristalino cornea retina acomodacao ponto proximo ponto remoto miopia hipermetropia presbiopia vista cansada astigmatismo oculos lente corretiva',
+  d: R`O cristalino muda de forma para focar a diferentes distâncias (**acomodação**). **Miopia**: olho longo, vê mal de longe, corrige com lente divergente. **Hipermetropia**: olho curto, corrige com convergente. **Presbiopia**: perda de acomodação com a idade. **Astigmatismo**: córnea com curvaturas diferentes, corrige com lente cilíndrica.`,
+  e: R`Ponto remoto a 50 cm: óculos de $-1/0{,}5 = -2$ D.`,
+  m: R`Presbiopia não é hipermetropia: chega para todos, inclusive para os míopes.`,
+  x: R`d_\{?\\text\{(?:remoto|próximo)`, k: ['vergencia', 'equacao-lentes'], l: ['optica/olho-oculos'] },
+{ id: 'aumento-angular', c: 'raios', s: R`M = \frac{F}{f}`, t: 'Aumento de lupas, microscópios e telescópios', r: 'eme igual a éfe maiúsculo sobre éfe',
+  a: 'lupa microscopio telescopio objetiva ocular aumento angular binoculo refrator refletor abertura camera numero f diafragma',
+  d: R`Instrumentos aumentam o **ângulo** com que vemos as coisas. Lupa: $M = 25\ \text{cm}/f$. Microscópio: aumento da objetiva vezes o da ocular. Telescópio: $M = F/f$, focal da objetiva sobre a da ocular. O que limita o que se vê é a **abertura**, não o aumento.`,
+  e: R`Objetiva de 900 mm com ocular de 10 mm: 90×.`,
+  m: R`Aumento útil máximo de um telescópio: cerca de 2 vezes o diâmetro em milímetros.`,
+  x: R`M\s*=\s*\\frac\{F\}\{f\}|M\s*=\s*\\frac\{25|M\s*=\s*F\s*/\s*f`, k: ['equacao-lentes', 'resolucao'], mm: { fracao: 'Fração' }, l: ['optica/instrumentos'] }
+);
+
+/* ===================== ÓPTICA: A LUZ COMO ONDA ===================== */
+G.push(
+{ id: 'fenda-dupla', c: 'luzonda', s: R`\Delta y = \frac{\lambda\,L}{d}`, t: 'Experimento de Young (fenda dupla)', r: 'delta ípsilon igual a lâmbda éle sobre dê',
+  a: 'young franjas interferencia luz duas fendas coerencia coerente laser',
+  d: R`Luz de uma só fonte passando por duas fendas próximas forma **franjas** claras e escuras igualmente espaçadas: prova de que a luz é onda. O espaçamento cresce com o comprimento de onda e com a distância à tela, e diminui com a separação das fendas.`,
+  e: R`Laser de 633 nm, fendas a 0,25 mm, tela a 2 m: franjas a cerca de 5 mm.`,
+  m: R`Duas lanternas não formam franjas visíveis: não são coerentes.`,
+  x: R`\\Delta\s*y\s*=\s*\\frac\{\\lambda`, k: ['interferencia', 'pelicula-fina', 'comprimento-onda'], mm: { fracao: 'Fração', lambda: 'Lâmbda (λ)' }, l: ['optica/interferencia-luz'] },
+{ id: 'pelicula-fina', c: 'luzonda', s: '', t: 'Películas finas e antirreflexo', r: '',
+  a: 'bolha de sabao oleo cores iridescencia antirreflexo revestimento lente fluoreto de magnesio pena borboleta',
+  d: R`Em películas de espessura comparável ao comprimento de onda, a luz refletida nas duas faces interfere: algumas cores se reforçam, outras se cancelam. Daí as cores de bolhas de sabão e manchas de óleo, e os revestimentos antirreflexo de lentes, com cerca de 100 nm.`,
+  e: R`Espessura antirreflexo: $t = \lambda/(4n) \approx 550/(4\times1{,}38) \approx 100$ nm.`,
+  m: R`As cores das penas de pavão e de asas de borboleta vêm de estruturas finas, não de pigmentos.`,
+  x: R`\\lambda\s*/\s*\(4\s*n\)|\\frac\{\\lambda\}\{4\s*n\}`, k: ['fenda-dupla', 'interferencia'], l: ['optica/interferencia-luz'] },
+{ id: 'rede-difracao', c: 'luzonda', s: R`d\,\text{sen}\,\theta = m\,\lambda`, t: 'Rede de difração e espectroscopia', r: '',
+  a: 'rede linhas por milimetro cd dvd espectro espectroscopia ordens linhas espectrais',
+  d: R`Uma placa com muitas fendas igualmente espaçadas separa a luz em ordens muito finas; com luz branca, cada ordem vira um espectro, com o violeta mais perto do centro. É a base da espectroscopia, que revela de que são feitas as estrelas.`,
+  e: R`Rede de 300 linhas/mm e luz verde: 1ª ordem a cerca de 9,5°.`,
+  m: R`A trilha de um CD, com voltas a 1,6 µm, funciona como rede por reflexão.`,
+  x: R`d\s*=\s*1\s*/\s*\d{2,}|\\text\{linhas`, k: ['difracao', 'interferencia', 'espectro-em'], mm: { seno: 'Seno' }, l: ['optica/difracao-luz'] },
+{ id: 'polarizacao-luz', c: 'luzonda', s: R`I = I_0\cos^2\theta`, t: 'Polarização e lei de Malus', r: 'i igual a i zero cosseno ao quadrado de teta',
+  a: 'polarizador polaroid filtro malus onda transversal oculos polarizados lcd cinema 3d brewster reflexo',
+  d: R`A luz é onda transversal; luz **polarizada** vibra numa só direção. Um polarizador deixa passar metade da luz comum; um segundo filtro a um ângulo $\theta$ deixa passar a fração $\cos^2\theta$ (**lei de Malus**). Reflexos em água e vidro são polarizados paralelos à superfície; no **ângulo de Brewster**, $\tan\theta_B = n$, totalmente.`,
+  e: R`Filtros a 0°, 45° e 90°: sai 1/8 da luz, onde sem o do meio não sairia nada.`,
+  m: R`Óculos polarizados têm eixo vertical e cortam o brilho horizontal de lagos e estradas.`,
+  x: R`\\cos\^2\s*\\theta|\\cos\^2\s*\d|\\theta_B`, k: ['onda-em', 'lei-snell'], mm: { cosseno: 'Cosseno', tangente: 'Tangente' }, l: ['optica/polarizacao'] },
+{ id: 'espalhamento-rayleigh', c: 'luzonda', s: R`\propto \frac{1}{\lambda^4}`, t: 'Espalhamento: céu azul e pôr do sol', r: '',
+  a: 'rayleigh ceu azul por do sol vermelho nuvens brancas mie atmosfera halo',
+  d: R`Moléculas do ar espalham muito mais os comprimentos de onda curtos: o céu fica azul. Perto do horizonte, o feixe do Sol perde o azul pelo caminho e chega avermelhado. Gotas de nuvem, bem maiores, espalham todas as cores por igual: nuvens brancas.`,
+  e: R`A luz de 400 nm é espalhada cerca de 9 vezes mais que a de 700 nm.`,
+  m: R`O céu não é violeta porque o Sol emite menos violeta e o olho é pouco sensível a ele.`,
+  x: R`\\frac\{1\}\{\\lambda\^4\}|1\s*/\s*\\lambda\^4`, k: ['comprimento-onda', 'polarizacao-luz'], mm: { potencia: 'Potência' }, l: ['optica/optica-ceu'] },
+{ id: 'laser', c: 'luzonda', s: '', t: 'Laser', r: '',
+  a: 'emissao estimulada coerente monocromatico feixe apontador seguranca classe fibra optica internet',
+  d: R`Luz produzida por **emissão estimulada**: os fótons saem idênticos em cor, direção e fase. Resulta num feixe de uma só cor, estreito e coerente, usado em comunicação por fibra, medidas, cirurgias e leitores de código.`,
+  e: R`Na internet, dezenas de lasers de cores ligeiramente diferentes dividem a mesma fibra.`,
+  m: R`O olho concentra o feixe num ponto da retina: nunca aponte lasers para olhos ou aeronaves.`,
+  k: ['reflexao-total', 'foton', 'fenda-dupla'], l: ['optica/optica-ceu'] }
+);
+
 /* índice por id */
 MATH.glossaryById = {};
 G.forEach(e => { MATH.glossaryById[e.id] = e; });
 })();
 
 /* títulos dos capítulos (para os links "Onde estudar"); regenere se mudar capítulos */
-MATH.chapterTitles = { "astronomia/esfera-celeste": "O céu a olho nu", "astronomia/coordenadas": "Coordenadas celestes e tempo", "astronomia/sol-estacoes": "O Sol, a eclíptica e as estações", "astronomia/lua": "A Lua: fases, marés e eclipses", "astronomia/planetas-copernico": "Planetas, movimento retrógrado e Copérnico", "astronomia/kepler": "As leis de Kepler", "astronomia/gravitacao": "Gravitação de Newton e órbitas", "astronomia/sistema-solar": "O Sistema Solar", "astronomia/corpos-menores": "Corpos menores e a formação do Sistema Solar", "astronomia/luz-telescopios": "Luz e telescópios", "astronomia/distancias": "Distâncias no universo", "astronomia/exoplanetas": "Exoplanetas", "astronomia/resumo": "Resumo, formulário e erros comuns", "cosmologia/sol": "O Sol, uma estrela de perto", "cosmologia/estrelas": "Propriedades das estrelas", "cosmologia/diagrama-hr": "O diagrama HR e a sequência principal", "cosmologia/nascimento": "Nebulosas e o nascimento das estrelas", "cosmologia/morte-estrelas": "Gigantes vermelhas, nebulosas planetárias e anãs brancas", "cosmologia/supernovas": "Estrelas massivas e supernovas", "cosmologia/pulsares": "Estrelas de nêutrons e pulsares", "cosmologia/magnetares": "Magnetares", "cosmologia/buracos-negros": "Buracos negros", "cosmologia/galaxias": "A Via Láctea, as galáxias e a matéria escura", "cosmologia/quasares": "Galáxias ativas e quasares", "cosmologia/expansao": "A expansão do universo", "cosmologia/big-bang": "O Big Bang e a radiação cósmica de fundo", "cosmologia/energia-escura": "Energia escura e o destino do universo", "cosmologia/resumo": "Resumo, formulário e erros comuns", "moderna/relatividade": "A luz e os postulados da relatividade", "moderna/tempo-espaco": "Dilatação do tempo e contração do espaço", "moderna/espaco-tempo": "Espaço-tempo e transformações de Lorentz", "moderna/energia-relativistica": "Massa, energia e momento", "moderna/relatividade-geral": "Gravidade como curvatura: a relatividade geral", "moderna/corpo-negro": "Corpo negro e a energia em pacotes", "moderna/fotoeletrico": "O efeito fotoelétrico e o fóton", "moderna/atomo": "O átomo de Bohr e os espectros", "moderna/dualidade": "Ondas de matéria e o princípio da incerteza", "moderna/schrodinger": "A função de onda e a equação de Schrödinger", "moderna/nucleo": "O núcleo e a radioatividade", "moderna/fissao-fusao": "Fissão, fusão e energia nuclear", "moderna/particulas": "Partículas elementares e o Modelo Padrão", "moderna/resumo": "Resumo, formulário e erros comuns", "mecanica/movimento": "O que é movimento?", "mecanica/forcas": "Forças e inércia", "mecanica/acao-reacao": "Ação e reação, equilíbrio", "mecanica/energia-conceitos": "Energia: transformar e conservar", "mecanica/velocidade-aceleracao": "Medindo o movimento: velocidade, aceleração e gráficos", "mecanica/queda-livre": "Queda livre: o que cai mais rápido?", "mecanica/segunda-lei": "Força e aceleração: a segunda lei de Newton", "mecanica/trabalho-energia": "Trabalho, energia e potência em números", "mecanica/momento-colisoes": "Quantidade de movimento e colisões", "mecanica/lancamentos": "Vetores e lançamentos", "mecanica/circular": "Movimento circular e gravitação", "mecanica/torque": "Torque, equilíbrio e rotação", "mecanica/fluidos": "Pressão e empuxo: a física dos fluidos", "mecanica/mitos-projetos": "Avaliar e criar: mitos, projetos e formulário", "ondas/oscilacoes": "O que oscila?", "ondas/ondas-conceito": "O que é uma onda?", "ondas/som-conceito": "O som: o que é e como ouvimos", "ondas/ressonancia-conceito": "Ressonância no dia a dia", "ondas/mhs": "Pêndulo e mola em números", "ondas/energia-amortecimento": "Energia, amortecimento e oscilação forçada", "ondas/equacao-onda": "Velocidade, comprimento de onda e frequência", "ondas/cordas-tubos": "Ondas estacionárias: cordas e tubos", "ondas/decibeis": "Intensidade e decibéis", "ondas/interferencia": "Interferência e batimentos", "ondas/doppler": "Efeito Doppler e estrondo sônico", "ondas/reflexao-difracao": "Reflexão, refração e difração de ondas", "ondas/sismos-ultrassom": "Terremotos, sonar e ultrassom", "ondas/projetos-ondas": "Avaliar e criar: mitos, projetos e formulário", "termodinamica/temperatura-calor": "Temperatura e calor não são a mesma coisa", "termodinamica/dilatacao": "Dilatação e termômetros", "termodinamica/transferencia": "Condução, convecção e radiação", "termodinamica/mudancas-estado": "Derreter, ferver e evaporar", "termodinamica/calor-especifico": "Calor sensível e calor específico", "termodinamica/calor-latente": "Calor latente e curvas de aquecimento", "termodinamica/gases": "Gases ideais: pressão, volume e temperatura", "termodinamica/primeira-lei": "Primeira lei: energia, calor e trabalho", "termodinamica/isolamento": "Isolamento térmico em números", "termodinamica/maquinas": "Máquinas térmicas e o motor do carro", "termodinamica/refrigeracao": "Geladeira, ar-condicionado e bomba de calor", "termodinamica/entropia": "Entropia e a flecha do tempo", "termodinamica/clima-energia": "O balanço de energia da Terra", "termodinamica/projetos-termo": "Avaliar e criar: mitos, projetos e formulário", "eletromagnetismo/cargas": "Cargas elétricas e eletrização", "eletromagnetismo/corrente-conceito": "Corrente, tensão e resistência em palavras", "eletromagnetismo/imas": "Ímãs e o campo magnético da Terra", "eletromagnetismo/energia-casa": "Energia elétrica em casa e segurança", "eletromagnetismo/coulomb-campo": "Lei de Coulomb e campo elétrico", "eletromagnetismo/potencial-capacitores": "Potencial elétrico e capacitores", "eletromagnetismo/ohm-circuitos": "Lei de Ohm, série e paralelo", "eletromagnetismo/potencia-consumo": "Potência elétrica e conta de luz", "eletromagnetismo/campo-corrente": "Corrente gera campo: eletroímãs e motores", "eletromagnetismo/inducao": "Indução eletromagnética e geradores", "eletromagnetismo/rede-eletrica": "Corrente alternada, transformadores e a rede", "eletromagnetismo/ondas-em": "Maxwell e as ondas eletromagnéticas", "eletromagnetismo/eletricidade-vida": "Eletricidade no corpo e na tecnologia", "eletromagnetismo/projetos-em": "Avaliar e criar: mitos, projetos e formulário" };
+MATH.chapterTitles = { "astronomia/esfera-celeste": "O céu a olho nu", "astronomia/coordenadas": "Coordenadas celestes e tempo", "astronomia/sol-estacoes": "O Sol, a eclíptica e as estações", "astronomia/lua": "A Lua: fases, marés e eclipses", "astronomia/planetas-copernico": "Planetas, movimento retrógrado e Copérnico", "astronomia/kepler": "As leis de Kepler", "astronomia/gravitacao": "Gravitação de Newton e órbitas", "astronomia/sistema-solar": "O Sistema Solar", "astronomia/corpos-menores": "Corpos menores e a formação do Sistema Solar", "astronomia/luz-telescopios": "Luz e telescópios", "astronomia/distancias": "Distâncias no universo", "astronomia/exoplanetas": "Exoplanetas", "astronomia/resumo": "Resumo, formulário e erros comuns", "cosmologia/sol": "O Sol, uma estrela de perto", "cosmologia/estrelas": "Propriedades das estrelas", "cosmologia/diagrama-hr": "O diagrama HR e a sequência principal", "cosmologia/nascimento": "Nebulosas e o nascimento das estrelas", "cosmologia/morte-estrelas": "Gigantes vermelhas, nebulosas planetárias e anãs brancas", "cosmologia/supernovas": "Estrelas massivas e supernovas", "cosmologia/pulsares": "Estrelas de nêutrons e pulsares", "cosmologia/magnetares": "Magnetares", "cosmologia/buracos-negros": "Buracos negros", "cosmologia/galaxias": "A Via Láctea, as galáxias e a matéria escura", "cosmologia/quasares": "Galáxias ativas e quasares", "cosmologia/expansao": "A expansão do universo", "cosmologia/big-bang": "O Big Bang e a radiação cósmica de fundo", "cosmologia/energia-escura": "Energia escura e o destino do universo", "cosmologia/resumo": "Resumo, formulário e erros comuns", "moderna/relatividade": "A luz e os postulados da relatividade", "moderna/tempo-espaco": "Dilatação do tempo e contração do espaço", "moderna/espaco-tempo": "Espaço-tempo e transformações de Lorentz", "moderna/energia-relativistica": "Massa, energia e momento", "moderna/relatividade-geral": "Gravidade como curvatura: a relatividade geral", "moderna/corpo-negro": "Corpo negro e a energia em pacotes", "moderna/fotoeletrico": "O efeito fotoelétrico e o fóton", "moderna/atomo": "O átomo de Bohr e os espectros", "moderna/dualidade": "Ondas de matéria e o princípio da incerteza", "moderna/schrodinger": "A função de onda e a equação de Schrödinger", "moderna/nucleo": "O núcleo e a radioatividade", "moderna/fissao-fusao": "Fissão, fusão e energia nuclear", "moderna/particulas": "Partículas elementares e o Modelo Padrão", "moderna/resumo": "Resumo, formulário e erros comuns", "mecanica/movimento": "O que é movimento?", "mecanica/forcas": "Forças e inércia", "mecanica/acao-reacao": "Ação e reação, equilíbrio", "mecanica/energia-conceitos": "Energia: transformar e conservar", "mecanica/velocidade-aceleracao": "Medindo o movimento: velocidade, aceleração e gráficos", "mecanica/queda-livre": "Queda livre: o que cai mais rápido?", "mecanica/segunda-lei": "Força e aceleração: a segunda lei de Newton", "mecanica/trabalho-energia": "Trabalho, energia e potência em números", "mecanica/momento-colisoes": "Quantidade de movimento e colisões", "mecanica/lancamentos": "Vetores e lançamentos", "mecanica/circular": "Movimento circular e gravitação", "mecanica/torque": "Torque, equilíbrio e rotação", "mecanica/fluidos": "Pressão e empuxo: a física dos fluidos", "mecanica/mitos-projetos": "Avaliar e criar: mitos, projetos e formulário", "ondas/oscilacoes": "O que oscila?", "ondas/ondas-conceito": "O que é uma onda?", "ondas/som-conceito": "O som: o que é e como ouvimos", "ondas/ressonancia-conceito": "Ressonância no dia a dia", "ondas/mhs": "Pêndulo e mola em números", "ondas/energia-amortecimento": "Energia, amortecimento e oscilação forçada", "ondas/equacao-onda": "Velocidade, comprimento de onda e frequência", "ondas/cordas-tubos": "Ondas estacionárias: cordas e tubos", "ondas/decibeis": "Intensidade e decibéis", "ondas/interferencia": "Interferência e batimentos", "ondas/doppler": "Efeito Doppler e estrondo sônico", "ondas/reflexao-difracao": "Reflexão, refração e difração de ondas", "ondas/sismos-ultrassom": "Terremotos, sonar e ultrassom", "ondas/projetos-ondas": "Avaliar e criar: mitos, projetos e formulário", "termodinamica/temperatura-calor": "Temperatura e calor não são a mesma coisa", "termodinamica/dilatacao": "Dilatação e termômetros", "termodinamica/transferencia": "Condução, convecção e radiação", "termodinamica/mudancas-estado": "Derreter, ferver e evaporar", "termodinamica/calor-especifico": "Calor sensível e calor específico", "termodinamica/calor-latente": "Calor latente e curvas de aquecimento", "termodinamica/gases": "Gases ideais: pressão, volume e temperatura", "termodinamica/primeira-lei": "Primeira lei: energia, calor e trabalho", "termodinamica/isolamento": "Isolamento térmico em números", "termodinamica/maquinas": "Máquinas térmicas e o motor do carro", "termodinamica/refrigeracao": "Geladeira, ar-condicionado e bomba de calor", "termodinamica/entropia": "Entropia e a flecha do tempo", "termodinamica/clima-energia": "O balanço de energia da Terra", "termodinamica/projetos-termo": "Avaliar e criar: mitos, projetos e formulário", "eletromagnetismo/cargas": "Cargas elétricas e eletrização", "eletromagnetismo/corrente-conceito": "Corrente, tensão e resistência em palavras", "eletromagnetismo/imas": "Ímãs e o campo magnético da Terra", "eletromagnetismo/energia-casa": "Energia elétrica em casa e segurança", "eletromagnetismo/coulomb-campo": "Lei de Coulomb e campo elétrico", "eletromagnetismo/potencial-capacitores": "Potencial elétrico e capacitores", "eletromagnetismo/ohm-circuitos": "Lei de Ohm, série e paralelo", "eletromagnetismo/potencia-consumo": "Potência elétrica e conta de luz", "eletromagnetismo/campo-corrente": "Corrente gera campo: eletroímãs e motores", "eletromagnetismo/inducao": "Indução eletromagnética e geradores", "eletromagnetismo/rede-eletrica": "Corrente alternada, transformadores e a rede", "eletromagnetismo/ondas-em": "Maxwell e as ondas eletromagnéticas", "eletromagnetismo/eletricidade-vida": "Eletricidade no corpo e na tecnologia", "eletromagnetismo/projetos-em": "Avaliar e criar: mitos, projetos e formulário", "optica/luz-sombra": "A luz anda em linha reta: sombras e eclipses", "optica/reflexao": "Reflexão e espelhos planos", "optica/refracao-conceito": "Refração: a luz que muda de rumo", "optica/cores": "Cores: luz, pigmentos e o olho", "optica/espelhos-curvos": "Espelhos côncavos e convexos", "optica/snell": "Lei de Snell e reflexão total", "optica/lentes": "Lentes e a equação das lentes", "optica/olho-oculos": "O olho e as lentes corretivas", "optica/instrumentos": "Lupa, câmera, microscópio e telescópio", "optica/interferencia-luz": "A luz é onda: interferência", "optica/difracao-luz": "Difração, redes e o limite do que se vê", "optica/polarizacao": "Polarização da luz", "optica/optica-ceu": "Lasers, fibras e a óptica do céu", "optica/projetos-optica": "Avaliar e criar: mitos, projetos e formulário" };

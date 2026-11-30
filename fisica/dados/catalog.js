@@ -43,11 +43,12 @@ MATH.catalog = [
         topics: ['Cargas', 'Campo elétrico', 'Capacitores', 'Circuitos', 'Conta de luz', 'Segurança', 'Ímãs', 'Motores', 'Indução', 'Ondas eletromagnéticas']
     },
     {
-        id: 'optica', path: 'optica/', status: 'planejado', storage: 'fis.opt', chapters: 0,
-        title: 'Óptica', short: 'Luz, lentes e interferência',
+        id: 'optica', path: 'optica/', status: 'disponivel', storage: 'fis.opt', chapters: 14,
+        title: 'Óptica', short: 'Luz, cores, espelhos, lentes, o olho e a luz como onda',
         icon: 'fa-glasses', color: 'teal', requires: ['ondas'], col: 2, row: 0,
-        desc: 'Reflexão e refração, espelhos e lentes, instrumentos ópticos, interferência, difração e polarização.',
-        topics: ['Refração', 'Lentes', 'Interferência', 'Difração']
+        ext: [{ title: 'Funções', href: '../matematica/funcoes/', icon: 'fa-chart-line', color: 'emerald', short: 'Proporção inversa (lentes), seno (Snell) e cosseno ao quadrado (Malus)' }],
+        desc: 'Em três voltas: primeiro ver e explicar (luz em linha reta, sombras e eclipses, reflexão, refração, cores), depois medir e prever (espelhos curvos, lei de Snell e reflexão total, lentes, o olho e os óculos, instrumentos), por fim analisar e criar (interferência, difração e redes, polarização, lasers e a óptica do céu, projetos). Com seis simuladores.',
+        topics: ['Sombras', 'Reflexão', 'Refração', 'Cores', 'Espelhos', 'Lentes', 'Óculos', 'Telescópios', 'Interferência', 'Difração', 'Polarização']
     },
     {
         id: 'moderna', path: 'moderna/', status: 'disponivel', storage: 'fis.mod', chapters: 14,
@@ -99,6 +100,9 @@ MATH.routes = [
       text: 'Por que o metal parece frio, como isolar uma parede, por que a geladeira esquenta a cozinha e como a bomba de calor economiza energia.',
       steps: [{ b: 'termodinamica', label: 'Temperatura e calor', href: 'termodinamica/#/teoria/temperatura-calor' }, { b: 'termodinamica', label: 'Simulador de isolamento', href: 'termodinamica/#/lab/conducao' }, { b: 'termodinamica', label: 'Isolamento em números', href: 'termodinamica/#/teoria/isolamento' }, { b: 'termodinamica', label: 'Geladeira e bomba de calor', href: 'termodinamica/#/teoria/refrigeracao' }] },
     { icon: 'fa-graduation-cap', color: 'sky', title: 'Física básica da graduação',
-      text: 'Mecânica primeiro, com as voltas 2 e 3 e Cálculo I em paralelo. Depois ondas, termodinâmica e eletromagnetismo.',
-      steps: [{ b: 'mecanica', label: 'Mecânica', href: 'mecanica/' }, { b: 'ondas', label: 'Oscilações e ondas', href: 'ondas/' }, { b: 'termodinamica', label: 'Termodinâmica', href: 'termodinamica/' }, { b: 'eletromagnetismo', label: 'Eletromagnetismo', href: 'eletromagnetismo/' }] }
+      text: 'Mecânica primeiro, com as voltas 2 e 3 e Cálculo I em paralelo. Depois ondas, termodinâmica, eletromagnetismo e óptica.',
+      steps: [{ b: 'mecanica', label: 'Mecânica', href: 'mecanica/' }, { b: 'ondas', label: 'Oscilações e ondas', href: 'ondas/' }, { b: 'termodinamica', label: 'Termodinâmica', href: 'termodinamica/' }, { b: 'eletromagnetismo', label: 'Eletromagnetismo', href: 'eletromagnetismo/' }, { b: 'optica', label: 'Óptica', href: 'optica/' }] },
+    { icon: 'fa-eye', color: 'teal', title: 'Luz, cores e visão',
+      text: 'Por que a folha é verde, por que o céu é azul, como funcionam os óculos e por que óculos polarizados apagam reflexos.',
+      steps: [{ b: 'optica', label: 'Cores: luz, pigmentos e o olho', href: 'optica/#/teoria/cores' }, { b: 'optica', label: 'Simulador de cores e sombras', href: 'optica/#/lab/cores' }, { b: 'optica', label: 'O olho e as lentes corretivas', href: 'optica/#/teoria/olho-oculos' }, { b: 'optica', label: 'Simulador de polarização', href: 'optica/#/lab/polarizacao' }] }
 ];
