@@ -27,11 +27,12 @@ MATH.catalog = [
         topics: ['Pêndulo e mola', 'Ressonância', 'Ondas', 'Som', 'Harmônicos', 'Decibéis', 'Interferência', 'Doppler', 'Difração', 'Ondas sísmicas']
     },
     {
-        id: 'termodinamica', path: 'termodinamica/', status: 'planejado', storage: 'fis.term', chapters: 0,
-        title: 'Termodinâmica', short: 'Calor, gases e entropia',
+        id: 'termodinamica', path: 'termodinamica/', status: 'disponivel', storage: 'fis.term', chapters: 14,
+        title: 'Termodinâmica', short: 'Calor, gases, motores e entropia',
         icon: 'fa-temperature-half', color: 'rose', requires: ['mecanica'], col: 1, row: 1,
-        desc: 'Temperatura e calor, gases ideais, primeira e segunda leis, máquinas térmicas e entropia.',
-        topics: ['Calor', 'Gases ideais', 'Leis da termodinâmica', 'Entropia']
+        ext: [{ title: 'Funções', href: '../matematica/funcoes/', icon: 'fa-chart-line', color: 'emerald', short: 'Proporção, médias ponderadas e logaritmo' }, { title: 'Probabilidade e Estatística', href: '../matematica/probabilidade/', icon: 'fa-dice', color: 'amber', short: 'Contagem de arranjos (entropia)' }],
+        desc: 'Em três voltas: primeiro ver e explicar (temperatura e calor, dilatação, condução, convecção e radiação, mudanças de estado), depois medir e prever (calor específico e latente, gases ideais, primeira lei, isolamento), por fim analisar e criar (motores, geladeiras e bombas de calor, entropia, balanço de energia da Terra, projetos). Com seis simuladores.',
+        topics: ['Temperatura e calor', 'Dilatação', 'Condução', 'Calor latente', 'Gases ideais', 'Primeira lei', 'Motores', 'Geladeira', 'Entropia', 'Efeito estufa']
     },
     {
         id: 'eletromagnetismo', path: 'eletromagnetismo/', status: 'planejado', storage: 'fis.em', chapters: 0,
@@ -93,6 +94,9 @@ MATH.routes = [
     { icon: 'fa-music', color: 'violet', title: 'Som e música',
       text: 'A física por trás dos instrumentos: o que oscila, o som, cordas e tubos, decibéis e batimentos, com simuladores que tocam.',
       steps: [{ b: 'ondas', label: 'O som: o que é e como ouvimos', href: 'ondas/#/teoria/som-conceito' }, { b: 'ondas', label: 'Simulador de som', href: 'ondas/#/lab/som' }, { b: 'ondas', label: 'Cordas e tubos', href: 'ondas/#/teoria/cordas-tubos' }, { b: 'ondas', label: 'Interferência e batimentos', href: 'ondas/#/teoria/interferencia' }] },
+    { icon: 'fa-house-chimney', color: 'rose', title: 'Energia em casa',
+      text: 'Por que o metal parece frio, como isolar uma parede, por que a geladeira esquenta a cozinha e como a bomba de calor economiza energia.',
+      steps: [{ b: 'termodinamica', label: 'Temperatura e calor', href: 'termodinamica/#/teoria/temperatura-calor' }, { b: 'termodinamica', label: 'Simulador de isolamento', href: 'termodinamica/#/lab/conducao' }, { b: 'termodinamica', label: 'Isolamento em números', href: 'termodinamica/#/teoria/isolamento' }, { b: 'termodinamica', label: 'Geladeira e bomba de calor', href: 'termodinamica/#/teoria/refrigeracao' }] },
     { icon: 'fa-graduation-cap', color: 'sky', title: 'Física básica da graduação',
       text: 'Mecânica primeiro, com as voltas 2 e 3 e Cálculo I em paralelo. Depois ondas, termodinâmica e eletromagnetismo.',
       steps: [{ b: 'mecanica', label: 'Mecânica', href: 'mecanica/' }, { b: 'ondas', label: 'Oscilações e ondas', href: 'ondas/' }, { b: 'termodinamica', label: 'Termodinâmica', href: 'termodinamica/' }, { b: 'eletromagnetismo', label: 'Eletromagnetismo', href: 'eletromagnetismo/' }] }
