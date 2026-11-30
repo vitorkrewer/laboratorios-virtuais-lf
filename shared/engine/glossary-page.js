@@ -14,6 +14,7 @@
 
     /* ---------------- repetição espaçada (caixas de Leitner) ---------------- */
     const AREA = MATH.area || { key: 'mat', eco: 'Ecossistema de Matemática' };
+    const TERMS = !!AREA.terms; /* área de termos (sem símbolos): teste e folha usam o termo e o significado */
     const SKEY = AREA.key + '.gloss.srs.v1';
     const DAYS = [0, 1, 2, 4, 8, 16];          // intervalo por caixa (dias)
     function srs() { try { return JSON.parse(localStorage.getItem(SKEY)) || {}; } catch (e) { return {}; } }
@@ -47,15 +48,15 @@
             const counts = {}; G.forEach(e => { counts[e.c] = (counts[e.c] || 0) + 1; });
             const S = srs(), dom = G.filter(e => status(e.id, S) === 'dominado').length;
             view.innerHTML =
-                '<div class="page-head"><span class="kicker">Glossário do ecossistema</span><h1>Todo símbolo tem um nome, um jeito de ler e um significado</h1>' +
-                '<p>' + G.length + ' verbetes com <strong>como se lê</strong>, o que significa em palavras simples, um exemplo, <strong>como lembrar</strong>, o erro mais comum e onde estudar. Busque pelo nome, pelo jeito de ler ou cole o próprio símbolo (como ' + esc(AREA.searchEx || '∈, ≤ ou ∫') + ').</p></div>' +
+                '<div class="page-head"><span class="kicker">Glossário do ecossistema</span><h1>' + (TERMS ? 'Todo termo tem um jeito de ler e um significado' : 'Todo símbolo tem um nome, um jeito de ler e um significado') + '</h1>' +
+                '<p>' + G.length + ' verbetes com <strong>como se lê</strong>, o que significa em palavras simples, um exemplo, <strong>como lembrar</strong> e onde estudar. ' + (TERMS ? 'Busque pelo termo, pelo jeito de ler ou por palavras relacionadas (como ' + esc(AREA.searchEx || '') + ').' : 'Busque pelo nome, pelo jeito de ler ou cole o próprio símbolo (como ' + esc(AREA.searchEx || '∈, ≤ ou ∫') + ').') + '</p></div>' +
                 '<details class="g-howto"><summary><i class="fa-solid fa-brain"></i> Faz tempo que você saiu da escola? Veja como memorizar de verdade</summary><div class="g-howto-body">' +
-                  '<div><b>1. Leia em voz alta.</b> Símbolo que você não sabe pronunciar, você não consegue pensar. Use o botão <i class="fa-solid fa-volume-high"></i> de cada verbete.</div>' +
-                  '<div><b>2. Escreva à mão.</b> Copie o símbolo três vezes dizendo o nome. A mão ajuda a memória.</div>' +
-                  '<div><b>3. Use a frase de "Como lembrar".</b> Associação (∈ é o "E" de Elemento) fixa muito mais que repetição seca.</div>' +
+                  '<div><b>1. Leia em voz alta.</b> ' + (TERMS ? 'Termo que você não sabe pronunciar, você evita usar.' : 'Símbolo que você não sabe pronunciar, você não consegue pensar.') + ' Use o botão <i class="fa-solid fa-volume-high"></i> de cada verbete.</div>' +
+                  (TERMS ? '<div><b>2. Explique com suas palavras.</b> Diga em voz alta o que o termo significa, como se explicasse a alguém. Se travar, volte ao verbete.</div>' : '<div><b>2. Escreva à mão.</b> Copie o símbolo três vezes dizendo o nome. A mão ajuda a memória.</div>') +
+                  '<div><b>3. Use a frase de "Como lembrar".</b> ' + (TERMS ? 'Uma imagem ou comparação fixa muito mais que repetição seca.' : 'Associação (∈ é o "E" de Elemento) fixa muito mais que repetição seca.') + '</div>' +
                   '<div><b>4. Teste-se, não releia.</b> Na aba <a href="#/memorizar">Memorizar</a>, tente lembrar antes de virar o cartão. Errar e corrigir ensina mais do que reler.</div>' +
                   '<div><b>5. Espace a revisão.</b> Os cartões voltam depois de 1, 2, 4, 8 e 16 dias. Dez minutos por dia vencem uma maratona na véspera.</div>' +
-                  '<div><b>6. Estude no contexto.</b> Cada verbete leva ao capítulo onde o símbolo é usado, e cada capítulo mostra os símbolos que usa.</div>' +
+                  '<div><b>6. Estude no contexto.</b> ' + (TERMS ? 'Cada verbete leva aos capítulos onde o termo é explicado.' : 'Cada verbete leva ao capítulo onde o símbolo é usado, e cada capítulo mostra os símbolos que usa.') + '</div>' +
                 '</div></details>' +
                 '<div class="g-toolbar">' +
                   '<div class="search-box g-search"><i class="fa-solid fa-magnifying-glass"></i><input id="glQ" type="search" placeholder="Buscar: ' + esc(AREA.searchHint || 'pertence, delta, ∫, “lê-se”') + '…" autocomplete="off" aria-label="Buscar no glossário"><kbd>/</kbd></div>' +
@@ -148,7 +149,7 @@
         list.forEach(e => n[status(e.id, S)]++);
         view.innerHTML =
             '<div class="page-head"><span class="kicker">Cartões de memorização</span><h1>Lembre antes de virar o cartão</h1>' +
-            '<p>Olhe o símbolo, diga em voz alta como se lê e o que significa, e só então vire. Seja honesto na resposta: os cartões difíceis voltam logo; os fáceis, só daqui a dias.</p></div>' +
+            '<p>' + (TERMS ? 'Olhe o termo, diga em voz alta o que significa' : 'Olhe o símbolo, diga em voz alta como se lê e o que significa') + ', e só então vire. Seja honesto na resposta: os cartões difíceis voltam logo; os fáceis, só daqui a dias.</p></div>' +
             '<div class="g-toolbar"><label class="g-deck">Baralho <select id="glDeck">' + opts + '</select></label>' +
               '<span class="g-pill novo">' + n.novo + ' novos</span><span class="g-pill aprendendo">' + n.aprendendo + ' aprendendo</span><span class="g-pill dominado">' + n.dominado + ' dominados</span></div>' +
             '<div id="glCard"></div>';
@@ -211,8 +212,10 @@
     function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
     function testar() {
         view.innerHTML =
-            '<div class="page-head"><span class="kicker">Teste rápido de símbolos</span><h1>Você reconhece estes símbolos?</h1>' +
-            '<p>10 questões sorteadas. Ora aparece o símbolo e você escolhe o nome, ora o nome e você escolhe o símbolo.</p></div>' +
+            (TERMS ? '<div class="page-head"><span class="kicker">Teste rápido de termos</span><h1>Você sabe o que estes termos significam?</h1>' +
+                     '<p>10 questões sorteadas. Ora aparece o termo e você escolhe o significado, ora o significado e você escolhe o termo.</p></div>'
+                   : '<div class="page-head"><span class="kicker">Teste rápido de símbolos</span><h1>Você reconhece estes símbolos?</h1>' +
+                     '<p>10 questões sorteadas. Ora aparece o símbolo e você escolhe o nome, ora o nome e você escolhe o símbolo.</p></div>') +
             '<div class="g-toolbar"><label class="g-deck">Assunto <select id="glTDeck"><option value="all">Todos</option>' + CATS.map(c => '<option value="' + c.id + '">' + esc(c.title) + '</option>').join('') + '</select></label>' +
             '<button type="button" class="btn primary" id="glTStart"><i class="fa-solid fa-play"></i> Novo teste</button></div><div id="glTest"></div>';
         $('#glTStart').addEventListener('click', startTest);
@@ -220,7 +223,7 @@
     }
     function startTest() {
         const c = $('#glTDeck').value;
-        const pool = G.filter(e => e.s && (c === 'all' || e.c === c) && e.id !== 'pi-letra');
+        const pool = G.filter(e => (TERMS || e.s) && (c === 'all' || e.c === c) && e.id !== 'pi-letra');
         const qs = shuffle(pool).slice(0, Math.min(10, pool.length)).map((e, i) => {
             const same = pool.filter(o => o.id !== e.id && o.c === e.c);
             const others = shuffle(same.length >= 3 ? same : pool.filter(o => o.id !== e.id)).slice(0, 3);
@@ -235,15 +238,17 @@
             const pct = quiz.right / quiz.qs.length;
             box.innerHTML = '<div class="g-done"><i class="fa-solid ' + (pct >= 0.7 ? 'fa-trophy' : 'fa-seedling') + '"></i><h2>' + quiz.right + ' de ' + quiz.qs.length + ' acertos</h2>' +
                 '<p>' + (pct === 1 ? 'Perfeito!' : pct >= 0.7 ? 'Muito bom. Revise os que errou:' : 'Bom começo. Estude estes verbetes e use os cartões de memorização:') + '</p>' +
-                (quiz.wrong.length ? '<div class="g-rel">' + quiz.wrong.map(e => '<a class="g-chip" href="#' + e.id + '">' + tex(e.s) + ' ' + esc(e.t) + '</a>').join('') + '</div>' : '') +
+                (quiz.wrong.length ? '<div class="g-rel">' + quiz.wrong.map(e => '<a class="g-chip" href="#' + e.id + '">' + (e.s ? tex(e.s) + ' ' : '') + esc(e.t) + '</a>').join('') + '</div>' : '') +
                 '<div class="cta-row"><button type="button" class="btn primary" id="glAgain"><i class="fa-solid fa-rotate-right"></i> Outro teste</button><a class="btn ghost" href="#/memorizar">Ir para os cartões</a></div></div>';
             $('#glAgain').addEventListener('click', startTest);
             return;
         }
         box.innerHTML = '<div class="g-card"><div class="g-card-meta"><span>Questão ' + (quiz.i + 1) + ' de ' + quiz.qs.length + '</span><span>' + quiz.right + ' acertos</span></div>' +
-            (q.rev ? '<div class="g-card-front"><div class="g-card-term">' + esc(q.e.t) + '</div><p>Qual é o símbolo?</p></div>'
+            (TERMS ? (q.rev ? '<div class="g-card-front"><p style="font-size:1.02rem;color:#e5e7eb">' + inl(firstSentence(q.e.d)) + '</p><p>Que termo é este?</p></div>'
+                            : '<div class="g-card-front"><div class="g-card-term">' + esc(q.e.t) + '</div><p>O que significa?</p></div>')
+                   : q.rev ? '<div class="g-card-front"><div class="g-card-term">' + esc(q.e.t) + '</div><p>Qual é o símbolo?</p></div>'
                    : '<div class="g-card-front"><div class="g-card-sym">' + tex(q.e.s, true) + '</div><p>Que símbolo é este?</p></div>') +
-            '<div class="g-topts">' + q.opts.map(o => '<button type="button" class="qz-opt" data-id="' + o.id + '">' + (q.rev ? tex(o.s) : esc(o.t)) + '</button>').join('') + '</div>' +
+            '<div class="g-topts">' + q.opts.map(o => '<button type="button" class="qz-opt" data-id="' + o.id + '">' + (TERMS ? (q.rev ? esc(o.t) : inl(firstSentence(o.d))) : q.rev ? tex(o.s) : esc(o.t)) + '</button>').join('') + '</div>' +
             '<div class="g-tfeed" hidden></div></div>';
         $$('.g-topts .qz-opt').forEach(b => b.addEventListener('click', () => {
             if (box.querySelector('.qz-opt:disabled')) return;
@@ -262,14 +267,14 @@
     /* ---------------- FOLHA PARA IMPRIMIR ---------------- */
     function folha() {
         view.innerHTML =
-            '<div class="page-head no-print"><span class="kicker">Folha de consulta</span><h1>Todos os símbolos em uma folha</h1>' +
-            '<p>Imprima ou salve em PDF e cole perto de onde você estuda. A folha traz só os verbetes com símbolo; os termos completos estão na aba Consultar.</p>' +
+            '<div class="page-head no-print"><span class="kicker">Folha de consulta</span><h1>' + (TERMS ? 'Todos os termos em uma folha' : 'Todos os símbolos em uma folha') + '</h1>' +
+            '<p>Imprima ou salve em PDF e cole perto de onde você estuda. ' + (TERMS ? 'A folha traz cada termo com o jeito de ler e o significado em uma frase.' : 'A folha traz só os verbetes com símbolo; os termos completos estão na aba Consultar.') + '</p>' +
             '<div class="cta-row"><button type="button" class="btn primary" id="glPrint"><i class="fa-solid fa-print"></i> Imprimir / salvar PDF</button></div></div>' +
-            '<div class="g-sheet"><h1 class="print-only">Glossário de símbolos · ' + esc(AREA.eco) + '</h1>' +
+            '<div class="g-sheet"><h1 class="print-only">Glossário de ' + (TERMS ? 'termos' : 'símbolos') + ' · ' + esc(AREA.eco) + '</h1>' +
             CATS.map(c => {
-                const list = G.filter(e => e.c === c.id && e.s && e.id !== 'pi-letra');
-                return list.length ? '<section><h2>' + esc(c.title) + '</h2><table><thead><tr><th>Símbolo</th><th>Nome</th><th>Lê-se</th><th>Significado</th></tr></thead><tbody>' +
-                    list.map(e => '<tr><td class="sym">' + tex(e.s) + '</td><td>' + esc(e.t) + '</td><td>' + esc((e.r || '').split(';')[0]) + '</td><td>' + inl(firstSentence(e.d)) + '</td></tr>').join('') + '</tbody></table></section>' : '';
+                const list = G.filter(e => e.c === c.id && (TERMS || e.s) && e.id !== 'pi-letra');
+                return list.length ? '<section><h2>' + esc(c.title) + '</h2><table><thead><tr>' + (TERMS ? '' : '<th>Símbolo</th>') + '<th>' + (TERMS ? 'Termo' : 'Nome') + '</th><th>Lê-se</th><th>Significado</th></tr></thead><tbody>' +
+                    list.map(e => '<tr>' + (TERMS ? '' : '<td class="sym">' + tex(e.s) + '</td>') + '<td>' + esc(e.t) + '</td><td>' + esc((e.r || '').split(';')[0]) + '</td><td>' + inl(firstSentence(e.d)) + '</td></tr>').join('') + '</tbody></table></section>' : '';
             }).join('') + '</div>';
         $('#glPrint').addEventListener('click', () => window.print());
     }

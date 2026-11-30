@@ -66,7 +66,19 @@ Livros interativos de Física, no mesmo formato do ecossistema de Matemática e 
 - **Efemérides:** `fisica/dados/astro.js` (elementos orbitais do JPL e série lunar de baixa precisão), sem dependências externas.
 - **Glossário:** 235 verbetes de Mecânica, Oscilações e ondas, Termodinâmica, Eletromagnetismo, Óptica, Astronomia, Astrofísica e Cosmologia e Física Moderna, cada um ligado aos verbetes de Matemática que usa.
 
-### 6. 🧪 Tabela Periódica Interativa & Construtor Atômico
+### 6. 🤖 IA e Engenharia de Prompt
+
+**Diretório:** `ia`
+
+Livros interativos sobre como usar assistentes de IA (ChatGPT, Claude, Gemini, Copilot e outros), do uso em casa ao programador, no mesmo motor dos ecossistemas de Matemática e Física (`shared/engine`).
+
+- **Livro disponível:** **IA no dia a dia**, para qualquer pessoa, em três voltas de espiral (entender, aplicar, analisar e avaliar): o que um assistente de IA é e não é, o primeiro bom pedido (tarefa, contexto e formato), conversar em rodadas, alucinações, contexto, público e objetivo, formato, tamanho e tom, exemplos (few-shot), papéis e limites, modelos de pedido para a casa, fotos, arquivos e voz, tokens, probabilidade, temperatura e janela de contexto, privacidade, golpes com IA e injeção de prompt, como avaliar respostas e a bajulação dos modelos, mitos e projetos.
+- **Simuladores (sem conta e sem chave de API, tudo no navegador):** monte um prompt bloco a bloco e veja a resposta mudar, ou analise um pedido seu; conversa em rodadas e pedido consolidado; caça às invenções numa resposta convincente; próxima palavra com temperatura e sorteio; tokens (tokenizador didático) e a memória limitada da conversa; o que não colar (dados pessoais e instrução escondida numa página).
+- **Planejados:** Prompts para o trabalho, Técnicas avançadas e Prompts para programadores (API, system prompt, saídas estruturadas, ferramentas, agentes e avaliação).
+- **Glossário:** 24 verbetes (token, janela de contexto, temperatura, alucinação, few-shot, injeção de prompt e outros), com como se lê, exemplo, como lembrar e onde estudar.
+- **Relacionado:** o Gerador de Prompt para Material Didático (`build-prompter-writer`) é indicado como ferramenta prática no livro de trabalho.
+
+### 7. 🧪 Tabela Periódica Interativa & Construtor Atômico
 
 **Diretório:** `tabela-periodica-interativa`
 
@@ -75,7 +87,7 @@ Ferramenta visual para o ensino de Química.
 - **Funcionalidades:** Tabela periódica completa e clicável com detalhes dos elementos.
 - **Destaque:** **Construtor de Átomos** onde alunos podem adicionar prótons/nêutrons e ver o elemento e massa resultante em tempo real.
 
-### 7. ✒️ Gerador de Prompt para Material Didático
+### 8. ✒️ Gerador de Prompt para Material Didático
 
 **Diretório:** `build-prompter-writer`
 
@@ -84,7 +96,7 @@ Uma ferramenta otimizada para educadores criarem prompts estruturados para IAs G
 - **Funcionalidades:** Templates prontos para Apostilas, Livros Didáticos, Fichamentos e Questões de Concurso.
 - **Destaque:** Interface guiada que ajuda o professor a definir público-alvo, taxonomia de Bloom e formato pedagógico antes de gerar o prompt.
 
-### 8. 📐 Desenho Universal para Engenharias
+### 9. 📐 Desenho Universal para Engenharias
 
 **Diretório:** `desenho-universal-engenharias`
 
@@ -93,7 +105,7 @@ Um material rico e interativo sobre Desenho Técnico e Acessibilidade.
 - **Funcionalidades:** Infográficos sobre instrumentos de desenho, gráficos interativos de normas ABNT (papel, linhas) e calculadora visual de inclinação de rampas (NBR 9050).
 - **Destaque:** Comparativo visual dos "7 Princípios do Desenho Universal" aplicados à engenharia.
 
-### 9. 💡 Laboratório de Design Thinking
+### 10. 💡 Laboratório de Design Thinking
 
 **Diretório:** `design-thinking-build-projects`
 
@@ -102,7 +114,7 @@ Um guia passo a passo para desenvolver projetos seguindo a metodologia de Design
 - **Funcionalidades:** Trilho interativo passando pelas 5 fases (Empatia, Definição, Ideação, Prototipagem, Teste).
 - **Destaque:** Permite exportar o projeto desenvolvido como um relatório PDF completo ao final do processo.
 
-### 10. ⚗️ Laboratório de Química Virtual (Combinador)
+### 11. ⚗️ Laboratório de Química Virtual (Combinador)
 
 **Diretório:** `build-quimical-elements`
 
@@ -110,7 +122,7 @@ Um ambiente gamificado para experimentação química.
 
 - **Funcionalidades:** Workspace para arrastar e combinar elementos, sugestões de "Receitas" e visualização de resultados.
 
-### 11. 🛡️ Laboratório Virtual - Kali Linux (Iniciante)
+### 12. 🛡️ Laboratório Virtual - Kali Linux (Iniciante)
 
 **Diretório:** `kali-linux-labs-beginner`
 
@@ -119,7 +131,7 @@ Uma interface interativa simulando o Kali Linux para ensino de cibersegurança e
 - **Funcionalidades:** Terminal simulado (Xterm.js), missões práticas (Nmap, SQLMap), guias de instalação e vídeos integrados.
 - **Destaque:** Ambiente seguro (sandbox) no navegador que recria a experiência de uso das ferramentas reais sem riscos.
 
-### 12. 🌿 Laboratório Virtual de Git & Controle de Versão (DAG Simulator)
+### 13. 🌿 Laboratório Virtual de Git & Controle de Versão (DAG Simulator)
 
 **Diretório:** `git-labs-simulator`
 

@@ -159,6 +159,29 @@ MATH.md = (function () {
         'INTUICAO':  { cls: 'intu', icon: 'fa-eye',           label: 'Intuição' }
     };
 
+    /* Blocos ```prompt (texto para copiar e colar num assistente de IA) e ```resposta (resposta de exemplo). */
+    const CARDS = {
+        prompt:   { cls: 'pc-prompt', icon: 'fa-keyboard', label: 'Prompt', copy: true },
+        resposta: { cls: 'pc-resp',   icon: 'fa-robot',    label: 'Resposta da IA (exemplo)' },
+        ruim:     { cls: 'pc-bad',    icon: 'fa-thumbs-down', label: 'Prompt fraco', copy: false },
+        bom:      { cls: 'pc-good',   icon: 'fa-thumbs-up',   label: 'Prompt melhor', copy: true }
+    };
+    function mountPromptCards(root) {
+        Object.keys(CARDS).forEach(k => root.querySelectorAll('pre > code.language-' + k).forEach(code => {
+            const conf = CARDS[k], pre = code.parentNode, box = document.createElement('div');
+            box.className = 'prompt-card ' + conf.cls;
+            box.innerHTML = '<div class="pc-head"><span><i class="fa-solid ' + conf.icon + '"></i> ' + conf.label + '</span>' +
+                (conf.copy ? '<button type="button" class="pc-copy"><i class="fa-regular fa-copy"></i> Copiar</button>' : '') + '</div>';
+            pre.parentNode.insertBefore(box, pre); box.appendChild(pre);
+            const btn = box.querySelector('.pc-copy');
+            if (btn) btn.addEventListener('click', () => {
+                const done = () => { btn.innerHTML = '<i class="fa-solid fa-check"></i> Copiado'; setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copiar'; }, 1600); };
+                const txt = code.textContent.replace(/\n$/, '');
+                if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => {});
+            });
+        }));
+    }
+
     /* Pós-processamento do DOM: callouts, ids de títulos e lista de seções. */
     function enhance(root) {
         root.querySelectorAll('blockquote').forEach(bq => {
@@ -188,6 +211,7 @@ MATH.md = (function () {
         });
 
         mountQuizzes(root);
+        mountPromptCards(root);
 
         root.querySelectorAll('table').forEach(t => {
             const wrap = document.createElement('div');

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA e Engenharia de Prompt | Learning Fly</title>
+    <meta name="description" content="Ecossistema gratuito de IA e engenharia de prompt, do uso no dia a dia ao programador: livros interativos com trilhas, teoria em formato wiki, testes rápidos, simuladores que rodam no navegador e glossário.">
+    <link rel="icon" href="../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../shared/engine/engine.css">
+    <style>
+        .hub-hero.ia-hero { grid-template-columns: 1.1fr .9fr; max-width: none; }
+        .ia-hero .hero-art { position: relative; height: 420px; }
+        .ia-hero .hero-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        @media (max-width: 900px) { .hub-hero.ia-hero { grid-template-columns: 1fr; } .ia-hero .hero-art { height: 240px; order: -1; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="hub-link" href="../" title="Voltar ao Hub de Laboratórios"><i class="fa-solid fa-arrow-left"></i><span>Hub</span></a>
+        <a class="brand" href="./"><img src="../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>IA e Prompts</strong><span>Ecossistema de ensino</span></div></a>
+        <nav class="main-nav" aria-label="Seções">
+            <a href="#comecar"><i class="fa-solid fa-signs-post"></i><span>Por onde começar</span></a>
+            <a href="#livros"><i class="fa-solid fa-book"></i><span>Livros</span></a>
+            <a href="#mapa"><i class="fa-solid fa-diagram-project"></i><span>Mapa</span></a>
+            <a href="glossario/"><i class="fa-solid fa-spell-check"></i><span>Glossário</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div class="hero hub-hero ia-hero">
+                <div class="hero-copy">
+                    <span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> IA e Engenharia de Prompt</span>
+                    <h1>Do primeiro pedido ao código, <em>conversando melhor com a IA.</em></h1>
+                    <p>Livros interativos em espiral, do uso em casa ao trabalho, às técnicas avançadas e ao programador. Cada um tem trilhas por objetivo, teoria gratuita em formato wiki, testes rápidos com correção imediata e simuladores que rodam no navegador, sem conta e sem chave de API. Seu progresso fica salvo neste navegador.</p>
+                    <div class="cta-row">
+                        <a class="btn primary" href="#comecar"><i class="fa-solid fa-signs-post"></i> Por onde começar</a>
+                        <a class="btn ghost" href="#mapa"><i class="fa-solid fa-diagram-project"></i> Ver o mapa</a>
+                    </div>
+                    <div class="stats" id="hubStats"></div>
+                </div>
+                <div class="hero-art" aria-hidden="true"><canvas id="heroTokens"></canvas></div>
+            </div>
+
+            <section class="block" id="comecar">
+                <div class="block-head"><span class="kicker">Rotas por objetivo</span><h2>Por onde começar?</h2></div>
+                <div class="routes" id="routes"></div>
+            </section>
+
+            <section class="block">
+                <a class="gloss-banner" href="glossario/">
+                    <div class="gb-syms" aria-hidden="true"><span>T</span><span>⟨⟩</span><span>#</span><span>{}</span><span>n</span><span>°C</span></div>
+                    <div class="gb-text"><span class="kicker">Glossário do ecossistema</span><h2>Esqueceu o que é um token?</h2>
+                        <p>Termos como token, contexto, alucinação e few-shot, com <strong>como se lê</strong> (com áudio), o que significa, exemplo, <strong>como lembrar</strong> e onde estudar. Tem cartões de memorização com repetição espaçada, teste e uma folha para imprimir.</p></div>
+                    <span class="btn primary"><i class="fa-solid fa-spell-check"></i> Abrir o glossário</span>
+                </a>
+            </section>
+
+            <section class="block" id="livros">
+                <div class="block-head"><span class="kicker">Biblioteca</span><h2>Livros do ecossistema</h2></div>
+                <div class="book-grid" id="books"></div>
+            </section>
+
+            <section class="block" id="mapa">
+                <div class="block-head"><span class="kicker">Pré-requisitos</span><h2>Mapa do ecossistema</h2>
+                    <p class="muted-p">Cada seta indica "estude antes". O primeiro livro serve para qualquer pessoa; os seguintes aprofundam até o uso por programadores.</p></div>
+                <div class="eco-map" id="ecoMap"><svg class="eco-edges" id="ecoEdges" aria-hidden="true"></svg></div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>IA e Engenharia de Prompt · <a href="../">Learning Fly · Laboratórios Virtuais</a></span>
+        <span>Conteúdo aberto e gratuito.</span>
+    </footer>
+
+    <script src="dados/catalog.js"></script>
+    <script src="../shared/engine/hub.js"></script>
+    <script src="hub-art.js"></script>
+</body>
+</html>

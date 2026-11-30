@@ -148,7 +148,7 @@
             <!-- Stats Bar -->
             <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto text-center">
                 <div class="p-3 sm:p-4 rounded-xl bg-gray-900/50 border border-gray-800/80 backdrop-blur-sm">
-                    <span class="block text-2xl sm:text-3xl font-bold font-heading text-cyan-400" id="labCountBadge">12</span>
+                    <span class="block text-2xl sm:text-3xl font-bold font-heading text-cyan-400" id="labCountBadge">13</span>
                     <span class="text-xs text-gray-400 font-medium">Laboratórios Prontos</span>
                 </div>
                 <div class="p-3 sm:p-4 rounded-xl bg-gray-900/50 border border-gray-800/80 backdrop-blur-sm">
@@ -174,7 +174,7 @@
         <!-- Category Filter Tabs -->
         <div id="areas" class="flex flex-wrap items-center justify-center gap-2 pb-2 mb-10">
             <button class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-cyan-600 text-white shadow-lg shadow-cyan-600/30" data-filter="all">
-                <i class="fa-solid fa-layer-group mr-1.5"></i> Todos (<span id="count-all">12</span>)
+                <i class="fa-solid fa-layer-group mr-1.5"></i> Todos (<span id="count-all">13</span>)
             </button>
             <button class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-gray-800/80 text-gray-300 hover:bg-gray-700 border border-gray-700" data-filter="tech">
                 <i class="fa-solid fa-code mr-1.5 text-cyan-400"></i> Tecnologia & Dados (<span id="count-tech">5</span>)
@@ -187,6 +187,9 @@
             </button>
             <button class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-gray-800/80 text-gray-300 hover:bg-gray-700 border border-gray-700" data-filter="fisica">
                 <i class="fa-solid fa-atom mr-1.5 text-violet-400"></i> Física (<span id="count-fisica">1</span>)
+            </button>
+            <button class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-gray-800/80 text-gray-300 hover:bg-gray-700 border border-gray-700" data-filter="ia">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-emerald-400"></i> IA & Prompts (<span id="count-ia">1</span>)
             </button>
             <button class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-gray-800/80 text-gray-300 hover:bg-gray-700 border border-gray-700" data-filter="engenharia">
                 <i class="fa-solid fa-compass-drafting mr-1.5 text-blue-400"></i> Engenharia & Normas (<span id="count-engenharia">1</span>)
@@ -475,6 +478,40 @@
                 </div>
             </div>
 
+            <!-- Card: Ecossistema de IA e Engenharia de Prompt -->
+            <div class="lab-card group rounded-2xl bg-gray-900/90 border border-gray-800 hover:border-emerald-500/50 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 card-glow" data-category="ia" data-keywords="ia inteligencia artificial inteligência artificial prompt prompts engenharia de prompt chatgpt claude gemini copilot llm modelo de linguagem token tokens temperatura alucinacao alucinação contexto few-shot privacidade deepfake golpe injecao de prompt injeção">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-600 to-cyan-600 flex items-center justify-center text-white text-xl shadow-lg shadow-emerald-500/20 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-800/60">
+                            IA & Prompts
+                        </span>
+                    </div>
+
+                    <h3 class="font-heading text-xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
+                        IA e Engenharia de Prompt
+                    </h3>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-4 line-clamp-3">
+                        Do primeiro pedido ao código, em livros interativos em espiral. IA no dia a dia, para qualquer pessoa: o que a IA é e não é, como fazer bons pedidos, conversar em rodadas, caçar invenções, entender tokens e temperatura, proteger seus dados e avaliar respostas, com simuladores que rodam no navegador, sem conta e sem chave. Em seguida: prompts para o trabalho, técnicas avançadas e um livro para programadores.
+                    </p>
+
+                    <div class="flex flex-wrap gap-1.5 mb-2">
+                        <span class="text-[11px] px-2 py-0.5 rounded-md bg-gray-800 text-gray-300 font-mono">1 Livro · 14 Capítulos</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-md bg-gray-800 text-gray-300 font-mono">6 Simuladores</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded-md bg-gray-800 text-gray-300 font-mono">Sem chave de API</span>
+                    </div>
+                </div>
+
+                <div class="p-6 pt-0">
+                    <a href="./ia/" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all shadow-md hover:shadow-emerald-500/30">
+                        <span>Acessar Laboratório</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+
             <!-- Card 4: Laboratório de Química Virtual (Combinador) -->
             <div class="lab-card group rounded-2xl bg-gray-900/90 border border-gray-800 hover:border-pink-500/50 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 card-glow" data-category="quimica" data-keywords="quimica combinador elementos reacoes quimicas misturas receitas alquimia substancias">
                 <div class="p-6">
@@ -736,7 +773,7 @@
 
             function updateCounts() {
                 const total = labCards.length;
-                let tech = 0, quimica = 0, engenharia = 0, educacao = 0, matematica = 0, fisica = 0;
+                let tech = 0, quimica = 0, engenharia = 0, educacao = 0, matematica = 0, fisica = 0, ia = 0;
 
                 labCards.forEach(card => {
                     const cat = card.getAttribute('data-category');
@@ -746,6 +783,7 @@
                     if (cat === 'educacao') educacao++;
                     if (cat === 'matematica') matematica++;
                     if (cat === 'fisica') fisica++;
+                    if (cat === 'ia') ia++;
                 });
 
                 document.getElementById('count-all').textContent = total;
@@ -755,6 +793,7 @@
                 document.getElementById('count-educacao').textContent = educacao;
                 document.getElementById('count-matematica').textContent = matematica;
                 document.getElementById('count-fisica').textContent = fisica;
+                document.getElementById('count-ia').textContent = ia;
             }
 
             function filterCards() {

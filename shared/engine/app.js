@@ -107,7 +107,7 @@
         $('#ecoBlock').innerHTML = '<div class="block-head"><span class="kicker">' + esc(AREA.eco) + '</span><h2>Onde este livro se encaixa</h2></div><div class="eco-row">' +
             (pre.length ? '<div class="eco-col"><h3><i class="fa-solid fa-arrow-turn-up"></i> Antes deste livro</h3>' + pre.map(card).join('') + '</div>' : '') +
             (nxt.length ? '<div class="eco-col"><h3><i class="fa-solid fa-arrow-turn-down"></i> Depois deste livro</h3>' + nxt.map(card).join('') + '</div>' : '') +
-            (ext.length ? '<div class="eco-col"><h3><i class="fa-solid fa-square-root-variable"></i> Matemática que ajuda</h3>' + ext.map(x => '<a href="../' + x.href + '" class="eco-card c-' + (x.color || 'sky') + '"><i class="fa-solid ' + (x.icon || 'fa-book') + '"></i><div><b>' + esc(x.title) + '</b><small>' + esc(x.short || '') + '</small></div></a>').join('') + '</div>' : '') +
+            (ext.length ? '<div class="eco-col"><h3><i class="fa-solid ' + (AREA.extIcon || 'fa-square-root-variable') + '"></i> ' + (AREA.extLabel || 'Matemática que ajuda') + '</h3>' + ext.map(x => '<a href="../' + x.href + '" class="eco-card c-' + (x.color || 'sky') + '"><i class="fa-solid ' + (x.icon || 'fa-book') + '"></i><div><b>' + esc(x.title) + '</b><small>' + esc(x.short || '') + '</small></div></a>').join('') + '</div>' : '') +
             '<div class="eco-col"><h3><i class="fa-solid fa-diagram-project"></i> Mapa completo</h3><a class="eco-card c-indigo" href="../#mapa"><i class="fa-solid fa-map"></i><div><b>Mapa de pré-requisitos</b><small>Todos os livros e rotas</small></div></a></div></div>';
     }
 

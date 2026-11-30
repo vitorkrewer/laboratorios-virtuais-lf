@@ -525,3 +525,16 @@ a.map-node:hover { text-decoration: none; border-color: var(--accent); transform
 .gb-syms span { display: grid; place-items: center; height: 44px; font-family: 'KaTeX_Main', 'Times New Roman', serif; font-size: 1.4rem; color: #fff; background: rgba(11,15,25,.6); border: 1px solid var(--line2); border-radius: 10px; }
 .gb-text h2 { font-family: var(--head); margin: 4px 0 6px; font-size: 1.5rem; } .gb-text p { margin: 0; color: var(--muted); font-size: .92rem; }
 @media (max-width: 860px) { .gloss-banner { grid-template-columns: 1fr; } }
+
+/* ---------- cartões de prompt (blocos ```prompt, ```resposta, ```ruim, ```bom) ---------- */
+.prompt-card { margin: 1.1em 0; border: 1px solid var(--line2); border-radius: 12px; overflow: hidden; background: #0a0f1c; }
+.prompt-card .pc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 12px; font-size: .74rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: rgba(148,163,184,.07); border-bottom: 1px solid var(--line); }
+.prompt-card .pc-head i { margin-right: 4px; }
+.prompt-card pre { margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; }
+.prompt-card pre code { white-space: pre-wrap; word-break: break-word; font-size: .84rem; line-height: 1.6; }
+.prompt-card .pc-copy { border: 1px solid var(--line2); background: var(--card); color: var(--text); border-radius: 7px; padding: 3px 9px; font-size: .72rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.prompt-card .pc-copy:hover { border-color: var(--accent); }
+.pc-prompt { border-color: rgba(129,140,248,.45); } .pc-prompt .pc-head { color: #c7d2fe; }
+.pc-resp { border-color: rgba(45,212,191,.35); } .pc-resp .pc-head { color: #99f6e4; } .pc-resp pre code { font-family: var(--sans); color: #d1d5db; }
+.pc-bad { border-color: rgba(248,113,113,.4); } .pc-bad .pc-head { color: #fca5a5; }
+.pc-good { border-color: rgba(52,211,153,.45); } .pc-good .pc-head { color: #6ee7b7; }

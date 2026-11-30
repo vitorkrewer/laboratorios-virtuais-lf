@@ -2,7 +2,7 @@
    Dados em MATH.catalog, MATH.routes e MATH.statusLabel (catalog.js da área). */
 (function () {
     'use strict';
-    const CAT = window.MATH.catalog, LBL = window.MATH.statusLabel;
+    const CAT = window.MATH.catalog, LBL = window.MATH.statusLabel, AREA = window.MATH.area || {};
     const $ = s => document.querySelector(s);
     const byId = id => CAT.find(b => b.id === id);
     const live = b => !!b && b.status === 'disponivel';
@@ -42,7 +42,7 @@
             '<h3>' + b.title + '</h3><p>' + b.desc + '</p>' +
             '<div class="chips">' + b.topics.map(t => '<span>' + t + '</span>').join('') + '</div>' +
             (req.length ? '<small class="req"><i class="fa-solid fa-arrow-turn-up"></i> Antes: ' + req.join(', ') + '</small>' : '<small class="req"><i class="fa-solid fa-flag"></i> Ponto de partida</small>') +
-            ((b.ext || []).length ? '<small class="req"><i class="fa-solid fa-square-root-variable"></i> Matemática: ' + b.ext.map(x => x.title).join(', ') + '</small>' : '') +
+            ((b.ext || []).length ? '<small class="req"><i class="fa-solid ' + (AREA.extIcon || 'fa-square-root-variable') + '"></i> ' + (AREA.extShort || 'Matemática') + ': ' + b.ext.map(x => x.title).join(', ') + '</small>' : '') +
             (pr ? '<div class="bk-prog"><div class="bar"><i style="width:' + pr.pct + '%"></i></div><span>' + pr.done + '/' + pr.total + ' capítulos</span></div>' : '') +
             '</' + (live(b) ? 'a' : 'div') + '>';
     }).join('');

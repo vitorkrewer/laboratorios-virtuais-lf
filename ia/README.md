@@ -1,0 +1,52 @@
+# Ecossistema de IA e Engenharia de Prompt
+
+Livros interativos sobre como usar assistentes de IA, do uso em casa ao programador, com trilhas, teoria em formato wiki, testes rápidos, simuladores e glossário. Usa o mesmo motor da Matemática e da Física (`shared/engine/`); cada livro é só conteúdo (`book.js`, `labs.js` e capítulos em Markdown).
+
+Os exemplos são neutros quanto ao fornecedor: as técnicas valem para ChatGPT, Claude, Gemini, Copilot e modelos abertos, e as diferenças entre eles aparecem quando importam.
+
+## Livros
+
+| Livro | Pasta | Situação | Simuladores |
+|---|---|---|---|
+| IA no dia a dia | `dia-a-dia/` | Disponível (14 capítulos, em três voltas: entender, aplicar, analisar e avaliar) | Monte um prompt (blocos e análise de um pedido seu), Conversa em rodadas, Caça às invenções, Próxima palavra e temperatura, Tokens e memória da conversa, O que não colar (dados pessoais e instrução escondida) |
+| Prompts para o trabalho | — | Planejado | — |
+| Técnicas avançadas | — | Planejado | — |
+| Prompts para programadores | — | Planejado | — |
+
+O mapa de pré-requisitos do hub (`index.html`) liga os livros entre si e, pelo campo `ext` do catálogo, a outros laboratórios do repositório (como o `build-prompter-writer`, o `nlp-textlab` e o `graph-rag-lab`).
+
+## Estrutura
+
+```
+ia/
+├── index.html            # hub: rotas, livros, mapa de pré-requisitos
+├── hub-art.js            # animação do hub (tokens, rede e próxima palavra)
+├── dados/
+│   ├── catalog.js        # MATH.area (com terms: true), catálogo de livros e rotas do hub
+│   └── glossary.js       # verbetes do glossário de IA
+├── glossario/index.html  # página do glossário (modo de termos: teste e folha sem símbolos)
+└── dia-a-dia/
+    ├── index.html        # casca mínima (carrega o motor e os dados)
+    ├── book.js           # três voltas (Bloom e currículo em espiral), diagnóstico de concepções
+    ├── labs.js           # anatomia do prompt, conversa, invenções, temperatura, tokens, privacidade
+    └── content/*.md
+```
+
+## Simuladores e precisão
+
+- **Nenhum modelo é chamado.** Tudo roda no navegador: nenhum texto sai do computador de quem usa, e não há conta nem chave de API.
+- **Respostas roteirizadas:** as respostas de "Monte um prompt", "Conversa" e "O que não colar" são compostas a partir de trechos escritos à mão, para mostrar lado a lado o efeito de cada parte do pedido. Elas ilustram tendências reais dos modelos, mas não reproduzem um modelo específico.
+- **Análise de um pedido seu:** procura palavras típicas de cada parte (tarefa, contexto, objetivo, formato, tamanho, tom, limites, exemplo). É uma estimativa por palavras-chave.
+- **Próxima palavra:** tabelas de probabilidade escritas à mão; a temperatura é aplicada como $p_i^{1/T}$ normalizado (temperatura zero escolhe o favorito).
+- **Tokens:** tokenizador didático (palavras comuns valem 1 token; as demais são quebradas em sufixos e pedaços de até 4 letras; números em grupos de 3 dígitos; emojis valem 2). Imita o comportamento dos tokenizadores reais, mas cada modelo tem o seu.
+- **Janela de contexto:** escala de brinquedo (40 a 320 tokens); janelas reais vão de dezenas de milhares a mais de um milhão de tokens.
+
+## Markdown: cartões de prompt
+
+Além do formato dos outros livros (callouts, quiz, KaTeX), os capítulos usam blocos de código com quatro linguagens especiais, renderizados pelo motor como cartões:
+
+- ` ```prompt `: prompt para copiar (com botão Copiar);
+- ` ```bom ` e ` ```ruim `: prompt melhor e prompt fraco;
+- ` ```resposta `: resposta de exemplo da IA.
+
+Valores em reais devem ter espaço depois do cifrão (`R$ 50`) fora dos blocos de código, para não serem lidos como fórmula.
