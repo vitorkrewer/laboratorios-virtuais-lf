@@ -35,11 +35,12 @@ MATH.catalog = [
         topics: ['Temperatura e calor', 'Dilatação', 'Condução', 'Calor latente', 'Gases ideais', 'Primeira lei', 'Motores', 'Geladeira', 'Entropia', 'Efeito estufa']
     },
     {
-        id: 'eletromagnetismo', path: 'eletromagnetismo/', status: 'planejado', storage: 'fis.em', chapters: 0,
-        title: 'Eletromagnetismo', short: 'Campos elétrico e magnético, circuitos',
+        id: 'eletromagnetismo', path: 'eletromagnetismo/', status: 'disponivel', storage: 'fis.em', chapters: 14,
+        title: 'Eletromagnetismo', short: 'Cargas, circuitos, ímãs, motores e luz',
         icon: 'fa-bolt', color: 'amber', requires: ['mecanica'], col: 1, row: 2,
-        desc: 'Carga e campo elétrico, potencial, circuitos, campo magnético, indução e as equações de Maxwell.',
-        topics: ['Campo elétrico', 'Circuitos', 'Magnetismo', 'Indução', 'Maxwell']
+        ext: [{ title: 'Funções', href: '../matematica/funcoes/', icon: 'fa-chart-line', color: 'emerald', short: 'Proporção, inverso do quadrado, exponencial (capacitor) e seno (corrente alternada)' }, { title: 'Cálculo I', href: '../matematica/calculo-1/', icon: 'fa-infinity', color: 'violet', short: 'Taxa de variação (lei de Faraday)' }],
+        desc: 'Em três voltas: primeiro ver e explicar (cargas, corrente em palavras, ímãs, energia e segurança em casa), depois medir e prever (Coulomb e campo, potencial e capacitores, lei de Ohm, conta de luz, eletroímãs e motores), por fim analisar e criar (indução e geradores, transformadores e a rede, ondas eletromagnéticas, eletricidade no corpo, projetos). Com seis simuladores.',
+        topics: ['Cargas', 'Campo elétrico', 'Capacitores', 'Circuitos', 'Conta de luz', 'Segurança', 'Ímãs', 'Motores', 'Indução', 'Ondas eletromagnéticas']
     },
     {
         id: 'optica', path: 'optica/', status: 'planejado', storage: 'fis.opt', chapters: 0,
