@@ -47,7 +47,7 @@ O que cada parte faz:
 ## 2. Sistema ou mensagem do usuário?
 
 - **No sistema**: o que vale para toda conversa (papel, regras, formato, políticas estáveis).
-- **Na mensagem do usuário**: a pergunta, os documentos daquela consulta, os resultados de busca. Material de terceiros vai entre delimitadores, como dado (capítulo 11).
+- **Na mensagem do usuário**: a pergunta, os documentos daquela consulta, os resultados de busca. Material de terceiros vai entre delimitadores, como dado (capítulo 13).
 - **Nunca concatene a entrada do usuário dentro do sistema**: isso dá ao texto dele a autoridade das suas regras.
 
 > [!DICA] No simulador [Requisição](#/lab/requisicao), troque o sistema entre "nenhum", "só o papel" e "completo". Sem política, o modelo preenche o vazio com o que é comum e promete o que a loja não faz.
@@ -74,7 +74,7 @@ Duas verdades incômodas:
 1. **O prompt de sistema pode vazar.** Com insistência ou truques, usuários conseguem fazer muitos modelos repetirem as instruções. Não coloque nele chaves, senhas, URLs internas ou qualquer coisa que não possa ser lida por um cliente.
 2. **Regras no sistema não garantem comportamento.** São fortes, mas não absolutas. O que precisa ser garantido (o cliente só vê os próprios pedidos, nenhum desconto acima de 10%) é garantido no **código**, não no prompt.
 
-> [!ATENÇÃO] Versione o prompt de sistema junto com o código, com histórico de mudanças, e rode os testes do capítulo 10 a cada alteração. Uma palavra trocada pode mudar o comportamento em centenas de conversas.
+> [!ATENÇÃO] Versione o prompt de sistema junto com o código, com histórico de mudanças, e rode os testes do capítulo 12 a cada alteração. Uma palavra trocada pode mudar o comportamento em centenas de conversas.
 
 ## Teste rápido
 

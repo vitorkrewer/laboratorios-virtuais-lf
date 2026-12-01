@@ -51,7 +51,7 @@ Regras:
 
 ## 4. Testar como atacante
 
-- Inclua no conjunto de avaliação (capítulo 10) **casos de ataque**: injeção direta, instruções escondidas em documentos, pedidos de dados de outros usuários, saídas com HTML.
+- Inclua no conjunto de avaliação (capítulo 12) **casos de ataque**: injeção direta, instruções escondidas em documentos, pedidos de dados de outros usuários, saídas com HTML.
 - Faça sessões de **red team** antes de lançar e depois de mudanças grandes.
 - Monitore em produção: picos de uso, recusas, chamadas de ferramenta incomuns, erros de validação.
 

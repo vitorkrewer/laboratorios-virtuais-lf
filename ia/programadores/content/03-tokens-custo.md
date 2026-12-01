@@ -43,12 +43,12 @@ Alavancas, da mais simples para a mais trabalhosa:
 1. **Cortar o que não ajuda**: instruções repetidas, exemplos que não mudam o resultado, documentos inteiros quando 3 trechos bastam.
 2. **Cache de prompt**: muitos fornecedores cobram bem menos (descontos de 50% a 90% são comuns) pela parte inicial da entrada que se repete entre chamadas. Para aproveitar, coloque o que é fixo **no começo** (sistema, documentos estáveis) e o que muda no fim.
 3. **Lote** (*batch*): tarefas que podem esperar horas (classificar 100 mil registros) costumam ter desconto em torno de 50%.
-4. **Modelo menor** para tarefas simples (capítulo 13).
+4. **Modelo menor** para tarefas simples (capítulo 15).
 5. **Limitar a saída** e pedir formatos enxutos.
 
 ## 4. Tempo de espera
 
-A espera tem duas partes: o tempo até o **primeiro token** (cresce com o tamanho da entrada e com a fila do fornecedor) e o tempo para gerar a saída (proporcional ao número de tokens gerados). Saídas longas são lentas. Para o usuário, **streaming** (mostrar o texto conforme chega) muda muito a percepção (capítulo 12).
+A espera tem duas partes: o tempo até o **primeiro token** (cresce com o tamanho da entrada e com a fila do fornecedor) e o tempo para gerar a saída (proporcional ao número de tokens gerados). Saídas longas são lentas. Para o usuário, **streaming** (mostrar o texto conforme chega) muda muito a percepção (capítulo 14).
 
 ## Teste rápido
 

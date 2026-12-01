@@ -75,14 +75,14 @@ def perguntar(texto):
     return resposta, dados["motivo_parada"], dados["uso"]
 ```
 
-> [!ATENÇÃO] A chave da API fica no **servidor**, lida de uma variável de ambiente. Nunca no código do navegador ou do aplicativo móvel, nem no repositório (capítulo 11).
+> [!ATENÇÃO] A chave da API fica no **servidor**, lida de uma variável de ambiente. Nunca no código do navegador ou do aplicativo móvel, nem no repositório (capítulo 13).
 
 ## 4. Ler a resposta
 
 Além do texto, a resposta traz:
 
 - **Motivo de parada**: terminou normalmente (`stop`, `end_turn`), bateu no limite de tokens (`length`, `max_tokens`) ou parou para chamar uma ferramenta. Resposta cortada no meio quase sempre é limite de saída.
-- **Uso**: tokens de entrada e de saída daquela chamada, base da cobrança. Registre sempre (capítulo 12).
+- **Uso**: tokens de entrada e de saída daquela chamada, base da cobrança. Registre sempre (capítulo 14).
 - **Identificador e modelo**: útil para registrar qual versão respondeu.
 
 Trate o motivo de parada no código: uma resposta cortada não deve ser mostrada como se estivesse completa, nem passada para `JSON.parse`.

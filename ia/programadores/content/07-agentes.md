@@ -64,7 +64,7 @@ Dê ao agente como verificar o próprio trabalho (rodar testes, validar um esque
 - **Menor privilégio**: ferramentas de leitura liberadas; escrita restrita a pastas do projeto; rede só para destinos necessários.
 - **Confirmação** para ações de risco: apagar, publicar, instalar pacotes, enviar mensagens, gastar dinheiro.
 - **Pacotes sugeridos**: modelos às vezes citam bibliotecas que não existem, e há quem registre pacotes com esses nomes para atacar quem instala sem conferir. Instalação de dependência nova passa por revisão.
-- **Conteúdo lido é dado**: páginas, issues e arquivos podem conter instruções injetadas (capítulo 11).
+- **Conteúdo lido é dado**: páginas, issues e arquivos podem conter instruções injetadas (capítulo 13).
 
 > [!ATENÇÃO] No simulador, com o cenário da biblioteca faltando, desligue a confirmação: o agente instala um pacote desconhecido publicado há dois dias. Com confirmação, ele para e pergunta. É a mesma tarefa; só muda o desenho.
 

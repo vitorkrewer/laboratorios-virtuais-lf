@@ -1,4 +1,4 @@
-/* Prompts para programadores: simuladores Requisição, JSON, Ferramentas, Agente, Custo e Segurança.
+/* Prompts para programadores: simuladores Requisição, JSON, Ferramentas, Agente, Custo, Segurança e Pedido de código.
    Tudo roda no navegador e nenhum modelo de IA é chamado. A validação de JSON, a execução das ferramentas e a
    calculadora de custo fazem as contas de verdade; as respostas do "modelo" são escritas para ilustrar. */
 window.MATH = window.MATH || {};
@@ -587,5 +587,120 @@ MATH.labs = (function () {
         return () => draw();
     }
 
-    return { init: { requisicao: initRequisicao, json: initJson, ferramentas: initFerramentas, agente: initAgente, custo: initCusto, seguranca: initSeguranca } };
+
+    /* =====================================================================
+       7. MONTE O PEDIDO DE CÓDIGO (vibe coding com método) e ANALISE O SEU
+       ===================================================================== */
+    function initPedido(root) {
+        const PARTS = [
+            ['ctx', 'contexto do projeto', 'fa-folder-tree', '#38bdf8', 2],
+            ['onde', 'onde mexer', 'fa-location-crosshairs', '#a78bfa', 2],
+            ['comp', 'comportamento e exemplos', 'fa-list-check', '#34d399', 3],
+            ['evid', 'evidência do problema', 'fa-bug', '#f87171', 3],
+            ['lim', 'restrições', 'fa-ban', '#94a3b8', 2],
+            ['pronto', 'critério de pronto', 'fa-vial', '#fbbf24', 3],
+            ['plano', 'plano antes de codar', 'fa-map', '#2dd4bf', 2],
+            ['seg', 'segurança e dados', 'fa-shield-halved', '#fb7185', 3]
+        ];
+        const CTX = 'Projeto: app web de agendamento de um salão, em JavaScript (Node 20 + Express no servidor; HTML e JavaScript no navegador), banco PostgreSQL. Leia o README e o AGENTS.md antes de começar.';
+        const TK = {
+            nova: { name: 'nova funcionalidade', base: 'Adicione a opção de o cliente cancelar o próprio horário.',
+                t: { ctx: CTX, onde: 'Mexa em src/rotas/agendamentos.js, src/servicos/agenda.js e public/meus-horarios.html.', comp: 'Regras: só o dono do agendamento pode cancelar; até 2 horas antes do horário; depois disso, mostrar "Cancelamento só pelo telefone". O horário cancelado volta a ficar livre.', lim: 'Não adicione dependências. No banco, só uma coluna status nova. Não mexa no fluxo de pagamento.', pronto: 'Escreva testes para: cancelar com antecedência, cancelar em cima da hora e tentar cancelar o horário de outro cliente. Pronto quando todos passarem.', plano: 'Antes de editar, mostre o plano em até 6 passos e espere meu ok.', seg: 'Confira no servidor se quem cancela é o dono (não confie no que vem do navegador) e não exponha dados de outros clientes.' },
+                miss: { ctx: 'escolhe outra tecnologia ou versão (TypeScript, outra biblioteca de banco)', onde: 'espalha mudanças por arquivos que você não pediu; o diff fica grande demais para revisar', comp: 'inventa as regras: qualquer prazo, ou nenhum; o horário pode não voltar a ficar livre', lim: 'adiciona bibliotecas e muda o banco "para melhorar"', pronto: 'declara pronto sem testar; o erro aparece com o cliente', plano: 'começa a codar e muda de direção no meio; você só percebe no fim', seg: 'confere a permissão só no navegador: qualquer pessoa cancela o horário de outra' },
+                best: 'Cancela pelo servidor com checagem de dono e prazo, libera o horário e entrega 3 testes passando, mexendo só nos 3 arquivos.' },
+            bug: { name: 'corrigir um bug', base: 'Corrija o bug: às vezes dois clientes conseguem marcar o mesmo horário.',
+                t: { ctx: CTX, onde: 'O agendamento é criado em src/servicos/agenda.js, na função criarAgendamento.', comp: 'Esperado: o segundo cliente recebe "Horário indisponível" e nada é gravado.', evid: 'Como reproduzir: dois navegadores, mesmo horário, clicar em "Confirmar" quase juntos. Acontece umas 2 vezes por semana. No log, dois INSERT para o mesmo horario_id com 40 ms de diferença.', lim: 'Não reescreva a agenda; faça a menor mudança que resolve.', pronto: 'Primeiro escreva um teste que reproduza o problema e falhe; depois corrija até ele passar.', plano: 'Antes de corrigir, liste as causas prováveis e como confirmar cada uma.', seg: 'Não apague dados existentes; se precisar limpar duplicados, mostre a consulta antes de rodar.' },
+                miss: { ctx: 'propõe soluções de outra tecnologia', onde: 'procura no projeto todo e mexe no lugar errado', comp: 'corrige outra coisa, ou muda a mensagem que o cliente vê', evid: 'chuta a causa: um "if" que só esconde o problema, que volta na semana seguinte', lim: 'reescreve o módulo da agenda inteiro', pronto: 'sem teste, você não sabe se resolveu (o bug é intermitente)', plano: 'aplica a primeira ideia, mesmo errada', seg: 'roda um DELETE nos duplicados sem perguntar' },
+                best: 'Identifica a condição de corrida, propõe uma restrição de unicidade no banco e trata o erro de duplicidade, com um teste que simula dois pedidos simultâneos.' },
+            inicio: { name: 'começar do zero', base: 'Crie o app de agendamento do salão.', lab: { onde: 'escopo da 1ª versão' },
+                t: { ctx: 'Salão com 3 profissionais. Prefiro JavaScript (Node + Express) e PostgreSQL, porque é o que a hospedagem que escolhi oferece. Sou iniciante em programação.', onde: 'Primeira versão só com: lista de serviços, escolha de horário, cadastro com nome e telefone e painel da dona do salão. Sem pagamento online por enquanto.', comp: 'Fluxo: o cliente escolhe "Corte", vê os horários livres da semana, informa nome e telefone e recebe a confirmação na tela.', lim: 'Código simples, poucas dependências e todas conhecidas. Explique como rodar no meu computador.', pronto: 'Testes básicos para criar e listar agendamentos, e um README com como rodar e como publicar.', plano: 'Primeiro escreva uma especificação curta e a estrutura de pastas e espere meu ok. Depois construa em passos pequenos, um por vez, dizendo o que testar em cada passo.', seg: 'Senhas e chaves em variáveis de ambiente (.env fora do repositório); painel da dona protegido por login; dados do formulário validados no servidor.' },
+                miss: { ctx: 'escolhe uma pilha que a sua hospedagem não roda, e explica como para um programador experiente', onde: 'constrói 20 telas, pagamento e login social de uma vez', comp: 'o fluxo não é o que o salão usa', lim: 'projeto com dezenas de dependências que você não sabe manter', pronto: 'sem testes nem README: na semana seguinte ninguém sabe rodar', plano: 'um bloco enorme de código de uma vez, impossível de revisar ou corrigir aos poucos', seg: 'chave do banco no código, painel sem senha, formulário que aceita qualquer coisa' },
+                best: 'Entrega a especificação e a estrutura para aprovação, depois um passo pequeno por vez, cada um com o que testar.' },
+            refator: { name: 'organizar o código', base: 'Organize o código da agenda, que está todo num arquivo de 900 linhas.',
+                t: { ctx: CTX, onde: 'Arquivo: src/agenda.js. Separe em src/rotas, src/servicos e src/banco.', comp: 'O comportamento não pode mudar: as mesmas rotas e as mesmas respostas.', lim: 'Não mude nomes de rotas nem o formato do JSON. Sem novas dependências. Um commit por passo.', pronto: 'Antes de mexer, escreva testes que cubram as rotas atuais; devem passar antes e depois.', plano: 'Mostre o plano de passos e o que cada passo move.', seg: 'Liste, sem corrigir ainda, os problemas de segurança que encontrar.' },
+                miss: { ctx: 'migra para outro framework', onde: 'reorganiza o projeto inteiro', comp: 'muda respostas e quebra quem usa a API', lim: 'troca a biblioteca de banco "por uma melhor"', pronto: 'sem testes antes, não há como saber se algo mudou', plano: 'um único diff gigante', seg: 'os problemas continuam escondidos' },
+                best: 'Cobre as rotas com testes, move o código em passos pequenos com commits separados e mantém tudo passando.' },
+            deploy: { name: 'revisar antes de publicar', base: 'Revise o projeto antes de eu publicar na internet.', lab: { comp: 'formato do relatório', plano: 'ordem da revisão' },
+                t: { ctx: CTX, onde: 'Olhe principalmente src/ e a configuração do servidor.', comp: 'Para cada problema: arquivo e linha, gravidade (bloqueia, importante ou sugestão) e a correção.', lim: 'Não altere nada ainda; só a lista.', pronto: 'No fim, um checklist do que eu devo testar à mão antes de publicar.', plano: 'Verifique nesta ordem: segredos, login e permissões, validação de entradas, dados pessoais, dependências, erros e registros.', seg: 'Atenção a: chaves no código ou no histórico do repositório, rotas sem login, SQL montado com texto, dados de clientes expostos.' },
+                miss: { ctx: 'dicas genéricas que não se aplicam ao seu projeto', onde: 'revisão superficial de tudo', comp: 'lista vaga, sem dizer onde nem como corrigir', lim: 'sai alterando arquivos e você perde o controle', pronto: 'você publica sem saber o que testar', plano: 'revisão desordenada, que deixa itens de fora', seg: 'foca em estilo e deixa passar a chave exposta' },
+                best: 'Lista ordenada por gravidade, com arquivo, linha e correção, e um checklist de testes manuais.' }
+        };
+        /* análise de um pedido seu: padrões de cada parte */
+        const RX = {
+            ctx: [/\b(react|vue|angular|svelte|next|node|express|python|django|flask|fastapi|java|spring|kotlin|swift|php|laravel|ruby|rails|go|rust|c#|\.net|typescript|javascript|html|css|postgres|mysql|sqlite|mongo|supabase|firebase)\b|vers[aã]o \d|\d+\.\d+/i, 'Diga a tecnologia e as versões (linguagem, framework, banco) e onde estão as regras do projeto.'],
+            onde: [/\b[\w-]+\.(js|ts|tsx|jsx|py|java|php|rb|go|cs|html|css|sql|vue|json)\b|\barquivo|\bpasta|src\/|\bfun[cç][aã]o\b|\bcomponente|\brota\b|\bendpoint|\bclasse\b|\btela\b|s[oó] (com|isso)|primeira vers[aã]o/i, 'Diga onde mexer (arquivo, função, tela) ou o escopo exato.'],
+            comp: [/\bdeve\b|\bquando\b|\bao clicar|\bretorn|\besperad|\bexemplo|\bentrada\b|\bsa[ií]da\b|\bse o usu[aá]rio|\bregra/i, 'Descreva o comportamento esperado com uma regra ou exemplo concreto.'],
+            evid: [/\berro\b|\bstack|\btrace|\blog\b|\breproduz|\bpassos\b|\bobtid|\brecebi|\bacontece\b|\bmensagem\b/i, 'Num bug, cole o erro completo, como reproduzir e o que já tentou.'],
+            lim: [/n[aã]o (mude|altere|adicione|use|mexa|instale|apague|reescreva)|\bsem (novas|adicionar|depend|mudar)|\bmantenha|\bapenas\b|\bsomente\b|\bm[ií]nim/i, 'Diga o que não pode mudar (dependências, banco, outras partes).'],
+            pronto: [/\btestes?\b|\bpytest|\bjest|\bvitest|\bpronto quando|\bdeve passar|\bcrit[eé]rio|\bchecklist|\bcomo testar/i, 'Defina o critério de pronto, de preferência testes que precisam passar.'],
+            plano: [/\bplano\b|\bantes de (codar|editar|escrever|implementar|mexer|corrigir)|\bespere meu|\baguarde|\bpasso a passo|\betapas\b|\bum passo por vez|\bespecifica/i, 'Peça o plano antes do código e passos pequenos.'],
+            seg: [/\bsegred|\bchave|\.env\b|vari[aá]ve(l|is) de ambiente|\bvalid|\bsanitiz|\bpermiss|\bautentic|\blogin\b|\bsenha|\bdados pessoais|\bseguran/i, 'Mencione segredos, permissões, validação e dados de usuários.']
+        };
+        root.innerHTML =
+            '<div class="lab-grid">' +
+              '<div class="ia-stage">' +
+                '<div id="pd-mk"><h4>Pedido montado</h4><div class="ia-box ia-prompt" id="pd-prompt"></div></div>' +
+                '<div id="pd-an" hidden><h4>Cole um pedido seu</h4><textarea class="ia-ta" id="pd-ta" placeholder="Ex.: faz um site de agendamento pro salão com login"></textarea></div>' +
+                '<h4 id="pd-h2">O que tende a acontecer</h4><div class="ia-box ia-resp" id="pd-res"></div>' +
+              '</div>' +
+              '<div class="lab-side">' +
+                '<div class="ctl"><label>Modo</label>' + seg('pd-m', [['montar', 'montar um pedido'], ['analisar', 'analisar o meu']], 'montar') + '</div>' +
+                '<div class="ctl" id="pd-tk-w"><label>Tarefa (app de agendamento de um salão)</label><select id="pd-tk">' + Object.keys(TK).map(k => '<option value="' + k + '">' + TK[k].name + '</option>').join('') + '</select></div>' +
+                '<div class="ctl" id="pd-pl-w"><label>Partes do pedido</label><div id="pd-pills"></div></div>' +
+                '<div class="ctl" id="pd-bug-w" hidden><label class="ia-small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pd-isbug"> é a correção de um bug</label></div>' +
+                '<div class="ia-meter"><div id="pd-bar"></div></div>' +
+                '<div class="readout" id="pd-out"></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="lab-under">' +
+              '<div class="lab-note"><strong>Leitura.</strong> No modo "montar", o pedido é escrito de verdade com as partes que você liga; o que a IA "tende a fazer" quando falta cada parte é roteirizado a partir de falhas comuns em geração de código. O risco é a soma dos pesos das partes que faltam (contexto, onde, restrições e plano valem 2; comportamento, evidência, pronto e segurança valem 3). No modo "analisar", o seu texto é verificado por palavras típicas de cada parte: é uma estimativa, não uma nota.</div>' +
+              '<div class="lab-note"><strong>Experimente.</strong> Em "começar do zero", desligue tudo: é o pedido típico de quem faz vibe coding sem método. Ligue uma parte por vez e veja o que muda. Depois cole no modo "analisar" um pedido que você já mandou para um assistente de código.</div>' +
+            '</div>';
+        const S = k => $('#pd-' + k, root);
+        let on = { nova: ['ctx', 'comp'], bug: ['comp'], inicio: [], refator: ['onde'], deploy: [] };
+        function partsFor(k) { return PARTS.filter(p => p[0] !== 'evid' || k === 'bug'); }
+        function pillsHtml(k) {
+            const lab = TK[k].lab || {};
+            return pills('pd', partsFor(k).map(p => [p[0], lab[p[0]] || p[1], p[2], p[3]]), on[k]);
+        }
+        function meter(r) { const bar = S('bar'); bar.style.width = Math.round(6 + 94 * r) + '%'; bar.style.background = r > 0.6 ? '#f87171' : r > 0.3 ? '#fbbf24' : '#34d399'; }
+        function draw() {
+            const mode = radio(root, 'pd-m');
+            S('mk').hidden = mode !== 'montar'; S('an').hidden = mode !== 'analisar';
+            S('tk-w').hidden = S('pl-w').hidden = mode !== 'montar'; S('bug-w').hidden = mode !== 'analisar';
+            if (mode === 'montar') {
+                const k = S('tk').value, T = TK[k], ps = partsFor(k);
+                $$('#pd-pills input', root).forEach(i => { const id = i.id.slice(3); if (i.checked && !on[k].includes(id)) on[k].push(id); if (!i.checked) on[k] = on[k].filter(x => x !== id); });
+                syncPills(root);
+                const sel = ps.filter(p => on[k].includes(p[0]));
+                const order = ['ctx', 'onde', 'comp', 'evid', 'lim', 'pronto', 'plano', 'seg'];
+                S('prompt').textContent = [T.base].concat(order.filter(id => on[k].includes(id) && T.t[id]).map(id => T.t[id])).join('\n\n');
+                const total = ps.reduce((a, p) => a + p[4], 0), missW = ps.filter(p => !on[k].includes(p[0])).reduce((a, p) => a + p[4], 0), r = missW / total;
+                meter(r);
+                const missing = ps.filter(p => !on[k].includes(p[0]));
+                S('h2').textContent = 'O que tende a acontecer';
+                S('res').innerHTML = missing.length ? ul(missing.map(p => '<b style="color:' + p[3] + '">sem ' + ((T.lab || {})[p[0]] || p[1]) + ':</b> ' + esc(T.miss[p[0]]))) : P('<b style="color:var(--green)">Com tudo:</b> ' + esc(T.best)) + P('<span class="ia-small">Ainda assim: rode, teste e leia o diff antes de aceitar.</span>');
+                const words = (S('prompt').textContent.match(/\S+/g) || []).length;
+                S('out').innerHTML = cell('Partes', sel.length + ' de ' + ps.length) + cell('Palavras', words) + cell('Risco de retrabalho', r > 0.6 ? 'alto' : r > 0.3 ? 'médio' : 'baixo', true);
+            } else {
+                const txt = S('ta').value, isBug = S('isbug').checked;
+                const ps = PARTS.filter(p => p[0] !== 'evid' || isBug);
+                const found = ps.filter(p => RX[p[0]][0].test(txt));
+                const total = ps.reduce((a, p) => a + p[4], 0), missW = ps.filter(p => !found.includes(p)).reduce((a, p) => a + p[4], 0);
+                const r = txt.trim() ? missW / total : 1;
+                meter(r);
+                S('h2').textContent = 'O que o seu pedido tem';
+                S('res').innerHTML = txt.trim() ? '<ul class="ia-check">' + ps.map(p => { const ok = found.includes(p); return '<li><i class="fa-solid ' + (ok ? 'fa-circle-check ok' : 'fa-circle-xmark no') + '"></i><span><b>' + p[1] + '</b>' + (ok ? '' : ': ' + esc(RX[p[0]][1])) + '</span></li>'; }).join('') + '</ul>' : P('<span class="ia-small">Cole um pedido para ver quais partes ele tem.</span>');
+                const words = (txt.match(/\S+/g) || []).length;
+                S('out').innerHTML = cell('Partes encontradas', found.length + ' de ' + ps.length) + cell('Palavras', words) + cell('Risco de retrabalho', !txt.trim() ? '—' : r > 0.6 ? 'alto' : r > 0.3 ? 'médio' : 'baixo', true);
+            }
+        }
+        function fillPills() { S('pills').innerHTML = pillsHtml(S('tk').value); }
+        root.addEventListener('change', e => { if (e.target.id === 'pd-tk') fillPills(); draw(); });
+        S('ta').addEventListener('input', draw);
+        fillPills(); draw();
+        return () => draw();
+    }
+
+    return { init: { requisicao: initRequisicao, json: initJson, ferramentas: initFerramentas, agente: initAgente, custo: initCusto, seguranca: initSeguranca, pedido: initPedido } };
 })();

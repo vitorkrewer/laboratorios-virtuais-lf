@@ -4,7 +4,7 @@ window.MATH = window.MATH || {};
 MATH.book = {
     id: 'programadores',
     title: 'Prompts para programadores',
-    subtitle: 'API, prompt de sistema, JSON, ferramentas, agentes, avaliação, segurança e produção',
+    subtitle: 'API, prompt de sistema, JSON, ferramentas, agentes, vibe coding, avaliação, segurança e produção',
     icon: 'fa-code',
     storage: 'ia.prog',
     wikiTitle: 'Wiki de Prompts para programadores',
@@ -14,14 +14,15 @@ MATH.book = {
         { id: 'ferramentas', label: 'Ferramentas', icon: 'fa-screwdriver-wrench', name: 'Chamada de ferramentas, passo a passo' },
         { id: 'agente', label: 'Agente', icon: 'fa-robot', name: 'O laço de um agente: passos, testes e limites' },
         { id: 'custo', label: 'Custo', icon: 'fa-calculator', name: 'Custo, cache e latência de uma aplicação' },
-        { id: 'seguranca', label: 'Segurança', icon: 'fa-shield-halved', name: 'Revisão de segurança de um app com LLM' }
+        { id: 'seguranca', label: 'Segurança', icon: 'fa-shield-halved', name: 'Revisão de segurança de um app com LLM' },
+        { id: 'pedido', label: 'Pedido de código', icon: 'fa-terminal', name: 'Monte o pedido de código (e analise o seu)' }
     ],
     labsIntro: { title: 'O que acontece em volta da chamada', text: 'Os simuladores rodam no navegador e não chamam nenhum modelo nem pedem chave. A validação de JSON, a execução das ferramentas e a calculadora de custo fazem as contas de verdade; as respostas do "modelo" são escritas para ilustrar comportamentos reais e marcadas como simuladas.' },
     home: {
         eyebrow: 'Prompts para programadores',
         titleHtml: 'O prompt é só uma parte. <em>O resto é engenharia.</em>',
-        lead: 'Este livro é para quem escreve código que conversa com modelos de linguagem, ou usa IA para programar. Os exemplos são neutros quanto ao fornecedor: os nomes de campos variam entre as APIs, mas as ideias são as mesmas. Na <strong>primeira volta</strong>, você entende a API por dentro: mensagens e papéis, prompt de sistema, tokens, parâmetros, custo e saídas em JSON. Na <strong>segunda</strong>, constrói: ferramentas, RAG em código, agentes e IA no seu fluxo de programação. Na <strong>terceira</strong>, leva para produção: avaliação automatizada, segurança, falhas, cache, observabilidade e escolha de modelo.',
-        labPitch: 'Monte uma requisição e veja o modelo "esquecer" quando o histórico não vai junto, valide saídas em JSON contra um esquema, siga uma chamada de ferramenta do pedido ao resultado, rode o laço de um agente com e sem limites, calcule o custo mensal de uma aplicação com e sem cache e corrija as falhas de segurança de um app.',
+        lead: 'Este livro é para quem escreve código que conversa com modelos de linguagem, ou usa IA para programar. Os exemplos são neutros quanto ao fornecedor: os nomes de campos variam entre as APIs, mas as ideias são as mesmas. Na <strong>primeira volta</strong>, você entende a API por dentro: mensagens e papéis, prompt de sistema, tokens, parâmetros, custo e saídas em JSON. Na <strong>segunda</strong>, constrói: ferramentas, RAG em código, agentes, IA no seu fluxo de programação, vibe coding com método e uma biblioteca de prompts para gerar, testar, corrigir e revisar código. Na <strong>terceira</strong>, leva para produção: avaliação automatizada, segurança, falhas, cache, observabilidade e escolha de modelo.',
+        labPitch: 'Monte uma requisição e veja o modelo "esquecer" quando o histórico não vai junto, valide saídas em JSON contra um esquema, siga uma chamada de ferramenta do pedido ao resultado, rode o laço de um agente com e sem limites, calcule o custo mensal de uma aplicação com e sem cache, corrija as falhas de segurança de um app e monte (ou analise) um pedido de código parte por parte.',
         formulas: [
             { label: 'API', tex: '\\text{mensagens} \\to \\text{modelo} \\to \\text{texto}' },
             { label: 'FERRAMENTAS', tex: '\\text{pede} \\to \\text{você executa} \\to \\text{devolve}' },
@@ -31,7 +32,7 @@ MATH.book = {
         mapTitle: 'Três voltas, da chamada à produção',
         map: [
             { color: 'emerald', icon: 'fa-plug', title: 'Volta 1 · A API por dentro', text: 'Mensagens e papéis, prompt de sistema, tokens e custo, JSON com esquema. Entender.', tex: '\\text{system} + \\text{user}', href: '#/teoria/api-mensagens' },
-            { color: 'sky', icon: 'fa-screwdriver-wrench', title: 'Volta 2 · Construir', text: 'Ferramentas, RAG em código, agentes, IA para programar, revisar e testar. Aplicar.', tex: '\\text{laço} + \\text{ferramentas}', href: '#/teoria/ferramentas' },
+            { color: 'sky', icon: 'fa-screwdriver-wrench', title: 'Volta 2 · Construir', text: 'Ferramentas, RAG em código, agentes, IA para programar, revisar e testar, vibe coding e biblioteca de prompts. Aplicar.', tex: '\\text{laço} + \\text{ferramentas}', href: '#/teoria/ferramentas' },
             { color: 'violet', icon: 'fa-server', title: 'Volta 3 · Produção', text: 'Avaliação automatizada, segurança, falhas e cache, escolha de modelo. Analisar e avaliar.', tex: '\\text{evals} \\to \\text{deploy}', href: '#/teoria/evals' },
             { color: 'amber', icon: 'fa-book-bookmark', title: 'Mitos e projetos', text: 'Mitos de quem programa com IA e três projetos completos.', tex: '\\text{medir} > \\text{achar}', href: '#/teoria/projetos-programadores' }
         ]
@@ -51,11 +52,13 @@ MATH.book = {
         { id: 'agentes', file: 'content/07-agentes.md', group: 'v2', minutes: 30, lab: 'agente', title: 'Agentes: o laço e os limites', summary: 'Observar, decidir, agir; orçamento de passos, testes e confirmação.' },
         { id: 'ia-para-programar', file: 'content/08-ia-para-programar.md', group: 'v2', minutes: 25, lab: 'agente', title: 'IA para programar', summary: 'Contexto do projeto, pedidos pequenos e verificáveis, regras do repositório.' },
         { id: 'revisar-testar', file: 'content/09-revisar-testar.md', group: 'v2', minutes: 25, lab: 'agente', title: 'Revisar, testar e depurar com IA', summary: 'Revisão com critérios, testes que falham primeiro, depuração com evidência.' },
-        { id: 'evals', file: 'content/10-evals.md', group: 'v3', minutes: 30, lab: 'json', title: 'Avaliação automatizada', summary: 'Conjuntos de teste, verificações por código, juízes e regressão.' },
-        { id: 'seguranca-app', file: 'content/11-seguranca-app.md', group: 'v3', minutes: 30, lab: 'seguranca', title: 'Segurança de aplicações com LLM', summary: 'Injeção, saída não confiável, segredos, permissões e abuso.' },
-        { id: 'producao', file: 'content/12-producao.md', group: 'v3', minutes: 25, lab: 'custo', title: 'Produção: falhas, cache e observabilidade', summary: 'Tempo limite, novas tentativas, streaming, cache e registros.' },
-        { id: 'escolher-modelo', file: 'content/13-escolher-modelo.md', group: 'v3', minutes: 20, lab: 'custo', title: 'Escolher modelo e versionar prompts', summary: 'Qualidade, custo e latência medidos; troca de modelo com testes.' },
-        { id: 'projetos-programadores', file: 'content/14-projetos-programadores.md', group: 'v3', minutes: 30, title: 'Mitos, projetos e arquitetura', summary: 'Crenças comuns, três projetos e uma lista de verificação.' }
+        { id: 'vibe-coding', file: 'content/10-vibe-coding.md', group: 'v2', minutes: 25, lab: 'pedido', title: 'Vibe coding com método', summary: 'Especificar, planejar, passo pequeno, testar e salvar; sair de laços; o mínimo antes de publicar.' },
+        { id: 'biblioteca-codigo', file: 'content/11-biblioteca-codigo.md', group: 'v2', minutes: 25, lab: 'pedido', title: 'Biblioteca de prompts para código', summary: 'Prompts prontos para começar, construir, testar, corrigir, revisar e retomar.' },
+        { id: 'evals', file: 'content/12-evals.md', group: 'v3', minutes: 30, lab: 'json', title: 'Avaliação automatizada', summary: 'Conjuntos de teste, verificações por código, juízes e regressão.' },
+        { id: 'seguranca-app', file: 'content/13-seguranca-app.md', group: 'v3', minutes: 30, lab: 'seguranca', title: 'Segurança de aplicações com LLM', summary: 'Injeção, saída não confiável, segredos, permissões e abuso.' },
+        { id: 'producao', file: 'content/14-producao.md', group: 'v3', minutes: 25, lab: 'custo', title: 'Produção: falhas, cache e observabilidade', summary: 'Tempo limite, novas tentativas, streaming, cache e registros.' },
+        { id: 'escolher-modelo', file: 'content/15-escolher-modelo.md', group: 'v3', minutes: 20, lab: 'custo', title: 'Escolher modelo e versionar prompts', summary: 'Qualidade, custo e latência medidos; troca de modelo com testes.' },
+        { id: 'projetos-programadores', file: 'content/16-projetos-programadores.md', group: 'v3', minutes: 30, title: 'Mitos, projetos e arquitetura', summary: 'Crenças comuns, três projetos e uma lista de verificação.' }
     ],
     paths: [
         {
@@ -69,7 +72,7 @@ MATH.book = {
                 { day: 'Dia 3', chapter: 'tokens-custo', lab: 'custo', task: 'Calcule o custo mensal de uma ideia sua.' },
                 { day: 'Dia 4', chapter: 'saidas-json', lab: 'json', task: 'Valide as saídas e escolha a estratégia.' },
                 { day: 'Dia 5', chapter: 'ferramentas', lab: 'ferramentas', task: 'Siga uma chamada de ferramenta inteira.' },
-                { day: 'Dia 6', chapter: 'ia-para-programar', lab: 'agente', task: 'Escreva as regras do seu repositório para a IA.' },
+                { day: 'Dia 6', chapter: 'vibe-coding', lab: 'pedido', task: 'Monte o pedido de um projeto do zero, com plano.' },
                 { day: 'Dia 7', chapter: 'projetos-programadores', task: 'Avalie os mitos e escolha um projeto.' }
             ]
         },
@@ -88,8 +91,10 @@ MATH.book = {
                 { day: 'Dias 10–11', chapter: 'agentes', lab: 'agente', task: 'Rode o laço com e sem limites.' },
                 { day: 'Dia 12', chapter: 'ia-para-programar', lab: 'agente', task: 'Escreva um arquivo de regras do projeto.' },
                 { day: 'Dia 13', chapter: 'revisar-testar', lab: 'agente', task: 'Peça um teste que falha antes da correção.' },
-                { day: 'Dias 14–15', chapter: 'evals', lab: 'json', task: 'Monte 20 casos com verificação por código.' },
-                { day: 'Dias 16–17', chapter: 'seguranca-app', lab: 'seguranca', task: 'Corrija as falhas do app de exemplo.' },
+                { day: 'Dia 14', chapter: 'vibe-coding', lab: 'pedido', task: 'Siga o ciclo num projeto pequeno.' },
+                { day: 'Dia 15', chapter: 'biblioteca-codigo', lab: 'pedido', task: 'Adapte 3 prompts ao seu projeto.' },
+                { day: 'Dia 16', chapter: 'evals', lab: 'json', task: 'Monte 20 casos com verificação por código.' },
+                { day: 'Dia 17', chapter: 'seguranca-app', lab: 'seguranca', task: 'Corrija as falhas do app de exemplo.' },
                 { day: 'Dia 18', chapter: 'producao', lab: 'custo', task: 'Adicione tempo limite e novas tentativas.' },
                 { day: 'Dia 19', chapter: 'escolher-modelo', lab: 'custo', task: 'Compare dois modelos nos mesmos casos.' },
                 { day: 'Dia 20', chapter: 'projetos-programadores', task: 'Avalie os mitos e faça um projeto.' }

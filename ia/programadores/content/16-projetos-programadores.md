@@ -24,10 +24,12 @@ Resposta do "Pense antes de ler": não há resposta certa, mas vale reler o cap�
 | "O modelo executa as ferramentas." | ele pede; o seu código executa, com as permissões que você der | 5 |
 | "Mais autonomia deixa o agente melhor." | sem verificação e limites, ele gira em falso ou age mal | 7 |
 | "Se a IA escreveu os testes, está testado." | testes podem não testar nada; quebre o código e veja se falham | 9 |
-| "Funcionou nos meus 5 exemplos." | só o conjunto de avaliação, repetido, diz como se comporta | 10 |
-| "Um bom prompt bloqueia a injeção." | reduz; a defesa que segura é privilégio mínimo e confirmação | 11 |
-| "O modelo mais bem colocado no ranking é o melhor para mim." | só os seus testes respondem | 13 |
-| "Ajuste fino ensina os fatos da empresa." | para fatos que mudam, use busca e ferramentas | 13 |
+| "Se roda no meu computador, está pronto para publicar." | falta conferir segredos, permissões no servidor, validação e cópia de segurança | 10 |
+| "Se a IA não acertou, é só pedir de novo." | depois de 2 ou 3 tentativas, volte ao último ponto que funcionava e peça diagnóstico | 10 |
+| "Funcionou nos meus 5 exemplos." | só o conjunto de avaliação, repetido, diz como se comporta | 12 |
+| "Um bom prompt bloqueia a injeção." | reduz; a defesa que segura é privilégio mínimo e confirmação | 13 |
+| "O modelo mais bem colocado no ranking é o melhor para mim." | só os seus testes respondem | 15 |
+| "Ajuste fino ensina os fatos da empresa." | para fatos que mudam, use busca e ferramentas | 15 |
 
 ## 2. Projeto: extrator de documentos
 
@@ -35,7 +37,7 @@ Resposta do "Pense antes de ler": não há resposta certa, mas vale reler o cap�
 
 1. Esquema da saída com regras para dados ausentes (capítulo 4).
 2. Modo estruturado da API, validação, conferências por código (valor e data aparecem no texto) e uma nova tentativa com o erro.
-3. Conjunto de avaliação com 50 documentos reais anonimizados, com etiquetas por fornecedor e formato (capítulo 10).
+3. Conjunto de avaliação com 50 documentos reais anonimizados, com etiquetas por fornecedor e formato (capítulo 12).
 4. Casos de baixa confiança ou que falham vão para uma fila de revisão humana.
 5. Lote para o histórico antigo; tempo real só para o que chega no dia (capítulo 3).
 
@@ -46,8 +48,8 @@ Resposta do "Pense antes de ler": não há resposta certa, mas vale reler o cap�
 1. Prompt de sistema com papel, políticas, formato e saída para humano (capítulo 2).
 2. RAG sobre as políticas, com filtro de vigência e citação verificada (capítulo 6).
 3. Ferramentas de leitura com a identidade do cliente logado; cancelamento só com confirmação (capítulo 5).
-4. Saída escapada na página, limites por usuário, chave no servidor, registros mascarados (capítulo 11).
-5. Novas tentativas com backoff, streaming e painel de custo e erros (capítulo 12).
+4. Saída escapada na página, limites por usuário, chave no servidor, registros mascarados (capítulo 13).
+5. Novas tentativas com backoff, streaming e painel de custo e erros (capítulo 14).
 
 ## 4. Projeto: agente de manutenção no repositório
 
@@ -59,7 +61,7 @@ Resposta do "Pense antes de ler": não há resposta certa, mas vale reler o cap�
 4. Limite de passos e de custo; pedido de ajuda após falhas repetidas; dependências novas só com aprovação.
 5. Revisão humana obrigatória antes do merge.
 
-> [!DICA] Os simuladores [Requisição](#/lab/requisicao), [JSON](#/lab/json), [Ferramentas](#/lab/ferramentas), [Agente](#/lab/agente), [Custo](#/lab/custo) e [Segurança](#/lab/seguranca) cobrem, em pequeno, cada peça desses projetos.
+> [!DICA] Os simuladores [Requisição](#/lab/requisicao), [JSON](#/lab/json), [Ferramentas](#/lab/ferramentas), [Agente](#/lab/agente), [Custo](#/lab/custo), [Segurança](#/lab/seguranca) e [Pedido de código](#/lab/pedido) cobrem, em pequeno, cada peça desses projetos.
 
 ## 5. Lista de verificação para produção
 

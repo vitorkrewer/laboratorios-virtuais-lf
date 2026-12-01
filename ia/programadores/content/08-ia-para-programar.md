@@ -69,6 +69,8 @@ Mantenha curto, concreto e atualizado. Cada regra deve corrigir um erro que a IA
 
 > [!DICA] No simulador [Agente](#/lab/agente), o desenho do agente (rodar testes, pedir ajuda, confirmar comandos) é o mesmo que você quer de um assistente de código no terminal.
 
+> [!DICA] No simulador [Pedido de código](#/lab/pedido), monte um pedido parte por parte e veja o que a IA tende a fazer quando falta cada uma; no modo "analisar", cole um pedido seu. Prompts prontos para cada situação estão na [biblioteca de prompts para código](#/teoria/biblioteca-codigo), e o roteiro para quem constrói sem programar, em [vibe coding com método](#/teoria/vibe-coding).
+
 ## Teste rápido
 
 Responda sem consultar o texto acima. Com 70% de acerto ou mais, o capítulo é marcado como concluído no seu progresso.

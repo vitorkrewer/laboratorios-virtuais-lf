@@ -11,7 +11,7 @@ Os exemplos são neutros quanto ao fornecedor: as técnicas valem para ChatGPT, 
 | IA no dia a dia | `dia-a-dia/` | Disponível (14 capítulos, em três voltas: entender, aplicar, analisar e avaliar) | Monte um prompt (blocos e análise de um pedido seu), Conversa em rodadas, Caça às invenções, Próxima palavra e temperatura, Tokens e memória da conversa, O que não colar (dados pessoais e instrução escondida) |
 | Prompts para o trabalho | `trabalho/` | Disponível (14 capítulos, em três voltas: escrever e resumir, aplicar, analisar e avaliar) | E-mail (formalidade, firmeza, pedido no começo), Resumo de reunião (quatro públicos, origem de cada item, item inventado), Pergunte ao documento (sem, com e com trecho), Planilha (fórmula × conta de cabeça, limpeza de dados), Modelo de prompt com variáveis, Pode colar? (informação × ferramenta) |
 | Técnicas avançadas | `avancado/` | Disponível (14 capítulos, em três voltas: técnicas, aplicar, aprofundar) | Few-shot (exemplos e viés de maioria), Passo a passo (direto, em etapas, com verificação), Cadeia de prompts (erro propagado e conferência), Votação (maioria entre respostas), Busca em documentos (palavra-chave × significado, top-k, resposta ancorada), Injeção de prompt (defesas de texto × de estrutura) |
-| Prompts para programadores | `programadores/` | Disponível (14 capítulos, em três voltas: a API por dentro, construir, produção) | Requisição (mensagens, histórico, sistema, temperatura, limite de saída), JSON (parse, esquema, conferência, nova tentativa), Ferramentas (pedido, execução, erros, confirmação), Agente (laço, testes, limites, pedido de ajuda), Custo (tokens, cache, lote, latência), Segurança (falhas de um app e ataques) |
+| Prompts para programadores | `programadores/` | Disponível (16 capítulos, em três voltas: a API por dentro, construir, produção; inclui vibe coding com método e uma biblioteca de prompts para código) | Requisição (mensagens, histórico, sistema, temperatura, limite de saída), JSON (parse, esquema, conferência, nova tentativa), Ferramentas (pedido, execução, erros, confirmação), Agente (laço, testes, limites, pedido de ajuda), Custo (tokens, cache, lote, latência), Segurança (falhas de um app e ataques), Pedido de código (montar parte por parte e analisar um pedido seu) |
 
 O mapa de pré-requisitos do hub (`index.html`) liga os livros entre si e, pelo campo `ext` do catálogo, a ferramentas e outros laboratórios do repositório (como o Gerador de Prompts Didáticos, o `nlp-textlab` e o `graph-rag-lab`).
 
@@ -54,7 +54,7 @@ ia/
 └── programadores/
     ├── index.html
     ├── book.js
-    ├── labs.js           # requisição, JSON, ferramentas, agente, custo, segurança
+    ├── labs.js           # requisição, JSON, ferramentas, agente, custo, segurança, pedido de código
     └── content/*.md
 ```
 
@@ -78,6 +78,7 @@ ia/
 - **Agente:** os passos são roteirizados; os tokens processados supõem 3.000 tokens iniciais e 600 a mais por passo, somados a cada chamada.
 - **Custo:** as contas são reais; preços e cotação são exemplos editáveis. Suposições: cache cobra o prefixo (sistema + documentos) a 10% a partir do 2º turno; lote com 50% de desconto; latência de 0,6 s mais 60 tokens por segundo.
 - **Segurança:** o código é um esboço em JavaScript; o resultado de cada ataque depende das correções ligadas e é roteirizado.
+- **Pedido de código:** no modo montar, o pedido é escrito com as partes ligadas e o que tende a acontecer sem cada parte é roteirizado; o risco de retrabalho soma pesos das partes ausentes (2 ou 3). No modo analisar, o texto colado é verificado por expressões típicas de cada parte (tecnologia, arquivos, regras, evidência, restrições, testes, plano, segurança): é uma estimativa.
 
 ## Markdown: cartões de prompt
 

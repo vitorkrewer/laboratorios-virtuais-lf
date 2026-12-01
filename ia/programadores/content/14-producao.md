@@ -71,7 +71,7 @@ Monte painéis com custo por dia, taxa de erros, latência (mediana e percentil 
 
 ## 4. Mudanças com segurança
 
-Trate o prompt como código: versão no repositório, revisão, avaliação no CI (capítulo 10) e lançamento gradual (uma parte dos usuários primeiro, com comparação de métricas). Fixe a versão do modelo quando o fornecedor permitir e planeje a troca antes da data de descontinuação.
+Trate o prompt como código: versão no repositório, revisão, avaliação no CI (capítulo 12) e lançamento gradual (uma parte dos usuários primeiro, com comparação de métricas). Fixe a versão do modelo quando o fornecedor permitir e planeje a troca antes da data de descontinuação.
 
 ## Teste rápido
 

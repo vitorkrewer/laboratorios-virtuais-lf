@@ -35,12 +35,12 @@ MATH.catalog = [
         topics: ['Few-shot', 'Passo a passo', 'Estrutura', 'Cadeias', 'Autocrítica', 'Votação', 'JSON', 'RAG', 'Debate', 'Criatividade', 'Testes', 'Vieses', 'Injeção']
     },
     {
-        id: 'programadores', path: 'programadores/', status: 'disponivel', storage: 'ia.prog', chapters: 14,
+        id: 'programadores', path: 'programadores/', status: 'disponivel', storage: 'ia.prog', chapters: 16,
         title: 'Prompts para programadores', short: 'API, system prompt, saídas estruturadas, ferramentas, agentes e testes',
         icon: 'fa-code', color: 'amber', requires: ['avancado'], col: 3, row: 0,
         ext: [{ title: 'NLP TextLab', href: '../nlp-textlab/', icon: 'fa-font', color: 'teal', short: 'Processamento de linguagem natural no navegador' }, { title: 'Graph RAG Lab', href: '../graph-rag-lab/', icon: 'fa-circle-nodes', color: 'indigo', short: 'Busca aumentada com grafos de conhecimento' }],
-        desc: 'Em três voltas: a API por dentro (mensagens e papéis, prompt de sistema, tokens, parâmetros e custo, saídas em JSON com esquema), construir (chamada de ferramentas, RAG em código, agentes com limites, IA para programar, revisar, testar e depurar) e produção (avaliação automatizada, segurança de aplicações com LLM, falhas, cache e observabilidade, escolha de modelo e versionamento de prompts). Com seis simuladores que rodam no navegador, sem chave de API.',
-        topics: ['API', 'Prompt de sistema', 'Custo', 'JSON', 'Ferramentas', 'RAG', 'Agentes', 'Código', 'Evals', 'Segurança', 'Produção']
+        desc: 'Em três voltas: a API por dentro (mensagens e papéis, prompt de sistema, tokens, parâmetros e custo, saídas em JSON com esquema), construir (chamada de ferramentas, RAG em código, agentes com limites, IA para programar, revisar, testar e depurar, vibe coding com método e uma biblioteca de prompts para gerar e corrigir código) e produção (avaliação automatizada, segurança de aplicações com LLM, falhas, cache e observabilidade, escolha de modelo e versionamento de prompts). Com sete simuladores que rodam no navegador, sem chave de API.',
+        topics: ['API', 'Prompt de sistema', 'Custo', 'JSON', 'Ferramentas', 'RAG', 'Agentes', 'Código', 'Vibe coding', 'Evals', 'Segurança', 'Produção']
     }
 ];
 

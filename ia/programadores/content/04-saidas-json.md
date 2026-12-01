@@ -58,7 +58,7 @@ Boas práticas de desenho:
 | modo estruturado da API | o esquema vai num parâmetro e a geração é restrita a ele | sim, nos recursos de esquema que o fornecedor suporta |
 | ferramenta "falsa" | define uma ferramenta cujo argumento é o esquema | em geral sim |
 
-Resposta do "Pense antes de ler": **sim**. O modo estruturado garante **forma**, não **conteúdo**. No simulador, a Editora Norte sai com `"valor": 1.25` em vez de `1250`: JSON perfeito, dado errado. Confira o que der para conferir por código (o valor aparece no texto? a data existe? a soma bate?) e use avaliações (capítulo 10) para o resto.
+Resposta do "Pense antes de ler": **sim**. O modo estruturado garante **forma**, não **conteúdo**. No simulador, a Editora Norte sai com `"valor": 1.25` em vez de `1250`: JSON perfeito, dado errado. Confira o que der para conferir por código (o valor aparece no texto? a data existe? a soma bate?) e use avaliações (capítulo 12) para o resto.
 
 > [!DEFINIÇÃO] **Saída estruturada**: geração restrita a um formato definido (em geral um JSON Schema), para que o resultado possa ser lido por programas sem tratamento manual.
 
@@ -85,7 +85,7 @@ def extrair(texto, tentativas=2):
 
 Pontos importantes: limite o número de tentativas (custo), registre cada falha (elas mostram onde o prompt precisa melhorar) e tenha um caminho para quando tudo falhar (fila de revisão humana, erro claro).
 
-> [!ATENÇÃO] Nunca execute nem interpole sem validação o que vier no JSON: um campo de texto pode conter HTML, SQL ou comandos vindos do documento de origem (capítulo 11).
+> [!ATENÇÃO] Nunca execute nem interpole sem validação o que vier no JSON: um campo de texto pode conter HTML, SQL ou comandos vindos do documento de origem (capítulo 13).
 
 ## Teste rápido
 
