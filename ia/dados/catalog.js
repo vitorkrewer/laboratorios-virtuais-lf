@@ -35,12 +35,12 @@ MATH.catalog = [
         topics: ['Few-shot', 'Passo a passo', 'Estrutura', 'Cadeias', 'Autocrítica', 'Votação', 'JSON', 'RAG', 'Debate', 'Criatividade', 'Testes', 'Vieses', 'Injeção']
     },
     {
-        id: 'programadores', path: 'programadores/', status: 'planejado', storage: 'ia.prog', chapters: 14,
+        id: 'programadores', path: 'programadores/', status: 'disponivel', storage: 'ia.prog', chapters: 14,
         title: 'Prompts para programadores', short: 'API, system prompt, saídas estruturadas, ferramentas, agentes e testes',
         icon: 'fa-code', color: 'amber', requires: ['avancado'], col: 3, row: 0,
         ext: [{ title: 'NLP TextLab', href: '../nlp-textlab/', icon: 'fa-font', color: 'teal', short: 'Processamento de linguagem natural no navegador' }, { title: 'Graph RAG Lab', href: '../graph-rag-lab/', icon: 'fa-circle-nodes', color: 'indigo', short: 'Busca aumentada com grafos de conhecimento' }],
-        desc: 'Planejado. Mensagens e papéis na API, system prompt, parâmetros, saídas em JSON com esquema, chamadas de ferramentas, busca em documentos (RAG), agentes, avaliação automatizada, defesa contra injeção, custo e cache, prompts para assistentes de código.',
-        topics: ['API', 'System prompt', 'JSON', 'Ferramentas', 'RAG', 'Agentes', 'Evals', 'Segurança']
+        desc: 'Em três voltas: a API por dentro (mensagens e papéis, prompt de sistema, tokens, parâmetros e custo, saídas em JSON com esquema), construir (chamada de ferramentas, RAG em código, agentes com limites, IA para programar, revisar, testar e depurar) e produção (avaliação automatizada, segurança de aplicações com LLM, falhas, cache e observabilidade, escolha de modelo e versionamento de prompts). Com seis simuladores que rodam no navegador, sem chave de API.',
+        topics: ['API', 'Prompt de sistema', 'Custo', 'JSON', 'Ferramentas', 'RAG', 'Agentes', 'Código', 'Evals', 'Segurança', 'Produção']
     }
 ];
 
@@ -67,6 +67,6 @@ MATH.routes = [
       text: 'Exemplos que ensinam, raciocínio em etapas, cadeias de prompts, votação entre respostas e testes para saber se o prompt melhorou de verdade.',
       steps: [{ b: 'avancado', label: 'Simulador: few-shot', href: 'avancado/#/lab/fewshot' }, { b: 'avancado', label: 'Simulador: passo a passo', href: 'avancado/#/lab/raciocinio' }, { b: 'avancado', label: 'Simulador: cadeia de prompts', href: 'avancado/#/lab/cadeia' }, { b: 'avancado', label: 'Testar prompts como um profissional', href: 'avancado/#/teoria/avaliacao' }] },
     { icon: 'fa-code', color: 'amber', title: 'Sou programador',
-      text: 'Os fundamentos rápidos do primeiro livro, busca em documentos e injeção de prompt nas técnicas avançadas e, quando pronto, o livro para programadores: API, JSON, ferramentas e agentes.',
-      steps: [{ b: 'dia-a-dia', label: 'Por dentro da IA', href: 'dia-a-dia/#/teoria/por-dentro' }, { b: 'avancado', label: 'Simulador: busca em documentos', href: 'avancado/#/lab/rag' }, { b: 'avancado', label: 'Simulador: injeção de prompt', href: 'avancado/#/lab/injecao' }, { b: 'programadores', label: 'Prompts para programadores', href: 'programadores/' }] }
+      text: 'Mensagens e papéis na API, JSON validado, chamada de ferramentas, agentes com limites, avaliação automatizada e segurança de aplicações com LLM.',
+      steps: [{ b: 'programadores', label: 'Simulador: monte a requisição', href: 'programadores/#/lab/requisicao' }, { b: 'programadores', label: 'Simulador: JSON e esquema', href: 'programadores/#/lab/json' }, { b: 'programadores', label: 'Simulador: chamada de ferramentas', href: 'programadores/#/lab/ferramentas' }, { b: 'programadores', label: 'Simulador: segurança do app', href: 'programadores/#/lab/seguranca' }] }
 ];

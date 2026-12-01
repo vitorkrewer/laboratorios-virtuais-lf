@@ -55,7 +55,7 @@ Resposta do "Pense antes de ler": **não**. Avisos no prompt ajudam contra ataqu
 
 ## 5. Para quem monta sistemas
 
-Quem constrói aplicações com IA deve tratar toda entrada externa como não confiável, limitar permissões, registrar as ações, exigir confirmação para operações sensíveis e testar com ataques conhecidos. O livro **Para programadores** aprofunda o lado técnico.
+Quem constrói aplicações com IA deve tratar toda entrada externa como não confiável, limitar permissões, registrar as ações, exigir confirmação para operações sensíveis e testar com ataques conhecidos. O livro [Prompts para programadores](../programadores/#/teoria/seguranca-app) aprofunda o lado técnico.
 
 ## Teste rápido
 
