@@ -10,7 +10,7 @@ Os exemplos são neutros quanto ao fornecedor: as técnicas valem para ChatGPT, 
 |---|---|---|---|
 | IA no dia a dia | `dia-a-dia/` | Disponível (14 capítulos, em três voltas: entender, aplicar, analisar e avaliar) | Monte um prompt (blocos e análise de um pedido seu), Conversa em rodadas, Caça às invenções, Próxima palavra e temperatura, Tokens e memória da conversa, O que não colar (dados pessoais e instrução escondida) |
 | Prompts para o trabalho | `trabalho/` | Disponível (14 capítulos, em três voltas: escrever e resumir, aplicar, analisar e avaliar) | E-mail (formalidade, firmeza, pedido no começo), Resumo de reunião (quatro públicos, origem de cada item, item inventado), Pergunte ao documento (sem, com e com trecho), Planilha (fórmula × conta de cabeça, limpeza de dados), Modelo de prompt com variáveis, Pode colar? (informação × ferramenta) |
-| Técnicas avançadas | — | Planejado | — |
+| Técnicas avançadas | `avancado/` | Disponível (14 capítulos, em três voltas: técnicas, aplicar, aprofundar) | Few-shot (exemplos e viés de maioria), Passo a passo (direto, em etapas, com verificação), Cadeia de prompts (erro propagado e conferência), Votação (maioria entre respostas), Busca em documentos (palavra-chave × significado, top-k, resposta ancorada), Injeção de prompt (defesas de texto × de estrutura) |
 | Prompts para programadores | — | Planejado | — |
 
 O mapa de pré-requisitos do hub (`index.html`) liga os livros entre si e, pelo campo `ext` do catálogo, a outros laboratórios do repositório (como o `build-prompter-writer`, o `nlp-textlab` e o `graph-rag-lab`).
@@ -30,10 +30,15 @@ ia/
 │   ├── book.js           # três voltas (Bloom e currículo em espiral), diagnóstico de concepções
 │   ├── labs.js           # anatomia do prompt, conversa, invenções, temperatura, tokens, privacidade
 │   └── content/*.md
-└── trabalho/
+├── trabalho/
+│   ├── index.html
+│   ├── book.js
+│   ├── labs.js           # e-mail, resumo, documento, planilha, modelo, pode colar?
+│   └── content/*.md
+└── avancado/
     ├── index.html
     ├── book.js
-    ├── labs.js           # e-mail, resumo, documento, planilha, modelo, pode colar?
+    ├── labs.js           # few-shot, raciocínio, cadeia, votação, busca em documentos, injeção
     └── content/*.md
 ```
 
@@ -47,6 +52,10 @@ ia/
 - **Janela de contexto:** escala de brinquedo (40 a 320 tokens); janelas reais vão de dezenas de milhares a mais de um milhão de tokens.
 - **Planilha (livro do trabalho):** os resultados das fórmulas são calculados de verdade sobre a tabela fictícia; a "conta de cabeça" traz erros escolhidos para ilustrar falhas típicas (linha esquecida, critério de data, limite inclusivo). As fórmulas usam os nomes do Excel em português e ponto e vírgula.
 - **Modelo de prompt:** a verificação procura padrões (tarefa na primeira linha, delimitadores em volta de variáveis de texto longo, formato, limites, nomes de variáveis, dados pessoais fixos). É uma lista de lembretes, não uma garantia.
+- **Few-shot (técnicas avançadas):** o resultado de cada caso é roteirizado: um caso difícil passa a acertar quando o exemplo que ensina aquele padrão está no prompt, e os casos ambíguos viram para o rótulo da maioria quando há 3 ou mais exemplos e ao menos 67% deles têm o mesmo rótulo. Ilustra o viés de rótulo documentado em pesquisas, não um modelo real.
+- **Votação:** a probabilidade de a maioria acertar é calculada exatamente pela distribuição binomial (respostas independentes, mesma chance de acerto); o sorteio de exemplo usa números pseudoaleatórios do navegador.
+- **Busca em documentos:** a busca por palavra-chave é real (radicais das 5 primeiras letras, sem palavras vazias) sobre 10 trechos de um manual fictício; a busca "por significado" usa sinônimos escritos à mão no lugar de embeddings.
+- **Injeção de prompt:** o resultado de cada combinação de defesa e ataque é roteirizado a partir do que a literatura de segurança relata (avisos no prompt barram ataques simples; menor privilégio e confirmação humana limitam o dano), não é medido num modelo.
 
 ## Markdown: cartões de prompt
 

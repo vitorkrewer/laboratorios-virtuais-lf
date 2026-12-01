@@ -27,12 +27,12 @@ MATH.catalog = [
         topics: ['E-mails', 'Revisão', 'Resumos', 'Documentos', 'Planilhas', 'Reuniões', 'Modelos', 'Relatórios', 'Atendimento', 'Sigilo e LGPD', 'Vieses', 'Medir ganho']
     },
     {
-        id: 'avancado', path: 'avancado/', status: 'planejado', storage: 'ia.av', chapters: 14,
+        id: 'avancado', path: 'avancado/', status: 'disponivel', storage: 'ia.av', chapters: 14,
         title: 'Técnicas avançadas', short: 'Exemplos, raciocínio em etapas, cadeias de prompts e avaliação',
         icon: 'fa-diagram-project', color: 'violet', requires: ['trabalho'], col: 2, row: 0,
         ext: [],
-        desc: 'Planejado. Poucos exemplos (few-shot), raciocínio passo a passo, decompor tarefas e encadear prompts, autocrítica, busca em documentos, avaliação sistemática, vieses e injeção de prompt.',
-        topics: ['Few-shot', 'Raciocínio', 'Cadeias', 'Autocrítica', 'Busca em documentos', 'Avaliação']
+        desc: 'Em três voltas: primeiro entender por que as técnicas funcionam (o prompt como contexto, exemplos bem escolhidos, raciocínio passo a passo, estrutura), depois aplicar (cadeias de prompts, autocrítica e votação, saídas estruturadas, busca em documentos, perspectivas, criatividade com método), por fim avaliar (casos de teste e comparação de versões, vieses dos modelos, injeção de prompt). Com seis simuladores que rodam no navegador.',
+        topics: ['Few-shot', 'Passo a passo', 'Estrutura', 'Cadeias', 'Autocrítica', 'Votação', 'JSON', 'RAG', 'Debate', 'Criatividade', 'Testes', 'Vieses', 'Injeção']
     },
     {
         id: 'programadores', path: 'programadores/', status: 'planejado', storage: 'ia.prog', chapters: 14,
@@ -63,7 +63,10 @@ MATH.routes = [
     { icon: 'fa-microchip', color: 'violet', title: 'Entender como funciona por dentro',
       text: 'Palavras que viram tokens, a próxima palavra sorteada, temperatura e a memória limitada da conversa, com simuladores.',
       steps: [{ b: 'dia-a-dia', label: 'Por dentro da IA', href: 'dia-a-dia/#/teoria/por-dentro' }, { b: 'dia-a-dia', label: 'Simulador: próxima palavra', href: 'dia-a-dia/#/lab/temperatura' }, { b: 'dia-a-dia', label: 'Simulador: tokens e memória', href: 'dia-a-dia/#/lab/tokens' }] },
+    { icon: 'fa-diagram-project', color: 'indigo', title: 'Ir além do básico',
+      text: 'Exemplos que ensinam, raciocínio em etapas, cadeias de prompts, votação entre respostas e testes para saber se o prompt melhorou de verdade.',
+      steps: [{ b: 'avancado', label: 'Simulador: few-shot', href: 'avancado/#/lab/fewshot' }, { b: 'avancado', label: 'Simulador: passo a passo', href: 'avancado/#/lab/raciocinio' }, { b: 'avancado', label: 'Simulador: cadeia de prompts', href: 'avancado/#/lab/cadeia' }, { b: 'avancado', label: 'Testar prompts como um profissional', href: 'avancado/#/teoria/avaliacao' }] },
     { icon: 'fa-code', color: 'amber', title: 'Sou programador',
-      text: 'Os fundamentos rápidos do primeiro livro e, quando prontos, as técnicas avançadas e o livro para programadores: API, JSON, ferramentas e agentes.',
-      steps: [{ b: 'dia-a-dia', label: 'Por dentro da IA', href: 'dia-a-dia/#/teoria/por-dentro' }, { b: 'dia-a-dia', label: 'Trilha Aprofundar', href: 'dia-a-dia/#/trilhas/aprofundar-8' }, { b: 'avancado', label: 'Técnicas avançadas', href: 'avancado/' }, { b: 'programadores', label: 'Prompts para programadores', href: 'programadores/' }] }
+      text: 'Os fundamentos rápidos do primeiro livro, busca em documentos e injeção de prompt nas técnicas avançadas e, quando pronto, o livro para programadores: API, JSON, ferramentas e agentes.',
+      steps: [{ b: 'dia-a-dia', label: 'Por dentro da IA', href: 'dia-a-dia/#/teoria/por-dentro' }, { b: 'avancado', label: 'Simulador: busca em documentos', href: 'avancado/#/lab/rag' }, { b: 'avancado', label: 'Simulador: injeção de prompt', href: 'avancado/#/lab/injecao' }, { b: 'programadores', label: 'Prompts para programadores', href: 'programadores/' }] }
 ];
