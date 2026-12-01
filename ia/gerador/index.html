@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Prompts Didáticos | Learning Fly</title>
+    <meta name="description" content="Gerador de prompts para material didático: apostilas, capítulos de livro, questões com Taxonomia de Bloom, concursos, fichamentos e artigos científicos. Formulário guiado, prompt anotado parte por parte e boas práticas contra referências inventadas.">
+    <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/engine/engine.css">
+    <link rel="stylesheet" href="gerador.css">
+</head>
+<body class="gp-page">
+    <header class="topbar">
+        <a class="hub-link" href="../" title="Voltar a IA e Prompts"><i class="fa-solid fa-arrow-left"></i><span>IA e Prompts</span></a>
+        <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Gerador de Prompts</strong><span>Material didático com IA</span></div></a>
+        <nav class="main-nav" aria-label="Seções">
+            <a href="#montar"><i class="fa-solid fa-pen-ruler"></i><span>Montar</span></a>
+            <a href="#por-que"><i class="fa-solid fa-lightbulb"></i><span>Por que funciona</span></a>
+            <a href="../glossario/"><i class="fa-solid fa-spell-check"></i><span>Glossário</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div class="page-head gp-head">
+                <span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> Ferramenta do ecossistema de IA</span>
+                <h1>Gerador de prompts didáticos</h1>
+                <p>Escolha o tipo de material, preencha o formulário e copie um prompt completo para usar em qualquer assistente de IA. O prompt aparece <strong>anotado</strong>: cada parte diz o que faz e onde estudar a técnica nos livros do ecossistema.</p>
+            </div>
+
+            <section class="block" id="montar">
+                <div class="block-head"><span class="kicker">1 · Tipo de material</span></div>
+                <div class="gp-tpls" id="gpTpls" role="tablist" aria-label="Tipo de material"></div>
+                <p class="gp-tpl-desc" id="gpTplDesc"></p>
+
+                <div class="gp-layout">
+                    <div class="gp-left">
+                        <div class="block-head"><span class="kicker">2 · Preencha</span></div>
+                        <form id="gpForm" autocomplete="off" onsubmit="return false"></form>
+                        <div class="gp-card" id="gpOpts"></div>
+                    </div>
+                    <aside class="gp-right">
+                        <div class="gp-preview">
+                            <div class="gp-pv-head">
+                                <span class="kicker">3 · Seu prompt</span>
+                                <div class="gp-tabs" role="tablist">
+                                    <button type="button" class="on" data-view="ann"><i class="fa-solid fa-tags"></i> Anotado</button>
+                                    <button type="button" data-view="txt"><i class="fa-solid fa-align-left"></i> Texto</button>
+                                </div>
+                            </div>
+                            <div class="gp-stats" id="gpStats"></div>
+                            <div class="gp-out" id="gpOut" aria-live="polite"></div>
+                            <ul class="gp-warn" id="gpWarn"></ul>
+                            <div class="gp-actions">
+                                <button type="button" class="btn primary" id="gpCopy"><i class="fa-regular fa-copy"></i> Copiar prompt</button>
+                                <button type="button" class="btn small" id="gpDown"><i class="fa-solid fa-download"></i> Baixar .md</button>
+                                <button type="button" class="btn small ghost" id="gpEx"><i class="fa-solid fa-flask"></i> Exemplo</button>
+                                <button type="button" class="btn small ghost" id="gpClear"><i class="fa-solid fa-eraser"></i> Limpar</button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section class="block" id="por-que">
+                <div class="block-head"><span class="kicker">Por que funciona</span><h2>A anatomia de um bom prompt didático</h2>
+                    <p class="muted-p">Os prompts gerados aqui seguem as mesmas técnicas ensinadas nos livros. Cada parte tem um motivo; entender o motivo ajuda a adaptar o prompt quando o resultado não sai como você queria.</p></div>
+                <div class="gp-anat" id="gpAnat"></div>
+                <div class="gp-tips">
+                    <div class="lab-note"><strong>Como usar o resultado.</strong> Cole o prompt numa conversa nova. Se o material for longo, mantenha a opção "trabalhar por etapas": aprove o sumário antes e peça uma seção por vez. Revise fatos, números e, principalmente, referências: modelos de linguagem podem inventar obras e páginas com aparência perfeita.</div>
+                    <div class="lab-note"><strong>Quer ir além?</strong> O livro <a href="../trabalho/#/teoria/modelos-equipe">Prompts para o trabalho</a> mostra como transformar um prompt que deu certo num modelo com variáveis para a equipe, e o de <a href="../avancado/#/teoria/avaliacao">técnicas avançadas</a> ensina a testar versões de um prompt com casos.</div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>Gerador de Prompts Didáticos · <a href="../">IA e Engenharia de Prompt</a> · <a href="../../">Learning Fly</a></span>
+        <span>Idealizado e desenvolvido por <a href="https://www.linkedin.com/in/vitorkrewer" target="_blank" rel="noopener">Vitor Krewer</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span>
+    </footer>
+
+    <div class="gp-toast" id="gpToast" role="status" hidden></div>
+    <script src="gerador.js"></script>
+</body>
+</html>

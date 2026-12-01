@@ -78,7 +78,7 @@ Livros interativos sobre como usar assistentes de IA (ChatGPT, Claude, Gemini, C
 - **Técnicas avançadas** (disponível), em três voltas: por que técnicas, exemplos que ensinam (few-shot), raciocínio passo a passo e modelos de raciocínio, estrutura do prompt, decompor em cadeias, autocrítica e votação, saídas estruturadas, busca em documentos (RAG), perspectivas e matriz de decisão, ideias com método, testar prompts (casos, rubrica, IA juíza), vieses do modelo, injeção de prompt e defesas em camadas, projetos e mitos. Simuladores: few-shot (escolha de exemplos e viés de maioria), raciocínio direto × passo a passo × com verificação, um prompt × cadeia de etapas, votação (probabilidade binomial da maioria), busca em documentos (palavra-chave × significado, top-k, resposta ancorada), injeção (ataque simples e sofisticado × defesas de texto e de estrutura).
 - **Prompts para programadores** (disponível), em três voltas: mensagens e papéis na API (e por que ela não guarda a conversa), prompt de sistema, tokens, parâmetros e custo, saídas em JSON com esquema e validação, chamada de ferramentas, RAG em código (pedaços, embeddings, busca híbrida), agentes com limites e verificação, IA para programar (pedidos verificáveis e arquivo de regras do projeto), revisar, testar e depurar, avaliação automatizada no CI, segurança de aplicações com LLM (lista OWASP), produção (novas tentativas, cache, observabilidade) e escolha de modelo. Simuladores: monte a requisição (histórico, sistema, temperatura, limite de saída), validação de JSON real (parse, esquema, conferência, nova tentativa), chamada de ferramentas executadas de verdade, laço de um agente com limites, calculadora de custo com cache e lote, revisão de segurança de um app.
 - **Glossário:** 72 verbetes (token, janela de contexto, temperatura, alucinação, few-shot, injeção de prompt, delimitadores, LGPD, RAG, autoconsistência, IA juíza, prompt de sistema, chamada de ferramentas, MCP, agente, cache de prompt, saída não confiável e outros), com como se lê, exemplo, como lembrar e onde estudar.
-- **Relacionado:** o Gerador de Prompt para Material Didático (`build-prompter-writer`) é indicado como ferramenta prática no livro Prompts para o trabalho.
+- **Ferramenta: Gerador de Prompts Didáticos** (`ia/gerador/`): formulário guiado que monta prompts para material didático em seis modelos (material didático, capítulo de livro de nível superior, questões e avaliação com Taxonomia de Bloom, concursos públicos, fichamento e artigo científico). O prompt aparece anotado parte por parte (papel, contexto, tarefa, público, objetivos, estrutura, fontes, processo, verificação), com o motivo de cada uma e o capítulo dos livros onde a técnica é ensinada. Inclui boas práticas opcionais (trabalhar por etapas, não inventar referências, texto de base delimitado, perguntas antes de começar, revisão final), checagem de campos essenciais, contagem de palavras e tokens, exemplo por modelo, cópia e download em Markdown, e salva o formulário no navegador. O endereço antigo `build-prompter-writer/` redireciona para ele.
 
 ### 7. 🧪 Tabela Periódica Interativa & Construtor Atômico
 
@@ -89,16 +89,7 @@ Ferramenta visual para o ensino de Química.
 - **Funcionalidades:** Tabela periódica completa e clicável com detalhes dos elementos.
 - **Destaque:** **Construtor de Átomos** onde alunos podem adicionar prótons/nêutrons e ver o elemento e massa resultante em tempo real.
 
-### 8. ✒️ Gerador de Prompt para Material Didático
-
-**Diretório:** `build-prompter-writer`
-
-Uma ferramenta otimizada para educadores criarem prompts estruturados para IAs Generativas.
-
-- **Funcionalidades:** Templates prontos para Apostilas, Livros Didáticos, Fichamentos e Questões de Concurso.
-- **Destaque:** Interface guiada que ajuda o professor a definir público-alvo, taxonomia de Bloom e formato pedagógico antes de gerar o prompt.
-
-### 9. 📐 Desenho Universal para Engenharias
+### 8. 📐 Desenho Universal para Engenharias
 
 **Diretório:** `desenho-universal-engenharias`
 
@@ -107,7 +98,7 @@ Um material rico e interativo sobre Desenho Técnico e Acessibilidade.
 - **Funcionalidades:** Infográficos sobre instrumentos de desenho, gráficos interativos de normas ABNT (papel, linhas) e calculadora visual de inclinação de rampas (NBR 9050).
 - **Destaque:** Comparativo visual dos "7 Princípios do Desenho Universal" aplicados à engenharia.
 
-### 10. 💡 Laboratório de Design Thinking
+### 9. 💡 Laboratório de Design Thinking
 
 **Diretório:** `design-thinking-build-projects`
 
@@ -116,7 +107,7 @@ Um guia passo a passo para desenvolver projetos seguindo a metodologia de Design
 - **Funcionalidades:** Trilho interativo passando pelas 5 fases (Empatia, Definição, Ideação, Prototipagem, Teste).
 - **Destaque:** Permite exportar o projeto desenvolvido como um relatório PDF completo ao final do processo.
 
-### 11. ⚗️ Laboratório de Química Virtual (Combinador)
+### 10. ⚗️ Laboratório de Química Virtual (Combinador)
 
 **Diretório:** `build-quimical-elements`
 
@@ -124,7 +115,7 @@ Um ambiente gamificado para experimentação química.
 
 - **Funcionalidades:** Workspace para arrastar e combinar elementos, sugestões de "Receitas" e visualização de resultados.
 
-### 12. 🛡️ Laboratório Virtual - Kali Linux (Iniciante)
+### 11. 🛡️ Laboratório Virtual - Kali Linux (Iniciante)
 
 **Diretório:** `kali-linux-labs-beginner`
 
@@ -133,7 +124,7 @@ Uma interface interativa simulando o Kali Linux para ensino de cibersegurança e
 - **Funcionalidades:** Terminal simulado (Xterm.js), missões práticas (Nmap, SQLMap), guias de instalação e vídeos integrados.
 - **Destaque:** Ambiente seguro (sandbox) no navegador que recria a experiência de uso das ferramentas reais sem riscos.
 
-### 13. 🌿 Laboratório Virtual de Git & Controle de Versão (DAG Simulator)
+### 12. 🌿 Laboratório Virtual de Git & Controle de Versão (DAG Simulator)
 
 **Diretório:** `git-labs-simulator`
 

@@ -13,7 +13,17 @@ Os exemplos são neutros quanto ao fornecedor: as técnicas valem para ChatGPT, 
 | Técnicas avançadas | `avancado/` | Disponível (14 capítulos, em três voltas: técnicas, aplicar, aprofundar) | Few-shot (exemplos e viés de maioria), Passo a passo (direto, em etapas, com verificação), Cadeia de prompts (erro propagado e conferência), Votação (maioria entre respostas), Busca em documentos (palavra-chave × significado, top-k, resposta ancorada), Injeção de prompt (defesas de texto × de estrutura) |
 | Prompts para programadores | `programadores/` | Disponível (14 capítulos, em três voltas: a API por dentro, construir, produção) | Requisição (mensagens, histórico, sistema, temperatura, limite de saída), JSON (parse, esquema, conferência, nova tentativa), Ferramentas (pedido, execução, erros, confirmação), Agente (laço, testes, limites, pedido de ajuda), Custo (tokens, cache, lote, latência), Segurança (falhas de um app e ataques) |
 
-O mapa de pré-requisitos do hub (`index.html`) liga os livros entre si e, pelo campo `ext` do catálogo, a outros laboratórios do repositório (como o `build-prompter-writer`, o `nlp-textlab` e o `graph-rag-lab`).
+O mapa de pré-requisitos do hub (`index.html`) liga os livros entre si e, pelo campo `ext` do catálogo, a ferramentas e outros laboratórios do repositório (como o Gerador de Prompts Didáticos, o `nlp-textlab` e o `graph-rag-lab`).
+
+## Gerador de Prompts Didáticos
+
+Ferramenta em `gerador/`, incorporada ao ecossistema a partir do antigo `build-prompter-writer/` (que hoje só redireciona). Idealizada e desenvolvida por Vitor Krewer, sob licença CC BY-NC 4.0.
+
+- **Seis modelos:** material didático (apostila, roteiro, guia), capítulo de livro de nível superior (andragogia e ABNT detalhada), questões e avaliação (Taxonomia de Bloom revisada, regras de qualidade para alternativas, gabarito comentado), concursos públicos (tópicos do edital, bizus, cuidados com leis, julgados e questões atribuídas a bancas), fichamento (de citação, de resumo ou crítico, sempre sobre o texto colado) e artigo científico (sem inventar dados, com marcações para o autor completar).
+- **Prompt anotado:** o prompt é montado em blocos (papel, contexto, tarefa, público, objetivos, conteúdo, estrutura, tom, formato, fontes, texto de base, processo, restrições e verificação). Na aba "Anotado", cada bloco mostra para que serve e o capítulo dos livros onde a técnica é ensinada; a aba "Texto" mostra o prompt em Markdown, que é o que vai para a área de transferência.
+- **Boas práticas opcionais:** trabalhar por etapas (plano antes, uma seção por vez), não inventar referências (marcar [VERIFICAR]), texto de base entre delimitadores, perguntas antes de começar e revisão final com critérios.
+- **Apoio:** campos essenciais marcados e conferidos, espaços sem preencher destacados, contagem de palavras e estimativa de tokens (cerca de 4 caracteres por token), exemplo por modelo, cópia com alternativa para navegadores sem a API de área de transferência, download em `.md`. O formulário fica salvo no `localStorage` do navegador (`ia.gerador.v1`); campos comuns (disciplina, público, objetivos) são reaproveitados ao trocar de modelo.
+- **Correções em relação à versão anterior:** trechos fixos de outros projetos que vazavam no prompt (métodos numéricos, psicologia, prova de concurso) saíram do modelo geral; o artigo científico passou a usar os objetivos, a justificativa e a metodologia certos; o fichamento ganhou campos para tese e dissertação; as tabelas de fontes não pedem mais "link direto para o PDF", que levava o modelo a inventar endereços; os prompts não citam um fornecedor específico.
 
 ## Estrutura
 
@@ -25,6 +35,7 @@ ia/
 │   ├── catalog.js        # MATH.area (com terms: true), catálogo de livros e rotas do hub
 │   └── glossary.js       # verbetes do glossário de IA
 ├── glossario/index.html  # página do glossário (modo de termos: teste e folha sem símbolos)
+├── gerador/              # Gerador de Prompts Didáticos (index.html, gerador.js, gerador.css)
 ├── dia-a-dia/
 │   ├── index.html        # casca mínima (carrega o motor e os dados)
 │   ├── book.js           # três voltas (Bloom e currículo em espiral), diagnóstico de concepções
