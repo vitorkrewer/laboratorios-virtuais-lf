@@ -19,12 +19,12 @@ MATH.catalog = [
         topics: ['O que é IA', 'Bom pedido', 'Conversa', 'Alucinação', 'Contexto', 'Formato', 'Exemplos', 'Papéis', 'Fotos e voz', 'Tokens', 'Privacidade', 'Avaliar respostas']
     },
     {
-        id: 'trabalho', path: 'trabalho/', status: 'planejado', storage: 'ia.trab', chapters: 14,
+        id: 'trabalho', path: 'trabalho/', status: 'disponivel', storage: 'ia.trab', chapters: 14,
         title: 'Prompts para o trabalho', short: 'E-mails, resumos, documentos, planilhas e modelos reutilizáveis',
         icon: 'fa-briefcase', color: 'sky', requires: ['dia-a-dia'], col: 1, row: 0,
         ext: [{ title: 'Gerador de Prompt para Material Didático', href: '../build-prompter-writer/', icon: 'fa-pen-nib', color: 'amber', short: 'Ferramenta pronta: formulário que monta prompts para aulas, fichamentos e concursos' }],
-        desc: 'Planejado. Escrever e revisar textos, resumir reuniões e documentos longos, analisar planilhas, montar modelos de prompt para a equipe, regras de uso e dados da empresa.',
-        topics: ['E-mails', 'Resumos', 'Documentos', 'Planilhas', 'Modelos', 'Políticas de uso']
+        desc: 'Em três voltas: primeiro escrever e resumir (onde a IA ajuda no trabalho, escrever e revisar sem perder a voz, e-mails com o pedido no começo, resumos com objetivo e público), depois aplicar (documentos longos com citação, planilhas e fórmulas, reuniões e projetos, modelos de prompt para a equipe, relatórios, atendimento), por fim analisar e avaliar (sigilo e LGPD, revisão humana e vieses, medir o ganho, mitos e política de uso). Com seis simuladores que rodam no navegador.',
+        topics: ['E-mails', 'Revisão', 'Resumos', 'Documentos', 'Planilhas', 'Reuniões', 'Modelos', 'Relatórios', 'Atendimento', 'Sigilo e LGPD', 'Vieses', 'Medir ganho']
     },
     {
         id: 'avancado', path: 'avancado/', status: 'planejado', storage: 'ia.av', chapters: 14,
@@ -54,6 +54,12 @@ MATH.routes = [
     { icon: 'fa-shield-halved', color: 'rose', title: 'Usar com segurança',
       text: 'O que não colar numa conversa, golpes com voz e imagem falsas, textos com instruções escondidas e como checar uma resposta.',
       steps: [{ b: 'dia-a-dia', label: 'Privacidade e segurança', href: 'dia-a-dia/#/teoria/privacidade' }, { b: 'dia-a-dia', label: 'Simulador: o que não colar', href: 'dia-a-dia/#/lab/privacidade' }, { b: 'dia-a-dia', label: 'Quando a IA inventa', href: 'dia-a-dia/#/teoria/alucinacao' }, { b: 'dia-a-dia', label: 'Avaliar respostas', href: 'dia-a-dia/#/teoria/avaliar' }] },
+    { icon: 'fa-briefcase', color: 'sky', title: 'Usar no trabalho a partir de amanhã',
+      text: 'E-mails com o pedido no começo, resumos de reunião para cada público, perguntas a documentos com citação e o que pode ir para cada ferramenta.',
+      steps: [{ b: 'trabalho', label: 'Simulador: e-mail', href: 'trabalho/#/lab/email' }, { b: 'trabalho', label: 'Simulador: resumo de reunião', href: 'trabalho/#/lab/resumo' }, { b: 'trabalho', label: 'Simulador: pergunte ao documento', href: 'trabalho/#/lab/documento' }, { b: 'trabalho', label: 'Simulador: pode colar?', href: 'trabalho/#/lab/sigilo' }] },
+    { icon: 'fa-people-group', color: 'teal', title: 'Padronizar na equipe',
+      text: 'Modelos de prompt com variáveis que qualquer colega usa, regras de sigilo e um piloto honesto para medir se vale a pena.',
+      steps: [{ b: 'trabalho', label: 'Modelos de prompt para a equipe', href: 'trabalho/#/teoria/modelos-equipe' }, { b: 'trabalho', label: 'Simulador: modelo com variáveis', href: 'trabalho/#/lab/modelo' }, { b: 'trabalho', label: 'Dados da empresa e LGPD', href: 'trabalho/#/teoria/dados-empresa' }, { b: 'trabalho', label: 'Medir o ganho', href: 'trabalho/#/teoria/medir-ganho' }] },
     { icon: 'fa-microchip', color: 'violet', title: 'Entender como funciona por dentro',
       text: 'Palavras que viram tokens, a próxima palavra sorteada, temperatura e a memória limitada da conversa, com simuladores.',
       steps: [{ b: 'dia-a-dia', label: 'Por dentro da IA', href: 'dia-a-dia/#/teoria/por-dentro' }, { b: 'dia-a-dia', label: 'Simulador: próxima palavra', href: 'dia-a-dia/#/lab/temperatura' }, { b: 'dia-a-dia', label: 'Simulador: tokens e memória', href: 'dia-a-dia/#/lab/tokens' }] },
