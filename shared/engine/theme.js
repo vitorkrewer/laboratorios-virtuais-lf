@@ -1,4 +1,4 @@
-/* Tema claro/escuro: aplica o tema salvo antes da pintura e põe o botão na barra do topo. */
+/* Tema claro/escuro: aplica o tema salvo (claro por padrão) antes da pintura e põe o botão na barra do topo. */
 (function () {
     'use strict';
     var KEY = 'lf.tema', root = document.documentElement;
@@ -22,7 +22,7 @@
         setTimeout(function () { root.classList.remove('theme-anim'); }, 320);
     }
     function mount() {
-        var bars = document.querySelectorAll('.topbar');
+        var bars = document.querySelectorAll('.topbar, [data-theme-slot]');
         for (var i = 0; i < bars.length; i++) {
             if (bars[i].querySelector('.theme-btn')) continue;
             var b = document.createElement('button');
@@ -31,11 +31,11 @@
             paint(b); bars[i].appendChild(b);
         }
     }
-    apply(saved() === 'light' ? 'light' : 'dark');
+    apply(saved() === 'dark' ? 'dark' : 'light');
     function start() {
         mount();
         new MutationObserver(mount).observe(document.body, { childList: true });
     }
     if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
-    window.addEventListener('storage', function (e) { if (e.key === KEY) apply(e.newValue === 'light' ? 'light' : 'dark'); });
+    window.addEventListener('storage', function (e) { if (e.key === KEY) apply(e.newValue === 'dark' ? 'dark' : 'light'); });
 })();

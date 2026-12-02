@@ -117,7 +117,7 @@ MATH.labs = (function () {
             '</div>' +
             '<div class="lab-under"><div class="lab-note"><strong>Passos</strong><ol id="bl-steps" style="margin:.6em 0 0;padding-left:1.3em"></ol></div>' +
               '<div class="lab-note"><strong>Como usar.</strong> Escolha a operação, digite o valor e aplique <em>nos dois lados</em>: a balança continua equilibrada e a equação continua equivalente. O objetivo é deixar ' + T('x') + ' sozinho em um prato. ' +
-              '<p class="muted-p">Os blocos <b style="color:#a5b4fc">x</b> são incógnitas e os pesos <b style="color:#fbbf24">1</b> são unidades; vermelhos são negativos. Experimente "Só no esquerdo" para ver a balança tombar: é exatamente o erro de mexer em um lado só. Multiplicar e dividir só por números (diferentes de zero).</p></div></div>';
+              '<p class="muted-p">Os blocos <b style="color:var(--indigo-t3)">x</b> são incógnitas e os pesos <b style="color:var(--amber)">1</b> são unidades; vermelhos são negativos. Experimente "Só no esquerdo" para ver a balança tombar: é exatamente o erro de mexer em um lado só. Multiplicar e dividir só por números (diferentes de zero).</p></div></div>';
 
         const cv = $('#bl-cv', root);
         const S = k => $('#bl-' + k, root);

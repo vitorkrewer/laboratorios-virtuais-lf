@@ -238,7 +238,7 @@ MATH.labs = (function () {
               '</div>' +
             '</div>' +
             '<div class="lab-under"><div class="lab-note" id="cn-note"></div>' +
-              '<div class="lab-note"><strong>Legenda.</strong> Focos em <b style="color:#fbbf24">amarelo</b>, vértices em branco, diretriz e assíntotas tracejadas. O ponto ' + T('P') + ' (rosa) percorre a curva quando você move o último controle; os segmentos mostram as distâncias da definição.</div></div>';
+              '<div class="lab-note"><strong>Legenda.</strong> Focos em <b style="color:var(--amber)">amarelo</b>, vértices em branco, diretriz e assíntotas tracejadas. O ponto ' + T('P') + ' (rosa) percorre a curva quando você move o último controle; os segmentos mostram as distâncias da definição.</div></div>';
 
         const S = k => $('#cn-' + k, root);
         const plot = new Plot(S('cv'));

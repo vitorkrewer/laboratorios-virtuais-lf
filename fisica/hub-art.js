@@ -5,6 +5,7 @@
     const cv = document.getElementById('heroOrbits');
     if (!cv) return;
     const c = cv.getContext('2d');
+    const light = () => document.documentElement.getAttribute('data-theme') === 'light';
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const PL = [
         { a: 0.17, r: 2.2, col: '#b8b2a6' }, { a: 0.25, r: 3.2, col: '#f3e3b5' }, { a: 0.33, r: 3.4, col: '#4f9cf7' },
@@ -20,11 +21,11 @@
         if (!W) size();
         const t = (now - t0) / 1000, cx = W / 2, cy = H / 2, R = Math.min(W / 2, H / 1.1) * 0.95, tilt = 0.38;
         c.clearRect(0, 0, W, H);
-        STARS.forEach(([x, y, k]) => { c.fillStyle = 'rgba(226,232,240,' + (0.25 + 0.5 * Math.abs(Math.sin(t * (0.6 + k) + k * 9))) + ')'; c.fillRect(x * W, y * H, k > 0.85 ? 1.6 : 1, k > 0.85 ? 1.6 : 1); });
+        STARS.forEach(([x, y, k]) => { c.fillStyle = (light() ? 'rgba(71,85,105,' : 'rgba(226,232,240,') + (0.25 + 0.5 * Math.abs(Math.sin(t * (0.6 + k) + k * 9))) + ')'; c.fillRect(x * W, y * H, k > 0.85 ? 1.6 : 1, k > 0.85 ? 1.6 : 1); });
         const bodies = [];
         PL.forEach((p, i) => {
             const a = p.a * R, w = 0.9 / Math.pow(p.a / 0.33, 1.5), th = t * w * 0.5 + i * 1.7;
-            c.strokeStyle = 'rgba(148,163,184,.22)'; c.lineWidth = 1; c.beginPath(); c.ellipse(cx, cy, a, a * tilt, 0, 0, Math.PI * 2); c.stroke();
+            c.strokeStyle = light() ? 'rgba(71,85,105,.25)' : 'rgba(148,163,184,.22)'; c.lineWidth = 1; c.beginPath(); c.ellipse(cx, cy, a, a * tilt, 0, 0, Math.PI * 2); c.stroke();
             bodies.push({ x: cx + a * Math.cos(th), y: cy + a * tilt * Math.sin(th), z: Math.sin(th), p });
         });
         /* cometa numa elipse excêntrica: velocidade pela lei das áreas (resolve a equação de Kepler) */
@@ -36,7 +37,7 @@
         const g = c.createLinearGradient(qx, qy, qx + dx / dn * tail, qy + dy / dn * tail);
         g.addColorStop(0, 'rgba(186,230,253,.85)'); g.addColorStop(1, 'rgba(186,230,253,0)');
         c.strokeStyle = g; c.lineWidth = 2.2; c.beginPath(); c.moveTo(qx, qy); c.lineTo(qx + dx / dn * tail, qy + dy / dn * tail); c.stroke();
-        c.fillStyle = '#e0f2fe'; c.beginPath(); c.arc(qx, qy, 2.2, 0, Math.PI * 2); c.fill();
+        c.fillStyle = light() ? '#0369a1' : '#e0f2fe'; c.beginPath(); c.arc(qx, qy, 2.2, 0, Math.PI * 2); c.fill();
         /* Sol e planetas, dos mais distantes para os mais próximos do observador */
         const back = bodies.filter(b => b.z < 0), front = bodies.filter(b => b.z >= 0);
         const drawB = b => { c.fillStyle = b.p.col; c.beginPath(); c.arc(b.x, b.y, b.p.r, 0, Math.PI * 2); c.fill(); if (b.p.ring) { c.strokeStyle = b.p.col; c.lineWidth = 1; c.beginPath(); c.ellipse(b.x, b.y, b.p.r * 2, b.p.r * 0.7, -0.3, 0, Math.PI * 2); c.stroke(); } };

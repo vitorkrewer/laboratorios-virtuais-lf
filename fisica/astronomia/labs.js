@@ -319,7 +319,7 @@ MATH.labs = (function () {
                 if (k.startsWith('st:')) { const i = +k.slice(3), s = SKY.stars[i]; name = SKY.names[i] || 'Estrela'; const v = [SV[3 * i], SV[3 * i + 1], SV[3 * i + 2]], sp = A.sph(v); ra = sp[0]; dec = sp[1]; h = A.toHoriz(Hm, v); info.push('magnitude ' + nf(s[2], 3), 'B−V ' + nf(s[3], 2)); }
                 else if (k.startsWith('co:')) { const cn = CONS.find(x => x.id === k.slice(3)); name = 'Constelação: ' + cn.name; const sp = A.sph(cn.v); ra = sp[0]; dec = sp[1]; h = A.toHoriz(Hm, cn.v); }
                 else { const o = sys.list.find(x => x.k === k); name = o.name; ra = o.ra; dec = o.dec; h = o.h; info.push(o.type); if (o.k !== 'sol' && o.k !== 'lua') info.push('magnitude ' + nf(o.mag, 2)); if (o.dist) info.push('distância ' + nf(o.dist, 4) + ' UA'); if (o.distKm) info.push('distância ' + Math.round(o.distKm).toLocaleString('pt-BR') + ' km'); }
-                html += cell('Selecionado', '<span style="color:#f9a8d4">' + name + '</span>' + (info.length ? '<br><small style="font-family:var(--sans);color:var(--muted)">' + info.join(' · ') + '</small>' : ''), true) +
+                html += cell('Selecionado', '<span style="color:var(--rose)">' + name + '</span>' + (info.length ? '<br><small style="font-family:var(--sans);color:var(--muted)">' + info.join(' · ') + '</small>' : ''), true) +
                     cell('Ascensão reta', fmtRA(ra)) + cell('Declinação', fmtDeg(dec)) +
                     cell('Altura', fmtDeg(h.alt) + (h.alt < 0 ? ' <small style="color:var(--red)">abaixo do horizonte</small>' : '')) + cell('Azimute', nf(h.az, 4) + '°');
             } else html += cell('Dica', 'clique num astro para ver as coordenadas', true);
@@ -465,7 +465,7 @@ MATH.labs = (function () {
               '</div>' +
             '</div>' +
             '<div class="lab-under">' +
-              '<div class="lab-note"><strong>Leitura.</strong> Em cima, o Sistema Solar visto do norte da eclíptica, com os planetas nas posições da data. A linha tracejada vai da Terra ao planeta escolhido e continua até o fundo de estrelas. Embaixo, o caminho desse planeta no céu, visto da Terra, ao longo de meses: o leste fica à esquerda, como quando olhamos para o céu. O trecho <b style="color:#f472b6">rosa</b> é o movimento retrógrado.</div>' +
+              '<div class="lab-note"><strong>Leitura.</strong> Em cima, o Sistema Solar visto do norte da eclíptica, com os planetas nas posições da data. A linha tracejada vai da Terra ao planeta escolhido e continua até o fundo de estrelas. Embaixo, o caminho desse planeta no céu, visto da Terra, ao longo de meses: o leste fica à esquerda, como quando olhamos para o céu. O trecho <b style="color:var(--rose)">rosa</b> é o movimento retrógrado.</div>' +
               '<div class="lab-note"><strong>Experimente.</strong> Escolha Marte e deixe o tempo correr: o laço acontece sempre que a Terra ultrapassa Marte, perto da oposição. Compare com Júpiter e Saturno (laços menores e mais frequentes) e com Vênus, que faz o retrógrado quando passa entre a Terra e o Sol. Na escala real, perceba como os planetas rochosos se espremem perto do Sol.</div>' +
             '</div>';
 
@@ -580,7 +580,7 @@ MATH.labs = (function () {
                 const g = geoEclJ2000(id, date), rate = state(id, st.t), sun = geoEclJ2000('sol', date);
                 let el = g.lon - sun.lon; el = ((el % 360) + 540) % 360 - 180;
                 const name = A.PLANETS.find(p => p.id === id).name;
-                const mov = Math.abs(rate) < 0.03 ? 'estacionário' : rate < 0 ? '<span style="color:#f472b6">retrógrado</span>' : 'direto';
+                const mov = Math.abs(rate) < 0.03 ? 'estacionário' : rate < 0 ? '<span style="color:var(--rose)">retrógrado</span>' : 'direto';
                 if (evCache.id !== id || Math.abs(evCache.t - st.t) > 5 * DAY || (evCache.ev && evCache.ev.t < st.t)) evCache = { id, t: st.t, ev: nextEvent(id, st.t) };
                 const ev = evCache.ev;
                 html += cell(name + ' visto da Terra', mov + ' · ' + nf(rate, 3) + '°/dia', true) +
@@ -1039,9 +1039,9 @@ MATH.labs = (function () {
         S('now').addEventListener('click', () => { st.msg = ''; setT(Date.now()); draw(); });
         S('speed').addEventListener('change', () => { st.speed = SPEEDS[+S('speed').value][0]; play(!!st.speed); });
         S('play').addEventListener('click', () => play());
-        S('nova').addEventListener('click', () => { const t = nextSyzygy(st.t, 0), e = eclipseAt(t, 'nova'); jump(t, 'Lua nova em ' + fmtLocal(t, -3) + (e ? ' · <span style="color:#fbbf24">' + e.type + '</span>' : ' · sem eclipse: a Lua passa ' + (A.moonEcl(new Date(t)).lat > 0 ? 'acima' : 'abaixo') + ' do Sol')); });
-        S('cheia').addEventListener('click', () => { const t = nextSyzygy(st.t, 180), e = eclipseAt(t, 'cheia'); jump(t, 'Lua cheia em ' + fmtLocal(t, -3) + (e ? ' · <span style="color:#fbbf24">' + e.type + '</span>' : ' · sem eclipse: a Lua passa ' + (A.moonEcl(new Date(t)).lat > 0 ? 'acima' : 'abaixo') + ' da sombra da Terra')); });
-        S('ecl').addEventListener('click', () => { const e = nextEclipse(st.t); if (e) jump(e.t, '<span style="color:#fbbf24">' + e.type.charAt(0).toUpperCase() + e.type.slice(1) + '</span> em ' + fmtLocal(e.t, -3) + ' (horário de Brasília)'); });
+        S('nova').addEventListener('click', () => { const t = nextSyzygy(st.t, 0), e = eclipseAt(t, 'nova'); jump(t, 'Lua nova em ' + fmtLocal(t, -3) + (e ? ' · <span style="color:var(--amber)">' + e.type + '</span>' : ' · sem eclipse: a Lua passa ' + (A.moonEcl(new Date(t)).lat > 0 ? 'acima' : 'abaixo') + ' do Sol')); });
+        S('cheia').addEventListener('click', () => { const t = nextSyzygy(st.t, 180), e = eclipseAt(t, 'cheia'); jump(t, 'Lua cheia em ' + fmtLocal(t, -3) + (e ? ' · <span style="color:var(--amber)">' + e.type + '</span>' : ' · sem eclipse: a Lua passa ' + (A.moonEcl(new Date(t)).lat > 0 ? 'acima' : 'abaixo') + ' da sombra da Terra')); });
+        S('ecl').addEventListener('click', () => { const e = nextEclipse(st.t); if (e) jump(e.t, '<span style="color:var(--amber)">' + e.type.charAt(0).toUpperCase() + e.type.slice(1) + '</span> em ' + fmtLocal(e.t, -3) + ' (horário de Brasília)'); });
         S('hemi').addEventListener('change', draw); S('ghost').addEventListener('change', draw);
         if (window.ResizeObserver) new ResizeObserver(() => draw()).observe(cv);
         setT(Date.now());

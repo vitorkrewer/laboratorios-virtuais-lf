@@ -94,8 +94,8 @@ MATH.labs = (function () {
                 '</div>' +
               '</div>' +
             '</div>' +
-            '<div class="lab-under"><div class="lab-note"><strong>Legenda.</strong> Seta <b style="color:#34d399">verde</b>: ' + T('A\\vec e_1') + ' (1ª coluna). Seta <b style="color:#fbbf24">amarela</b>: ' + T('A\\vec e_2') + ' (2ª coluna). ' +
-              'O paralelogramo é a imagem do quadrado unitário: área ' + T('= |\\det A|') + ', <b style="color:#38bdf8">azul</b> se a orientação se mantém, <b style="color:#f472b6">rosa</b> se inverte. A letra F mostra a orientação: se ela aparece espelhada, ' + T('\\det A < 0') + '.</div>' +
+            '<div class="lab-under"><div class="lab-note"><strong>Legenda.</strong> Seta <b style="color:var(--green)">verde</b>: ' + T('A\\vec e_1') + ' (1ª coluna). Seta <b style="color:var(--amber)">amarela</b>: ' + T('A\\vec e_2') + ' (2ª coluna). ' +
+              'O paralelogramo é a imagem do quadrado unitário: área ' + T('= |\\det A|') + ', <b style="color:var(--sky)">azul</b> se a orientação se mantém, <b style="color:var(--rose)">rosa</b> se inverte. A letra F mostra a orientação: se ela aparece espelhada, ' + T('\\det A < 0') + '.</div>' +
               '<div class="lab-note"><strong>Experimente.</strong> (1) Rotação: a área nunca muda. (2) Singular: o plano inteiro cai numa reta, e não há como desfazer. (3) Simétrica: as retas tracejadas (autovetores) são perpendiculares, e os vetores sobre elas só esticam. ' +
               '<p class="muted-p">As colunas da matriz são exatamente para onde vão ' + T('\\vec e_1') + ' e ' + T('\\vec e_2') + ': mude ' + T('a') + ' e ' + T('c') + ' e veja só a seta verde se mover.</p></div></div>';
 
@@ -330,7 +330,7 @@ MATH.labs = (function () {
               '</div>' +
             '</div>' +
             '<div class="lab-under"><div class="lab-note"><strong>Operações feitas</strong><ol id="es-hist" style="margin:.6em 0 0;padding-left:1.3em"></ol></div>' +
-              '<div class="lab-note"><strong>Como usar.</strong> Escolha as linhas e o número ' + T('k') + ' e clique na operação. Os pivôs aparecem em <b style="color:#34d399">verde</b>. Quando a matriz estiver <em>escalonada</em>, o painel classifica o sistema; quando estiver <em>reduzida</em>, mostra a solução. ' +
+              '<div class="lab-note"><strong>Como usar.</strong> Escolha as linhas e o número ' + T('k') + ' e clique na operação. Os pivôs aparecem em <b style="color:var(--green)">verde</b>. Quando a matriz estiver <em>escalonada</em>, o painel classifica o sistema; quando estiver <em>reduzida</em>, mostra a solução. ' +
               '<p class="muted-p">Travou? "Dica" explica o próximo passo de Gauss-Jordan sem fazê-lo; "Fazer o próximo passo" executa. Tente primeiro sozinho: as contas exatas com frações são o objetivo do treino.</p></div></div>';
 
         const S = k => $('#es-' + k, root);
@@ -438,7 +438,7 @@ MATH.labs = (function () {
                   '<div class="verdict" id="av-verdict"></div></div>' +
               '</div>' +
             '</div>' +
-            '<div class="lab-under"><div class="lab-note"><strong>Missão.</strong> Gire ' + T('\\vec v') + ' (seta <b style="color:#38bdf8">azul</b>) até ' + T('A\\vec v') + ' (seta <b style="color:#fbbf24">amarela</b>) ficar na <b>mesma reta</b>. Nessa direção, ' + T('A\\vec v = \\lambda\\vec v') + ': você achou um autovetor. Com ' + T('\\lambda < 0') + ', as setas ficam opostas.' +
+            '<div class="lab-under"><div class="lab-note"><strong>Missão.</strong> Gire ' + T('\\vec v') + ' (seta <b style="color:var(--sky)">azul</b>) até ' + T('A\\vec v') + ' (seta <b style="color:var(--amber)">amarela</b>) ficar na <b>mesma reta</b>. Nessa direção, ' + T('A\\vec v = \\lambda\\vec v') + ': você achou um autovetor. Com ' + T('\\lambda < 0') + ', as setas ficam opostas.' +
               '<p class="muted-p">A elipse é a imagem do círculo unitário: os autovetores de uma matriz simétrica apontam para os eixos dela.</p></div>' +
               '<div class="lab-note"><strong>Aplicar de novo (método da potência).</strong> Cada clique troca ' + T('\\vec v') + ' por ' + T('A\\vec v') + ' normalizado. Repetindo, ' + T('\\vec v') + ' gira em direção ao autovetor do autovalor de maior módulo. É assim que o PageRank do Google e muitos programas calculam autovetores de matrizes enormes. ' +
               '<p class="muted-p">Na rotação, nada converge: não há direção que fique parada. No cisalhamento só há uma.</p></div></div>';

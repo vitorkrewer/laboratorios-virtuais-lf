@@ -70,7 +70,7 @@ MATH.labs = (function () {
                 '<div class="readout" id="ds-out" style="margin-top:0"></div>' +
               '</div>' +
             '</div>' +
-            '<div class="lab-under"><div class="lab-note"><strong>Leitura.</strong> Linha <b style="color:#fbbf24">amarela</b>: média. Linha <b style="color:#34d399">verde</b>: mediana. Embaixo, o boxplot com ' + T('Q_1') + ', mediana e ' + T('Q_3') + '; pontos rosa são valores atípicos (além de ' + T('1{,}5 \\cdot AIQ') + ').</div>' +
+            '<div class="lab-under"><div class="lab-note"><strong>Leitura.</strong> Linha <b style="color:var(--amber)">amarela</b>: média. Linha <b style="color:var(--green)">verde</b>: mediana. Embaixo, o boxplot com ' + T('Q_1') + ', mediana e ' + T('Q_3') + '; pontos rosa são valores atípicos (além de ' + T('1{,}5 \\cdot AIQ') + ').</div>' +
               '<div class="lab-note"><strong>Experimente.</strong> Carregue "Salários" e clique em "Adicionar valor extremo" algumas vezes: a média dispara, a mediana quase não se move. No "Bimodal", média e mediana caem num vale onde quase não há dados: um resumo de um número só engana. Mude o número de classes e veja como a forma do histograma depende dessa escolha.</div></div>';
 
         const S = k => $('#ds-' + k, root);
@@ -175,7 +175,7 @@ MATH.labs = (function () {
                 '<div class="fn-hint" id="bn-simout"></div>' +
               '</div>' +
             '</div>' +
-            '<div class="lab-under"><div class="lab-note"><strong>Leitura.</strong> Cada barra é ' + T('P(X = k)') + '. As barras do evento escolhido ficam <b style="color:#fbbf24">amarelas</b> e a soma delas é a probabilidade. Os pontos rosa são as frequências relativas de uma simulação de verdade (moedas virtuais lançadas no seu navegador).</div>' +
+            '<div class="lab-under"><div class="lab-note"><strong>Leitura.</strong> Cada barra é ' + T('P(X = k)') + '. As barras do evento escolhido ficam <b style="color:var(--amber)">amarelas</b> e a soma delas é a probabilidade. Os pontos rosa são as frequências relativas de uma simulação de verdade (moedas virtuais lançadas no seu navegador).</div>' +
               '<div class="lab-note"><strong>Experimente.</strong> (1) Com ' + T('p = 0{,}5') + ' a distribuição é simétrica; com ' + T('p') + ' pequeno, assimétrica. (2) Aumente ' + T('n') + ' e ligue a curva normal: ela se ajusta cada vez melhor. (3) Simule 100 e depois 10.000 experimentos: os pontos colam nas barras (lei dos grandes números).</div></div>';
 
         const S = k => $('#bn-' + k, root);
@@ -432,7 +432,7 @@ MATH.labs = (function () {
                 '<div class="fn-hint" id="by-hint"></div>' +
               '</div>' +
             '</div>' +
-            '<div class="lab-under"><div class="lab-note"><strong>Legenda (1.000 pessoas).</strong> <b style="color:#f87171">Vermelho</b>: doente com teste positivo (verdadeiro positivo). <b style="color:#fbbf24">Amarelo</b>: saudável com teste positivo (falso positivo). <b style="color:#fb923c">Laranja vazado</b>: doente com teste negativo (falso negativo). Cinza: saudável com teste negativo.</div>' +
+            '<div class="lab-under"><div class="lab-note"><strong>Legenda (1.000 pessoas).</strong> <b style="color:var(--red)">Vermelho</b>: doente com teste positivo (verdadeiro positivo). <b style="color:var(--amber)">Amarelo</b>: saudável com teste positivo (falso positivo). <b style="color:var(--orange)">Laranja vazado</b>: doente com teste negativo (falso negativo). Cinza: saudável com teste negativo.</div>' +
               '<div class="lab-note"><strong>Experimente.</strong> Com prevalência de 1%, conte os vermelhos e os amarelos: os amarelos são muito mais numerosos, por isso um positivo indica doença em só cerca de 17% dos casos. Aumente a prevalência (um grupo de risco) e veja a mesma prova ficar muito mais confiável. "Positivo de novo" usa o resultado como nova prevalência, como num segundo exame independente.</div></div>';
 
         const S = k => $('#by-' + k, root);

@@ -168,11 +168,11 @@ MATH.labs = (function () {
             const tay = mode() === 'tay';
             S('num').hidden = tay; S('tay').hidden = !tay;
             if (tay) {
-                S('note1').innerHTML = '<strong>Leitura.</strong> Curva <b style="color:#38bdf8">azul</b>: ' + T('f') + '. Curva <b style="color:#fbbf24">amarela</b>: o polinômio de Taylor ' + T('P_n') + ' centrado em ' + T('a') + '. A faixa roxa marca o intervalo de convergência da série; fora dele, aumentar o grau não ajuda.';
+                S('note1').innerHTML = '<strong>Leitura.</strong> Curva <b style="color:var(--sky)">azul</b>: ' + T('f') + '. Curva <b style="color:var(--amber)">amarela</b>: o polinômio de Taylor ' + T('P_n') + ' centrado em ' + T('a') + '. A faixa roxa marca o intervalo de convergência da série; fora dele, aumentar o grau não ajuda.';
                 S('note2').innerHTML = '<strong>Experimente.</strong> Em ' + T('\\ln(1+x)') + ' ou ' + T('\\frac{1}{1-x}') + ', aumente o grau: dentro da faixa o polinômio gruda na função; fora dela, ele se afasta cada vez mais. Em ' + T('\\sin x') + ', cada grau ímpar a mais estende o trecho em que a aproximação é boa. Mova o centro ' + T('a') + ' e veja a faixa acompanhar.';
                 setFn();
             } else {
-                S('note1').innerHTML = '<strong>Leitura.</strong> Barras <b style="color:#a78bfa">roxas</b>: os termos ' + T('a_n') + '. Pontos <b style="color:#fbbf24">amarelos</b>: as somas parciais ' + T('S_N = a_1 + \\cdots + a_N') + '. Linha <b style="color:#34d399">verde</b>: o valor da série, quando ela converge.';
+                S('note1').innerHTML = '<strong>Leitura.</strong> Barras <b style="color:var(--violet)">roxas</b>: os termos ' + T('a_n') + '. Pontos <b style="color:var(--amber)">amarelos</b>: as somas parciais ' + T('S_N = a_1 + \\cdots + a_N') + '. Linha <b style="color:var(--green)">verde</b>: o valor da série, quando ela converge.';
                 S('note2').innerHTML = '<strong>Experimente.</strong> Compare a harmônica com ' + T('\\sum 1/n^2') + ': nas duas os termos vão a zero, mas só uma tem somas que se estabilizam. Na alternada, as somas oscilam em volta do limite, cada vez mais perto.';
                 update();
             }
@@ -364,7 +364,7 @@ MATH.labs = (function () {
             if (gn < 1e-4) {
                 const [fxx, fyy, fxy] = hess(P[0], P[1]).map(v => Math.abs(v) < 1e-4 ? 0 : v), D = fxx * fyy - fxy * fxy;
                 const kind = Math.abs(D) < 1e-4 ? 'inconclusivo (D = 0)' : D < 0 ? 'ponto de sela' : fxx > 0 ? 'mínimo local' : 'máximo local';
-                html += cell('Ponto crítico', T('D = f_{xx}f_{yy} - f_{xy}^2 \\approx ' + texNum(D, 4)) + ' → <span style="color:#34d399">' + kind + '</span>', true);
+                html += cell('Ponto crítico', T('D = f_{xx}f_{yy} - f_{xy}^2 \\approx ' + texNum(D, 4)) + ' → <span style="color:var(--green)">' + kind + '</span>', true);
             } else {
                 html += cell('Ponto crítico?', 'não: ' + T('\\nabla f \\ne \\vec 0') + '. Maior subida na direção ' + T('(' + texNum(g[0] / gn, 3) + ',\\ ' + texNum(g[1] / gn, 3) + ')') + ', com taxa ' + nf(gn, 4) + '.', true);
             }
@@ -566,7 +566,7 @@ MATH.labs = (function () {
               '</div>' +
             '</div>' +
             '<div class="lab-under">' +
-              '<div class="lab-note"><strong>Como funciona.</strong> O retângulo que contém a região é dividido em ' + T('n \\times n') + ' células. Cada célula cujo centro está na região vira uma coluna de altura ' + T('f') + ' no centro. A soma dos volumes ' + T('\\sum f(x_i^*, y_j^*)\\,\\Delta A') + ' aproxima ' + T('\\iint_D f\\,dA') + '. Colunas <b style="color:#38bdf8">azuis</b> contam positivo; <b style="color:#f472b6">rosa</b>, negativo.</div>' +
+              '<div class="lab-note"><strong>Como funciona.</strong> O retângulo que contém a região é dividido em ' + T('n \\times n') + ' células. Cada célula cujo centro está na região vira uma coluna de altura ' + T('f') + ' no centro. A soma dos volumes ' + T('\\sum f(x_i^*, y_j^*)\\,\\Delta A') + ' aproxima ' + T('\\iint_D f\\,dA') + '. Colunas <b style="color:var(--sky)">azuis</b> contam positivo; <b style="color:var(--rose)">rosa</b>, negativo.</div>' +
               '<div class="lab-note"><strong>Experimente.</strong> No disco, a soma erra por dois motivos: a altura (o ponto central) e a borda em degraus. Aumente as subdivisões e veja os dois erros caírem. No último exemplo, volumes positivos e negativos se cancelam. Digite suas próprias funções e curvas (use ' + T('x') + ' em ' + T('g_1') + ' e ' + T('g_2') + ').' +
               '<p class="muted-p">O valor de referência é calculado por Simpson iterado (precisão de muitas casas); nos exemplos, o valor exato aparece ao lado.</p></div>' +
             '</div>';
