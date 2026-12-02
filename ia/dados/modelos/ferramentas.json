@@ -573,6 +573,154 @@
     "href": "../../professor/",
     "rotulo": "Laboratório do Professor: cursos completos de IA e de educação inclusiva"
    }
+  },
+  {
+   "id": "saude",
+   "titulo": "Estudantes e profissionais de saúde",
+   "icone": "fa-stethoscope",
+   "cor": "#2dd4bf",
+   "colecao": "saude-pro",
+   "resumo": "Estude casos e artigos, transforme a sua orientação em linguagem simples, organize o setor e treine conversas difíceis. Sem dados de pacientes e com a decisão clínica sempre sua.",
+   "passos": [
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Estude com um tutor, não com um gabarito",
+     "texto": "Use casos fictícios ou bem anonimizados e peça perguntas que guiem o raciocínio. Para farmacologia, peça o mecanismo e os cuidados; doses você confere na bula oficial.",
+     "modelos": [
+      "saude-pro/sp-caso-estudo",
+      "saude-pro/sp-medicamentos",
+      "saude-pro/sp-questoes"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Da dúvida à busca bibliográfica",
+     "texto": "Transforme a dúvida clínica em pergunta PICO e estratégia de busca. A busca você faz no PubMed, na BVS e no SciELO.",
+     "modelos": [
+      "saude-pro/sp-pico"
+     ]
+    },
+    {
+     "ferramenta": "notebooklm",
+     "titulo": "Leia os artigos com citação",
+     "texto": "Coloque os artigos e diretrizes que você escolheu num caderno do NotebookLM. As respostas vêm com o trecho de origem, e você gera quizzes e áudios para revisar.",
+     "modelos": [
+      "saude-pro/sp-artigo",
+      "notebooklm/nlm-perguntar-fontes",
+      "notebooklm/nlm-quiz"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Fale a língua do paciente",
+     "texto": "Escreva a orientação e peça à IA só a reescrita em linguagem simples, sem acrescentar condutas. Para a sala de espera, folhetos e roteiros de fala.",
+     "modelos": [
+      "saude-pro/sp-orientacao",
+      "saude-pro/sp-educativo"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Organize o setor",
+     "texto": "Modelos em branco de passagem de plantão, rascunhos de POP e roteiros de sessão clínica, sempre validados pela equipe.",
+     "modelos": [
+      "saude-pro/sp-plantao",
+      "saude-pro/sp-pop",
+      "saude-pro/sp-sessao-clinica"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Treine a conversa difícil",
+     "texto": "A IA faz o papel do paciente ou do familiar; você treina e pede devolutiva. No atendimento real, a conversa é sua.",
+     "modelos": [
+      "saude-pro/sp-conversa-dificil"
+     ]
+    }
+   ],
+   "cuidados": [
+    "Nada que identifique pacientes: nome, documentos, prontuário, datas exatas, fotos, local ou detalhes raros. Prontuário e dados do serviço só em ferramenta aprovada pela instituição.",
+    "Modelos de linguagem inventam doses, valores de referência e referências com aparência técnica. O que muda conduta se confere em bula oficial, diretriz e protocolo.",
+    "A Resolução CFM nº 2.454/2026 trata a IA como apoio, mantém a decisão e a responsabilidade com o médico, pede registro em prontuário quando ela apoia a decisão e veda delegar à IA a comunicação de diagnóstico, prognóstico e decisão terapêutica. Outras profissões: siga as orientações do seu conselho."
+   ],
+   "link": {
+    "href": "https://portal.cfm.org.br/noticias/cfm-normatiza-uso-da-ia-na-medicina",
+    "rotulo": "CFM: resolução sobre o uso de IA na medicina"
+   }
+  },
+  {
+   "id": "psicologia",
+   "titulo": "Estudantes e profissionais de psicologia",
+   "icone": "fa-brain",
+   "cor": "#a78bfa",
+   "colecao": "psicologia",
+   "resumo": "Estude abordagens, crie casos fictícios para supervisão, prepare psicoeducação e grupos, planeje pesquisas e treine entrevista com um cliente simulado. O sigilo vem antes de qualquer ferramenta.",
+   "passos": [
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Estude e compare",
+     "texto": "Compare abordagens sobre um mesmo tema e use a tabela como mapa para os livros de referência.",
+     "modelos": [
+      "psicologia/ps-abordagens",
+      "psicologia/ps-instrumento"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Leve casos fictícios para a supervisão",
+     "texto": "Crie vinhetas inventadas e treine a formulação com a IA no papel de quem pergunta. Nada de relatos de sessão.",
+     "modelos": [
+      "psicologia/ps-caso-ficticio",
+      "psicologia/ps-formulacao"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Treine habilidades",
+     "texto": "A IA faz um cliente fictício; você treina acolhimento, reflexo ou entrevista motivacional e pede devolutiva com PAUSA.",
+     "modelos": [
+      "psicologia/ps-cliente-simulado"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Prepare psicoeducação e grupos",
+     "texto": "Folhetos, cartões e roteiros de grupo com linguagem acolhedora e onde buscar ajuda. Você revisa o conteúdo.",
+     "modelos": [
+      "psicologia/ps-psicoeducacao",
+      "psicologia/ps-grupo",
+      "psicologia/ps-orientacao-escola"
+     ]
+    },
+    {
+     "ferramenta": "notebooklm",
+     "titulo": "Pesquise com as suas fontes",
+     "texto": "Planeje a revisão de literatura e coloque os artigos escolhidos num caderno do NotebookLM para comparar resultados com citação.",
+     "modelos": [
+      "psicologia/ps-pesquisa",
+      "notebooklm/nlm-perguntar-fontes"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Escreva melhor, sem expor ninguém",
+     "texto": "Confira a estrutura dos documentos na Resolução CFP nº 6/2019 e revise a clareza de trechos sem nada identificável. O conteúdo vem da sua avaliação.",
+     "modelos": [
+      "psicologia/ps-documento",
+      "psicologia/ps-revisar-escrita"
+     ]
+    }
+   ],
+   "cuidados": [
+    "O sigilo é dever ético: relatos de sessão, documentos e resultados de testes de quem você atende não vão para ferramentas de IA.",
+    "Testes psicológicos: não cole itens, crivos nem normas; confira no SATEPSI a situação de qualquer instrumento.",
+    "Ferramentas que gravam ou transcrevem sessões exigem consentimento, clareza sobre onde ficam os dados e contrato que proteja o conteúdo.",
+    "Em dezembro de 2025, o CFP publicou um guia para a prática ética com IA e outro para o público sobre chatbots e saúde mental. Leia os dois."
+   ],
+   "link": {
+    "href": "https://site.cfp.org.br/?p=114914",
+    "rotulo": "CFP: guias sobre IA na Psicologia"
+   }
   }
  ],
  "qualquer": {

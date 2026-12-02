@@ -1,0 +1,1115 @@
+{
+ "id": "saude-pro",
+ "titulo": "Saúde: estudo e prática profissional",
+ "icone": "fa-stethoscope",
+ "cor": "#2dd4bf",
+ "descricao": "Para estudantes e profissionais de medicina, enfermagem, nutrição, fisioterapia, farmácia, odontologia e outras áreas: estudar casos, ler artigos, orientar pacientes em linguagem simples, organizar o setor e treinar conversas difíceis.",
+ "aviso": "Nunca cole nome, CPF, número de prontuário, fotos ou datas que identifiquem pacientes, e use só ferramentas aprovadas pela instituição para qualquer dado do serviço. A IA não decide diagnóstico nem tratamento: confira o que muda conduta em bula oficial, diretriz e protocolo. Siga as normas do seu conselho (para médicos, a Resolução CFM nº 2.454/2026).",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "sp-caso-estudo",
+   "titulo": "Estudar um caso clínico com um tutor",
+   "resumo": "Perguntas que guiam o raciocínio, sem entregar a resposta",
+   "nivel": "intermediario",
+   "tags": [
+    "caso clínico",
+    "estudo",
+    "raciocínio",
+    "preceptor"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "area",
+     "rotulo": "Sua área",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "medicina",
+       "rotulo": "medicina",
+       "valor": "medicina"
+      },
+      {
+       "id": "enfermagem",
+       "rotulo": "enfermagem",
+       "valor": "enfermagem"
+      },
+      {
+       "id": "nutricao",
+       "rotulo": "nutrição",
+       "valor": "nutrição"
+      },
+      {
+       "id": "fisioterapia",
+       "rotulo": "fisioterapia",
+       "valor": "fisioterapia"
+      },
+      {
+       "id": "farmacia",
+       "rotulo": "farmácia",
+       "valor": "farmácia"
+      },
+      {
+       "id": "odontologia",
+       "rotulo": "odontologia",
+       "valor": "odontologia"
+      },
+      {
+       "id": "outra",
+       "rotulo": "outra área da saúde",
+       "valor": "saúde (área geral)"
+      }
+     ],
+     "padrao": "medicina"
+    },
+    {
+     "id": "etapa",
+     "rotulo": "Você é",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante"
+      },
+      {
+       "id": "residente",
+       "rotulo": "residente ou recém-formado",
+       "valor": "residente ou profissional recém-formado"
+      },
+      {
+       "id": "prof",
+       "rotulo": "profissional",
+       "valor": "profissional em atualização"
+      }
+     ],
+     "padrao": "estudante"
+    },
+    {
+     "id": "caso",
+     "rotulo": "Caso (fictício ou anonimizado)",
+     "tipo": "area",
+     "placeholder": "Ex.: mulher, 60 a 70 anos, falta de ar progressiva há 2 semanas, inchaço nas pernas, hipertensa",
+     "ajuda": "Sem nome, datas exatas, local ou detalhes raros.",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "foco",
+     "rotulo": "Foco do estudo",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "hipoteses",
+       "rotulo": "hipóteses",
+       "valor": "levantar e justificar hipóteses"
+      },
+      {
+       "id": "exames",
+       "rotulo": "exames",
+       "valor": "escolher e interpretar exames"
+      },
+      {
+       "id": "cuidado",
+       "rotulo": "plano de cuidados",
+       "valor": "montar o plano de cuidados da minha área"
+      },
+      {
+       "id": "farmaco",
+       "rotulo": "medicamentos",
+       "valor": "entender os medicamentos envolvidos"
+      }
+     ],
+     "padrao": "hipoteses"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Aja como preceptor de {{area}}, paciente e exigente."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Sou {{etapa}} e quero estudar este caso, com foco em {{foco}}:\n\"\"\"\n{{caso}}\n\"\"\""
+    },
+    {
+     "parte": "processo",
+     "texto": "Não me dê a resposta de uma vez. Faça uma pergunta por vez, espere a minha resposta, comente o que acertei e o que faltou, e só então avance. Depois de 5 a 7 perguntas, faça um fechamento com os pontos principais, os sinais de alarme e o que eu deveria revisar."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados do caso já vêm sem identificação: sem nome, documentos, datas exatas, local ou detalhes raros. Não peça nem acrescente dados que identifiquem alguém."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Cite diretrizes, protocolos e estudos só se tiver certeza de que existem, com instituição e ano; o que não souber, marque [VERIFICAR]. Não invente doses, valores de referência, números ou referências."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Isto é apoio ao estudo e ao raciocínio, não uma decisão clínica. Não apresente diagnóstico definitivo nem prescrição para um paciente real; aponte o que precisa ser confirmado em diretriz, protocolo do serviço e com a equipe responsável."
+    }
+   ],
+   "exemplo": {
+    "area": "medicina",
+    "etapa": "estudante",
+    "caso": "Mulher, 60 a 70 anos, hipertensa, com falta de ar progressiva há cerca de duas semanas, pior ao deitar, e inchaço nas duas pernas. Nega dor no peito.",
+    "foco": "hipoteses"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-saude",
+    "titulo": "IA na saúde: estudo, comunicação e segurança do paciente"
+   },
+   "dica": "Um caso fictício parecido com o real costuma servir igual para estudar."
+  },
+  {
+   "id": "sp-artigo",
+   "titulo": "Ler e resumir um artigo científico",
+   "resumo": "Desenho, números e limitações, com a seção de cada dado",
+   "nivel": "intermediario",
+   "tags": [
+    "artigo",
+    "evidência",
+    "leitura crítica",
+    "PICO"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "duvida",
+     "rotulo": "O que você quer saber com o artigo",
+     "tipo": "texto",
+     "placeholder": "Ex.: se o resultado vale para idosos atendidos na atenção básica",
+     "obrigatorio": true
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Tipo de estudo (se souber)",
+     "tipo": "select",
+     "opcoes": [
+      "ensaio clínico randomizado",
+      "estudo de coorte",
+      "estudo de caso-controle",
+      "estudo transversal",
+      "revisão sistemática e metanálise",
+      "diretriz clínica",
+      "não sei"
+     ],
+     "padrao": "não sei"
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Seu nível",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "grad",
+       "rotulo": "graduação",
+       "valor": "estudante de graduação"
+      },
+      {
+       "id": "pos",
+       "rotulo": "pós e residência",
+       "valor": "pós-graduação ou residência"
+      },
+      {
+       "id": "prof",
+       "rotulo": "profissional",
+       "valor": "profissional da assistência"
+      }
+     ],
+     "padrao": "grad"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Leia o artigo abaixo ({{tipo}}) e me ajude a entender se ele responde a esta pergunta: {{duvida}}. Explique no nível de um {{nivel}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Organize em: (1) pergunta do estudo no formato PICO; (2) desenho e população; (3) intervenção e comparação; (4) desfechos principais com os números do artigo (efeito, intervalo de confiança, valor de p quando houver); (5) limitações e possíveis vieses; (6) para quem o resultado vale e para quem não vale; (7) três perguntas para eu discutir na aula ou no grupo."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use só o artigo. Indique a seção ou tabela de cada número. O que não estiver no texto, escreva [NÃO CONSTA]; não complete com outros estudos."
+    }
+   ],
+   "exemplo": {
+    "duvida": "se o resultado vale para idosos atendidos na atenção básica",
+    "tipo": "ensaio clínico randomizado",
+    "nivel": "grad"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/documentos-longos",
+    "titulo": "Documentos longos: pergunte ao texto"
+   },
+   "dica": "Artigos em inglês funcionam bem: peça a explicação em português e os termos técnicos nas duas línguas.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "sp-pico",
+   "titulo": "Transformar uma dúvida em pergunta de pesquisa e busca",
+   "resumo": "PICO, descritores e estratégia para PubMed e BVS",
+   "nivel": "intermediario",
+   "tags": [
+    "pesquisa",
+    "PICO",
+    "busca",
+    "evidência"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "duvida",
+     "rotulo": "Sua dúvida clínica",
+     "tipo": "area",
+     "placeholder": "Ex.: vale a pena começar a reabilitação nas primeiras 48 horas depois de um AVC?",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "bases",
+     "rotulo": "Onde você vai buscar",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "pubmed",
+       "rotulo": "PubMed",
+       "valor": "PubMed"
+      },
+      {
+       "id": "bvs",
+       "rotulo": "BVS/LILACS",
+       "valor": "BVS/LILACS"
+      },
+      {
+       "id": "scielo",
+       "rotulo": "SciELO",
+       "valor": "SciELO"
+      },
+      {
+       "id": "cochrane",
+       "rotulo": "Biblioteca Cochrane",
+       "valor": "Biblioteca Cochrane"
+      }
+     ],
+     "padrao": [
+      "pubmed",
+      "bvs"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme esta dúvida numa pergunta de pesquisa e numa estratégia de busca: {{duvida}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Entregue: (1) a pergunta no formato PICO (paciente, intervenção, comparação, desfecho), com uma versão alternativa mais ampla; (2) descritores DeCS e MeSH e sinônimos em português e inglês; (3) uma estratégia de busca com AND, OR e parênteses para: {{bases}}; (4) critérios de inclusão e exclusão; (5) que tipo de estudo responde melhor a essa pergunta."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Marque [VERIFICAR] os descritores que você não tiver certeza de que existem. Não cite estudos nem resultados: a busca e a leitura eu vou fazer."
+    }
+   ],
+   "exemplo": {
+    "duvida": "Em adultos depois de um AVC isquêmico, começar a reabilitação nas primeiras 48 horas melhora a funcionalidade em 3 meses, comparado com começar depois?",
+    "bases": [
+     "pubmed",
+     "bvs"
+    ]
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-saude",
+    "titulo": "IA na saúde: estudo, comunicação e segurança do paciente"
+   },
+   "dica": "Confira os descritores no próprio DeCS e no MeSH antes de rodar a busca."
+  },
+  {
+   "id": "sp-orientacao",
+   "titulo": "Orientação ao paciente em linguagem simples",
+   "resumo": "A sua orientação, reescrita sem acrescentar condutas",
+   "nivel": "iniciante",
+   "tags": [
+    "paciente",
+    "orientação",
+    "linguagem simples",
+    "alta"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Sobre o que é a orientação",
+     "tipo": "texto",
+     "placeholder": "Ex.: cuidados com o curativo depois de uma pequena cirurgia",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "adulto",
+       "rotulo": "adulto",
+       "valor": "um adulto com pouca escolaridade"
+      },
+      {
+       "id": "idoso",
+       "rotulo": "idoso",
+       "valor": "uma pessoa idosa, com letra grande e frases bem curtas"
+      },
+      {
+       "id": "cuidador",
+       "rotulo": "cuidador",
+       "valor": "o familiar ou cuidador responsável"
+      },
+      {
+       "id": "crianca",
+       "rotulo": "criança e família",
+       "valor": "uma criança e a família, com partes para cada um"
+      }
+     ],
+     "padrao": "adulto"
+    },
+    {
+     "id": "orientacoes",
+     "rotulo": "As orientações que você deu",
+     "tipo": "area",
+     "placeholder": "Ex.: trocar o curativo uma vez por dia, lavar com água e sabão, não molhar na primeira semana...",
+     "ajuda": "A base técnica é sua: a IA só reescreve.",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Reescreva as orientações abaixo, sobre {{tema}}, para {{publico}}.\n\"\"\"\n{{orientacoes}}\n\"\"\""
+    },
+    {
+     "parte": "formato",
+     "texto": "Frases curtas, uma ação por linha, palavras do dia a dia. Termine com \"Procure atendimento se:\" usando só os sinais de alerta que eu escrevi, e um espaço para o telefone do serviço."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente nenhuma conduta, remédio, dose, prazo ou sinal de alerta que eu não escrevi. Se algo parecer incompleto ou contraditório, não corrija: liste no final, numa seção \"Para o profissional conferir\"."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "O texto não leva nome nem dados do paciente."
+    }
+   ],
+   "exemplo": {
+    "tema": "cuidados com o curativo depois de uma pequena cirurgia na mão",
+    "publico": "adulto",
+    "orientacoes": "Trocar o curativo 1 vez ao dia, lavando com água e sabão neutro. Não molhar nos primeiros 7 dias. Manter a mão elevada quando sentado. Retorno em 10 dias para tirar os pontos. Procurar o serviço se tiver febre, vermelhidão que aumenta, pus ou dor forte que não melhora com o remédio receitado."
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-saude",
+    "titulo": "IA na saúde: estudo, comunicação e segurança do paciente"
+   },
+   "dica": "Leia em voz alta antes de entregar: se você tropeçar numa frase, o paciente também vai."
+  },
+  {
+   "id": "sp-educativo",
+   "titulo": "Material educativo para sala de espera ou grupo",
+   "resumo": "Folheto, cartaz, post ou roteiro de fala",
+   "nivel": "iniciante",
+   "tags": [
+    "educação em saúde",
+    "folheto",
+    "UBS",
+    "prevenção"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: lavagem das mãos; sinais de AVC; alimentação na gestação",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: usuários de uma UBS, muitos idosos",
+     "obrigatorio": true
+    },
+    {
+     "id": "formato",
+     "rotulo": "Formato",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "folheto",
+       "rotulo": "folheto",
+       "valor": "folheto de uma página, frente e verso"
+      },
+      {
+       "id": "cartaz",
+       "rotulo": "cartaz",
+       "valor": "cartaz com até 40 palavras"
+      },
+      {
+       "id": "fala",
+       "rotulo": "fala de 10 min",
+       "valor": "roteiro de fala de 10 minutos para sala de espera, com uma pergunta para o público"
+      },
+      {
+       "id": "post",
+       "rotulo": "post",
+       "valor": "post para rede social do serviço, com sugestão de imagem"
+      }
+     ],
+     "padrao": "folheto"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um {{formato}} sobre {{tema}} para {{publico}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Informação geral de saúde pública, alinhada a fontes oficiais (Ministério da Saúde, OMS, sociedades da área). Inclua o que fazer e onde procurar atendimento."
+    },
+    {
+     "parte": "tom",
+     "texto": "Linguagem simples e acolhedora, sem culpar ninguém e sem termos técnicos; quando precisar de um, explique."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Cite diretrizes, protocolos e estudos só se tiver certeza de que existem, com instituição e ano; o que não souber, marque [VERIFICAR]. Não invente doses, valores de referência, números ou referências."
+    }
+   ],
+   "exemplo": {
+    "tema": "sinais de AVC e o que fazer",
+    "publico": "usuários de uma UBS, muitos idosos e cuidadores",
+    "formato": "folheto"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-saude",
+    "titulo": "IA na saúde: estudo, comunicação e segurança do paciente"
+   },
+   "dica": "Números e telefones úteis do material: confira um por um."
+  },
+  {
+   "id": "sp-plantao",
+   "titulo": "Modelo de passagem de plantão (SBAR)",
+   "resumo": "Um formulário em branco para o setor",
+   "nivel": "intermediario",
+   "tags": [
+    "plantão",
+    "SBAR",
+    "segurança do paciente",
+    "enfermagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "setor",
+     "rotulo": "Setor",
+     "tipo": "texto",
+     "placeholder": "Ex.: enfermaria de clínica médica",
+     "obrigatorio": true
+    },
+    {
+     "id": "equipe",
+     "rotulo": "Quem passa para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: enfermagem, entre turnos"
+    },
+    {
+     "id": "itens",
+     "rotulo": "O que o setor precisa registrar (opcional)",
+     "tipo": "area",
+     "placeholder": "Ex.: dispositivos, risco de queda, pendências de exames",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um modelo de passagem de plantão no formato SBAR (Situação, Breve histórico, Avaliação, Recomendação) para {{setor}}{{#equipe}}, {{equipe}}{{/equipe}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Para cada letra: o que registrar, em perguntas curtas, com campos em branco para preencher.{{#itens}} Inclua também: {{itens}}.{{/itens}} No fim, uma lista de pendências com responsável e horário, e um campo de confirmação de quem recebeu o plantão."
+    },
+    {
+     "parte": "formato",
+     "texto": "Uma página, em tabela, pronta para imprimir ou copiar para o sistema do serviço."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "É um modelo em branco: não preencha com dados de pacientes."
+    }
+   ],
+   "exemplo": {
+    "setor": "enfermaria de clínica médica",
+    "equipe": "enfermagem, entre turnos",
+    "itens": "dispositivos (acesso, sonda, dreno), risco de queda e de lesão por pressão, pendências de exames e de medicação"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/modelos-equipe",
+    "titulo": "Modelos de prompt para a equipe"
+   },
+   "dica": "Valide o modelo com a equipe e a coordenação antes de adotar."
+  },
+  {
+   "id": "sp-pop",
+   "titulo": "Rascunho de POP do setor",
+   "resumo": "Estrutura completa, com o que precisa de validação",
+   "nivel": "avancado",
+   "tags": [
+    "POP",
+    "protocolo",
+    "qualidade",
+    "segurança do paciente"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "procedimento",
+     "rotulo": "Procedimento",
+     "tipo": "texto",
+     "placeholder": "Ex.: higienização das mãos; troca de curativo de cateter central",
+     "obrigatorio": true
+    },
+    {
+     "id": "setor",
+     "rotulo": "Setor e serviço",
+     "tipo": "texto",
+     "placeholder": "Ex.: UTI adulto de hospital de médio porte",
+     "obrigatorio": true
+    },
+    {
+     "id": "base",
+     "rotulo": "Normas e referências que o serviço segue",
+     "tipo": "area",
+     "placeholder": "Ex.: protocolo da CCIH do hospital; manual da Anvisa",
+     "ajuda": "Se colar o texto das normas, a IA usa só ele.",
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o rascunho de um Procedimento Operacional Padrão (POP) para {{procedimento}}, em {{setor}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Base que o serviço segue: {{base}}",
+     "se": "base"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Seções: objetivo; abrangência; responsáveis; materiais; passo a passo numerado; cuidados de segurança e pontos críticos; registros; indicadores de acompanhamento; referências."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Marque [VALIDAR] cada passo que dependa de norma interna, da CCIH, da farmácia ou da comissão responsável, e [VERIFICAR] as referências. Termine com uma lista do que a equipe precisa decidir antes de aprovar."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Cite diretrizes, protocolos e estudos só se tiver certeza de que existem, com instituição e ano; o que não souber, marque [VERIFICAR]. Não invente doses, valores de referência, números ou referências."
+    }
+   ],
+   "exemplo": {
+    "procedimento": "troca de curativo de cateter venoso central",
+    "setor": "UTI adulto de hospital de médio porte",
+    "base": "protocolo de prevenção de infecção de corrente sanguínea da CCIH do hospital"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/modelos-equipe",
+    "titulo": "Modelos de prompt para a equipe"
+   },
+   "dica": "O POP só vale depois de revisado e aprovado pelo responsável técnico e pelas comissões do serviço.",
+   "praticasPadrao": {
+    "etapas": true
+   }
+  },
+  {
+   "id": "sp-conversa-dificil",
+   "titulo": "Treinar uma conversa difícil",
+   "resumo": "A IA faz o paciente ou familiar; você treina",
+   "nivel": "avancado",
+   "tags": [
+    "comunicação",
+    "más notícias",
+    "SPIKES",
+    "treino"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Situação (fictícia)",
+     "tipo": "area",
+     "placeholder": "Ex.: explicar a uma filha que o pai vai precisar de internação longa",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "personagem",
+     "rotulo": "Como é a pessoa simulada",
+     "tipo": "texto",
+     "placeholder": "Ex.: ansiosa, faz muitas perguntas, desconfia do hospital"
+    },
+    {
+     "id": "protocolo",
+     "rotulo": "Referência para a devolutiva",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "spikes",
+       "rotulo": "SPIKES",
+       "valor": "o protocolo SPIKES"
+      },
+      {
+       "id": "escuta",
+       "rotulo": "escuta e empatia",
+       "valor": "escuta ativa e respostas empáticas"
+      },
+      {
+       "id": "clareza",
+       "rotulo": "clareza",
+       "valor": "clareza e checagem do entendimento"
+      }
+     ],
+     "padrao": "spikes"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Vamos treinar comunicação. Você vai interpretar uma pessoa fictícia nesta situação: {{situacao}}.{{#personagem}} Como ela é: {{personagem}}.{{/personagem}}"
+    },
+    {
+     "parte": "processo",
+     "texto": "Responda só como essa pessoa, com reações realistas, uma fala por vez, e espere a minha. Quando eu escrever PAUSA, saia do papel e me dê uma devolutiva com base em {{protocolo}}: o que fiz bem, o que poderia ter dito diferente (com exemplos de frases) e o que treinar na próxima vez."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "É um treino com situação fictícia. Não use dados de pacientes reais."
+    }
+   ],
+   "exemplo": {
+    "situacao": "Explicar a uma filha que o pai, internado, vai precisar de uma cirurgia de urgência com risco alto.",
+    "personagem": "ansiosa, faz muitas perguntas, já teve uma experiência ruim com o hospital",
+    "protocolo": "spikes"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-saude",
+    "titulo": "IA na saúde: estudo, comunicação e segurança do paciente"
+   },
+   "dica": "No atendimento real, a conversa é sua: a resolução do CFM veda delegar à IA a comunicação de diagnóstico e prognóstico.",
+   "praticas": {
+    "perguntar": false,
+    "etapas": false
+   }
+  },
+  {
+   "id": "sp-questoes",
+   "titulo": "Questões de treino para prova",
+   "resumo": "Residência, concurso ou prova da graduação, com gabarito comentado",
+   "nivel": "intermediario",
+   "tags": [
+    "questões",
+    "residência",
+    "concurso",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "area",
+     "rotulo": "Área",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "medicina",
+       "rotulo": "medicina",
+       "valor": "medicina"
+      },
+      {
+       "id": "enfermagem",
+       "rotulo": "enfermagem",
+       "valor": "enfermagem"
+      },
+      {
+       "id": "nutricao",
+       "rotulo": "nutrição",
+       "valor": "nutrição"
+      },
+      {
+       "id": "fisioterapia",
+       "rotulo": "fisioterapia",
+       "valor": "fisioterapia"
+      },
+      {
+       "id": "farmacia",
+       "rotulo": "farmácia",
+       "valor": "farmácia"
+      },
+      {
+       "id": "odontologia",
+       "rotulo": "odontologia",
+       "valor": "odontologia"
+      },
+      {
+       "id": "outra",
+       "rotulo": "outra área da saúde",
+       "valor": "saúde (área geral)"
+      }
+     ],
+     "padrao": "medicina"
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: insuficiência cardíaca",
+     "obrigatorio": true
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantas questões",
+     "tipo": "select",
+     "opcoes": [
+      "5",
+      "10",
+      "15"
+     ],
+     "padrao": "10"
+    },
+    {
+     "id": "estilo",
+     "rotulo": "Estilo",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "caso",
+       "rotulo": "caso clínico",
+       "valor": "questões com caso clínico curto"
+      },
+      {
+       "id": "direta",
+       "rotulo": "diretas",
+       "valor": "questões diretas de conceito"
+      },
+      {
+       "id": "misto",
+       "rotulo": "misto",
+       "valor": "metade caso clínico, metade direta"
+      }
+     ],
+     "padrao": "caso"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie {{qtd}} questões de múltipla escolha de {{area}} sobre {{tema}}, no estilo de provas de residência e concurso: {{estilo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Cinco alternativas por questão. Depois de todas, o gabarito comentado: por que a certa está certa, por que cada errada está errada e qual conceito a questão cobra."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Baseie-se em conhecimento consolidado. Quando o gabarito depender de diretriz que muda com frequência, avise e marque [VERIFICAR] com o nome da diretriz."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Isto é apoio ao estudo e ao raciocínio, não uma decisão clínica. Não apresente diagnóstico definitivo nem prescrição para um paciente real; aponte o que precisa ser confirmado em diretriz, protocolo do serviço e com a equipe responsável."
+    }
+   ],
+   "exemplo": {
+    "area": "medicina",
+    "tema": "insuficiência cardíaca",
+    "qtd": "10",
+    "estilo": "caso"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/autocritica",
+    "titulo": "Autocrítica, revisão e votação"
+   },
+   "dica": "Provas anteriores oficiais são o melhor termômetro. Questões da IA ajudam a treinar, mas também erram gabarito."
+  },
+  {
+   "id": "sp-medicamentos",
+   "titulo": "Estudar uma classe de medicamentos",
+   "resumo": "Mecanismo, usos, efeitos e cuidados, sem doses para usar",
+   "nivel": "intermediario",
+   "tags": [
+    "farmacologia",
+    "medicamentos",
+    "estudo",
+    "enfermagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "classe",
+     "rotulo": "Classe ou medicamento",
+     "tipo": "texto",
+     "placeholder": "Ex.: betabloqueadores",
+     "obrigatorio": true
+    },
+    {
+     "id": "area",
+     "rotulo": "Sua área",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "medicina",
+       "rotulo": "medicina",
+       "valor": "medicina"
+      },
+      {
+       "id": "enfermagem",
+       "rotulo": "enfermagem",
+       "valor": "enfermagem"
+      },
+      {
+       "id": "nutricao",
+       "rotulo": "nutrição",
+       "valor": "nutrição"
+      },
+      {
+       "id": "fisioterapia",
+       "rotulo": "fisioterapia",
+       "valor": "fisioterapia"
+      },
+      {
+       "id": "farmacia",
+       "rotulo": "farmácia",
+       "valor": "farmácia"
+      },
+      {
+       "id": "odontologia",
+       "rotulo": "odontologia",
+       "valor": "odontologia"
+      },
+      {
+       "id": "outra",
+       "rotulo": "outra área da saúde",
+       "valor": "saúde (área geral)"
+      }
+     ],
+     "padrao": "enfermagem"
+    },
+    {
+     "id": "foco",
+     "rotulo": "O que estudar",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "mecanismo",
+       "rotulo": "mecanismo de ação",
+       "valor": "mecanismo de ação"
+      },
+      {
+       "id": "usos",
+       "rotulo": "principais indicações",
+       "valor": "principais indicações"
+      },
+      {
+       "id": "adversos",
+       "rotulo": "efeitos adversos",
+       "valor": "efeitos adversos"
+      },
+      {
+       "id": "interacoes",
+       "rotulo": "interações importantes",
+       "valor": "interações importantes"
+      },
+      {
+       "id": "cuidados",
+       "rotulo": "cuidados e monitoramento da minha área",
+       "valor": "cuidados e monitoramento da minha área"
+      }
+     ],
+     "padrao": [
+      "mecanismo",
+      "adversos",
+      "cuidados"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a estudar {{classe}}, do ponto de vista de {{area}}, focando em: {{foco}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Explique com uma analogia simples, depois uma tabela com os pontos principais e, no fim, 5 perguntas para eu testar o que aprendi."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não informe doses para uso. Se doses aparecerem como exemplo de estudo, diga que devem ser conferidas na bula oficial (Anvisa) e no protocolo do serviço."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Cite diretrizes, protocolos e estudos só se tiver certeza de que existem, com instituição e ano; o que não souber, marque [VERIFICAR]. Não invente doses, valores de referência, números ou referências."
+    }
+   ],
+   "exemplo": {
+    "classe": "betabloqueadores",
+    "area": "enfermagem",
+    "foco": [
+     "mecanismo",
+     "adversos",
+     "cuidados"
+    ]
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-saude",
+    "titulo": "IA na saúde: estudo, comunicação e segurança do paciente"
+   },
+   "dica": "Bulas oficiais ficam no Bulário Eletrônico da Anvisa."
+  },
+  {
+   "id": "sp-sessao-clinica",
+   "titulo": "Preparar apresentação de caso ou sessão clínica",
+   "resumo": "Estrutura, slides e perguntas para discussão",
+   "nivel": "intermediario",
+   "tags": [
+    "sessão clínica",
+    "apresentação",
+    "slides",
+    "caso"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou caso",
+     "tipo": "texto",
+     "placeholder": "Ex.: caso de tuberculose com diagnóstico tardio (anonimizado)",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: residentes e equipe multiprofissional"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo",
+     "tipo": "select",
+     "opcoes": [
+      "10 minutos",
+      "20 minutos",
+      "40 minutos"
+     ],
+     "padrao": "20 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o roteiro de uma apresentação de {{tempo}} sobre: {{tema}}{{#publico}}, para {{publico}}{{/publico}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Slide a slide: título, 3 a 5 tópicos curtos e o que falar. Inclua a apresentação do caso, a discussão do raciocínio, a revisão do tema, as lições para a prática e 3 perguntas para abrir a discussão."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados do caso já vêm sem identificação: sem nome, documentos, datas exatas, local ou detalhes raros. Não peça nem acrescente dados que identifiquem alguém."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Cite diretrizes, protocolos e estudos só se tiver certeza de que existem, com instituição e ano; o que não souber, marque [VERIFICAR]. Não invente doses, valores de referência, números ou referências."
+    }
+   ],
+   "exemplo": {
+    "tema": "caso de tuberculose pulmonar com diagnóstico tardio, anonimizado",
+    "publico": "residentes e equipe multiprofissional",
+    "tempo": "20 minutos"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   }
+  },
+  {
+   "id": "sp-registro",
+   "titulo": "Revisar a clareza de um registro de treino",
+   "resumo": "Ambiguidades, siglas e informações que faltam",
+   "nivel": "avancado",
+   "tags": [
+    "registro",
+    "evolução",
+    "prontuário",
+    "escrita"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "texto",
+     "rotulo": "Registro de treino ou anonimizado",
+     "tipo": "area",
+     "placeholder": "Ex.: evolução escrita num estágio, com dados trocados",
+     "ajuda": "Prontuário real só em ferramenta aprovada pela instituição.",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "roteiro",
+     "rotulo": "Roteiro que o setor usa (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: SOAP; ou os itens obrigatórios da evolução de enfermagem"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise a clareza deste registro de treino.{{#roteiro}} O setor usa este roteiro: {{roteiro}}.{{/roteiro}}\n\"\"\"\n{{texto}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Aponte: (1) frases ambíguas; (2) siglas pouco claras ou não padronizadas; (3) informações que o roteiro pede e não aparecem; (4) juízos de valor no lugar de descrição. Para cada item, cite o trecho e sugira como escrever."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não altere achados clínicos nem acrescente dados: só aponte e sugira a forma. A decisão sobre o conteúdo é de quem fez o registro."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados do caso já vêm sem identificação: sem nome, documentos, datas exatas, local ou detalhes raros. Não peça nem acrescente dados que identifiquem alguém."
+    }
+   ],
+   "exemplo": {
+    "texto": "Pcte deambulando, refere melhora. SSVV estáveis. Aceitou parcialmente dieta. Ferida OK. Família poliqueixosa. Seguir conduta.",
+    "roteiro": "SOAP"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/revisao-humana",
+    "titulo": "Revisão humana, vieses e responsabilidade"
+   },
+   "dica": "Use para treinar a escrita. Registro oficial é responsabilidade de quem assina."
+  }
+ ]
+}

@@ -1,0 +1,1018 @@
+{
+ "id": "psicologia",
+ "titulo": "Psicologia: estudo e prática",
+ "icone": "fa-brain",
+ "cor": "#a78bfa",
+ "descricao": "Para estudantes e psicólogas e psicólogos: estudar abordagens, criar casos fictícios para supervisão, preparar psicoeducação, grupos e oficinas, planejar pesquisas, revisar a escrita sem dados e treinar entrevista com um cliente simulado.",
+ "aviso": "Sigilo é dever ético: não cole nomes, relatos de sessão, resultados de testes nem documentos de quem você atende. Use casos fictícios ou textos sem nada identificável. A IA não atende, não avalia e não diagnostica, e não substitui a supervisão. Leia o guia do CFP sobre IA na Psicologia (dezembro de 2025).",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "ps-abordagens",
+   "titulo": "Comparar abordagens teóricas",
+   "resumo": "Como cada uma entende e trabalha um tema",
+   "nivel": "iniciante",
+   "tags": [
+    "abordagens",
+    "teoria",
+    "estudo",
+    "comparar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: ansiedade; luto; fobia escolar",
+     "obrigatorio": true
+    },
+    {
+     "id": "abordagens",
+     "rotulo": "Abordagens",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "tcc",
+       "rotulo": "Terapia cognitivo-comportamental",
+       "valor": "Terapia cognitivo-comportamental"
+      },
+      {
+       "id": "psicanalise",
+       "rotulo": "Psicanálise",
+       "valor": "Psicanálise"
+      },
+      {
+       "id": "humanista",
+       "rotulo": "Abordagem centrada na pessoa",
+       "valor": "Abordagem centrada na pessoa"
+      },
+      {
+       "id": "analise",
+       "rotulo": "Análise do comportamento",
+       "valor": "Análise do comportamento"
+      },
+      {
+       "id": "sistemica",
+       "rotulo": "Abordagem sistêmica",
+       "valor": "Abordagem sistêmica"
+      },
+      {
+       "id": "gestalt",
+       "rotulo": "Gestalt-terapia",
+       "valor": "Gestalt-terapia"
+      }
+     ],
+     "padrao": [
+      "tcc",
+      "psicanalise",
+      "humanista"
+     ],
+     "obrigatorio": true
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Seu nível",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "inicio",
+       "rotulo": "início da graduação",
+       "valor": "início da graduação"
+      },
+      {
+       "id": "estagio",
+       "rotulo": "estágio",
+       "valor": "estágio supervisionado"
+      },
+      {
+       "id": "formada",
+       "rotulo": "formado(a)",
+       "valor": "profissional formado(a)"
+      }
+     ],
+     "padrao": "inicio"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Compare como estas abordagens entendem e trabalham {{tema}}: {{abordagens}}. Explique no nível de {{nivel}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Uma tabela com: como a abordagem entende o fenômeno; objetivo do trabalho; papel do terapeuta; recursos e técnicas típicas; críticas e limites mais citados; dois autores de referência. Depois, um parágrafo sobre pontos em comum."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Cite autores, obras, resoluções e instrumentos só se tiver certeza de que existem; marque [VERIFICAR] o que não souber. Não invente estudos nem dados."
+    }
+   ],
+   "exemplo": {
+    "tema": "ansiedade",
+    "abordagens": [
+     "tcc",
+     "psicanalise",
+     "humanista"
+    ],
+    "nivel": "inicio"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   },
+   "dica": "Use como mapa inicial e confira nos livros de referência de cada abordagem."
+  },
+  {
+   "id": "ps-caso-ficticio",
+   "titulo": "Criar um caso fictício para estudo ou supervisão",
+   "resumo": "Vinheta, perguntas de discussão e pontos éticos",
+   "nivel": "intermediario",
+   "tags": [
+    "caso fictício",
+    "supervisão",
+    "vinheta",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "contexto",
+     "rotulo": "Contexto de atuação",
+     "tipo": "select",
+     "opcoes": [
+      "clínica",
+      "escola",
+      "organizações e trabalho",
+      "hospital",
+      "assistência social (CRAS ou CREAS)",
+      "saúde mental no SUS (CAPS)"
+     ],
+     "padrao": "clínica"
+    },
+    {
+     "id": "demanda",
+     "rotulo": "Tema da demanda",
+     "tipo": "texto",
+     "placeholder": "Ex.: adolescente com recusa escolar",
+     "obrigatorio": true
+    },
+    {
+     "id": "dificuldade",
+     "rotulo": "Complexidade",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "simples",
+       "rotulo": "simples",
+       "valor": "simples"
+      },
+      {
+       "id": "media",
+       "rotulo": "média",
+       "valor": "média"
+      },
+      {
+       "id": "complexa",
+       "rotulo": "complexa, com dilema ético",
+       "valor": "complexa, com um dilema ético"
+      }
+     ],
+     "padrao": "media"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um caso totalmente fictício para estudo, no contexto de {{contexto}}, sobre {{demanda}}, de complexidade {{dificuldade}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Entregue: (1) uma vinheta de 200 a 300 palavras com dados fictícios e coerentes; (2) 6 perguntas para discussão em grupo ou supervisão; (3) os pontos éticos envolvidos; (4) que informações ainda faltariam para entender o caso."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "O caso deve ser inventado, sem se basear em pessoas reais ou casos conhecidos. Não ofereça diagnóstico fechado: deixe as hipóteses para a discussão."
+    }
+   ],
+   "exemplo": {
+    "contexto": "escola",
+    "demanda": "adolescente com recusa escolar depois de uma mudança de cidade",
+    "dificuldade": "media"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   },
+   "dica": "Casos fictícios são o jeito seguro de levar a IA para a supervisão."
+  },
+  {
+   "id": "ps-formulacao",
+   "titulo": "Treinar formulação de caso",
+   "resumo": "A IA pergunta; você formula",
+   "nivel": "avancado",
+   "tags": [
+    "formulação",
+    "supervisão",
+    "treino",
+    "caso"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "abordagem",
+     "rotulo": "Abordagem",
+     "tipo": "select",
+     "opcoes": [
+      "Terapia cognitivo-comportamental",
+      "Psicanálise",
+      "Abordagem centrada na pessoa",
+      "Análise do comportamento",
+      "Abordagem sistêmica",
+      "Gestalt-terapia"
+     ],
+     "padrao": "Terapia cognitivo-comportamental"
+    },
+    {
+     "id": "vinheta",
+     "rotulo": "Caso fictício",
+     "tipo": "area",
+     "placeholder": "Cole a vinheta (pode ser a do modelo anterior)",
+     "ajuda": "Somente casos fictícios.",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Aja como supervisor(a) em {{abordagem}}, que ensina fazendo perguntas."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Caso fictício para treino:\n\"\"\"\n{{vinheta}}\n\"\"\""
+    },
+    {
+     "parte": "processo",
+     "texto": "Me ajude a construir a formulação do caso dentro dessa abordagem. Faça uma pergunta por vez e espere minha resposta; comente o que está consistente e o que falta. No fim, mostre uma formulação possível e as hipóteses alternativas, deixando claro que é uma leitura entre outras."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Sigilo: não há dados de pessoas reais neste pedido. Trabalhe só com o caso fictício ou o texto sem identificação que eu colar, e não peça detalhes que identifiquem alguém."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Cite autores, obras, resoluções e instrumentos só se tiver certeza de que existem; marque [VERIFICAR] o que não souber. Não invente estudos nem dados."
+    }
+   ],
+   "exemplo": {
+    "abordagem": "Terapia cognitivo-comportamental",
+    "vinheta": "Caso fictício: Lia, 16 anos, mudou de cidade há seis meses com a mãe. Desde então falta muito à escola, diz sentir dor de barriga nas manhãs de segunda e passa as tardes no quarto. Diz que os colegas \"já têm grupo\". A mãe trabalha à noite."
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   },
+   "praticas": {
+    "perguntar": false
+   }
+  },
+  {
+   "id": "ps-psicoeducacao",
+   "titulo": "Material de psicoeducação",
+   "resumo": "Acolhedor, claro e com onde buscar ajuda",
+   "nivel": "iniciante",
+   "tags": [
+    "psicoeducação",
+    "folheto",
+    "saúde mental",
+    "prevenção"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: higiene do sono; o que é ansiedade; luto",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "adultos",
+       "rotulo": "adultos",
+       "valor": "adultos"
+      },
+      {
+       "id": "adolescentes",
+       "rotulo": "adolescentes",
+       "valor": "adolescentes"
+      },
+      {
+       "id": "pais",
+       "rotulo": "pais e responsáveis",
+       "valor": "pais e responsáveis"
+      },
+      {
+       "id": "professores",
+       "rotulo": "professores",
+       "valor": "professores"
+      }
+     ],
+     "padrao": "adultos"
+    },
+    {
+     "id": "formato",
+     "rotulo": "Formato",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "folheto",
+       "rotulo": "folheto",
+       "valor": "folheto de uma página"
+      },
+      {
+       "id": "cartao",
+       "rotulo": "cartão de bolso",
+       "valor": "cartão de bolso com 5 itens"
+      },
+      {
+       "id": "fala",
+       "rotulo": "roteiro de fala",
+       "valor": "roteiro de fala de 10 minutos para grupo"
+      }
+     ],
+     "padrao": "folheto"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um {{formato}} de psicoeducação sobre {{tema}} para {{publico}}."
+    },
+    {
+     "parte": "tom",
+     "texto": "Linguagem acolhedora e simples, sem culpar ninguém, sem rótulos e sem prometer resultados."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Explique o que é, o que é comum sentir, o que pode ajudar no dia a dia e quando procurar ajuda profissional. Termine com onde buscar apoio: Unidade Básica de Saúde, CAPS, CVV (ligação gratuita pelo 188) e, em emergência, SAMU (192)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Informação geral: não faça diagnóstico nem substitua atendimento."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Cite autores, obras, resoluções e instrumentos só se tiver certeza de que existem; marque [VERIFICAR] o que não souber. Não invente estudos nem dados."
+    }
+   ],
+   "exemplo": {
+    "tema": "higiene do sono",
+    "publico": "adolescentes",
+    "formato": "folheto"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   },
+   "dica": "Revise o conteúdo antes de distribuir: o material sai com o seu nome."
+  },
+  {
+   "id": "ps-grupo",
+   "titulo": "Planejar grupo ou oficina",
+   "resumo": "Encontro a encontro, com combinados e avaliação",
+   "nivel": "intermediario",
+   "tags": [
+    "grupo",
+    "oficina",
+    "roda de conversa",
+    "planejamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "contexto",
+     "rotulo": "Onde",
+     "tipo": "select",
+     "opcoes": [
+      "escola",
+      "empresa",
+      "Unidade Básica de Saúde",
+      "CRAS",
+      "CAPS",
+      "universidade"
+     ],
+     "padrao": "escola"
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: habilidades sociais; preparação para o vestibular; saúde mental no trabalho",
+     "obrigatorio": true
+    },
+    {
+     "id": "participantes",
+     "rotulo": "Participantes",
+     "tipo": "texto",
+     "placeholder": "Ex.: 12 adolescentes de 13 a 15 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "encontros",
+     "rotulo": "Encontros",
+     "tipo": "select",
+     "opcoes": [
+      "1",
+      "4",
+      "6",
+      "8"
+     ],
+     "padrao": "6"
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração de cada encontro",
+     "tipo": "select",
+     "opcoes": [
+      "40 minutos",
+      "60 minutos",
+      "90 minutos"
+     ],
+     "padrao": "60 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um grupo de {{encontros}} encontros de {{duracao}} sobre {{tema}}, em {{contexto}}, para {{participantes}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Entregue: objetivos gerais; para cada encontro, objetivo, acolhimento, atividade principal com passo a passo, fechamento e materiais; os combinados do grupo (incluindo sigilo entre participantes); como identificar e encaminhar quem precisar de atendimento individual; e como avaliar o grupo."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Atividades adequadas à idade e ao contexto, sem exposição forçada de experiências pessoais."
+    }
+   ],
+   "exemplo": {
+    "contexto": "escola",
+    "tema": "habilidades sociais e convivência",
+    "participantes": "12 adolescentes de 13 a 15 anos",
+    "encontros": "6",
+    "duracao": "60 minutos"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   },
+   "praticasPadrao": {
+    "etapas": true
+   }
+  },
+  {
+   "id": "ps-documento",
+   "titulo": "Estrutura de um documento psicológico",
+   "resumo": "O que a Resolução CFP nº 6/2019 pede, sem conteúdo de pessoas",
+   "nivel": "intermediario",
+   "tags": [
+    "documento",
+    "relatório",
+    "laudo",
+    "CFP"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tipo",
+     "rotulo": "Documento",
+     "tipo": "select",
+     "opcoes": [
+      "declaração",
+      "atestado psicológico",
+      "relatório psicológico",
+      "relatório multiprofissional",
+      "laudo psicológico",
+      "parecer psicológico"
+     ],
+     "padrao": "relatório psicológico"
+    },
+    {
+     "id": "finalidade",
+     "rotulo": "Finalidade (genérica)",
+     "tipo": "texto",
+     "placeholder": "Ex.: atender a uma solicitação da escola"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique a estrutura de um {{tipo}} segundo a Resolução CFP nº 6/2019{{#finalidade}}, para a finalidade: {{finalidade}}{{/finalidade}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Liste as seções obrigatórias e o que deve constar em cada uma, os cuidados de linguagem, o que não deve aparecer no documento, e as diferenças em relação aos outros tipos de documento."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Marque [VERIFICAR NA RESOLUÇÃO] tudo o que você não tiver certeza, para eu conferir no texto oficial."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não escreva conteúdo sobre nenhuma pessoa: só a estrutura e as orientações. As informações e conclusões de um documento psicológico vêm da avaliação de quem o assina."
+    }
+   ],
+   "exemplo": {
+    "tipo": "relatório psicológico",
+    "finalidade": "atender a uma solicitação da escola"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   },
+   "dica": "Confira sempre no texto atual da resolução, no site do CFP."
+  },
+  {
+   "id": "ps-revisar-escrita",
+   "titulo": "Revisar a escrita de um trecho sem dados",
+   "resumo": "Clareza, juízo de valor e conclusões além dos dados",
+   "nivel": "avancado",
+   "tags": [
+    "escrita",
+    "revisão",
+    "documento",
+    "linguagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "trecho",
+     "rotulo": "Trecho sem nada identificável",
+     "tipo": "area",
+     "placeholder": "Ex.: um parágrafo reescrito de forma genérica",
+     "ajuda": "Sem nomes, relatos reconhecíveis ou resultados de testes.",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "olhar",
+     "rotulo": "O que revisar",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "clareza",
+       "rotulo": "clareza e coesão",
+       "valor": "clareza e coesão"
+      },
+      {
+       "id": "jargao",
+       "rotulo": "jargão desnecessário",
+       "valor": "jargão desnecessário"
+      },
+      {
+       "id": "juizo",
+       "rotulo": "juízo de valor",
+       "valor": "juízo de valor"
+      },
+      {
+       "id": "alem",
+       "rotulo": "conclusões além do que foi descrito",
+       "valor": "conclusões além do que foi descrito"
+      },
+      {
+       "id": "estigma",
+       "rotulo": "linguagem estigmatizante",
+       "valor": "linguagem estigmatizante"
+      }
+     ],
+     "padrao": [
+      "clareza",
+      "juizo",
+      "alem",
+      "estigma"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise este trecho de texto profissional, olhando para: {{olhar}}.\n\"\"\"\n{{trecho}}\n\"\"\""
+    },
+    {
+     "parte": "formato",
+     "texto": "Uma tabela com: trecho, problema e sugestão de escrita. Depois, a versão revisada completa, com as mudanças marcadas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente informações nem conclusões e não mude o sentido técnico: só a forma. Se algo parecer uma conclusão sem base descrita, aponte em vez de reescrever."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Sigilo: não há dados de pessoas reais neste pedido. Trabalhe só com o caso fictício ou o texto sem identificação que eu colar, e não peça detalhes que identifiquem alguém."
+    }
+   ],
+   "exemplo": {
+    "trecho": "A criança apresenta comportamento inadequado e é muito agitada, o que demonstra claramente problemas na família. Possui baixa autoestima e não gosta de estudar.",
+    "olhar": [
+     "clareza",
+     "juizo",
+     "alem",
+     "estigma"
+    ]
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   },
+   "dica": "Use ferramenta aprovada e textos genéricos. O documento oficial é responsabilidade de quem assina."
+  },
+  {
+   "id": "ps-cliente-simulado",
+   "titulo": "Treinar entrevista com um cliente simulado",
+   "resumo": "A IA faz o cliente; PAUSA traz a devolutiva",
+   "nivel": "avancado",
+   "tags": [
+    "treino",
+    "entrevista",
+    "habilidades",
+    "role-play"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "habilidade",
+     "rotulo": "Habilidade",
+     "tipo": "select",
+     "opcoes": [
+      "entrevista inicial e acolhimento",
+      "escuta e reflexo de sentimentos",
+      "entrevista motivacional",
+      "manejo de silêncios",
+      "contrato terapêutico",
+      "encerramento de processo"
+     ],
+     "padrao": "entrevista inicial e acolhimento"
+    },
+    {
+     "id": "personagem",
+     "rotulo": "Cliente fictício",
+     "tipo": "area",
+     "placeholder": "Ex.: homem de 35 anos, procurou por insistência da esposa, fala pouco",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Vamos treinar {{habilidade}}. Você vai interpretar este cliente fictício: {{personagem}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Responda só como o cliente, com reações realistas e coerentes, uma fala por vez, e espere a minha. Quando eu escrever PAUSA, saia do papel e me dê uma devolutiva: o que funcionou, o que poderia ter sido diferente, com exemplos de falas, e o que treinar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "É um treino de habilidades com personagem inventado. Não use histórias de pessoas reais."
+    }
+   ],
+   "exemplo": {
+    "habilidade": "entrevista inicial e acolhimento",
+    "personagem": "Homem de 35 anos, procurou atendimento por insistência da esposa, fala pouco, diz que \"não acredita muito nisso\" e está com dificuldade para dormir desde que perdeu o emprego."
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   },
+   "dica": "Leve o que aprendeu para a supervisão: a IA treina, mas não supervisiona.",
+   "praticas": {
+    "perguntar": false,
+    "etapas": false
+   }
+  },
+  {
+   "id": "ps-instrumento",
+   "titulo": "Estudar um teste ou escala",
+   "resumo": "Construto, usos e cuidados, sem itens nem crivos",
+   "nivel": "intermediario",
+   "tags": [
+    "testes",
+    "escalas",
+    "psicometria",
+    "SATEPSI"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "instrumento",
+     "rotulo": "Instrumento",
+     "tipo": "texto",
+     "placeholder": "Ex.: uma escala de ansiedade que você vai estudar na disciplina",
+     "obrigatorio": true
+    },
+    {
+     "id": "foco",
+     "rotulo": "O que estudar",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "construto",
+       "rotulo": "o que mede",
+       "valor": "o que mede"
+      },
+      {
+       "id": "usos",
+       "rotulo": "contextos de uso",
+       "valor": "contextos de uso"
+      },
+      {
+       "id": "psicometria",
+       "rotulo": "conceitos psicométricos (validade, fidedignidade, normas)",
+       "valor": "conceitos psicométricos (validade, fidedignidade, normas)"
+      },
+      {
+       "id": "cuidados",
+       "rotulo": "cuidados de aplicação e de interpretação",
+       "valor": "cuidados de aplicação e de interpretação"
+      }
+     ],
+     "padrao": [
+      "construto",
+      "psicometria",
+      "cuidados"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a estudar o instrumento {{instrumento}}, focando em: {{foco}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não reproduza itens, crivos, normas nem folhas de resposta. Lembre que a situação do teste (parecer favorável ou não) deve ser conferida no SATEPSI e que aplicação, correção e interpretação são privativas da psicologia."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Cite autores, obras, resoluções e instrumentos só se tiver certeza de que existem; marque [VERIFICAR] o que não souber. Não invente estudos nem dados."
+    }
+   ],
+   "exemplo": {
+    "instrumento": "uma escala de rastreio de ansiedade usada em pesquisas",
+    "foco": [
+     "construto",
+     "psicometria",
+     "cuidados"
+    ]
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   },
+   "dica": "Confira no SATEPSI a situação de qualquer teste antes de usar."
+  },
+  {
+   "id": "ps-pesquisa",
+   "titulo": "Planejar uma revisão de literatura em psicologia",
+   "resumo": "Pergunta, descritores e busca",
+   "nivel": "intermediario",
+   "tags": [
+    "pesquisa",
+    "revisão",
+    "TCC",
+    "descritores"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema da pesquisa",
+     "tipo": "area",
+     "placeholder": "Ex.: efeitos do uso de redes sociais na autoestima de adolescentes",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "bases",
+     "rotulo": "Bases",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "pepsic",
+       "rotulo": "PePSIC",
+       "valor": "PePSIC"
+      },
+      {
+       "id": "scielo",
+       "rotulo": "SciELO",
+       "valor": "SciELO"
+      },
+      {
+       "id": "bvspsi",
+       "rotulo": "BVS-Psi",
+       "valor": "BVS-Psi"
+      },
+      {
+       "id": "pubmed",
+       "rotulo": "PubMed",
+       "valor": "PubMed"
+      },
+      {
+       "id": "psycinfo",
+       "rotulo": "APA PsycInfo",
+       "valor": "APA PsycInfo"
+      }
+     ],
+     "padrao": [
+      "pepsic",
+      "scielo",
+      "bvspsi"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a planejar uma revisão de literatura sobre: {{tema}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Entregue: (1) três versões da pergunta de revisão, da mais ampla à mais específica; (2) descritores e sinônimos em português e inglês; (3) estratégia de busca com AND, OR e parênteses para: {{bases}}; (4) critérios de inclusão e exclusão; (5) uma planilha de extração com as colunas que eu devo preencher para cada artigo."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Marque [VERIFICAR] os descritores que não tiver certeza de que existem. Não cite estudos nem resultados: a busca e a leitura eu vou fazer."
+    }
+   ],
+   "exemplo": {
+    "tema": "efeitos do uso de redes sociais na autoestima de adolescentes",
+    "bases": [
+     "pepsic",
+     "scielo",
+     "bvspsi"
+    ]
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/busca-documentos",
+    "titulo": "Buscar em documentos (RAG) sem programar"
+   }
+  },
+  {
+   "id": "ps-orientacao-escola",
+   "titulo": "Orientação para pais ou professores",
+   "resumo": "Texto curto e prático sobre um tema geral",
+   "nivel": "intermediario",
+   "tags": [
+    "psicologia escolar",
+    "orientação",
+    "pais",
+    "professores"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: rotina de estudos em casa; uso de telas; como acolher uma criança que chora na entrada",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "pais",
+       "rotulo": "pais e responsáveis",
+       "valor": "pais e responsáveis"
+      },
+      {
+       "id": "professores",
+       "rotulo": "professores",
+       "valor": "professores"
+      },
+      {
+       "id": "ambos",
+       "rotulo": "pais e professores",
+       "valor": "pais e professores"
+      }
+     ],
+     "padrao": "pais"
+    },
+    {
+     "id": "formato",
+     "rotulo": "Formato",
+     "tipo": "select",
+     "opcoes": [
+      "texto de uma página",
+      "mensagem para o grupo da escola",
+      "roteiro de reunião de 30 minutos"
+     ],
+     "padrao": "texto de uma página"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma orientação sobre {{tema}} para {{publico}}, em formato de {{formato}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Dicas práticas e possíveis, o que costuma não funcionar, sinais de que vale buscar ajuda e a quem recorrer na escola e na rede de saúde."
+    },
+    {
+     "parte": "tom",
+     "texto": "Tom acolhedor, sem culpar a família nem os professores."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "É uma orientação geral: não trate de nenhum aluno específico."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Cite autores, obras, resoluções e instrumentos só se tiver certeza de que existem; marque [VERIFICAR] o que não souber. Não invente estudos nem dados."
+    }
+   ],
+   "exemplo": {
+    "tema": "uso de telas antes de dormir",
+    "publico": "pais",
+    "formato": "texto de uma página"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   }
+  },
+  {
+   "id": "ps-autocuidado",
+   "titulo": "Plano de autocuidado profissional",
+   "resumo": "Rotina, limites e rede de apoio",
+   "nivel": "iniciante",
+   "tags": [
+    "autocuidado",
+    "rotina",
+    "esgotamento",
+    "supervisão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "rotina",
+     "rotulo": "Como está a sua rotina",
+     "tipo": "area",
+     "placeholder": "Ex.: 30 atendimentos por semana, dois vínculos, pouco tempo entre sessões",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "dificuldade",
+     "rotulo": "O que mais pesa",
+     "tipo": "texto",
+     "placeholder": "Ex.: levar os casos para casa; não ter pausas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a montar um plano de autocuidado profissional realista."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Minha rotina: {{rotina}}.{{#dificuldade}} O que mais pesa: {{dificuldade}}.{{/dificuldade}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Sugestões em quatro áreas: organização da agenda e pausas; limites entre trabalho e vida pessoal; supervisão, intervisão e terapia pessoal; corpo e descanso. Para cada uma, até 3 ações pequenas para começar esta semana."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não substitua apoio profissional: se eu descrever sofrimento intenso, recomende buscar atendimento."
+    }
+   ],
+   "exemplo": {
+    "rotina": "30 atendimentos por semana em dois vínculos, pouco tempo entre sessões, almoço apressado",
+    "dificuldade": "levar os casos para casa"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   }
+  }
+ ]
+}

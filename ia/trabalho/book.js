@@ -39,7 +39,8 @@ MATH.book = {
     groups: [
         { id: 'v1', title: 'Volta 1 · Escrever e resumir', icon: 'fa-lightbulb' },
         { id: 'v2', title: 'Volta 2 · Aplicar', icon: 'fa-hammer' },
-        { id: 'v3', title: 'Volta 3 · Analisar e avaliar', icon: 'fa-scale-balanced' }
+        { id: 'v3', title: 'Volta 3 · Analisar e avaliar', icon: 'fa-scale-balanced' },
+        { id: 'areas', title: 'Por área · Saúde e psicologia', icon: 'fa-stethoscope' }
     ],
     chapters: [
         { id: 'ia-no-trabalho', file: 'content/01-ia-no-trabalho.md', group: 'v1', minutes: 15, lab: 'sigilo', title: 'IA no trabalho: onde ajuda e onde atrapalha', summary: 'Tarefas de linguagem, responsabilidade humana e as regras da empresa.' },
@@ -55,7 +56,9 @@ MATH.book = {
         { id: 'dados-empresa', file: 'content/11-dados-empresa.md', group: 'v3', minutes: 25, lab: 'sigilo', title: 'Dados da empresa, sigilo e LGPD', summary: 'Ferramenta pessoal ou corporativa, classificação da informação e IA paralela.' },
         { id: 'revisao-humana', file: 'content/12-revisao-humana.md', group: 'v3', minutes: 25, lab: 'documento', title: 'Revisão humana, vieses e responsabilidade', summary: 'Quem revisa, quem assina e onde a IA pode discriminar.' },
         { id: 'medir-ganho', file: 'content/13-medir-ganho.md', group: 'v3', minutes: 25, lab: 'modelo', title: 'Medir o ganho', summary: 'Tempo, qualidade e risco: um piloto honesto antes de adotar.' },
-        { id: 'projetos-trabalho', file: 'content/14-projetos-trabalho.md', group: 'v3', minutes: 30, title: 'Mitos, projetos e política de uso', summary: 'Avaliar crenças, montar a biblioteca da equipe e uma política simples.' }
+        { id: 'projetos-trabalho', file: 'content/14-projetos-trabalho.md', group: 'v3', minutes: 30, title: 'Mitos, projetos e política de uso', summary: 'Avaliar crenças, montar a biblioteca da equipe e uma política simples.' },
+        { id: 'ia-saude', file: 'content/15-ia-saude.md', group: 'areas', minutes: 30, lab: 'sigilo', title: 'IA na saúde: estudo, comunicação e segurança do paciente', summary: 'Anonimizar de verdade, conferir o que muda conduta e o que a resolução do CFM exige.' },
+        { id: 'ia-psicologia', file: 'content/16-ia-psicologia.md', group: 'areas', minutes: 30, lab: 'sigilo', title: 'IA na psicologia: sigilo, documentos e limites', summary: 'Casos fictícios, documentos com conteúdo seu, testes protegidos e quem usa chatbot como apoio.' }
     ],
     paths: [
         {
@@ -109,6 +112,19 @@ MATH.book = {
                 { day: 'Dia 6', chapter: 'revisao-humana', lab: 'resumo', task: 'Cace o item inventado no resumo.' },
                 { day: 'Dia 7', chapter: 'medir-ganho', lab: 'modelo', task: 'Escreva a rubrica de avaliação do piloto.' },
                 { day: 'Dia 8', chapter: 'projetos-trabalho', task: 'Rascunhe a política de uso da equipe.' }
+            ]
+        },
+        {
+            id: 'saude-psi', icon: 'fa-stethoscope', color: 'rose',
+            title: 'Saúde e psicologia com segurança',
+            duration: '5 dias · ~30 min/dia',
+            audience: 'Estudantes e profissionais de saúde e de psicologia que querem usar IA sem expor pacientes.',
+            steps: [
+                { day: 'Dia 1', chapter: 'dados-empresa', lab: 'sigilo', task: 'Revise dados sensíveis e classifique as informações no simulador.' },
+                { day: 'Dia 2', chapter: 'ia-saude', task: 'Leia as seções 1 a 3 e anonimize o caso do exercício 1.' },
+                { day: 'Dia 3', chapter: 'ia-saude', task: 'Use o modelo de orientação ao paciente da Biblioteca com uma orientação sua.' },
+                { day: 'Dia 4', chapter: 'ia-psicologia', task: 'Leia sobre sigilo e documentos e faça o teste rápido.' },
+                { day: 'Dia 5', chapter: 'revisao-humana', lab: 'documento', task: 'Defina quem revisa o quê no seu serviço antes de adotar qualquer ferramenta.' }
             ]
         }
     ],

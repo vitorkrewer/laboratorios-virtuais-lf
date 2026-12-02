@@ -9,7 +9,7 @@ Os exemplos são neutros quanto ao fornecedor: as técnicas valem para ChatGPT, 
 | Livro | Pasta | Situação | Simuladores |
 |---|---|---|---|
 | IA no dia a dia | `dia-a-dia/` | Disponível (14 capítulos, em três voltas: entender, aplicar, analisar e avaliar) | Monte um prompt (blocos e análise de um pedido seu), Conversa em rodadas, Caça às invenções, Próxima palavra e temperatura, Tokens e memória da conversa, O que não colar (dados pessoais e instrução escondida) |
-| Prompts para o trabalho | `trabalho/` | Disponível (14 capítulos, em três voltas: escrever e resumir, aplicar, analisar e avaliar) | E-mail (formalidade, firmeza, pedido no começo), Resumo de reunião (quatro públicos, origem de cada item, item inventado), Pergunte ao documento (sem, com e com trecho), Planilha (fórmula × conta de cabeça, limpeza de dados), Modelo de prompt com variáveis, Pode colar? (informação × ferramenta) |
+| Prompts para o trabalho | `trabalho/` | Disponível (16 capítulos, em três voltas: escrever e resumir, aplicar, analisar e avaliar, e capítulos por área: saúde e psicologia) | E-mail (formalidade, firmeza, pedido no começo), Resumo de reunião (quatro públicos, origem de cada item, item inventado), Pergunte ao documento (sem, com e com trecho), Planilha (fórmula × conta de cabeça, limpeza de dados), Modelo de prompt com variáveis, Pode colar? (informação × ferramenta) |
 | Técnicas avançadas | `avancado/` | Disponível (14 capítulos, em três voltas: técnicas, aplicar, aprofundar) | Few-shot (exemplos e viés de maioria), Passo a passo (direto, em etapas, com verificação), Cadeia de prompts (erro propagado e conferência), Votação (maioria entre respostas), Busca em documentos (palavra-chave × significado, top-k, resposta ancorada), Injeção de prompt (defesas de texto × de estrutura) |
 | Prompts para programadores | `programadores/` | Disponível (16 capítulos, em três voltas: a API por dentro, construir, produção; inclui vibe coding com método e uma biblioteca de prompts para código) | Requisição (mensagens, histórico, sistema, temperatura, limite de saída), JSON (parse, esquema, conferência, nova tentativa), Ferramentas (pedido, execução, erros, confirmação), Agente (laço, testes, limites, pedido de ajuda), Custo (tokens, cache, lote, latência), Segurança (falhas de um app e ataques), Pedido de código (montar parte por parte e analisar um pedido seu) |
 
@@ -25,7 +25,8 @@ Ferramentas para montar prompts do zero ao avançado, todas com o prompt **anota
 | Construtor passo a passo | `construtor/` | quem nunca usou IA | 6 etapas (o que quer, detalhes, para quem, formato, boas práticas, pronto) e 11 tipos de pedido |
 | Biblioteca de modelos | `biblioteca/` | todos os níveis | busca e filtros por grupo, coleção e nível; abre cada modelo como formulário (endereço `#m=colecao/modelo`, filtros `#g=grupo` e `#c=colecao`) |
 | Gerador de prompts didáticos | `gerador/` | professores e estudantes | os 6 modelos acadêmicos, com escolha por cartões; incorporado a partir do antigo `build-prompter-writer/` (que hoje só redireciona), idealizado por Vitor Krewer, CC BY-NC 4.0 |
-| Guia de ferramentas de IA | `ferramentas/` | todos | Claude Desktop, NotebookLM, Gemini, Cursor e Antigravity: recursos, primeiros passos, boas práticas, cuidados, regras para agentes, os prompts da coleção de cada ferramenta (endereço `#id`) e roteiros por público: concursos, advocacia e professores (endereço `#p=id`) |
+| Guia de ferramentas de IA | `ferramentas/` | todos | Claude Desktop, NotebookLM, Gemini, Cursor e Antigravity: recursos, primeiros passos, boas práticas, cuidados, regras para agentes, os prompts da coleção de cada ferramenta (endereço `#id`) e roteiros por público: concursos, advocacia, professores, saúde e psicologia (endereço `#p=id`) |
+| Índice da teoria | `teoria/` | todos | os capítulos de todos os livros por volta, com busca, progresso e filtro por livro (endereço `#b=livro`); linkado no menu do hub e das páginas da Oficina |
 
 O código comum fica em `oficina/kit.js` (leitura dos modelos, formulário, composição, visão anotada, análise do que falta, cópia, download) e `oficina/oficina.css`.
 
@@ -34,7 +35,7 @@ O código comum fica em `oficina/kit.js` (leitura dos modelos, formulário, comp
 | Arquivo | Conteúdo |
 |---|---|
 | `indice.json` | níveis, grupos e lista de coleções da Biblioteca (a ordem aqui é a ordem na tela; cada coleção indica seu `grupo` e, se houver, o `guia` ou roteiro de ferramentas ligado a ela) |
-| Vida pessoal: `casa`, `familia`, `dinheiro`, `saude`, `cidadania`, `primeiros` · Estudo e ensino: `estudos`, `concursos`, `idiomas`, `aulas`, `professores`, `pesquisa`, `didaticos` · Trabalho e negócios: `trabalho`, `escrita`, `advocacia`, `negocios`, `carreira`, `decisoes`, `criar`, `dados` · Técnicas e código: `tecnicas`, `codigo` · Ferramentas de IA: `claude-desktop`, `notebooklm`, `gemini`, `cursor`, `antigravity` | as 28 coleções (`.json`), com 177 modelos no total |
+| Vida pessoal: `casa`, `familia`, `dinheiro`, `saude`, `cidadania`, `primeiros` · Estudo e ensino: `estudos`, `concursos`, `idiomas`, `aulas`, `professores`, `pesquisa`, `didaticos` · Trabalho e negócios: `trabalho`, `escrita`, `advocacia`, `negocios`, `carreira`, `decisoes`, `criar`, `dados` · Saúde e psicologia: `saude-pro`, `psicologia` · Técnicas e código: `tecnicas`, `codigo` · Ferramentas de IA: `claude-desktop`, `notebooklm`, `gemini`, `cursor`, `antigravity` | as 30 coleções (`.json`), com 205 modelos no total |
 | `ferramentas.json` | os guias das ferramentas (o `id` de cada uma é também o id da sua coleção), a tabela "qual usar", as regras para agentes e os roteiros por público (`publicos`, endereço `#p=id`), cujos passos apontam modelos como `colecao/modelo` |
 | `construtor.json` | etapas, 11 objetivos, campos e blocos comuns e dicas finais do Construtor |
 | `partes.json` | as partes de um prompt (rótulo, cor, ícone, para que serve, link para estudar) e os marcadores que não contam como "falta preencher" ([VERIFICAR], [INSERIR]...) |
@@ -78,6 +79,7 @@ ia/
 │   ├── glossary.js       # verbetes do glossário de IA
 │   └── modelos/          # modelos da Oficina de Prompts em JSON (coleções, construtor, partes, práticas)
 ├── glossario/index.html  # página do glossário (modo de termos: teste e folha sem símbolos)
+├── teoria/index.html     # índice de toda a teoria (shared/engine/theory-index.js)
 ├── oficina/              # Oficina de Prompts: página, kit.js e oficina.css compartilhados
 ├── construtor/           # Construtor passo a passo
 ├── biblioteca/           # Biblioteca de modelos

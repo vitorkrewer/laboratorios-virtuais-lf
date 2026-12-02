@@ -1,5 +1,5 @@
 /* Biblioteca de modelos da Oficina de Prompts. Lê ia/dados/modelos/indice.json e as coleções listadas nele;
-   cada modelo é montado pelo kit (ia/oficina/kit.js). Endereços: #m=colecao/modelo abre um modelo; #c=colecao e #g=grupo filtram. */
+   cada modelo é montado pelo kit (ia/oficina/kit.js). Endereços: #m=colecao/modelo abre um modelo; #c=colecao e #g=grupo filtram; #q=texto já abre com a busca preenchida. */
 (function () {
     'use strict';
     const K = window.PromptKit, $ = K.$, $$ = K.$$, esc = K.esc;
@@ -98,6 +98,8 @@
         const mm = h.match(/^m=([\w-]+)\/([\w-]+)$/), cm = h.match(/^c=([\w-]+)$/);
         if (mm) { const m = ALL.find(x => x.colecao === mm[1] && x.id === mm[2]); if (m) return openModel(m); }
         const gm = h.match(/^g=([\w-]+)$/);
+        const qm = h.match(/^q=(.+)$/);
+        if (qm) { F.q = qm[1]; F.grupo = 'todos'; F.col = 'todas'; const qi = $('#blQ'); if (qi) qi.value = F.q; history.replaceState(null, '', location.pathname); }
         if (cm && COLS.some(c => c.id === cm[1])) { F.col = cm[1]; F.grupo = COLS.find(c => c.id === cm[1])._grupo || 'todos'; }
         if (gm && (IDX.grupos || []).some(g => g.id === gm[1])) { F.grupo = gm[1]; F.col = 'todas'; }
         cur = null; $('#blModel').hidden = true; $('#blList').hidden = false; document.title = 'Biblioteca de Modelos de Prompt | Learning Fly';

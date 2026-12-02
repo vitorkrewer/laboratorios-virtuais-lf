@@ -178,6 +178,7 @@
     "NOME",
     "CPF",
     "MATRÍCULA",
-    "NÃO CONSTA"
+    "NÃO CONSTA",
+    "VALIDAR"
   ]
 }

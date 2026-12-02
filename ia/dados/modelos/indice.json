@@ -58,6 +58,14 @@
    ]
   },
   {
+   "id": "saude-psi",
+   "titulo": "Saúde e psicologia",
+   "colecoes": [
+    "saude-pro",
+    "psicologia"
+   ]
+  },
+  {
    "id": "tecnologia",
    "titulo": "Técnicas e código",
    "colecoes": [
@@ -186,6 +194,18 @@
    "id": "dados",
    "arquivo": "dados.json",
    "grupo": "trabalho"
+  },
+  {
+   "id": "saude-pro",
+   "arquivo": "saude-pro.json",
+   "grupo": "saude-psi",
+   "guia": "../ferramentas/#p=saude"
+  },
+  {
+   "id": "psicologia",
+   "arquivo": "psicologia.json",
+   "grupo": "saude-psi",
+   "guia": "../ferramentas/#p=psicologia"
   },
   {
    "id": "tecnicas",

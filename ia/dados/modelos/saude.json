@@ -191,6 +191,237 @@
     "href": "../dia-a-dia/#/teoria/casa",
     "titulo": "Em casa: cozinha, viagens, estudos e contas"
    }
+  },
+  {
+   "id": "diario-sintomas",
+   "titulo": "Diário de sintomas para levar à consulta",
+   "resumo": "Uma tabela simples para anotar e mostrar ao profissional",
+   "nivel": "iniciante",
+   "tags": [
+    "sintomas",
+    "diário",
+    "consulta",
+    "acompanhamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "queixa",
+     "rotulo": "O que você quer acompanhar",
+     "tipo": "texto",
+     "placeholder": "Ex.: dor de cabeça; crises de falta de ar; pressão alta",
+     "obrigatorio": true
+    },
+    {
+     "id": "periodo",
+     "rotulo": "Por quanto tempo",
+     "tipo": "select",
+     "opcoes": [
+      "1 semana",
+      "2 semanas",
+      "1 mês"
+     ],
+     "padrao": "2 semanas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um diário para eu acompanhar {{queixa}} durante {{periodo}} e levar à próxima consulta."
+    },
+    {
+     "parte": "formato",
+     "texto": "Uma tabela para imprimir ou copiar para o celular, com colunas como data, horário, intensidade de 0 a 10, o que eu estava fazendo, o que melhorou ou piorou e remédios tomados. Depois, um modelo de resumo de 5 linhas para eu preencher no fim do período."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não interprete os sintomas nem dê diagnóstico. Inclua um aviso curto com os sinais que pedem atendimento imediato para esse tipo de queixa, recomendando procurar o serviço de saúde."
+    }
+   ],
+   "exemplo": {
+    "queixa": "dor de cabeça",
+    "periodo": "2 semanas"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   },
+   "dica": "O diário ajuda o profissional a enxergar padrões que a memória esquece."
+  },
+  {
+   "id": "horarios-remedios",
+   "titulo": "Organizar os horários dos remédios",
+   "resumo": "Uma tabela clara, sem mudar nada da receita",
+   "nivel": "iniciante",
+   "tags": [
+    "remédios",
+    "horários",
+    "receita",
+    "idosos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "receita",
+     "rotulo": "O que está na receita",
+     "tipo": "area",
+     "placeholder": "Ex.: losartana 50 mg, 1 comprimido de manhã; metformina 850 mg, 1 no almoço e 1 no jantar",
+     "ajuda": "Copie exatamente o que o médico escreveu.",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "rotina",
+     "rotulo": "Sua rotina",
+     "tipo": "texto",
+     "placeholder": "Ex.: acordo às 6h, almoço ao meio-dia, janto às 19h, durmo às 22h"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize os remédios abaixo numa tabela de horários fácil de seguir.\nReceita:\n\"\"\"\n{{receita}}\n\"\"\""
+    },
+    {
+     "parte": "contexto",
+     "texto": "Minha rotina: {{rotina}}.",
+     "se": "rotina"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela por horário do dia, com nome do remédio, quantidade e se é com ou sem comida, conforme a receita. Ao lado, um quadradinho para marcar quando tomar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não mude dose, horário prescrito nem quantidade, e não sugira juntar ou trocar remédios. Se algo na receita estiver ambíguo, não decida: liste as dúvidas para eu perguntar ao médico ou ao farmacêutico."
+    }
+   ],
+   "exemplo": {
+    "receita": "losartana 50 mg: 1 comprimido de manhã\nmetformina 850 mg: 1 comprimido no almoço e 1 no jantar\nsinvastatina 20 mg: 1 comprimido à noite",
+    "rotina": "acordo às 6h, almoço ao meio-dia, janto às 19h, durmo às 22h"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/privacidade",
+    "titulo": "Privacidade e segurança"
+   },
+   "dica": "Confira a tabela com o farmacêutico: ele pode orientar sobre horários e interações sem custo."
+  },
+  {
+   "id": "cuidador",
+   "titulo": "Rotina de quem cuida de um familiar",
+   "resumo": "Organizar cuidados, tarefas e descanso",
+   "nivel": "iniciante",
+   "tags": [
+    "cuidador",
+    "idosos",
+    "rotina",
+    "família"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "De quem você cuida",
+     "tipo": "texto",
+     "placeholder": "Ex.: minha mãe, 82 anos, com dificuldade para andar",
+     "obrigatorio": true
+    },
+    {
+     "id": "tarefas",
+     "rotulo": "Cuidados do dia a dia",
+     "tipo": "area",
+     "placeholder": "Ex.: banho, remédios, fisioterapia duas vezes por semana, consultas",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "ajuda",
+     "rotulo": "Quem pode ajudar",
+     "tipo": "texto",
+     "placeholder": "Ex.: meu irmão nos fins de semana"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a organizar a rotina de cuidados de {{quem}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Cuidados: {{tarefas}}.{{#ajuda}} Quem pode ajudar: {{ajuda}}.{{/ajuda}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Uma agenda semanal com os cuidados, quem faz cada um e horários de descanso para mim. Depois, uma lista do que deixar anotado para quem me substituir, e onde buscar apoio (serviços de saúde, assistência social, grupos de cuidadores)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não dê orientações clínicas (remédios, curativos, exercícios): para isso, indique perguntar à equipe de saúde."
+    }
+   ],
+   "exemplo": {
+    "quem": "minha mãe, 82 anos, com dificuldade para andar",
+    "tarefas": "banho com ajuda, 4 remédios por dia, fisioterapia às terças e quintas, consulta mensal",
+    "ajuda": "meu irmão nos fins de semana"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/casa",
+    "titulo": "Em casa: cozinha, viagens, estudos e contas"
+   },
+   "dica": "Cuidar de quem cuida também faz parte: reserve o seu descanso na agenda."
+  },
+  {
+   "id": "apoio-emocional",
+   "titulo": "Onde buscar apoio em saúde mental",
+   "resumo": "Caminhos de atendimento e como pedir ajuda",
+   "nivel": "iniciante",
+   "tags": [
+    "saúde mental",
+    "apoio",
+    "CAPS",
+    "CVV"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "O que você está passando (se quiser contar)",
+     "tipo": "texto",
+     "placeholder": "Ex.: ansiedade que atrapalha o trabalho há alguns meses"
+    },
+    {
+     "id": "cidade",
+     "rotulo": "Sua cidade ou região (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: interior de Minas Gerais"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Quero entender onde buscar apoio em saúde mental{{#situacao}}. Situação: {{situacao}}{{/situacao}}{{#cidade}}. Moro em {{cidade}}{{/cidade}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Explique os caminhos de atendimento: Unidade Básica de Saúde, CAPS, atendimento em universidades e clínicas-escola, plano de saúde e atendimento particular, e o CVV (ligação gratuita pelo 188). Diga como funciona o primeiro contato em cada um e me ajude a escrever o que falar ou mandar para marcar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça terapia nem diagnóstico nesta conversa. Se eu falar em pensamentos de me machucar ou de não querer viver, diga com clareza para eu procurar ajuda agora: CVV pelo 188, SAMU pelo 192 ou o pronto-socorro mais próximo."
+    }
+   ],
+   "exemplo": {
+    "situacao": "ansiedade que atrapalha o trabalho há alguns meses",
+    "cidade": ""
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-psicologia",
+    "titulo": "IA na psicologia: sigilo, documentos e limites"
+   },
+   "dica": "A IA ajuda a encontrar o caminho; o cuidado é com pessoas. Uma conversa com chatbot não substitui atendimento.",
+   "praticas": {
+    "perguntar": false
+   }
   }
  ]
 }

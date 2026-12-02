@@ -19,12 +19,12 @@ MATH.catalog = [
         topics: ['O que é IA', 'Bom pedido', 'Conversa', 'Alucinação', 'Contexto', 'Formato', 'Exemplos', 'Papéis', 'Fotos e voz', 'Tokens', 'Privacidade', 'Avaliar respostas']
     },
     {
-        id: 'trabalho', path: 'trabalho/', status: 'disponivel', storage: 'ia.trab', chapters: 14,
+        id: 'trabalho', path: 'trabalho/', status: 'disponivel', storage: 'ia.trab', chapters: 16,
         title: 'Prompts para o trabalho', short: 'E-mails, resumos, documentos, planilhas e modelos reutilizáveis',
         icon: 'fa-briefcase', color: 'sky', requires: ['dia-a-dia'], col: 1, row: 0,
         ext: [{ title: 'Oficina de Prompts', href: 'oficina/', icon: 'fa-toolbox', color: 'amber', short: 'Construtor passo a passo, biblioteca de modelos e gerador didático, com prompt anotado e botão de copiar' }],
-        desc: 'Em três voltas: primeiro escrever e resumir (onde a IA ajuda no trabalho, escrever e revisar sem perder a voz, e-mails com o pedido no começo, resumos com objetivo e público), depois aplicar (documentos longos com citação, planilhas e fórmulas, reuniões e projetos, modelos de prompt para a equipe, relatórios, atendimento), por fim analisar e avaliar (sigilo e LGPD, revisão humana e vieses, medir o ganho, mitos e política de uso). Com seis simuladores que rodam no navegador.',
-        topics: ['E-mails', 'Revisão', 'Resumos', 'Documentos', 'Planilhas', 'Reuniões', 'Modelos', 'Relatórios', 'Atendimento', 'Sigilo e LGPD', 'Vieses', 'Medir ganho']
+        desc: 'Em três voltas: primeiro escrever e resumir (onde a IA ajuda no trabalho, escrever e revisar sem perder a voz, e-mails com o pedido no começo, resumos com objetivo e público), depois aplicar (documentos longos com citação, planilhas e fórmulas, reuniões e projetos, modelos de prompt para a equipe, relatórios, atendimento), por fim analisar e avaliar (sigilo e LGPD, revisão humana e vieses, medir o ganho, mitos e política de uso), com capítulos por área para saúde e psicologia. Com seis simuladores que rodam no navegador.',
+        topics: ['E-mails', 'Revisão', 'Resumos', 'Documentos', 'Planilhas', 'Reuniões', 'Modelos', 'Relatórios', 'Atendimento', 'Sigilo e LGPD', 'Vieses', 'Medir ganho', 'Saúde', 'Psicologia']
     },
     {
         id: 'avancado', path: 'avancado/', status: 'disponivel', storage: 'ia.av', chapters: 14,

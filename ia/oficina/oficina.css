@@ -252,3 +252,36 @@ a.fr-tchip:hover { text-decoration: none; background: color-mix(in srgb, var(--c
 .fr-mlink { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; font-size: .8rem; font-weight: 700; color: var(--text); background: var(--bg2); border: 1px solid var(--line2); border-radius: 10px; text-decoration: none; }
 .fr-mlink i { color: color-mix(in srgb, var(--c) var(--cmix), var(--hi)); } .fr-mlink:hover { text-decoration: none; border-color: var(--c); }
 @media (max-width: 700px) { .fr-step { grid-template-columns: 1fr; gap: 6px; } }
+
+/* ---------- destaque da Oficina e da Biblioteca no hub de IA ---------- */
+.pr-hero-btn { color: var(--hi); background: color-mix(in srgb, #818cf8 14%, var(--card)); border-color: color-mix(in srgb, #818cf8 55%, transparent); }
+.pr-hero-btn b { font-family: var(--head); }
+.pr-block .block-head { max-width: 760px; }
+.pr-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.pr-lib { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid color-mix(in srgb, #818cf8 45%, var(--line)); border-radius: 20px;
+    background: radial-gradient(circle at 100% 0%, color-mix(in srgb, #818cf8 18%, transparent), transparent 60%), var(--card); box-shadow: 0 18px 40px -28px rgba(79, 70, 229, .55); }
+.pr-lib-top { display: flex; gap: 16px; align-items: center; }
+.pr-lib-top > i { display: grid; place-items: center; flex: none; width: 64px; height: 64px; font-size: 1.8rem; color: #fff; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 18px; box-shadow: 0 10px 24px -10px rgba(99, 102, 241, .7); }
+.pr-lib-top .of-lv { --c: #818cf8; display: inline-block; margin-bottom: 6px; }
+.pr-lib-top b { display: block; font-family: var(--head); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; color: var(--hi); }
+.pr-lib-top small { display: block; margin-top: 4px; font-size: .86rem; color: var(--muted); }
+.pr-search { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; background: var(--bg2); border: 1px solid var(--line2); border-radius: 14px; }
+.pr-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(129, 140, 248, .2); }
+.pr-search > i { color: var(--muted); }
+.pr-search input { flex: 1; width: 100%; min-width: 0; padding: 8px 0; color: var(--text); background: none; border: 0; outline: none; font-size: .95rem; }
+.pr-search .btn { padding: 9px 16px; }
+.pr-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-groups a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; font-size: .84rem; font-weight: 700; color: var(--text); background: var(--bg2); border: 1px solid var(--line2); border-radius: 99px; text-decoration: none; transition: border-color .15s, transform .15s; }
+.pr-groups a:hover { border-color: var(--accent); transform: translateY(-1px); text-decoration: none; }
+.pr-groups a i { color: var(--accent); }
+.pr-groups small { padding: 1px 7px; font-family: var(--mono); font-size: .7rem; color: var(--muted); background: var(--card); border-radius: 99px; }
+.pr-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.pr-side { display: grid; gap: 10px; }
+.pr-tool { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; padding: 14px 16px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 14px; text-decoration: none; transition: .18s; }
+.pr-tool:hover { text-decoration: none; transform: translateX(3px); border-color: var(--c); }
+.pr-tool > i { grid-row: span 2; display: grid; place-items: center; width: 42px; height: 42px; font-size: 1.15rem; color: color-mix(in srgb, var(--c) var(--cmix), var(--hi)); background: color-mix(in srgb, var(--c) 14%, transparent); border-radius: 12px; }
+.pr-tool b { display: block; font-family: var(--head); font-size: 1.02rem; color: var(--hi); }
+.pr-tool div span { display: block; font-size: .82rem; color: var(--muted); line-height: 1.4; }
+.pr-tool em { grid-column: 2; justify-self: start; font-style: normal; font-size: .72rem; font-weight: 800; color: color-mix(in srgb, var(--c) var(--cmix), var(--hi)); }
+@media (max-width: 900px) { .pr-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .pr-lib { padding: 18px; } .pr-lib-top > i { width: 52px; height: 52px; font-size: 1.4rem; } .pr-search .btn { padding: 8px 12px; } }

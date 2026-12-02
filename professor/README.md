@@ -17,6 +17,7 @@ professor/
 │   ├── catalog.js       # identidade da área, livros e rotas
 │   └── glossary.js      # glossário (51 verbetes) e títulos dos capítulos
 ├── glossario/index.html
+├── teoria/index.html    # índice de toda a teoria (shared/engine/theory-index.js)
 ├── ia-docente/          # book.js, labs.js, content/*.md
 └── inclusiva/           # book.js, labs.js, content/*.md
 ```
