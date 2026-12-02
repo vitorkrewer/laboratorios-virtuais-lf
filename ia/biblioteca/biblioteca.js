@@ -3,8 +3,11 @@
 (function () {
     'use strict';
     const K = window.PromptKit, $ = K.$, $$ = K.$$, esc = K.esc;
-    const DATA = '../dados/modelos/';
-    const ST = K.store('ia.biblioteca.v1');
+    /* outra página pode reaproveitar esta biblioteca com seus próprios dados (ex.: juridico/pecas/):
+       window.BL_CONFIG = { data, meta, metaRoot, store, emptyHtml, title } */
+    const CFG = window.BL_CONFIG || {};
+    const DATA = CFG.data || '../dados/modelos/', META = CFG.meta || DATA;
+    const ST = K.store(CFG.store || 'ia.biblioteca.v1');
     let IDX, COLS = [], ALL = [], S, cur = null, jump = () => {};
     const F = { q: '', nivel: 'todos', col: 'todas', grupo: 'todos', page: 1 };
     const PER = 24;
@@ -49,7 +52,7 @@
         F.page = Math.min(Math.max(1, F.page), pages);
         const ini = (F.page - 1) * PER, pg = list.slice(ini, ini + PER);
         if (list.length > PER) $('#blCount').textContent += ' · mostrando ' + (ini + 1) + ' a ' + (ini + pg.length);
-        $('#blGrid').innerHTML = list.length ? pg.map(card).join('') : '<div class="lab-note">Nenhum modelo encontrado. Tente outra palavra ou <a href="../construtor/">monte o seu passo a passo</a>.</div>';
+        $('#blGrid').innerHTML = list.length ? pg.map(card).join('') : '<div class="lab-note">' + (CFG.emptyHtml || 'Nenhum modelo encontrado. Tente outra palavra ou <a href="../construtor/">monte o seu passo a passo</a>.') + '</div>';
         $('#blPager').innerHTML = pagerHtml(F.page, pages);
         $('#blPager').hidden = pages < 2;
     }
@@ -90,7 +93,7 @@
         const rel = ALL.filter(x => x.colecao === m.colecao && x !== m).slice(0, 4);
         $('#blRelated').innerHTML = rel.length ? '<div class="block-head"><span class="kicker">Mais em ' + esc(m._col.titulo) + '</span></div><div class="bl-grid">' + rel.map(card).join('') + '</div>' : '';
         $('#blList').hidden = true; $('#blModel').hidden = false; jump();
-        document.title = m.titulo + ' | Biblioteca de Modelos';
+        document.title = m.titulo + ' | ' + (CFG.title || 'Biblioteca de Modelos');
         window.scrollTo(0, 0);
     }
     function route() {
@@ -102,7 +105,7 @@
         if (qm) { F.q = qm[1]; F.grupo = 'todos'; F.col = 'todas'; const qi = $('#blQ'); if (qi) qi.value = F.q; history.replaceState(null, '', location.pathname); }
         if (cm && COLS.some(c => c.id === cm[1])) { F.col = cm[1]; F.grupo = COLS.find(c => c.id === cm[1])._grupo || 'todos'; }
         if (gm && (IDX.grupos || []).some(g => g.id === gm[1])) { F.grupo = gm[1]; F.col = 'todas'; }
-        cur = null; $('#blModel').hidden = true; $('#blList').hidden = false; document.title = 'Biblioteca de Modelos de Prompt | Learning Fly';
+        cur = null; $('#blModel').hidden = true; $('#blList').hidden = false; document.title = (CFG.title || 'Biblioteca de Modelos de Prompt') + ' | Learning Fly';
         renderList(); jump();
     }
 
@@ -139,7 +142,8 @@
         window.addEventListener('hashchange', route);
         route();
     }
-    Promise.all([K.loadJSON(DATA + 'indice.json'), K.loadJSON(DATA + 'partes.json'), K.loadJSON(DATA + 'praticas.json')]).then(([idx, partes, praticas]) => {
+    Promise.all([K.loadJSON(DATA + 'indice.json'), K.loadJSON(META + 'partes.json'), K.loadJSON(META + 'praticas.json')]).then(([idx, partes, praticas]) => {
+        if (CFG.metaRoot) Object.values(partes.partes || {}).forEach(p => { if (p.estude && /^\.\.\//.test(p.estude.href)) p.estude.href = CFG.metaRoot + p.estude.href.slice(3); });
         IDX = idx; K.setMeta(partes, praticas);
         return Promise.all(idx.colecoes.map(c => K.loadJSON(DATA + c.arquivo)));
     }).then(cols => {

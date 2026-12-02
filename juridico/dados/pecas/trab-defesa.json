@@ -1,0 +1,313 @@
+{
+ "id": "trab-defesa",
+ "titulo": "Trabalho: defesa e audiência",
+ "icone": "fa-user-shield",
+ "cor": "#fb923c",
+ "descricao": "Contestação trabalhista, cruzamento de pedidos e documentos, manifestação sobre a defesa e roteiro de perguntas para a audiência.",
+ "aviso": "A defesa vai até a audiência. Roteiros de audiência servem para perguntar bem, nunca para combinar respostas com testemunhas.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "td-contestacao",
+   "titulo": "Contestação trabalhista",
+   "resumo": "Pedido a pedido, com documentos e ônus da prova",
+   "nivel": "avancado",
+   "tags": [
+    "contestação trabalhista",
+    "art. 847",
+    "defesa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "defesa",
+     "rotulo": "Linha de defesa por pedido",
+     "tipo": "area",
+     "placeholder": "Ex.: horas extras: trabalho externo sem controle (docs. 3 e 4); intervalo: concedido (controles)",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) trabalhista que defende empresas. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho da contestação à reclamação colada abaixo, a ser apresentada pelo sistema até a audiência (CLT, art. 847)."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Linha de defesa:\n\"\"\"\n{{defesa}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Preliminares e prejudiciais cabíveis (inclusive prescrição, com as datas); mérito, um tópico por pedido: o que se reconhece, o que se nega, fundamento e documento; ônus da prova (art. 818); pedidos subsidiários e parâmetros (período, base de cálculo, dedução do que já foi pago); compensação, se houver (art. 767); provas; pedidos."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "formato",
+     "texto": "Títulos curtos, parágrafos de até 5 linhas, linguagem técnica e clara, sem latim desnecessário."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "defesa": "horas extras: vendedor externo, roteiro livre, sem controle de jornada (política de vendas e declaração do gerente, docs. 3 e 4)\nintervalo: não se aplica pelo mesmo motivo; subsidiariamente, concedido em período integral"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/defesa-trabalhista",
+    "titulo": "Contestação trabalhista"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "td-cruzar",
+   "titulo": "Cruzar pedidos e documentos da empresa",
+   "resumo": "O que se defende com o que, e o que falta",
+   "nivel": "intermediario",
+   "tags": [
+    "documentos",
+    "defesa",
+    "ônus da prova"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "docs",
+     "rotulo": "Lista de documentos da empresa",
+     "tipo": "area",
+     "placeholder": "Ex.: controles de ponto 2022-2026; contracheques; TRCT; política de vendas",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Cruze os pedidos da reclamação colada abaixo com os documentos da empresa."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Documentos disponíveis:\n{{docs}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Quadro: pedido (com a página da inicial); documento de defesa e página; o que falta; a quem cabe a prova (CLT, art. 818); argumento de defesa sugerido. Destaque os pedidos sem documento."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não cite súmulas nem julgados. Não acrescente documentos que não estejam na lista."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    }
+   ],
+   "exemplo": {
+    "docs": "controles de ponto de 2022 a 2026; contracheques; TRCT; política de vendas externas; declaração do gerente regional"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/defesa-trabalhista",
+    "titulo": "Contestação trabalhista"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "td-manifestacao",
+   "titulo": "Manifestação sobre a defesa e os documentos",
+   "resumo": "O lado do reclamante, depois da contestação",
+   "nivel": "intermediario",
+   "tags": [
+    "manifestação",
+    "impugnação de documentos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "pontos",
+     "rotulo": "Pontos da defesa a rebater",
+     "tipo": "area",
+     "placeholder": "Ex.: validade dos controles de ponto; alegação de trabalho externo",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) trabalhista que atua para empregados. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija a manifestação do reclamante sobre a contestação e os documentos colados abaixo."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Pontos a rebater: {{pontos}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Impugnação dos documentos (validade, assinatura, horários britânicos ou inconsistências, com página); resposta a cada tese da defesa; provas que pretende produzir, com o fato a provar."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "pontos": "controles de ponto com horários sempre iguais; alegação de trabalho externo sem controle, quando havia metas diárias e rotas definidas pelo aplicativo"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/defesa-trabalhista",
+    "titulo": "Contestação trabalhista"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "td-audiencia",
+   "titulo": "Roteiro de perguntas para a audiência",
+   "resumo": "Por ponto controvertido, sem induzir respostas",
+   "nivel": "intermediario",
+   "tags": [
+    "audiência",
+    "testemunhas",
+    "perguntas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pontos",
+     "rotulo": "Pontos controvertidos",
+     "tipo": "area",
+     "placeholder": "Ex.: jornada real; controle por aplicativo; uso de veículo próprio",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "lado",
+     "rotulo": "Você atua para",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "emp",
+       "rotulo": "empregado",
+       "valor": "empregados"
+      },
+      {
+       "id": "empr",
+       "rotulo": "empresa",
+       "valor": "empresas"
+      }
+     ],
+     "padrao": "emp"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um roteiro de perguntas para a audiência trabalhista, atuando para {{lado}}: depoimento da parte contrária e testemunhas."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Pontos controvertidos:\n{{pontos}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Por ponto controvertido: perguntas abertas e objetivas, o que a resposta pode provar e os documentos dos autos relacionados."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "As perguntas não podem induzir a resposta. Não sugira o que as testemunhas devem dizer."
+    }
+   ],
+   "exemplo": {
+    "pontos": "jornada real do vendedor; existência de controle por aplicativo; reuniões obrigatórias fora do horário",
+    "lado": "emp"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/audiencia-acordos",
+    "titulo": "Audiência e acordos"
+   }
+  }
+ ]
+}

@@ -1,0 +1,345 @@
+{
+ "id": "oab",
+ "titulo": "OAB e estudo",
+ "icone": "fa-graduation-cap",
+ "cor": "#c084fc",
+ "descricao": "Treinar a identificação da peça, corrigir com o espelho, questões discursivas, plano da 2ª fase e explicação do erro na 1ª fase.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas"
+ ],
+ "praticasPadrao": {
+  "seguras": true,
+  "perguntar": false
+ },
+ "modelos": [
+  {
+   "id": "ob-identificar",
+   "titulo": "Treinar a identificação da peça",
+   "resumo": "Enunciados curtos, uma resposta por vez",
+   "nivel": "iniciante",
+   "tags": [
+    "OAB",
+    "2ª fase",
+    "peça cabível"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "area",
+     "rotulo": "Área",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "civil",
+       "rotulo": "Direito Civil",
+       "valor": "Direito Civil"
+      },
+      {
+       "id": "trabalho",
+       "rotulo": "Direito do Trabalho",
+       "valor": "Direito do Trabalho"
+      }
+     ],
+     "padrao": "civil"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantos enunciados",
+     "tipo": "select",
+     "opcoes": [
+      "5",
+      "10"
+     ],
+     "padrao": "5"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Aja como professor de prática jurídica para a 2ª fase da OAB, área {{area}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Apresente {{qtd}} enunciados curtos, um por vez. Para cada um, espere eu dizer a peça cabível e o fundamento; depois corrija, explique o raciocínio (fase, ato, rito) e mostre a pista do enunciado. No fim, um resumo dos meus erros."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use dispositivos de lei que tenha certeza de que existem e estão em vigor; [VERIFICAR] nos demais."
+    }
+   ],
+   "exemplo": {
+    "area": "civil",
+    "qtd": "5"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/oab-segunda-fase",
+    "titulo": "2ª fase da OAB: civil e trabalho"
+   },
+   "dica": "Treine também no simulador \"Qual é a peça?\" do livro.",
+   "praticas": {
+    "perguntar": false,
+    "etapas": false,
+    "material": false
+   }
+  },
+  {
+   "id": "ob-corrigir",
+   "titulo": "Corrigir peça com o espelho",
+   "resumo": "Item por item, sem reescrever",
+   "nivel": "intermediario",
+   "tags": [
+    "OAB",
+    "espelho",
+    "correção"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "area",
+     "rotulo": "Área",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "civil",
+       "rotulo": "Direito Civil",
+       "valor": "Direito Civil"
+      },
+      {
+       "id": "trabalho",
+       "rotulo": "Direito do Trabalho",
+       "valor": "Direito do Trabalho"
+      }
+     ],
+     "padrao": "civil"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Aja como examinador da 2ª fase da OAB, área {{area}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Corrija a minha peça usando o espelho de correção colado abaixo dela."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Para cada item do espelho: atendi totalmente, parcialmente ou não; o trecho da minha peça; quantos pontos provavelmente perdi. Depois, os 3 erros mais graves (peça errada, fundamento ausente, pedido faltando) e como corrigir."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não reescreva a peça. Se discordar do espelho, avise, mas siga o espelho na pontuação."
+    }
+   ],
+   "exemplo": {
+    "area": "trabalho"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/oab-segunda-fase",
+    "titulo": "2ª fase da OAB: civil e trabalho"
+   },
+   "praticas": {
+    "material": "sempre",
+    "perguntar": false
+   }
+  },
+  {
+   "id": "ob-discursiva",
+   "titulo": "Questões discursivas com correção",
+   "resumo": "Uma questão por vez, com os dispositivos",
+   "nivel": "intermediario",
+   "tags": [
+    "OAB",
+    "discursivas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "area",
+     "rotulo": "Área",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "civil",
+       "rotulo": "Direito Civil",
+       "valor": "Direito Civil"
+      },
+      {
+       "id": "trabalho",
+       "rotulo": "Direito do Trabalho",
+       "valor": "Direito do Trabalho"
+      }
+     ],
+     "padrao": "civil"
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: recurso de revista no rito sumaríssimo",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Aja como professor de prática jurídica para a 2ª fase da OAB, área {{area}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Crie uma questão discursiva no estilo da prova sobre {{tema}}. Espere a minha resposta e corrija: o que acertei, o que faltou, os dispositivos de lei que a resposta deveria citar. Depois, uma nova questão sobre outro ponto do mesmo tema."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use dispositivos de lei que tenha certeza de que existem e estão em vigor; [VERIFICAR] nos demais. Não cite julgados."
+    }
+   ],
+   "exemplo": {
+    "area": "trabalho",
+    "tema": "recurso de revista no rito sumaríssimo"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/oab-segunda-fase",
+    "titulo": "2ª fase da OAB: civil e trabalho"
+   },
+   "praticas": {
+    "perguntar": false,
+    "etapas": false,
+    "material": false
+   }
+  },
+  {
+   "id": "ob-plano",
+   "titulo": "Plano de estudo para a 2ª fase",
+   "resumo": "Com as suas horas e os seus pontos fracos",
+   "nivel": "iniciante",
+   "tags": [
+    "OAB",
+    "plano de estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "area",
+     "rotulo": "Área",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "civil",
+       "rotulo": "Direito Civil",
+       "valor": "Direito Civil"
+      },
+      {
+       "id": "trabalho",
+       "rotulo": "Direito do Trabalho",
+       "valor": "Direito do Trabalho"
+      }
+     ],
+     "padrao": "civil"
+    },
+    {
+     "id": "horas",
+     "rotulo": "Horas por semana",
+     "tipo": "texto",
+     "placeholder": "Ex.: 12 horas",
+     "obrigatorio": true
+    },
+    {
+     "id": "semanas",
+     "rotulo": "Semanas até a prova",
+     "tipo": "texto",
+     "placeholder": "Ex.: 8",
+     "obrigatorio": true
+    },
+    {
+     "id": "fracos",
+     "rotulo": "Pontos fracos (opcional)",
+     "tipo": "area",
+     "placeholder": "Ex.: identificar recursos; prazos; pedidos",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de estudo para a 2ª fase da OAB, área {{area}}, com {{horas}} por semana durante {{semanas}} semanas."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Pontos fracos: {{fracos}}",
+     "se": "fracos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Semana a semana: peças a treinar (escritas no tempo da prova), temas de discursivas, revisão de lei seca e um simulado a cada duas semanas. Indique quando refazer o plano."
+    }
+   ],
+   "exemplo": {
+    "area": "civil",
+    "horas": "12 horas",
+    "semanas": "8",
+    "fracos": "recursos e cumprimento de sentença"
+   },
+   "estude": {
+    "href": "../ia-juridica/#/teoria/estudar-oab",
+    "titulo": "Estudar Direito e para a OAB com IA"
+   }
+  },
+  {
+   "id": "ob-erro",
+   "titulo": "Explicar o erro de uma questão da 1ª fase",
+   "resumo": "Por que o gabarito está certo e por que errei",
+   "nivel": "iniciante",
+   "tags": [
+    "OAB",
+    "1ª fase",
+    "questões"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "minha",
+     "rotulo": "A alternativa que você marcou",
+     "tipo": "texto",
+     "placeholder": "Ex.: B",
+     "obrigatorio": true
+    },
+    {
+     "id": "gabarito",
+     "rotulo": "Gabarito oficial",
+     "tipo": "texto",
+     "placeholder": "Ex.: D",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Errei a questão da 1ª fase colada abaixo. Marquei {{minha}}; o gabarito oficial é {{gabarito}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Explique: (1) por que o gabarito está certo, com o dispositivo de lei; (2) por que a minha alternativa está errada; (3) qual palavra do enunciado eu deveria ter notado; (4) duas questões parecidas para treinar o mesmo ponto."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Se discordar do gabarito oficial, diga e explique, lembrando que quem decide é a banca. Use só dispositivos de que tenha certeza; [VERIFICAR] nos demais."
+    }
+   ],
+   "exemplo": {
+    "minha": "B",
+    "gabarito": "D"
+   },
+   "estude": {
+    "href": "../ia-juridica/#/teoria/estudar-oab",
+    "titulo": "Estudar Direito e para a OAB com IA"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  }
+ ]
+}

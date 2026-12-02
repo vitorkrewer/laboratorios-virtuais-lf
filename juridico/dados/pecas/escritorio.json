@@ -1,0 +1,376 @@
+{
+ "id": "escritorio",
+ "titulo": "Rotina do escritório",
+ "icone": "fa-briefcase",
+ "cor": "#94a3b8",
+ "descricao": "Resumo dos autos, pesquisa planejada, comparação de acórdãos, revisão adversarial, mensagens ao cliente, organização de intimações e política de uso de IA.",
+ "aviso": "Só documentos anonimizados ou em ferramenta aprovada pelo escritório. Toda citação é conferida na fonte oficial.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "es-resumo",
+   "titulo": "Resumo dos autos com páginas",
+   "resumo": "Partes, pedidos, decisões, fase e pendências",
+   "nivel": "iniciante",
+   "tags": [
+    "resumo",
+    "autos",
+    "processo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "int",
+       "rotulo": "equipe",
+       "valor": "para uso interno da equipe"
+      },
+      {
+       "id": "cli",
+       "rotulo": "cliente",
+       "valor": "para o cliente, em linguagem simples"
+      }
+     ],
+     "padrao": "int"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Faça o resumo das peças coladas abaixo, {{para}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Seções: partes e papéis; pedidos e valores; argumentos de cada lado; decisões já proferidas; fase atual e próximos atos; prazos e pendências que aparecem nos documentos; pontos de atenção."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Indique a peça e a página de cada informação. O que não estiver nos documentos, escreva [NÃO CONSTA]; não deduza datas nem valores. Não opine sobre chances de êxito."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    }
+   ],
+   "exemplo": {
+    "para": "int"
+   },
+   "estude": {
+    "href": "../ia-juridica/#/teoria/ler-documentos",
+    "titulo": "Ler autos, contratos e documentos com IA"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "es-pesquisa",
+   "titulo": "Planejar pesquisa de jurisprudência",
+   "resumo": "Perguntas, termos, dispositivos e tribunais, sem julgados",
+   "nivel": "intermediario",
+   "tags": [
+    "pesquisa",
+    "jurisprudência",
+    "planejamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: os fatos do caso, anonimizados",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a planejar uma pesquisa de jurisprudência para o caso abaixo."
+    },
+    {
+     "parte": "contexto",
+     "texto": "\"\"\"\n{{fatos}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "1. as perguntas jurídicas que precisam de resposta; 2. palavras-chave, sinônimos e combinações com E, OU e aspas; 3. dispositivos de lei envolvidos ([VERIFICAR] os que não tiver certeza); 4. em quais tribunais buscar e por quê; 5. o que procurar no inteiro teor para saber se o julgado serve."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não cite julgados, súmulas, temas nem números de processos. A busca eu vou fazer nos sites oficiais."
+    }
+   ],
+   "exemplo": {
+    "fatos": "Consumidora teve voo internacional cancelado com 2 horas de antecedência; a companhia não ofereceu reacomodação no mesmo dia; ela perdeu um compromisso profissional."
+   },
+   "estude": {
+    "href": "../ia-juridica/#/teoria/pesquisa",
+    "titulo": "Pesquisa de jurisprudência: a IA planeja, você busca"
+   }
+  },
+  {
+   "id": "es-comparar",
+   "titulo": "Comparar acórdãos que você pesquisou",
+   "resumo": "Quadro com tese, fundamento e o trecho de cada um",
+   "nivel": "intermediario",
+   "tags": [
+    "jurisprudência",
+    "comparar",
+    "inteiro teor"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tese",
+     "rotulo": "A sua tese",
+     "tipo": "texto",
+     "placeholder": "Ex.: dano moral por cancelamento de voo sem reacomodação",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Compare os acórdãos colados abaixo (inteiro teor, cada um entre marcadores com o número do processo) em relação à tese: {{tese}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Quadro: tribunal e órgão; data; tese adotada; fundamento principal com o trecho exato e a página; fatos que diferenciam cada caso do meu; se ajuda ou prejudica a nossa tese."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use só os textos colados. O que não estiver neles, [NÃO CONSTA]."
+    }
+   ],
+   "exemplo": {
+    "tese": "dano moral por cancelamento de voo sem reacomodação no mesmo dia"
+   },
+   "estude": {
+    "href": "../ia-juridica/#/teoria/pesquisa",
+    "titulo": "Pesquisa de jurisprudência: a IA planeja, você busca"
+   },
+   "dica": "No NotebookLM, a comparação vem com citação clicável do trecho.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "es-revisao",
+   "titulo": "Revisão adversarial de uma peça",
+   "resumo": "Parte contrária, juízo e estilo",
+   "nivel": "avancado",
+   "tags": [
+    "revisão",
+    "red team",
+    "crítica"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "peca",
+     "rotulo": "Que peça é",
+     "tipo": "texto",
+     "placeholder": "Ex.: contestação trabalhista",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Faça três leituras da {{peca}} colada abaixo, em seções separadas."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "1. PARTE CONTRÁRIA: os 5 pontos mais vulneráveis e como você os atacaria. 2. JUÍZO: para cada pedido, o que está demonstrado e o que falta. 3. ESTILO: até 5 trechos para cortar ou simplificar. No fim, uma lista de ajustes por prioridade."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Cite o trecho da peça em cada crítica. Não cite julgados nem súmulas. Não reescreva a peça."
+    }
+   ],
+   "exemplo": {
+    "peca": "contestação trabalhista"
+   },
+   "estude": {
+    "href": "../ia-juridica/#/teoria/revisao-adversarial",
+    "titulo": "Revisão adversarial: a IA como parte contrária"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "es-cliente",
+   "titulo": "Explicar uma decisão ao cliente",
+   "resumo": "Sem juridiquês e sem prometer resultado",
+   "nivel": "iniciante",
+   "tags": [
+    "cliente",
+    "comunicação",
+    "linguagem simples"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "canal",
+     "rotulo": "Canal",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "zap",
+       "rotulo": "WhatsApp",
+       "valor": "WhatsApp, até 200 palavras"
+      },
+      {
+       "id": "mail",
+       "rotulo": "e-mail",
+       "valor": "e-mail, até 300 palavras"
+      }
+     ],
+     "padrao": "zap"
+    },
+    {
+     "id": "precisa",
+     "rotulo": "O que você precisa do cliente (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: comprovantes de pagamento até sexta"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique ao cliente, em linguagem simples, a decisão colada abaixo, para envio por {{canal}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "O que foi decidido; o que isso significa na prática; o que acontece agora{{#precisa}}; o que precisamos dele: {{precisa}}{{/precisa}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem juridiquês (explique entre parênteses o termo indispensável). Não prometa resultado nem prazo de julgamento."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    }
+   ],
+   "exemplo": {
+    "canal": "zap",
+    "precisa": "os comprovantes de pagamento de abril a junho, até sexta-feira"
+   },
+   "estude": {
+    "href": "../ia-juridica/#/teoria/clientes-contratos",
+    "titulo": "Clientes e contratos: clareza sem promessas"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "es-intimacoes",
+   "titulo": "Organizar intimações (sem calcular datas)",
+   "resumo": "Tabela para o sistema de prazos",
+   "nivel": "iniciante",
+   "tags": [
+    "prazos",
+    "intimações",
+    "agenda"
+   ],
+   "formato": "texto",
+   "campos": [],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize as intimações coladas abaixo numa tabela."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Colunas: processo; data de disponibilização; ato a praticar; prazo em dias e se é contado em dias úteis; observações. Deixe a coluna \"data final\" em branco: o cálculo será feito no sistema de prazos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não calcule datas. O que não estiver na intimação, [NÃO CONSTA]."
+    }
+   ],
+   "exemplo": {},
+   "estude": {
+    "href": "../ia-juridica/#/teoria/prazos",
+    "titulo": "Prazos: por que a IA não conta por você"
+   },
+   "dica": "Prazos fatais: segunda conferência por outra pessoa.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "es-politica",
+   "titulo": "Política de uso de IA do escritório",
+   "resumo": "Uma página, para assinar e revisar a cada seis meses",
+   "nivel": "intermediario",
+   "tags": [
+    "política",
+    "OAB",
+    "LGPD",
+    "escritório"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "equipe",
+     "rotulo": "Equipe",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3 advogados e 2 estagiários",
+     "obrigatorio": true
+    },
+    {
+     "id": "ferramenta",
+     "rotulo": "Ferramenta aprovada (se já houver)",
+     "tipo": "texto",
+     "placeholder": "Ex.: [FERRAMENTA APROVADA]"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma política de uso de IA generativa para um escritório de advocacia com {{equipe}}, em até uma página."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Seções: 1. ferramentas aprovadas e para quê{{#ferramenta}} ({{ferramenta}}){{/ferramenta}}; 2. o que nunca colar e como anonimizar; 3. conferência obrigatória (fatos, citações, prazos) e quem confere o trabalho dos estagiários; 4. comunicação ao cliente; 5. registro do uso de IA; 6. o que fazer em caso de erro ou vazamento."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Baseie-se nas recomendações do Conselho Federal da OAB sobre IA generativa (2024) e na LGPD, sem citar artigos de que não tenha certeza; [VERIFICAR] onde precisar."
+    },
+    {
+     "parte": "formato",
+     "texto": "Linguagem simples, em tópicos."
+    }
+   ],
+   "exemplo": {
+    "equipe": "3 advogados e 2 estagiários",
+    "ferramenta": ""
+   },
+   "estude": {
+    "href": "../ia-juridica/#/teoria/regras-politica",
+    "titulo": "Regras, responsabilidade e a política do escritório"
+   }
+  }
+ ]
+}

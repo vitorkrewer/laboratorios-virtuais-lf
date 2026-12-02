@@ -1,0 +1,540 @@
+{
+ "id": "consumidor",
+ "titulo": "Consumidor e Juizado Especial",
+ "icone": "fa-cart-shopping",
+ "cor": "#34d399",
+ "descricao": "Negativação indevida, vício do produto, reclamação pré-processual, contestação do fornecedor, recurso inominado e tabela de provas de consumo.",
+ "aviso": "Confira o valor da causa e o rito (Juizado Especial até 40 salários mínimos). Prints e protocolos sem identificação de terceiros.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "co-negativacao",
+   "titulo": "Inicial: negativação indevida (Juizado)",
+   "resumo": "Inexistência do débito, exclusão e dano moral",
+   "nivel": "intermediario",
+   "tags": [
+    "negativação",
+    "dano moral",
+    "Juizado",
+    "CDC"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: inscrição por dívida não contratada (doc. 1), crédito negado (doc. 2), reclamação sem solução (doc. 3)",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "dano",
+     "rotulo": "Valor pretendido de dano moral",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 10.000,00",
+     "obrigatorio": true
+    },
+    {
+     "id": "liminar",
+     "rotulo": "Pedido liminar de exclusão?",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "sim",
+       "rotulo": "sim",
+       "valor": "com pedido de tutela de urgência para exclusão imediata do cadastro"
+      },
+      {
+       "id": "nao",
+       "rotulo": "não",
+       "valor": "sem pedido liminar"
+      }
+     ],
+     "padrao": "sim"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) que atua em direito do consumidor. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija a petição inicial para o Juizado Especial Cível, {{liminar}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\"\nDano moral pretendido: {{dano}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Endereçamento ao Juizado Especial Cível de [COMARCA]; partes; fatos com remissão aos documentos; fundamentos (relação de consumo, responsabilidade do fornecedor, inversão do ônus da prova do CDC, art. 6º, VIII); tutela de urgência, se pedida; pedidos: declaração de inexistência do débito, exclusão definitiva, dano moral no valor pretendido; valor da causa; provas."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "formato",
+     "texto": "Títulos curtos, parágrafos de até 5 linhas, linguagem técnica e clara, sem latim desnecessário."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar, inclusive se há outras inscrições anteriores e legítimas; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "fatos": "[AUTORA] foi incluída em cadastro de inadimplentes por [RÉU] por dívida de cartão que nunca contratou (consulta, doc. 1). Teve financiamento negado (doc. 2). Reclamou no consumidor.gov.br sem solução (protocolo, doc. 3). Registrou boletim de ocorrência (doc. 4).",
+    "dano": "R$ 10.000,00",
+    "liminar": "sim"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/consumidor",
+    "titulo": "Direito do consumidor e Juizado Especial"
+   }
+  },
+  {
+   "id": "co-vicio",
+   "titulo": "Inicial: vício do produto",
+   "resumo": "Art. 18 do CDC, prazos e escolha do consumidor",
+   "nivel": "intermediario",
+   "tags": [
+    "vício do produto",
+    "art. 18",
+    "CDC"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "produto",
+     "rotulo": "Produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: geladeira",
+     "obrigatorio": true
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: compra (doc. 1), defeito com 40 dias (doc. 2), assistência sem solução em 30 dias (doc. 3)",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "escolha",
+     "rotulo": "O que o consumidor quer",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "subst",
+       "rotulo": "substituição",
+       "valor": "a substituição do produto"
+      },
+      {
+       "id": "rest",
+       "rotulo": "restituição",
+       "valor": "a restituição imediata da quantia paga, atualizada"
+      },
+      {
+       "id": "abat",
+       "rotulo": "abatimento",
+       "valor": "o abatimento proporcional do preço"
+      }
+     ],
+     "padrao": "rest"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) que atua em direito do consumidor. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija a petição inicial de ação por vício do produto ({{produto}}), pedindo {{escolha}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Rito adequado ao valor ([CONFIRMAR] Juizado ou procedimento comum); fatos com datas e documentos; tempestividade da reclamação (CDC, art. 26: 30 ou 90 dias); prazo de 30 dias para sanar o vício (art. 18, § 1º) e a escolha do consumidor; pedidos; provas."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "produto": "geladeira",
+    "fatos": "Compra em 10/09/2026 por R$ 4.200,00 (nota fiscal, doc. 1). Parou de gelar em 20/10/2026 (fotos, doc. 2). Assistência técnica recebeu em 22/10 e não resolveu em 30 dias (ordem de serviço, doc. 3).",
+    "escolha": "rest"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/consumidor",
+    "titulo": "Direito do consumidor e Juizado Especial"
+   }
+  },
+  {
+   "id": "co-reclamacao",
+   "titulo": "Reclamação pré-processual",
+   "resumo": "consumidor.gov.br ou Procon, curta e objetiva",
+   "nivel": "iniciante",
+   "tags": [
+    "consumidor.gov.br",
+    "Procon",
+    "reclamação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "empresa",
+     "rotulo": "Empresa (papel)",
+     "tipo": "texto",
+     "placeholder": "Ex.: operadora de telefonia",
+     "obrigatorio": true
+    },
+    {
+     "id": "problema",
+     "rotulo": "O que aconteceu",
+     "tipo": "area",
+     "placeholder": "Ex.: cobrança de serviço cancelado há 3 meses",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "pedido",
+     "rotulo": "O que você quer",
+     "tipo": "texto",
+     "placeholder": "Ex.: cancelamento da cobrança e devolução em dobro",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma reclamação para a plataforma consumidor.gov.br contra {{empresa}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Problema: {{problema}}\nPedido: {{pedido}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 1.000 caracteres: o que aconteceu, com datas e protocolos; o que já foi tentado; o pedido objetivo; prazo para resposta. Tom firme e cordial."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem dados pessoais além do necessário. Não prometa ação judicial em tom de ameaça."
+    }
+   ],
+   "exemplo": {
+    "empresa": "operadora de telefonia",
+    "problema": "cobrança mensal de serviço cancelado em 05/08/2026 (protocolo 123), mantida em setembro, outubro e novembro",
+    "pedido": "cancelamento da cobrança e devolução em dobro do que foi pago indevidamente"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/consumidor",
+    "titulo": "Direito do consumidor e Juizado Especial"
+   }
+  },
+  {
+   "id": "co-contestacao",
+   "titulo": "Contestação do fornecedor",
+   "resumo": "Relação de consumo, regularidade e excludentes",
+   "nivel": "avancado",
+   "tags": [
+    "contestação",
+    "fornecedor",
+    "CDC"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "defesa",
+     "rotulo": "Linha de defesa",
+     "tipo": "area",
+     "placeholder": "Ex.: contratação regular comprovada por assinatura digital e IP",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: contrato, logs de contratação, faturas pagas",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) que defende fornecedores em ações de consumo. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho da contestação do fornecedor à petição inicial colada abaixo."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Linha de defesa: {{defesa}}\nDocumentos:\n\"\"\"\n{{fatos}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Preliminares cabíveis; mérito: regularidade da contratação ou do serviço, com documentos; excludentes de responsabilidade, se houver base (CDC, art. 14, § 3º); impugnação do dano e do valor pedido; impugnação ao pedido de inversão do ônus, se for o caso; pedidos."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "defesa": "contratação regular, com assinatura eletrônica e uso do cartão pela própria autora",
+    "fatos": "Termo de adesão com assinatura eletrônica (doc. 1); registros de uso do cartão em compras no nome da autora (doc. 2); faturas pagas em meses anteriores (doc. 3)."
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/consumidor",
+    "titulo": "Direito do consumidor e Juizado Especial"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "co-inominado",
+   "titulo": "Recurso inominado",
+   "resumo": "Contra a sentença do Juizado, para a Turma Recursal",
+   "nivel": "intermediario",
+   "tags": [
+    "recurso inominado",
+    "Juizado",
+    "Turma Recursal"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "ataques",
+     "rotulo": "Pontos de reforma",
+     "tipo": "area",
+     "placeholder": "Ex.: a sentença exigiu prova que cabia ao fornecedor",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) que atua em Juizados Especiais. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o recurso inominado (Lei nº 9.099/1995, art. 41 e 42) contra a sentença colada abaixo."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Pontos de reforma: {{ataques}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Tempestividade (10 dias, [CONFIRMAR]) e preparo (nas 48 horas seguintes à interposição, salvo gratuidade); síntese; razões por fundamento da sentença; pedido de reforma."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "ataques": "a sentença exigiu que a consumidora provasse não ter contratado o cartão, invertendo o ônus que cabia ao banco (CDC, art. 6º, VIII)"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/consumidor",
+    "titulo": "Direito do consumidor e Juizado Especial"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "co-provas",
+   "titulo": "Tabela de provas de consumo",
+   "resumo": "Prints, protocolos e faturas organizados por pedido",
+   "nivel": "iniciante",
+   "tags": [
+    "provas",
+    "consumidor",
+    "organização"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "material",
+     "rotulo": "Narrativa e lista de documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: print de 03/10 com o atendimento; fatura de outubro; protocolo 456...",
+     "obrigatorio": true,
+     "linhas": 6
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize as provas abaixo numa tabela: data, tipo de documento, o que ele prova e qual pedido sustenta."
+    },
+    {
+     "parte": "contexto",
+     "texto": "\"\"\"\n{{material}}\n\"\"\""
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Depois da tabela, liste os fatos da narrativa que estão [SEM PROVA] e sugira como obter prova de cada um."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos nem documentos."
+    }
+   ],
+   "exemplo": {
+    "material": "Cancelei o plano em 05/08 pelo telefone (protocolo 123). Em setembro veio a cobrança (fatura, doc. 2). Em 10/09 reclamei no chat (print, doc. 3). Em outubro, nova cobrança (fatura, doc. 4). O atendente disse por telefone que o cancelamento não constava."
+   },
+   "estude": {
+    "href": "../ia-juridica/#/teoria/ler-documentos",
+    "titulo": "Ler autos, contratos e documentos com IA"
+   }
+  }
+ ]
+}

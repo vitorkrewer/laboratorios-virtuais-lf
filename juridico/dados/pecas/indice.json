@@ -1,0 +1,114 @@
+{
+ "sobre": "Índice da Biblioteca de peças do Laboratório Jurídico (mesmo formato da biblioteca da Oficina de Prompts).",
+ "niveis": [
+  {
+   "id": "iniciante",
+   "rotulo": "Iniciante",
+   "descricao": "Organizar, resumir e treinar: quadros, tabelas e roteiros."
+  },
+  {
+   "id": "intermediario",
+   "rotulo": "Intermediário",
+   "descricao": "Rascunhos de peças com estrutura e requisitos do rito."
+  },
+  {
+   "id": "avancado",
+   "rotulo": "Avançado",
+   "descricao": "Peças complexas: recursos, defesas com várias teses, execução."
+  }
+ ],
+ "grupos": [
+  {
+   "id": "civel",
+   "titulo": "Processo civil",
+   "colecoes": [
+    "civ-iniciais",
+    "civ-defesa",
+    "civ-recursos",
+    "civ-execucao"
+   ]
+  },
+  {
+   "id": "consumo",
+   "titulo": "Consumidor",
+   "colecoes": [
+    "consumidor"
+   ]
+  },
+  {
+   "id": "trabalho",
+   "titulo": "Processo do trabalho",
+   "colecoes": [
+    "trab-iniciais",
+    "trab-defesa",
+    "trab-recursos"
+   ]
+  },
+  {
+   "id": "estudo",
+   "titulo": "OAB e estudo",
+   "colecoes": [
+    "oab"
+   ]
+  },
+  {
+   "id": "escritorio",
+   "titulo": "Escritório",
+   "colecoes": [
+    "escritorio"
+   ]
+  }
+ ],
+ "colecoes": [
+  {
+   "id": "civ-iniciais",
+   "arquivo": "civ-iniciais.json",
+   "grupo": "civel"
+  },
+  {
+   "id": "civ-defesa",
+   "arquivo": "civ-defesa.json",
+   "grupo": "civel"
+  },
+  {
+   "id": "civ-recursos",
+   "arquivo": "civ-recursos.json",
+   "grupo": "civel"
+  },
+  {
+   "id": "civ-execucao",
+   "arquivo": "civ-execucao.json",
+   "grupo": "civel"
+  },
+  {
+   "id": "consumidor",
+   "arquivo": "consumidor.json",
+   "grupo": "consumo"
+  },
+  {
+   "id": "trab-iniciais",
+   "arquivo": "trab-iniciais.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "trab-defesa",
+   "arquivo": "trab-defesa.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "trab-recursos",
+   "arquivo": "trab-recursos.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "oab",
+   "arquivo": "oab.json",
+   "grupo": "estudo"
+  },
+  {
+   "id": "escritorio",
+   "arquivo": "escritorio.json",
+   "grupo": "escritorio"
+  }
+ ]
+}

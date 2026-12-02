@@ -1,0 +1,399 @@
+{
+ "id": "civ-execucao",
+ "titulo": "Processo civil: cumprimento e execução",
+ "icone": "fa-money-bill-transfer",
+ "cor": "#2dd4bf",
+ "descricao": "Cumprimento de sentença, impugnação, execução de título extrajudicial e embargos à execução, com o cálculo feito em planilha.",
+ "aviso": "A IA monta a estrutura e explica os critérios; a conta é da planilha ou da calculadora do tribunal, com o índice oficial.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "ce-cumprimento",
+   "titulo": "Requerimento de cumprimento de sentença",
+   "resumo": "Art. 523, com demonstrativo e espaço para o valor",
+   "nivel": "intermediario",
+   "tags": [
+    "cumprimento de sentença",
+    "art. 523",
+    "execução"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "dispositivo",
+     "rotulo": "Dispositivo da sentença ou acórdão (critérios)",
+     "tipo": "area",
+     "placeholder": "Ex.: condenação em R$ 30.000, correção pelo índice X desde ..., juros de ... desde a citação",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o requerimento de cumprimento de sentença para pagamento de quantia (CPC, arts. 523 e 524)."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Critérios fixados na decisão: {{dispositivo}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Pedido de intimação do executado para pagar em 15 dias, sob pena de multa de 10% e honorários de 10% (art. 523, § 1º); demonstrativo discriminado e atualizado (art. 524), com [VALOR DO DEMONSTRATIVO]; pedido de penhora em caso de não pagamento."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não calcule valores. Monte também, separado, o modelo de planilha do demonstrativo (colunas e critério de cada uma)."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "dispositivo": "condenação ao pagamento de R$ 30.000,00, com correção monetária desde a data do orçamento e juros de mora desde a citação, além de honorários de 10% sobre a condenação"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/cumprimento-execucao",
+    "titulo": "Cumprimento de sentença e execução"
+   },
+   "dica": "Faça a conta numa planilha e confira com a calculadora do tribunal."
+  },
+  {
+   "id": "ce-impugnacao",
+   "titulo": "Impugnação ao cumprimento de sentença",
+   "resumo": "Matérias do art. 525, com o valor correto no excesso",
+   "nivel": "avancado",
+   "tags": [
+    "impugnação",
+    "excesso de execução",
+    "art. 525"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "materias",
+     "rotulo": "Matérias",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "excesso",
+       "rotulo": "excesso de execução",
+       "valor": "excesso de execução"
+      },
+      {
+       "id": "pagamento",
+       "rotulo": "pagamento ou outra causa extintiva superveniente",
+       "valor": "pagamento ou outra causa extintiva superveniente"
+      },
+      {
+       "id": "ilegitimidade",
+       "rotulo": "ilegitimidade de parte",
+       "valor": "ilegitimidade de parte"
+      },
+      {
+       "id": "penhora",
+       "rotulo": "penhora incorreta ou avaliação errônea",
+       "valor": "penhora incorreta ou avaliação errônea"
+      },
+      {
+       "id": "citacao",
+       "rotulo": "falta ou nulidade da citação, se houve revelia",
+       "valor": "falta ou nulidade da citação, se houve revelia"
+      }
+     ],
+     "padrao": [
+      "excesso"
+     ],
+     "obrigatorio": true
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fundamentos e documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: os juros foram contados desde o vencimento, e a sentença manda contar da citação",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho de impugnação ao cumprimento de sentença (CPC, art. 525), com as matérias: {{materias}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fundamentos:\n\"\"\"\n{{fatos}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Tempestividade (15 dias após o prazo para pagamento, [CONFIRMAR]); cada matéria em tópico próprio; no excesso de execução, a declaração do valor que se entende correto e o demonstrativo, como [VALOR CORRETO] (art. 525, §§ 4º e 5º); pedidos."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "materias": [
+     "excesso"
+    ],
+    "fatos": "O exequente contou juros de mora desde o vencimento das notas (demonstrativo, fls. 300), mas a sentença fixou juros desde a citação (fls. 250)."
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/cumprimento-execucao",
+    "titulo": "Cumprimento de sentença e execução"
+   }
+  },
+  {
+   "id": "ce-execucao",
+   "titulo": "Execução de título extrajudicial",
+   "resumo": "Petição inicial com título e demonstrativo",
+   "nivel": "intermediario",
+   "tags": [
+    "execução",
+    "título extrajudicial",
+    "art. 784"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "titulo",
+     "rotulo": "Título executivo",
+     "tipo": "texto",
+     "placeholder": "Ex.: contrato assinado pelo devedor e por duas testemunhas",
+     "obrigatorio": true
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: valor, vencimento, inadimplemento",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija a petição inicial de execução de título extrajudicial (CPC, arts. 784 e 798) fundada em: {{titulo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Endereçamento; partes; título e sua exigibilidade (inciso do art. 784, [VERIFICAR]); demonstrativo do débito como [VALOR]; pedido de citação para pagar em 3 dias (art. 829) e de fixação de honorários (art. 827); indicação de bens à penhora, se houver."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "titulo": "contrato de prestação de serviços assinado pelo devedor e por duas testemunhas",
+    "fatos": "Contrato de R$ 24.000,00 (doc. 1), com vencimento em 30/06/2026; nenhum pagamento; notificação sem resposta (doc. 2)."
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/cumprimento-execucao",
+    "titulo": "Cumprimento de sentença e execução"
+   }
+  },
+  {
+   "id": "ce-embargos",
+   "titulo": "Embargos à execução",
+   "resumo": "Defesa do executado, independentemente de penhora",
+   "nivel": "avancado",
+   "tags": [
+    "embargos à execução",
+    "art. 914",
+    "defesa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "teses",
+     "rotulo": "Teses de defesa",
+     "tipo": "area",
+     "placeholder": "Ex.: falsidade da assinatura; excesso",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: perícia particular, comprovantes",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho de embargos à execução (CPC, arts. 914 a 917) com as teses: {{teses}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Tempestividade (15 dias, art. 915, [CONFIRMAR] o termo inicial); cada tese em tópico; no excesso, o valor correto e o demonstrativo como [VALOR CORRETO] (art. 917, §§ 3º e 4º); pedido de efeito suspensivo, se presentes os requisitos (art. 919, § 1º); provas; pedidos."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "teses": "falsidade da assinatura na nota promissória",
+    "fatos": "O executado nega ter assinado a nota (declaração, doc. 1); a assinatura difere das assinaturas em documentos oficiais (docs. 2 e 3)."
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/cumprimento-execucao",
+    "titulo": "Cumprimento de sentença e execução"
+   }
+  }
+ ]
+}

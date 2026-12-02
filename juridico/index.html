@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório Jurídico | Learning Fly</title>
+    <meta name="description" content="Laboratório Jurídico: IA na prática jurídica sem citação inventada e sem expor o cliente, peças cíveis e trabalhistas da inicial ao recurso, biblioteca de prompts por área e por peça, simuladores e glossário. Para estudantes de Direito, candidatos à OAB e advogados.">
+    <link rel="icon" href="../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../shared/engine/engine.css">
+    <link rel="stylesheet" href="../ia/oficina/oficina.css">
+    <script src="../shared/engine/theme.js"></script>
+    <style>
+        .hub-hero.jr-hero { grid-template-columns: 1.1fr .9fr; max-width: none; }
+        .jr-hero .hero-art { position: relative; height: 420px; }
+        .jr-hero .hero-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .jr-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+        .jr-tool { display: flex; flex-direction: column; gap: 6px; padding: 16px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 14px; text-decoration: none; transition: .18s; }
+        .jr-tool:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--c); }
+        .jr-tool i { color: var(--c); font-size: 1.2rem; }
+        .jr-tool b { font-family: var(--head); }
+        .jr-tool span { font-size: .86rem; color: var(--muted); }
+        .jr-warn { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 14px; }
+        .jr-warn i { color: var(--amber); font-size: 1.3rem; margin-top: 2px; }
+        .jr-warn p { margin: 0; color: var(--text2); font-size: .92rem; }
+        @media (max-width: 900px) { .hub-hero.jr-hero { grid-template-columns: 1fr; } .jr-hero .hero-art { height: 220px; order: -1; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="hub-link" href="../" title="Voltar ao Hub de Laboratórios"><i class="fa-solid fa-arrow-left"></i><span>Hub</span></a>
+        <a class="brand" href="./"><img src="../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Laboratório Jurídico</strong><span>IA, peças e prática</span></div></a>
+        <nav class="main-nav" aria-label="Seções">
+            <a href="#comecar"><i class="fa-solid fa-signs-post"></i><span>Por onde começar</span></a>
+            <a href="#livros"><i class="fa-solid fa-book"></i><span>Livros</span></a>
+            <a href="teoria/"><i class="fa-solid fa-book-open"></i><span>Teoria</span></a>
+            <a href="pecas/" class="nav-hl"><i class="fa-solid fa-book-open-reader"></i><span>Peças</span></a>
+            <a href="#ferramentas"><i class="fa-solid fa-screwdriver-wrench"></i><span>Simuladores</span></a>
+            <a href="glossario/"><i class="fa-solid fa-spell-check"></i><span>Glossário</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div class="hero hub-hero jr-hero">
+                <div class="hero-copy">
+                    <span class="eyebrow"><i class="fa-solid fa-scale-balanced"></i> Laboratório Jurídico</span>
+                    <h1>A IA rascunha. <em>A peça, a tese e a assinatura são suas.</em></h1>
+                    <p>Dois livros interativos e uma biblioteca de prompts para quem estuda Direito, se prepara para a OAB ou advoga. No primeiro livro, você aprende a usar IA para ler, pesquisar, redigir e revisar sem citação inventada e sem expor o cliente. No segundo, domina as peças cíveis e trabalhistas, da inicial ao recurso. A biblioteca traz um modelo de prompt para cada peça, separado por área. Seu progresso fica salvo neste aparelho.</p>
+                    <div class="cta-row">
+                        <a class="btn primary" href="#comecar"><i class="fa-solid fa-signs-post"></i> Por onde começar</a>
+                        <a class="btn pr-hero-btn" href="pecas/"><i class="fa-solid fa-book-open-reader"></i> <span><b data-pr="modelos">48</b> modelos de peças</span></a>
+                    </div>
+                    <div class="stats" id="hubStats"></div>
+                </div>
+                <div class="hero-art" aria-hidden="true"><canvas id="heroJur"></canvas></div>
+            </div>
+
+            <section class="block">
+                <div class="jr-warn"><i class="fa-solid fa-triangle-exclamation"></i>
+                    <p><strong>Antes de tudo:</strong> modelos de IA inventam julgados, súmulas e artigos com aparência perfeita, e tribunais brasileiros já aplicaram multa por litigância de má-fé por citações assim. Neste laboratório, toda citação é conferida na fonte oficial, todo documento é anonimizado e todo prazo é contado no sistema do tribunal. <a href="ia-juridica/#/teoria/alucinacao-juridica">Entenda por quê</a>.</p></div>
+            </section>
+
+            <section class="block pr-block" id="pecas">
+                <div class="block-head"><span class="kicker">Biblioteca de peças</span><h2>Um prompt para cada peça, por área</h2>
+                    <p class="muted-p">Escolha a peça, preencha com os fatos anonimizados e copie. Cada modelo traz os requisitos do rito, proíbe citações de memória e termina com a lista do que você precisa conferir.</p></div>
+                <div class="pr-grid">
+                    <div class="pr-lib">
+                        <div class="pr-lib-top">
+                            <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
+                            <div><span class="of-lv">Biblioteca de peças</span>
+                                <b><span data-pr="modelos">48</span> modelos prontos</b>
+                                <small><span data-pr="colecoes">10</span> coleções em <span data-pr="grupos">5</span> áreas · do estudante ao advogado</small></div>
+                        </div>
+                        <form class="pr-search" id="prSearch" action="pecas/" role="search">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="search" id="prQ" placeholder="Que peça? Ex.: contestação, agravo, recurso de revista" aria-label="Buscar na biblioteca de peças">
+                            <button type="submit" class="btn primary">Buscar</button>
+                        </form>
+                        <div class="pr-groups" id="prGroups">
+                            <a href="pecas/#g=civel"><i class="fa-solid fa-landmark"></i>Processo civil</a>
+                            <a href="pecas/#g=consumo"><i class="fa-solid fa-cart-shopping"></i>Consumidor</a>
+                            <a href="pecas/#g=trabalho"><i class="fa-solid fa-helmet-safety"></i>Processo do trabalho</a>
+                            <a href="pecas/#g=estudo"><i class="fa-solid fa-graduation-cap"></i>OAB e estudo</a>
+                            <a href="pecas/#g=escritorio"><i class="fa-solid fa-briefcase"></i>Escritório</a>
+                        </div>
+                        <div class="pr-cta"><a class="btn primary" href="pecas/"><i class="fa-solid fa-book-open-reader"></i> Abrir a biblioteca</a><a class="btn ghost" href="teoria/"><i class="fa-solid fa-book-open"></i> Toda a teoria</a></div>
+                    </div>
+                    <div class="pr-side">
+                        <a class="pr-tool" href="ia-juridica/" style="--c:#818cf8"><i class="fa-solid fa-scale-balanced"></i><div><b>IA na prática jurídica</b><span>Ler, pesquisar, redigir e revisar sem citação inventada.</span></div><em>12 capítulos · 4 simuladores</em></a>
+                        <a class="pr-tool" href="pecas-processuais/" style="--c:#fbbf24"><i class="fa-solid fa-file-signature"></i><div><b>Peças cíveis e trabalhistas</b><span>Da inicial ao recurso, com os requisitos de cada peça.</span></div><em>12 capítulos · 3 simuladores</em></a>
+                        <a class="pr-tool" href="glossario/" style="--c:#34d399"><i class="fa-solid fa-spell-check"></i><div><b>Glossário jurídico</b><span>Termos de processo, consumo, trabalho e IA, com como lembrar.</span></div><em><span data-pr="termos">51</span> verbetes</em></a>
+                        <a class="pr-tool" href="../ia/oficina/" style="--c:#38bdf8"><i class="fa-solid fa-toolbox"></i><div><b>Oficina de Prompts</b><span>Mais de 200 modelos para outras áreas e ferramentas de IA.</span></div><em>no ecossistema de IA</em></a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="block" id="comecar">
+                <div class="block-head"><span class="kicker">Rotas por objetivo</span><h2>O que você precisa resolver?</h2></div>
+                <div class="routes" id="routes"></div>
+            </section>
+
+            <section class="block" id="livros">
+                <div class="block-head"><span class="kicker">Livros</span><h2>Livros do laboratório</h2>
+                    <p class="muted-p">Comece pelo primeiro se vai usar IA no trabalho; vá direto ao segundo se quer revisar as peças. Eles se citam quando um assunto aparece nos dois.</p></div>
+                <div class="book-grid" id="books"></div>
+            </section>
+
+            <section class="block" id="mapa">
+                <div class="block-head"><span class="kicker">Mapa</span><h2>Como os livros se ligam</h2>
+                    <p class="muted-p">O primeiro livro dá o método (conferir, anonimizar, pedir bem); o segundo aplica o método a cada peça.</p></div>
+                <div class="eco-map" id="ecoMap"><svg class="eco-edges" id="ecoEdges" aria-hidden="true"></svg></div>
+            </section>
+
+            <section class="block" id="ferramentas">
+                <div class="block-head"><span class="kicker">Simuladores</span><h2>Para treinar agora</h2>
+                    <p class="muted-p">Rodam no navegador, com peças e casos fictícios. Nada do que você digita é enviado.</p></div>
+                <div class="jr-tools" id="jrTools"></div>
+            </section>
+
+            <section class="block">
+                <a class="gloss-banner" href="glossario/">
+                    <div class="gb-syms" aria-hidden="true"><span>CPC</span><span>CLT</span><span>CDC</span><span>JEC</span></div>
+                    <div class="gb-text"><span class="kicker">Glossário do laboratório</span><h2>Preparo, revelia, transcendência?</h2>
+                        <p>Os termos do processo civil, do processo do trabalho, do direito do consumidor e do uso de IA na advocacia, com o que significam, o artigo de lei, um exemplo, <strong>como lembrar</strong> e onde estudar. Tem cartões de memorização, teste e uma folha para imprimir.</p></div>
+                    <span class="btn primary"><i class="fa-solid fa-spell-check"></i> Abrir o glossário</span>
+                </a>
+            </section>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>Laboratório Jurídico · <a href="../">Learning Fly · Laboratórios Virtuais</a></span>
+        <span>Material de estudo, revisado em dezembro de 2026. Não é consultoria jurídica: confira a lei vigente e a jurisprudência nas fontes oficiais.</span>
+        <span class="foot-dev">Desenvolvido por <a href="https://aleatorioehipersensivel.com.br/" target="_blank" rel="noopener">Vitor Krewer</a></span>
+    </footer>
+
+    <script src="dados/catalog.js"></script>
+    <script src="dados/glossary.js"></script>
+    <script src="../shared/engine/hub.js"></script>
+    <script src="hub-art.js"></script>
+    <script>
+    (function () {
+        var T = [
+            ['ia-juridica/#/lab/citacoes', 'fa-magnifying-glass', 'var(--red)', 'Caça à citação inventada', 'Marque o que conferir numa apelação e veja o que não existia.'],
+            ['ia-juridica/#/lab/anonimizar', 'fa-user-secret', 'var(--violet)', 'Anonimizador', 'Tire de uma petição tudo o que identifica, não só os números.'],
+            ['ia-juridica/#/lab/pedido', 'fa-puzzle-piece', 'var(--accent)', 'Monte o pedido jurídico', 'Ligue as partes do pedido e veja o rascunho mudar.'],
+            ['ia-juridica/#/lab/prazos', 'fa-calendar-days', 'var(--sky)', 'Calculadora de prazos', 'Dias úteis, DJe, feriados e suspensão de fim de ano, para estudar.'],
+            ['pecas-processuais/#/lab/qual', 'fa-signs-post', 'var(--amber)', 'Qual é a peça?', 'Quinze situações cíveis e trabalhistas, com o fundamento.'],
+            ['pecas-processuais/#/lab/checklist', 'fa-list-check', 'var(--green)', 'Checklist da inicial', 'Requisitos da inicial cível e da reclamação trabalhista.'],
+            ['pecas-processuais/#/lab/recursos', 'fa-sitemap', 'var(--rose)', 'Mapa de recursos', 'Decisão, recurso cabível, prazo e fundamento.']
+        ];
+        document.getElementById('jrTools').innerHTML = T.map(function (t) {
+            return '<a class="jr-tool" href="' + t[0] + '" style="--c:' + t[2] + '"><i class="fa-solid ' + t[1] + '"></i><b>' + t[3] + '</b><span>' + t[4] + '</span></a>';
+        }).join('');
+        var set = function (k, v) { document.querySelectorAll('[data-pr="' + k + '"]').forEach(function (el) { el.textContent = v; }); };
+        if (window.MATH && MATH.glossary) set('termos', MATH.glossary.length);
+        document.getElementById('prSearch').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var q = document.getElementById('prQ').value.trim();
+            location.href = 'pecas/' + (q ? '#q=' + encodeURIComponent(q) : '');
+        });
+        var D = 'dados/pecas/', j = function (u) { return fetch(u).then(function (r) { return r.json(); }); };
+        j(D + 'indice.json').then(function (idx) {
+            set('colecoes', idx.colecoes.length); set('grupos', idx.grupos.length);
+            return Promise.all(idx.colecoes.map(function (c) { return j(D + c.arquivo).then(function (d) { return { g: c.grupo, n: d.modelos.length }; }); })).then(function (cols) {
+                var total = 0, byG = {};
+                cols.forEach(function (c) { total += c.n; byG[c.g] = (byG[c.g] || 0) + c.n; });
+                set('modelos', total);
+                document.querySelectorAll('#prGroups a').forEach(function (a) { var g = a.getAttribute('href').split('#g=')[1]; if (byG[g]) a.insertAdjacentHTML('beforeend', '<small>' + byG[g] + '</small>'); });
+                var st = document.querySelectorAll('#hubStats > div');
+                if (st[2]) st[2].innerHTML = '<strong>' + total + '</strong><span>modelos de peças</span>';
+            });
+        }).catch(function () {});
+    })();
+    </script>
+</body>
+</html>

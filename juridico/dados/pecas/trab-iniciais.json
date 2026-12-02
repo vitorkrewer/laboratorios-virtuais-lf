@@ -1,0 +1,317 @@
+{
+ "id": "trab-iniciais",
+ "titulo": "Trabalho: reclamação e acordos",
+ "icone": "fa-helmet-safety",
+ "cor": "#fbbf24",
+ "descricao": "Reclamação trabalhista nos ritos ordinário e sumaríssimo, tabela de pedidos com valor estimado e petição de acordo extrajudicial.",
+ "aviso": "Pedido trabalhista tem valor (CLT, art. 840, § 1º): a IA monta a fórmula, a planilha faz a conta. Confira a prescrição pelas datas reais.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "ti-reclamacao",
+   "titulo": "Reclamação trabalhista (rito ordinário)",
+   "resumo": "Fatos, pedidos certos e com valor, prescrição",
+   "nivel": "intermediario",
+   "tags": [
+    "reclamação trabalhista",
+    "art. 840",
+    "rito ordinário"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: função, salário, jornada, datas de admissão e saída, o que não foi pago",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "pedidos",
+     "rotulo": "Pedidos (com o valor que você calculou)",
+     "tipo": "area",
+     "placeholder": "Ex.: horas extras: R$ 18.400; intervalo: R$ 6.200",
+     "ajuda": "Calcule na planilha antes; a IA não calcula.",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) trabalhista que atua para empregados. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho de reclamação trabalhista, rito ordinário."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\"\nPedidos e valores calculados:\n{{pedidos}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Designação do juízo ([VARA DO TRABALHO]); qualificação; breve exposição dos fatos; para cada pedido, fundamento e o valor indicado (CLT, art. 840, § 1º); período não prescrito (Constituição, art. 7º, XXIX), com as datas; justiça gratuita, se cabível (art. 790, §§ 3º e 4º); honorários (art. 791-A); valor da causa; data e assinatura."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "formato",
+     "texto": "Títulos curtos, parágrafos de até 5 linhas, linguagem técnica e clara, sem latim desnecessário."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "fatos": "[RECLAMANTE] trabalhou para [RECLAMADA] como vendedor de 03/2022 a 07/2026, salário de R$ 2.800,00, das 8h às 19h com 30 minutos de intervalo, de segunda a sábado (testemunhas e mensagens de grupo, docs. 3 e 4). Nunca recebeu horas extras.",
+    "pedidos": "horas extras com adicional de 50% e reflexos: R$ 48.600,00\nintervalo intrajornada suprimido: R$ 9.800,00"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/reclamacao-trabalhista",
+    "titulo": "Reclamação trabalhista"
+   }
+  },
+  {
+   "id": "ti-sumarissimo",
+   "titulo": "Reclamação no rito sumaríssimo",
+   "resumo": "Até 40 salários mínimos, pedido líquido",
+   "nivel": "iniciante",
+   "tags": [
+    "sumaríssimo",
+    "verbas rescisórias",
+    "art. 852-A"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: verbas rescisórias não pagas",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "pedidos",
+     "rotulo": "Pedidos e valores",
+     "tipo": "area",
+     "placeholder": "Ex.: saldo de salário R$ 1.400; aviso prévio R$ 2.800",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) trabalhista. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho de reclamação trabalhista no rito sumaríssimo (CLT, arts. 852-A e 852-B)."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\"\nPedidos:\n{{pedidos}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Confirme que a soma dos pedidos não ultrapassa 40 salários mínimos, deixando [CONFIRMAR SALÁRIO MÍNIMO VIGENTE]; pedidos certos e determinados, com o valor de cada um (art. 852-B, I); endereço correto da reclamada (não cabe citação por edital); fatos breves; valor da causa."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "fatos": "[RECLAMANTE] foi dispensado sem justa causa em 15/08/2026 e não recebeu as verbas rescisórias (TRCT não pago, doc. 2).",
+    "pedidos": "saldo de salário: R$ 1.400,00\naviso prévio indenizado: R$ 2.800,00\nférias proporcionais + 1/3: R$ 2.488,00\n13º proporcional: R$ 1.866,00\nmulta do art. 477, § 8º: R$ 2.800,00"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/reclamacao-trabalhista",
+    "titulo": "Reclamação trabalhista"
+   }
+  },
+  {
+   "id": "ti-pedidos",
+   "titulo": "Tabela de pedidos com valor estimado",
+   "resumo": "Fórmula de cada pedido e período não prescrito",
+   "nivel": "iniciante",
+   "tags": [
+    "pedidos",
+    "liquidação",
+    "valor estimado"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: função, salário, jornada, datas",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "ajuizamento",
+     "rotulo": "Data prevista para o ajuizamento",
+     "tipo": "texto",
+     "placeholder": "Ex.: 10/12/2026",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte a tabela de pedidos de uma reclamação trabalhista a partir dos fatos abaixo."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\"\nAjuizamento previsto em {{ajuizamento}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Colunas: pedido; fundamento (artigo, [VERIFICAR] se não tiver certeza); fatos e provas; FÓRMULA do cálculo estimado (por exemplo: horas por semana × semanas × valor da hora × adicional); valor [CALCULAR NA PLANILHA]. Antes da tabela, o período não prescrito (Constituição, art. 7º, XXIX), mostrando o raciocínio."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não calcule valores. Não cite súmulas nem julgados."
+    }
+   ],
+   "exemplo": {
+    "fatos": "Vendedor de 03/2022 a 07/2026; salário de R$ 2.800,00; 220 horas mensais; das 8h às 19h com 30 minutos de intervalo, de segunda a sábado.",
+    "ajuizamento": "10/12/2026"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/reclamacao-trabalhista",
+    "titulo": "Reclamação trabalhista"
+   },
+   "dica": "Faça as contas numa planilha e confira com a calculadora do seu TRT."
+  },
+  {
+   "id": "ti-acordo",
+   "titulo": "Petição de acordo extrajudicial",
+   "resumo": "Arts. 855-B a 855-E, parcelas discriminadas",
+   "nivel": "intermediario",
+   "tags": [
+    "acordo",
+    "855-B",
+    "homologação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "termos",
+     "rotulo": "Termos do acordo",
+     "tipo": "area",
+     "placeholder": "Ex.: R$ 12.000 em 3 parcelas; verbas abrangidas; multa por atraso",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Redija a petição conjunta de homologação de acordo extrajudicial (CLT, arts. 855-B a 855-E)."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Termos:\n\"\"\"\n{{termos}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Petição conjunta, com um advogado para cada parte ([ADVOGADO DO EMPREGADO] e [ADVOGADO DA EMPRESA]); relato breve da relação; parcelas discriminadas, com a natureza de cada uma (salarial ou indenizatória); valor, forma e datas de pagamento; multa por atraso; direitos abrangidos, especificados; pedido de homologação."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não use quitação genérica de todo o contrato: especifique os direitos abrangidos."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    }
+   ],
+   "exemplo": {
+    "termos": "R$ 12.000,00 em 3 parcelas mensais de R$ 4.000,00; verbas: diferenças de horas extras e reflexos e multa do art. 477; multa de 30% sobre a parcela em atraso"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/audiencia-acordos",
+    "titulo": "Audiência e acordos"
+   }
+  }
+ ]
+}

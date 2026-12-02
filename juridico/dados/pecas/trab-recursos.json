@@ -1,0 +1,419 @@
+{
+ "id": "trab-recursos",
+ "titulo": "Trabalho: recursos",
+ "icone": "fa-arrow-up-right-dots",
+ "cor": "#f472b6",
+ "descricao": "Recurso ordinário, contrarrazões, recurso de revista com transcendência e embargos de declaração trabalhistas.",
+ "aviso": "Prazos de 8 dias úteis (embargos, 5). Confira custas e depósito recursal no ato vigente do TST e guarde os comprovantes.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "tr-ordinario",
+   "titulo": "Recurso ordinário",
+   "resumo": "Pressupostos, preparo e razões por capítulo da sentença",
+   "nivel": "avancado",
+   "tags": [
+    "recurso ordinário",
+    "art. 895",
+    "depósito recursal"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "lado",
+     "rotulo": "Você atua para",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "emp",
+       "rotulo": "empregado",
+       "valor": "empregados"
+      },
+      {
+       "id": "empr",
+       "rotulo": "empresa",
+       "valor": "empresas"
+      }
+     ],
+     "padrao": "emp"
+    },
+    {
+     "id": "ataques",
+     "rotulo": "Capítulos e pontos de reforma",
+     "tipo": "area",
+     "placeholder": "Ex.: horas extras deferidas apesar do trabalho externo comprovado",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) trabalhista experiente, que atua para {{lado}}. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho de recurso ordinário (CLT, art. 895, I) contra a sentença colada abaixo."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Pontos de reforma:\n{{ataques}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Petição de interposição à Vara; razões ao TRT: tempestividade (8 dias úteis, [CONFIRMAR]); preparo (custas e depósito recursal, se recorrer a empresa, art. 899, com [VALOR DO ATO VIGENTE] e eventual redução ou isenção); síntese; razões por capítulo, citando o trecho da sentença; pedido de reforma."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "formato",
+     "texto": "Títulos curtos, parágrafos de até 5 linhas, linguagem técnica e clara, sem latim desnecessário."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "lado": "empr",
+    "ataques": "horas extras: a sentença desconsiderou a política de vendas e a declaração do gerente que comprovam o trabalho externo sem controle (fls. 120-130)"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/recursos-trabalhistas",
+    "titulo": "Recursos trabalhistas: ordinário, de revista e embargos"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "tr-contrarrazoes",
+   "titulo": "Contrarrazões ao recurso ordinário",
+   "resumo": "Defender a sentença no TRT",
+   "nivel": "intermediario",
+   "tags": [
+    "contrarrazões",
+    "recurso ordinário"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "lado",
+     "rotulo": "Você atua para",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "emp",
+       "rotulo": "empregado",
+       "valor": "empregados"
+      },
+      {
+       "id": "empr",
+       "rotulo": "empresa",
+       "valor": "empresas"
+      }
+     ],
+     "padrao": "emp"
+    },
+    {
+     "id": "pontos",
+     "rotulo": "Pontos do recurso a rebater",
+     "tipo": "area",
+     "placeholder": "Ex.: alegação de trabalho externo",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) trabalhista experiente, que atua para {{lado}}. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija contrarrazões ao recurso ordinário colado abaixo, defendendo a sentença."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Pontos a rebater: {{pontos}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Preliminares de admissibilidade, se houver (deserção, intempestividade, [CONFIRMAR]); resposta a cada razão, com o trecho da sentença e as provas; pedido de desprovimento."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "lado": "emp",
+    "pontos": "alegação de trabalho externo sem controle; impugnação da prova testemunhal"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/recursos-trabalhistas",
+    "titulo": "Recursos trabalhistas: ordinário, de revista e embargos"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "tr-revista",
+   "titulo": "Recurso de revista",
+   "resumo": "Transcendência, prequestionamento e demonstração analítica",
+   "nivel": "avancado",
+   "tags": [
+    "recurso de revista",
+    "transcendência",
+    "TST"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "lado",
+     "rotulo": "Você atua para",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "emp",
+       "rotulo": "empregado",
+       "valor": "empregados"
+      },
+      {
+       "id": "empr",
+       "rotulo": "empresa",
+       "valor": "empresas"
+      }
+     ],
+     "padrao": "emp"
+    },
+    {
+     "id": "rito",
+     "rotulo": "Rito do processo",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "ord",
+       "rotulo": "ordinário",
+       "valor": "ordinário"
+      },
+      {
+       "id": "sum",
+       "rotulo": "sumaríssimo",
+       "valor": "sumaríssimo: só contrariedade a súmula do TST, a súmula vinculante do STF ou violação direta da Constituição (CLT, art. 896, § 9º)"
+      }
+     ],
+     "padrao": "ord"
+    },
+    {
+     "id": "capitulos",
+     "rotulo": "Capítulos e fundamentos do recurso",
+     "tipo": "area",
+     "placeholder": "Ex.: validade do acordo coletivo; violação do art. X",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) trabalhista experiente, que atua para {{lado}}. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Monte o rascunho de recurso de revista contra o acórdão do TRT colado abaixo, rito {{rito}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Capítulos: {{capitulos}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Pressupostos extrínsecos (tempestividade de 8 dias úteis, preparo, representação, [CONFIRMAR]); transcendência (CLT, art. 896-A), indicando qual reflexo se sustenta e por quê; para cada capítulo: o trecho do acórdão que consubstancia o prequestionamento (art. 896, § 1º-A), a hipótese de cabimento e a demonstração analítica da violação ou da divergência; pedido."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Não cite súmulas, OJs nem julgados: eu vou pesquisar no site do TST e colar. Onde ajudar, [PESQUISAR PRECEDENTE: tema]. Artigos de lei só com certeza; [VERIFICAR] nos demais."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "lado": "empr",
+    "rito": "ord",
+    "capitulos": "validade da cláusula do acordo coletivo sobre jornada de vendedores externos; violação do art. 7º, XXVI, da Constituição (reconhecimento das convenções e acordos coletivos)"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/recursos-trabalhistas",
+    "titulo": "Recursos trabalhistas: ordinário, de revista e embargos"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "tr-embargos",
+   "titulo": "Embargos de declaração trabalhistas",
+   "resumo": "Omissão, contradição e prequestionamento",
+   "nivel": "intermediario",
+   "tags": [
+    "embargos de declaração",
+    "prequestionamento",
+    "897-A"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "onde",
+     "rotulo": "Onde está a omissão ou contradição",
+     "tipo": "area",
+     "placeholder": "Ex.: o acórdão não analisou a cláusula do acordo coletivo",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "preq",
+     "rotulo": "Para prequestionar?",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "sim",
+       "rotulo": "sim",
+       "valor": "Os embargos também visam ao prequestionamento, para o recurso de revista."
+      },
+      {
+       "id": "nao",
+       "rotulo": "não",
+       "valor": ""
+      }
+     ],
+     "padrao": "sim"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Redija embargos de declaração (CLT, art. 897-A) contra o acórdão colado abaixo: {{onde}}. {{preq}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Tempestividade (5 dias, [CONFIRMAR]); indicação precisa da omissão ou contradição, com o trecho; pedido de manifestação expressa sobre o ponto. Texto curto."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não rediscuta o mérito."
+    }
+   ],
+   "exemplo": {
+    "onde": "o acórdão não analisou a cláusula 12 do acordo coletivo, invocada nas razões do recurso ordinário (fls. 340)",
+    "preq": "sim"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/recursos-trabalhistas",
+    "titulo": "Recursos trabalhistas: ordinário, de revista e embargos"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  }
+ ]
+}

@@ -1,0 +1,438 @@
+{
+ "id": "civ-iniciais",
+ "titulo": "Processo civil: iniciais e tutelas",
+ "icone": "fa-file-circle-plus",
+ "cor": "#38bdf8",
+ "descricao": "Petição inicial no procedimento comum, tutela de urgência, ação de cobrança e notificação extrajudicial, com os requisitos do CPC.",
+ "aviso": "Anonimize os documentos, confira cada artigo no Planalto e cada precedente no site do tribunal, e revise antes de assinar.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "ci-inicial-comum",
+   "titulo": "Petição inicial (procedimento comum)",
+   "resumo": "Requisitos do art. 319, pedidos certos e valor da causa",
+   "nivel": "intermediario",
+   "tags": [
+    "petição inicial",
+    "procedimento comum",
+    "art. 319",
+    "cível"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "acao",
+     "rotulo": "Ação",
+     "tipo": "texto",
+     "placeholder": "Ex.: ação de indenização por vício em obra",
+     "obrigatorio": true
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: [AUTOR] contratou a reforma do telhado com [RÉU], pagou R$ 18.000 (doc. 2); três meses depois surgiram infiltrações (doc. 3)...",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "quer",
+     "rotulo": "O que o cliente quer",
+     "tipo": "area",
+     "placeholder": "Ex.: reparação dos danos materiais (orçamentos, doc. 4) e dano moral",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "audiencia",
+     "rotulo": "Audiência de conciliação",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "sim",
+       "rotulo": "quer",
+       "valor": "o autor tem interesse na audiência de conciliação"
+      },
+      {
+       "id": "nao",
+       "rotulo": "não quer",
+       "valor": "o autor não tem interesse na audiência de conciliação"
+      }
+     ],
+     "padrao": "sim"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho de uma petição inicial de {{acao}}, procedimento comum, justiça estadual."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\"\nO que o cliente quer: {{quer}}. Quanto à audiência: {{audiencia}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Siga o art. 319 do CPC: endereçamento a [VARA E COMARCA]; qualificação com [AUTOR] e [RÉU] e os campos exigidos; fatos em ordem cronológica, com remissão aos documentos; fundamentos, um tópico por pedido; pedidos numerados, certos e determinados (arts. 322 e 324); provas; opção sobre a audiência; valor da causa com o critério do art. 292; fecho."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "formato",
+     "texto": "Títulos curtos, parágrafos de até 5 linhas, linguagem técnica e clara, sem latim desnecessário."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "acao": "ação de indenização por vício em obra",
+    "fatos": "[AUTOR] contratou com [RÉU] a reforma do telhado da casa e pagou R$ 18.000,00 (contrato e comprovantes, docs. 2 e 3). Três meses depois da entrega, surgiram infiltrações em todos os cômodos (fotos, doc. 4). [RÉU] não respondeu às mensagens (prints, doc. 5).",
+    "quer": "reparos orçados em R$ 12.400,00 (doc. 6) e dano moral de R$ 5.000,00",
+    "audiencia": "sim"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/peticao-inicial",
+    "titulo": "Petição inicial no procedimento comum"
+   },
+   "dica": "Peça primeiro só a estrutura (prática \"trabalhar por etapas\") e ajuste antes do texto."
+  },
+  {
+   "id": "ci-tutela",
+   "titulo": "Pedido de tutela de urgência",
+   "resumo": "Probabilidade do direito e perigo de dano, com o pedido exato",
+   "nivel": "intermediario",
+   "tags": [
+    "tutela de urgência",
+    "liminar",
+    "art. 300"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "medida",
+     "rotulo": "O que o juiz deve determinar",
+     "tipo": "texto",
+     "placeholder": "Ex.: retirada do nome do autor do cadastro de inadimplentes em 48 horas",
+     "obrigatorio": true
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: negativação por dívida não contratada (doc. 1); crédito negado na semana passada (doc. 2)",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "momento",
+     "rotulo": "Momento",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "incid",
+       "rotulo": "na inicial",
+       "valor": "em tópico próprio da petição inicial"
+      },
+      {
+       "id": "ante",
+       "rotulo": "antecedente",
+       "valor": "em caráter antecedente (CPC, art. 303), com a indicação do pedido principal"
+      }
+     ],
+     "padrao": "incid"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o tópico de pedido de tutela de urgência, {{momento}}, para que o juízo determine: {{medida}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Demonstre, em tópicos separados, a probabilidade do direito e o perigo de dano ou o risco ao resultado útil do processo (CPC, art. 300), ligando cada um a fatos e documentos. Termine com o pedido exato: o que, em que prazo e com qual consequência pelo descumprimento (sugira multa diária como [VALOR])."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "medida": "a exclusão do nome da autora dos cadastros de inadimplentes em 48 horas",
+    "fatos": "[AUTORA] foi incluída em cadastro de inadimplentes por dívida de cartão de crédito que nunca contratou (doc. 1). Na semana passada, teve o financiamento de um carro negado por causa da inscrição (doc. 2). Registrou boletim de ocorrência de fraude (doc. 3).",
+    "momento": "incid"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/peticao-inicial",
+    "titulo": "Petição inicial no procedimento comum"
+   }
+  },
+  {
+   "id": "ci-cobranca",
+   "titulo": "Ação de cobrança",
+   "resumo": "Dívida, encargos e demonstrativo, com o valor da causa certo",
+   "nivel": "iniciante",
+   "tags": [
+    "cobrança",
+    "dívida",
+    "valor da causa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "origem",
+     "rotulo": "Origem da dívida",
+     "tipo": "texto",
+     "placeholder": "Ex.: serviços de consultoria prestados e não pagos",
+     "obrigatorio": true
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: contrato (doc. 1), notas fiscais (docs. 2 a 4), cobranças sem resposta (doc. 5)",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "encargos",
+     "rotulo": "O que o contrato prevê de encargos",
+     "tipo": "area",
+     "placeholder": "Ex.: multa de 2% e juros de 1% ao mês",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho de uma ação de cobrança, procedimento comum, para: {{origem}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\"{{#encargos}}\nEncargos contratados: {{encargos}}.{{/encargos}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Fatos com remissão aos documentos; fundamentos; pedido de condenação com o valor discriminado (principal, multa e juros) e espaço para [VALOR DO DEMONSTRATIVO]; valor da causa pela soma do principal, da pena e dos juros vencidos (CPC, art. 292, I)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não calcule valores: deixe [VALOR] para eu preencher com a planilha. Não acrescente fatos."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar, inclusive prescrição; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "origem": "serviços de consultoria prestados e não pagos",
+    "fatos": "[AUTOR] prestou serviços de consultoria a [RÉU] de março a maio de 2026 (contrato, doc. 1; relatórios entregues, doc. 2). Emitiu três notas fiscais de R$ 6.000,00 (docs. 3 a 5), não pagas. Enviou cobranças por e-mail sem resposta (doc. 6).",
+    "encargos": "multa de 2% e juros de 1% ao mês"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/peticao-inicial",
+    "titulo": "Petição inicial no procedimento comum"
+   },
+   "dica": "A conta é da planilha: a IA erra juros e correção."
+  },
+  {
+   "id": "ci-notificacao",
+   "titulo": "Notificação extrajudicial",
+   "resumo": "Antes do processo: fatos, prazo e consequência",
+   "nivel": "iniciante",
+   "tags": [
+    "notificação",
+    "extrajudicial",
+    "cobrança"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "O que você quer da outra parte",
+     "tipo": "texto",
+     "placeholder": "Ex.: pagamento da dívida em 10 dias",
+     "obrigatorio": true
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: contrato, valores e tentativas anteriores",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "tom",
+     "rotulo": "Tom",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "firme",
+       "rotulo": "firme",
+       "valor": "firme e cordial"
+      },
+      {
+       "id": "formal",
+       "rotulo": "formal",
+       "valor": "formal e técnico"
+      }
+     ],
+     "padrao": "firme"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Redija uma notificação extrajudicial para que a outra parte: {{objetivo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Notificante e notificado com marcadores; fatos em poucas linhas; o que se pede; prazo; consequências do não atendimento (medidas judiciais cabíveis, sem ameaças desproporcionais); forma de resposta."
+    },
+    {
+     "parte": "tom",
+     "texto": "Tom {{tom}}. Até uma página."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "pagamento das três notas fiscais em aberto em 10 dias",
+    "fatos": "Serviços de consultoria prestados de março a maio de 2026; três notas de R$ 6.000,00 vencidas; duas cobranças por e-mail sem resposta.",
+    "tom": "firme"
+   },
+   "estude": {
+    "href": "../ia-juridica/#/teoria/clientes-contratos",
+    "titulo": "Clientes e contratos: clareza sem promessas"
+   }
+  }
+ ]
+}

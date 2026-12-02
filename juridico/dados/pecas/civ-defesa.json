@@ -1,0 +1,407 @@
+{
+ "id": "civ-defesa",
+ "titulo": "Processo civil: defesa e manifestações",
+ "icone": "fa-shield-halved",
+ "cor": "#818cf8",
+ "descricao": "Quadro de impugnação, contestação, reconvenção, réplica e especificação de provas, com os prazos e as regras do CPC.",
+ "aviso": "Confira o prazo no sistema do tribunal. A posição da defesa sobre cada fato se define com o cliente, não pela IA.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "cd-quadro",
+   "titulo": "Quadro de impugnação dos fatos da inicial",
+   "resumo": "Cada fato numerado, com a página, para preencher com o cliente",
+   "nivel": "iniciante",
+   "tags": [
+    "contestação",
+    "impugnação especificada",
+    "art. 341"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "acao",
+     "rotulo": "Ação",
+     "tipo": "texto",
+     "placeholder": "Ex.: ação de cobrança",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Leia a petição inicial colada abaixo ({{acao}}) e monte um quadro com cada fato alegado, numerado, com a página."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Colunas: nº; fato alegado (resumo fiel); página; posição da defesa [PREENCHER: nega, admite ou admite com ressalva]; prova da defesa [PREENCHER]. Depois do quadro, liste as preliminares do art. 337 do CPC que podem ser cabíveis, explicando por quê, sem afirmar que são."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não preencha a posição da defesa: isso é com o cliente. Não cite julgados."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    }
+   ],
+   "exemplo": {
+    "acao": "ação de cobrança"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/contestacao",
+    "titulo": "Contestação e reconvenção"
+   },
+   "dica": "Fatos não impugnados podem ser presumidos verdadeiros (CPC, art. 341).",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "cd-contestacao",
+   "titulo": "Contestação (procedimento comum)",
+   "resumo": "Preliminares, mérito e provas, com toda a matéria de defesa",
+   "nivel": "intermediario",
+   "tags": [
+    "contestação",
+    "defesa",
+    "art. 335",
+    "preliminares"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "acao",
+     "rotulo": "Ação",
+     "tipo": "texto",
+     "placeholder": "Ex.: ação de cobrança",
+     "obrigatorio": true
+    },
+    {
+     "id": "defesa",
+     "rotulo": "Linha de defesa (definida com o cliente)",
+     "tipo": "area",
+     "placeholder": "Ex.: pagamento parcial comprovado; juros acima do contrato",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: comprovantes de pagamento (docs. 1 a 3)...",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho da contestação em {{acao}}, procedimento comum."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Linha de defesa: {{defesa}}\nFatos e documentos da defesa:\n\"\"\"\n{{fatos}}\n\"\"\"\nA petição inicial está colada abaixo."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Síntese da inicial; preliminares do art. 337 do CPC, só as cabíveis; mérito com impugnação especificada de cada fato (art. 341) e teses subsidiárias (art. 336); provas; pedidos (acolhimento das preliminares, improcedência, condenação em custas e honorários)."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "formato",
+     "texto": "Títulos curtos, parágrafos de até 5 linhas, linguagem técnica e clara, sem latim desnecessário."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "acao": "ação de cobrança",
+    "defesa": "pagamento parcial de R$ 9.000,00 comprovado; multa e juros cobrados acima do contrato",
+    "fatos": "Comprovantes de transferência de R$ 3.000,00 em 10/04, 10/05 e 10/06/2026 (docs. 1 a 3). Contrato prevê multa de 2% e juros de 1% ao mês (doc. 4, cláusula 7)."
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/contestacao",
+    "titulo": "Contestação e reconvenção"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "cd-reconvencao",
+   "titulo": "Reconvenção",
+   "resumo": "Pretensão do réu contra o autor, na própria contestação",
+   "nivel": "avancado",
+   "tags": [
+    "reconvenção",
+    "art. 343"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "pretensao",
+     "rotulo": "O que o réu quer do autor",
+     "tipo": "area",
+     "placeholder": "Ex.: devolução de valores pagos a mais",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: pagamentos em excesso comprovados (docs. 5 e 6)",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o tópico de reconvenção, a ser apresentado na contestação (CPC, art. 343), para: {{pretensao}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fatos:\n\"\"\"\n{{fatos}}\n\"\"\""
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Demonstre a conexão com a ação principal ou com o fundamento da defesa; fatos; fundamentos; pedido certo e determinado; valor da reconvenção."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "pretensao": "devolução de R$ 2.400,00 pagos a mais por juros acima do contrato",
+    "fatos": "Extrato de pagamentos (doc. 5) e cálculo dos juros contratados (doc. 6) mostram cobrança de 3% ao mês, contra 1% previsto na cláusula 7."
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/contestacao",
+    "titulo": "Contestação e reconvenção"
+   }
+  },
+  {
+   "id": "cd-replica",
+   "titulo": "Réplica",
+   "resumo": "Responder ao que é novo na contestação",
+   "nivel": "intermediario",
+   "tags": [
+    "réplica",
+    "art. 350",
+    "art. 351"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "novos",
+     "rotulo": "O que o réu alegou de novo",
+     "tipo": "area",
+     "placeholder": "Ex.: prescrição e pagamento",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "fatos",
+     "rotulo": "Fatos comprovados (anonimizados), com os documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: documentos que rebatem cada alegação",
+     "ajuda": "Use [AUTOR], [RÉU], doc. 1, doc. 2...",
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho da réplica (CPC, arts. 350 e 351), respondendo só ao que é novo na contestação colada abaixo: {{novos}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Elementos para a resposta:\n\"\"\"\n{{fatos}}\n\"\"\"",
+     "se": "fatos"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Síntese da defesa em poucas linhas; resposta a cada preliminar; resposta a cada fato impeditivo, modificativo ou extintivo, com prova; manifestação sobre os documentos juntados pelo réu; provas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não repita os fatos da inicial. Não acrescente fatos."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "novos": "prescrição da pretensão e pagamento parcial",
+    "fatos": "As notas venceram em 2026 (docs. 3 a 5); o pagamento parcial alegado se refere a outro contrato (doc. 7)."
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/replica-saneamento",
+    "titulo": "Réplica, provas e saneamento"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "cd-provas",
+   "titulo": "Especificação de provas",
+   "resumo": "Cada prova com o fato que ela demonstra",
+   "nivel": "iniciante",
+   "tags": [
+    "provas",
+    "saneamento",
+    "perícia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "controv",
+     "rotulo": "Pontos controvertidos",
+     "tipo": "area",
+     "placeholder": "Ex.: causa das infiltrações; data em que foram comunicadas",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte a petição de especificação de provas para estes pontos controvertidos: {{controv}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Para cada prova: tipo (documental, testemunhal, pericial, depoimento pessoal), o fato que ela vai demonstrar e por que é necessária. Em tabela, seguida do texto da petição."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Nada de \"todas as provas em direito admitidas\". Não acrescente fatos."
+    }
+   ],
+   "exemplo": {
+    "controv": "existência e causa das infiltrações; data em que o autor comunicou os vícios; custo dos reparos"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/replica-saneamento",
+    "titulo": "Réplica, provas e saneamento"
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de peças | Laboratório Jurídico | Learning Fly</title>
+    <meta name="description" content="Modelos de prompt para peças cíveis e trabalhistas: petição inicial, tutela de urgência, contestação, réplica, apelação, agravo, embargos, cumprimento de sentença, execução, ações de consumo, reclamação trabalhista, contestação, recurso ordinário, recurso de revista, acordos, OAB e rotina do escritório. Preencha, copie e confira.">
+    <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/engine/engine.css">
+    <script src="../../shared/engine/theme.js"></script>
+    <link rel="stylesheet" href="../../ia/oficina/oficina.css">
+</head>
+<body class="gp-page">
+    <header class="topbar">
+        <a class="hub-link" href="../" title="Voltar ao Laboratório Jurídico"><i class="fa-solid fa-arrow-left"></i><span>Jurídico</span></a>
+        <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Biblioteca de peças</strong><span>Laboratório Jurídico</span></div></a>
+        <nav class="main-nav" aria-label="Seções">
+            <a href="./" class="on"><i class="fa-solid fa-book-open-reader"></i><span>Peças</span></a>
+            <a href="../ia-juridica/"><i class="fa-solid fa-scale-balanced"></i><span>IA jurídica</span></a>
+            <a href="../pecas-processuais/"><i class="fa-solid fa-file-signature"></i><span>Livro de peças</span></a>
+            <a href="../teoria/"><i class="fa-solid fa-book-open"></i><span>Teoria</span></a>
+            <a href="../glossario/"><i class="fa-solid fa-spell-check"></i><span>Glossário</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div id="blList">
+                <div class="page-head gp-head">
+                    <span class="eyebrow"><i class="fa-solid fa-scale-balanced"></i> Laboratório Jurídico</span>
+                    <h1>Biblioteca de peças</h1>
+                    <p>Um modelo de prompt para cada peça, separado por área: processo civil, consumidor, processo do trabalho, OAB e a rotina do escritório. Preencha com os fatos <strong>anonimizados</strong>, copie e use na ferramenta aprovada pelo seu escritório. Todos os modelos pedem que a IA não cite julgados de memória e marque o que você precisa conferir.</p>
+                </div>
+                <div class="bl-filters">
+                    <label class="bl-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="blQ" placeholder="Buscar: contestação, apelação, horas extras, Juizado, OAB..." autocomplete="off"></label>
+                    <div class="gp-seg" id="blLevel" role="radiogroup" aria-label="Nível"></div>
+                </div>
+                <div class="gp-seg bl-groups" id="blGroups" role="radiogroup" aria-label="Grupos"></div>
+                <div class="bl-chips" id="blCols" role="group" aria-label="Coleções"></div>
+                <p class="bl-coldesc" id="blColDesc" hidden></p>
+                <p class="bl-count" id="blCount" aria-live="polite"></p>
+                <div class="bl-grid" id="blGrid"></div>
+                <nav class="bl-pager" id="blPager" aria-label="Páginas de modelos" hidden></nav>
+            </div>
+
+            <div id="blModel" hidden>
+                <a class="bl-back" href="#"><i class="fa-solid fa-arrow-left"></i> Todos os modelos</a>
+                <div class="bl-mhead" id="blMHead"></div>
+                <div class="gp-layout">
+                    <div class="gp-left">
+                        <form id="gpForm" autocomplete="off" onsubmit="return false"></form>
+                        <div class="gp-card" id="gpOpts"></div>
+                    </div>
+                    <aside class="gp-right">
+                        <div class="gp-preview">
+                            <div class="gp-pv-head">
+                                <span class="kicker">Seu prompt</span>
+                                <div class="gp-tabs" role="tablist">
+                                    <button type="button" class="on" data-view="ann"><i class="fa-solid fa-tags"></i> Anotado</button>
+                                    <button type="button" data-view="txt"><i class="fa-solid fa-align-left"></i> Texto</button>
+                                </div>
+                            </div>
+                            <div class="gp-stats" id="gpStats"></div>
+                            <div class="gp-out" id="gpOut" aria-live="polite"></div>
+                            <ul class="gp-warn" id="gpWarn"></ul>
+                            <div class="gp-actions">
+                                <button type="button" class="btn primary" id="gpCopy"><i class="fa-regular fa-copy"></i> Copiar prompt</button>
+                                <button type="button" class="btn small" id="gpDown"><i class="fa-solid fa-download"></i> Baixar .md</button>
+                                <button type="button" class="btn small ghost" id="gpEx"><i class="fa-solid fa-flask"></i> Exemplo</button>
+                                <button type="button" class="btn small ghost" id="gpClear"><i class="fa-solid fa-eraser"></i> Limpar</button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+                <div class="block" id="blRelated"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>Biblioteca de peças · <a href="../">Laboratório Jurídico</a> · <a href="../../">Learning Fly</a></span>
+        <span>Modelos para rascunho: a peça é sua; confira fatos, citações e prazos antes de assinar.</span>
+        <span class="foot-dev">Desenvolvido por <a href="https://aleatorioehipersensivel.com.br/" target="_blank" rel="noopener">Vitor Krewer</a></span>
+    </footer>
+
+    <script>window.BL_CONFIG = { data: '../dados/pecas/', meta: '../../ia/dados/modelos/', metaRoot: '../../ia/', store: 'jur.pecas.biblioteca.v1', title: 'Biblioteca de peças', emptyHtml: 'Nenhum modelo encontrado. Tente outra palavra ou veja a <a href="../teoria/">teoria</a>.' };</script>
+    <script src="../../ia/oficina/kit.js"></script>
+    <script src="../../ia/biblioteca/biblioteca.js"></script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+{
+ "id": "civ-recursos",
+ "titulo": "Processo civil: recursos",
+ "icone": "fa-arrow-up-right-dots",
+ "cor": "#a78bfa",
+ "descricao": "Quadro de fundamentos da sentença, apelação, contrarrazões, agravo de instrumento e embargos de declaração.",
+ "aviso": "Confira cabimento, prazo e preparo antes de redigir. Prazos em dias úteis, pela regra geral: confira hipóteses de prazo em dobro e o calendário do tribunal.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "cr-quadro",
+   "titulo": "Quadro fundamento × ataque da sentença",
+   "resumo": "O ponto de partida de qualquer recurso",
+   "nivel": "iniciante",
+   "tags": [
+    "sentença",
+    "recurso",
+    "fundamentos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "lado",
+     "rotulo": "Seu cliente",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "venc",
+       "rotulo": "perdeu",
+       "valor": "o cliente foi vencido e vai recorrer"
+      },
+      {
+       "id": "venced",
+       "rotulo": "ganhou",
+       "valor": "o cliente venceu e vai contrarrazoar"
+      }
+     ],
+     "padrao": "venc"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Leia a decisão colada abaixo; {{lado}}. Monte um quadro com cada fundamento da decisão (trecho e página), o que foi decidido sobre cada pedido e, para cada fundamento, os pontos de ataque ou de defesa possíveis com base nos autos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não escreva as razões ainda. Não cite julgados."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    }
+   ],
+   "exemplo": {
+    "lado": "venc"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/recursos-civeis",
+    "titulo": "Recursos cíveis: apelação, agravo e embargos de declaração"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "cr-apelacao",
+   "titulo": "Apelação",
+   "resumo": "Interposição, pressupostos e razões que atacam cada fundamento",
+   "nivel": "avancado",
+   "tags": [
+    "apelação",
+    "art. 1.009",
+    "recurso"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "ataques",
+     "rotulo": "Pontos de reforma (do quadro de fundamentos)",
+     "tipo": "area",
+     "placeholder": "Ex.: a sentença ignorou o laudo; aplicou prazo prescricional errado",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "questoes",
+     "rotulo": "Questões interlocutórias a suscitar (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: indeferimento de prova testemunhal"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho de apelação (CPC, arts. 1.009 e 1.010) contra a sentença colada abaixo."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Pontos de reforma: {{ataques}}{{#questoes}}\nQuestões resolvidas por interlocutória não agravável, para a preliminar (art. 1.009, § 1º): {{questoes}}{{/questoes}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Petição de interposição ao juízo de primeiro grau; razões ao tribunal: tempestividade e preparo ([CONFIRMAR] datas e guias), síntese do processo, preliminares, razões de reforma por fundamento (citando o trecho da sentença atacado), pedido de reforma ou de anulação."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "formato",
+     "texto": "Títulos curtos, parágrafos de até 5 linhas, linguagem técnica e clara, sem latim desnecessário."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "ataques": "a sentença não considerou o laudo pericial que comprova a causa das infiltrações (fls. 210-230); fixou danos materiais em valor menor que o orçamento aprovado pelo perito",
+    "questoes": ""
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/recursos-civeis",
+    "titulo": "Recursos cíveis: apelação, agravo e embargos de declaração"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "cr-contrarrazoes",
+   "titulo": "Contrarrazões de apelação",
+   "resumo": "Defender a sentença ponto a ponto",
+   "nivel": "intermediario",
+   "tags": [
+    "contrarrazões",
+    "apelação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "pontos",
+     "rotulo": "Pontos da apelação a rebater",
+     "tipo": "area",
+     "placeholder": "Ex.: alegação de que o laudo foi ignorado",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija contrarrazões à apelação colada abaixo (CPC, art. 1.010, § 1º), defendendo a sentença."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Pontos a rebater: {{pontos}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Preliminares de admissibilidade, se houver (por exemplo, deserção ou falta de impugnação específica, [CONFIRMAR]); para cada razão do apelante, a resposta com o trecho da sentença e dos autos; pedido de desprovimento."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "pontos": "alegação de que o laudo foi ignorado; pedido de aumento dos danos materiais"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/recursos-civeis",
+    "titulo": "Recursos cíveis: apelação, agravo e embargos de declaração"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "cr-agravo",
+   "titulo": "Agravo de instrumento",
+   "resumo": "Decisão interlocutória do art. 1.015, direto no tribunal",
+   "nivel": "avancado",
+   "tags": [
+    "agravo de instrumento",
+    "art. 1.015",
+    "tutela"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "estudante",
+       "rotulo": "estudante",
+       "valor": "estudante de Direito, aprendendo a estrutura"
+      },
+      {
+       "id": "adv",
+       "rotulo": "advogado(a)",
+       "valor": "advogado(a) que vai revisar e assinar"
+      }
+     ],
+     "padrao": "adv"
+    },
+    {
+     "id": "decisao",
+     "rotulo": "O que a decisão decidiu",
+     "tipo": "texto",
+     "placeholder": "Ex.: indeferiu a tutela de urgência",
+     "obrigatorio": true
+    },
+    {
+     "id": "hipotese",
+     "rotulo": "Hipótese do art. 1.015",
+     "tipo": "texto",
+     "placeholder": "Ex.: inciso I, tutela provisória",
+     "obrigatorio": true
+    },
+    {
+     "id": "razoes",
+     "rotulo": "Por que a decisão deve ser reformada",
+     "tipo": "area",
+     "placeholder": "Ex.: a probabilidade do direito está provada pelos docs. 1 a 3",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é advogado(a) cível experiente, que escreve de forma objetiva. Quem vai usar o rascunho é {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Redija o rascunho de agravo de instrumento contra a decisão que {{decisao}} (CPC, art. 1.015, {{hipotese}})."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Razões: {{razoes}}\nA decisão agravada está colada abaixo."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Endereçamento ao tribunal; cabimento; tempestividade e preparo ([CONFIRMAR]); exposição do fato e do direito; razões do pedido de reforma; pedido de efeito suspensivo ou de antecipação da tutela recursal, se cabível, com os requisitos; pedido final; peças que acompanham, se o processo não for eletrônico (art. 1.017)."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Fundamente só com artigos de lei de que tenha certeza de que existem e estão em vigor, indicando o número; marque [VERIFICAR] os demais. Não cite julgados, súmulas, temas nem doutrina, a não ser os que eu colar; onde um precedente ajudaria, escreva [PESQUISAR PRECEDENTE: tema]."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Os dados já vêm anonimizados, com marcadores como [AUTOR], [RÉU], [RECLAMANTE] e [RECLAMADA]. Não peça nem acrescente dados pessoais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente fatos que não estejam acima; o que depender de prova, marque [CONFIRMAR]. Não prometa resultado."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, liste: (1) os requisitos legais desta peça e se cada um foi atendido; (2) as provas que faltam; (3) os argumentos que a outra parte deve usar; (4) prazos e preparo que eu preciso conferir no sistema e no calendário do tribunal."
+    }
+   ],
+   "exemplo": {
+    "quem": "adv",
+    "decisao": "indeferiu a tutela de urgência para retirar o nome da autora do cadastro de inadimplentes",
+    "hipotese": "inciso I (tutela provisória)",
+    "razoes": "a autora nunca contratou o cartão (boletim de ocorrência, doc. 3); a inscrição impede o financiamento já aprovado (doc. 2)"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/recursos-civeis",
+    "titulo": "Recursos cíveis: apelação, agravo e embargos de declaração"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "cr-embargos",
+   "titulo": "Embargos de declaração",
+   "resumo": "Omissão, contradição, obscuridade ou erro material, com o trecho",
+   "nivel": "intermediario",
+   "tags": [
+    "embargos de declaração",
+    "omissão",
+    "art. 1.022"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "vicio",
+     "rotulo": "Vício",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "omissao",
+       "rotulo": "omissão",
+       "valor": "omissão"
+      },
+      {
+       "id": "contradicao",
+       "rotulo": "contradição",
+       "valor": "contradição"
+      },
+      {
+       "id": "obscuridade",
+       "rotulo": "obscuridade",
+       "valor": "obscuridade"
+      },
+      {
+       "id": "erro",
+       "rotulo": "erro material",
+       "valor": "erro material"
+      }
+     ],
+     "padrao": "omissao"
+    },
+    {
+     "id": "onde",
+     "rotulo": "Onde está o vício",
+     "tipo": "area",
+     "placeholder": "Ex.: a sentença não analisou o pedido de danos morais (item 3 dos pedidos)",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "preq",
+     "rotulo": "Também para prequestionar?",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "nao",
+       "rotulo": "não",
+       "valor": ""
+      },
+      {
+       "id": "sim",
+       "rotulo": "sim",
+       "valor": "Os embargos também visam ao prequestionamento da matéria, para eventual recurso aos tribunais superiores."
+      }
+     ],
+     "padrao": "nao"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Redija embargos de declaração (CPC, art. 1.022) contra a decisão colada abaixo, por {{vicio}}: {{onde}}. {{preq}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Tempestividade (5 dias úteis, art. 1.023, [CONFIRMAR]); indicação precisa do vício, com o trecho da decisão; o que deve ser suprido ou corrigido; pedido. Texto curto."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não rediscuta o mérito nem repita as razões da inicial: embargos protelatórios geram multa (art. 1.026, § 2º)."
+    }
+   ],
+   "exemplo": {
+    "vicio": "omissao",
+    "onde": "a sentença não analisou o pedido de danos morais (item 3 dos pedidos da inicial)",
+    "preq": "nao"
+   },
+   "estude": {
+    "href": "../pecas-processuais/#/teoria/recursos-civeis",
+    "titulo": "Recursos cíveis: apelação, agravo e embargos de declaração"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  }
+ ]
+}
