@@ -1,0 +1,544 @@
+{
+ "id": "concursos",
+ "titulo": "Concursos públicos",
+ "icone": "fa-landmark",
+ "cor": "#fbbf24",
+ "descricao": "Do edital à prova: plano de estudos, questões no estilo da banca, lei seca, revisão, discursivas e análise de simulados.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "cc-plano-edital",
+   "titulo": "Plano de estudos a partir do edital",
+   "resumo": "Prioridades por peso, tempo e dificuldade",
+   "nivel": "intermediario",
+   "tags": [
+    "edital",
+    "plano de estudos",
+    "ciclo de estudos",
+    "concurseiro"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "concurso",
+     "rotulo": "Concurso e cargo",
+     "tipo": "texto",
+     "placeholder": "Ex.: TRT, técnico judiciário, área administrativa",
+     "obrigatorio": true
+    },
+    {
+     "id": "prova",
+     "rotulo": "Data da prova",
+     "tipo": "texto",
+     "placeholder": "Ex.: daqui a 16 semanas"
+    },
+    {
+     "id": "horas",
+     "rotulo": "Horas por semana",
+     "tipo": "texto",
+     "placeholder": "Ex.: 15 horas (2 por dia e 5 no sábado)",
+     "obrigatorio": true
+    },
+    {
+     "id": "situacao",
+     "rotulo": "Como você está em cada matéria",
+     "tipo": "area",
+     "placeholder": "Ex.: português bom; direito administrativo nunca estudei",
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de estudos para {{concurso}}{{#prova}}, com prova {{prova}}{{/prova}}, estudando {{horas}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Meu nível em cada matéria: {{situacao}}",
+     "se": "situacao"
+    },
+    {
+     "parte": "material",
+     "texto": "Vou colar abaixo o conteúdo programático e a tabela de pesos do edital. Use só o que estiver no edital."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Entregue: tabela de matérias com peso na prova, minha dificuldade e prioridade; distribuição das horas por semana; um ciclo de estudos (ordem das matérias, sem dias fixos); quando entram questões, revisões e simulados; e o que cortar se o tempo apertar."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Confira se a soma das horas bate com o que informei e se toda matéria do edital apareceu no plano."
+    }
+   ],
+   "exemplo": {
+    "concurso": "TRT, técnico judiciário, área administrativa",
+    "prova": "daqui a 16 semanas",
+    "horas": "15 horas por semana (2 por dia útil e 5 no sábado)",
+    "situacao": "português e informática bons; direito administrativo e constitucional nunca estudei; raciocínio lógico médio"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "dica": "No NotebookLM, crie um caderno com o edital em PDF: assim as respostas ficam presas ao texto oficial."
+  },
+  {
+   "id": "cc-questoes-banca",
+   "titulo": "Questões no estilo da banca",
+   "resumo": "Treino com gabarito comentado",
+   "nivel": "intermediario",
+   "tags": [
+    "questões",
+    "banca",
+    "simulado",
+    "gabarito"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "texto",
+     "placeholder": "Ex.: atos administrativos: atributos e vícios",
+     "obrigatorio": true
+    },
+    {
+     "id": "banca",
+     "rotulo": "Banca",
+     "tipo": "select",
+     "opcoes": [
+      "Cebraspe (certo ou errado)",
+      "FGV",
+      "FCC",
+      "Vunesp",
+      "Cesgranrio",
+      "outra banca"
+     ]
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantas questões",
+     "tipo": "select",
+     "opcoes": [
+      "5",
+      "10",
+      "15",
+      "20"
+     ],
+     "padrao": "10"
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Dificuldade",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "facil",
+       "rotulo": "fácil",
+       "valor": "fácil"
+      },
+      {
+       "id": "media",
+       "rotulo": "média",
+       "valor": "média"
+      },
+      {
+       "id": "dificil",
+       "rotulo": "difícil",
+       "valor": "difícil, com pegadinhas típicas da banca"
+      }
+     ],
+     "padrao": "media"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie {{qtd}} questões inéditas sobre {{assunto}}, no estilo {{banca}}, de dificuldade {{nivel}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Primeiro todas as questões, sem resposta. Depois o gabarito comentado: por que a certa está certa, por que cada errada está errada e a pegadinha usada."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Quando a questão depender de lei, cite o artigo e marque [CONFERIR] para eu ver na lei atualizada. Não diga que a questão caiu em prova anterior."
+    }
+   ],
+   "exemplo": {
+    "assunto": "atos administrativos: atributos e vícios",
+    "banca": "Cebraspe (certo ou errado)",
+    "qtd": "10",
+    "nivel": "media"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/few-shot",
+    "titulo": "Exemplos bem escolhidos (few-shot)"
+   },
+   "dica": "Para treinar de verdade, resolva antes de ler o gabarito. Questões oficiais de provas anteriores continuam sendo o melhor material."
+  },
+  {
+   "id": "cc-explicar-erro",
+   "titulo": "Entender uma questão que você errou",
+   "resumo": "O raciocínio, não só a resposta",
+   "nivel": "iniciante",
+   "tags": [
+    "caderno de erros",
+    "revisão",
+    "questão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "questao",
+     "rotulo": "A questão",
+     "tipo": "area",
+     "placeholder": "Cole o enunciado e as alternativas",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "marquei",
+     "rotulo": "O que você marcou",
+     "tipo": "texto",
+     "placeholder": "Ex.: letra B",
+     "obrigatorio": true
+    },
+    {
+     "id": "gabarito",
+     "rotulo": "Gabarito oficial",
+     "tipo": "texto",
+     "placeholder": "Ex.: letra D",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Eu errei esta questão. Me ajude a entender o erro."
+    },
+    {
+     "parte": "material",
+     "texto": "Questão:\n{{questao}}\n\nEu marquei: {{marquei}}. Gabarito oficial: {{gabarito}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Explique: o que a questão realmente pergunta, por que o gabarito está certo, por que a minha resposta parecia certa (a armadilha), o conceito que eu preciso revisar e uma frase curta para o meu caderno de erros."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se você discordar do gabarito oficial, diga isso com cuidado e explique; não mude o gabarito para combinar com sua explicação."
+    }
+   ],
+   "exemplo": {
+    "questao": "Acerca dos atos administrativos, julgue: A presunção de legitimidade impede que o ato seja questionado no Poder Judiciário.",
+    "marquei": "Certo",
+    "gabarito": "Errado"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/avaliar",
+    "titulo": "Avaliar uma resposta"
+   }
+  },
+  {
+   "id": "cc-lei-seca",
+   "titulo": "Estudar lei seca",
+   "resumo": "Artigos explicados, com o que a banca cobra",
+   "nivel": "intermediario",
+   "tags": [
+    "lei seca",
+    "legislação",
+    "artigos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "norma",
+     "rotulo": "Lei e artigos",
+     "tipo": "texto",
+     "placeholder": "Ex.: Lei 8.112/1990, arts. 116 a 132",
+     "obrigatorio": true
+    },
+    {
+     "id": "modo",
+     "rotulo": "Como estudar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "explicar",
+       "rotulo": "explicar artigo por artigo",
+       "valor": "Explique cada artigo em linguagem simples, com um exemplo."
+      },
+      {
+       "id": "pegadinhas",
+       "rotulo": "palavras que mudam tudo",
+       "valor": "Destaque as palavras que as bancas costumam trocar (prazos, \"poderá\" e \"deverá\", exceções, números) e mostre como a troca vira questão errada."
+      },
+      {
+       "id": "comparar",
+       "rotulo": "comparar dispositivos parecidos",
+       "valor": "Monte uma tabela comparando dispositivos que costumam ser confundidos."
+      }
+     ],
+     "padrao": "pegadinhas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Vamos estudar {{norma}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Vou colar o texto atualizado da lei, copiado do site oficial. Use só esse texto."
+    },
+    {
+     "parte": "processo",
+     "texto": "{{modo}}"
+    },
+    {
+     "parte": "fontes",
+     "texto": "Se o texto que eu colar não tiver algum artigo citado, diga; não complete de memória."
+    }
+   ],
+   "exemplo": {
+    "norma": "Lei 8.112/1990, arts. 116 a 132 (deveres, proibições e penalidades)",
+    "modo": "pegadinhas"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/busca-documentos",
+    "titulo": "Buscar em documentos (RAG) sem programar"
+   },
+   "dica": "Copie a lei do site oficial (como o Planalto) para garantir a redação atualizada.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "cc-revisao",
+   "titulo": "Revisão espaçada",
+   "resumo": "Cartões e agenda de revisões",
+   "nivel": "iniciante",
+   "tags": [
+    "flashcards",
+    "revisão espaçada",
+    "memorização"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "O que revisar",
+     "tipo": "texto",
+     "placeholder": "Ex.: crase e regência verbal",
+     "obrigatorio": true
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantos cartões",
+     "tipo": "select",
+     "opcoes": [
+      "10",
+      "20",
+      "30"
+     ],
+     "padrao": "20"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie {{qtd}} cartões de revisão (pergunta e resposta curta) sobre {{assunto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Uma pergunta por cartão, resposta em até 2 linhas, misturando conceito, exemplo e pegadinha. No fim, uma agenda de revisão: 1 dia, 7 dias, 30 dias depois."
+    },
+    {
+     "parte": "formato",
+     "texto": "Entregue também em formato de tabela com duas colunas (frente; verso), para importar num aplicativo de cartões.",
+     "titulo": "Para importar"
+    }
+   ],
+   "exemplo": {
+    "assunto": "crase e regência verbal",
+    "qtd": "20"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   },
+   "dica": "No NotebookLM, os cartões podem ser gerados direto das suas fontes, pelo painel Studio."
+  },
+  {
+   "id": "cc-discursiva",
+   "titulo": "Corrigir uma discursiva",
+   "resumo": "Com os critérios do espelho da banca",
+   "nivel": "avancado",
+   "tags": [
+    "discursiva",
+    "redação",
+    "correção",
+    "espelho"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "enunciado",
+     "rotulo": "Enunciado",
+     "tipo": "area",
+     "placeholder": "Cole a proposta",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "criterios",
+     "rotulo": "Critérios de correção",
+     "tipo": "area",
+     "placeholder": "Ex.: aspectos formais 2 pts; conteúdo: 3 quesitos de 3 pts",
+     "linhas": 3
+    },
+    {
+     "id": "limite",
+     "rotulo": "Limite de linhas",
+     "tipo": "texto",
+     "placeholder": "Ex.: 30 linhas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como corretor de prova discursiva de concurso, rigoroso e justo."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Corrija a minha resposta, que vou colar abaixo do enunciado."
+    },
+    {
+     "parte": "material",
+     "texto": "Enunciado:\n{{enunciado}}{{#limite}}\nLimite: {{limite}}.{{/limite}}"
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Critérios: {{criterios}}",
+     "se": "criterios"
+    },
+    {
+     "parte": "formato",
+     "texto": "Dê a nota por critério com justificativa, aponte os trechos fracos (citando-os), mostre o que faltou para a nota máxima e reescreva só os dois piores parágrafos. Não reescreva a resposta inteira."
+    }
+   ],
+   "exemplo": {
+    "enunciado": "Discorra sobre o controle dos atos administrativos, abordando: a) autotutela; b) controle judicial e seus limites; c) controle pelo Tribunal de Contas.",
+    "criterios": "aspectos formais e gramaticais: 2 pontos; cada quesito (a, b, c): 3 pontos",
+    "limite": "30 linhas"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/autocritica",
+    "titulo": "Autocrítica, revisão e votação"
+   }
+  },
+  {
+   "id": "cc-simulado",
+   "titulo": "Analisar o resultado de um simulado",
+   "resumo": "Onde você perde pontos e o que fazer",
+   "nivel": "intermediario",
+   "tags": [
+    "simulado",
+    "desempenho",
+    "estratégia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "resultado",
+     "rotulo": "Seu desempenho por matéria",
+     "tipo": "area",
+     "placeholder": "Ex.: português 14/20; constitucional 6/15; informática 9/10",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo de prova",
+     "tipo": "texto",
+     "placeholder": "Ex.: terminei 20 minutos depois do limite"
+    },
+    {
+     "id": "prova",
+     "rotulo": "Dias até a prova",
+     "tipo": "texto",
+     "placeholder": "Ex.: 40 dias"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise o resultado do meu simulado e reorganize meus estudos."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Desempenho: {{resultado}}.{{#tempo}} Tempo: {{tempo}}.{{/tempo}}{{#prova}} Faltam {{prova}}.{{/prova}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Calcule o percentual de acerto por matéria, compare com o peso de cada uma (pergunte se eu não informei) e diga onde estão os pontos mais baratos de ganhar. Termine com um plano para as próximas 2 semanas e uma estratégia de tempo para a prova."
+    }
+   ],
+   "exemplo": {
+    "resultado": "português 14/20; raciocínio lógico 5/10; direito constitucional 6/15; direito administrativo 10/15; informática 9/10",
+    "tempo": "terminei 20 minutos depois do limite",
+    "prova": "40 dias"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   }
+  },
+  {
+   "id": "cc-mapa",
+   "titulo": "Mapa mental de um tema",
+   "resumo": "Estrutura visual para revisão rápida",
+   "nivel": "iniciante",
+   "tags": [
+    "mapa mental",
+    "resumo",
+    "revisão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: poderes administrativos",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um mapa mental sobre {{tema}} para revisão de concurso."
+    },
+    {
+     "parte": "formato",
+     "texto": "Use uma lista hierárquica com no máximo 4 níveis, palavras-chave em vez de frases, e marque com (!) os pontos que mais caem. No fim, as 5 confusões mais comuns sobre o tema."
+    }
+   ],
+   "exemplo": {
+    "tema": "poderes administrativos"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   }
+  }
+ ]
+}

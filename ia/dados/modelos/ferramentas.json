@@ -357,5 +357,223 @@
     "titulo": "Agentes: o laço e os limites"
    }
   }
- ]
+ ],
+ "publicos": [
+  {
+   "id": "concursos",
+   "titulo": "Quem estuda para concurso",
+   "icone": "fa-landmark",
+   "cor": "#fbbf24",
+   "colecao": "concursos",
+   "resumo": "Use a IA para entender o edital, planejar, treinar no estilo da banca e revisar os erros. Ela não substitui as provas anteriores oficiais nem a lei atualizada.",
+   "passos": [
+    {
+     "ferramenta": "notebooklm",
+     "titulo": "Monte o caderno do edital",
+     "texto": "Crie um caderno no NotebookLM com o edital em PDF e as leis do conteúdo copiadas do site oficial. Pergunte sobre matérias, pesos e itens cobrados: as respostas vêm com citação do edital.",
+     "modelos": [
+      "notebooklm/nlm-edital"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Faça o plano de estudos",
+     "texto": "Em qualquer assistente, monte o plano com o peso de cada matéria, suas horas e seu nível. Refaça o plano depois de cada simulado.",
+     "modelos": [
+      "concursos/cc-plano-edital",
+      "concursos/cc-simulado"
+     ]
+    },
+    {
+     "ferramenta": "claude-desktop",
+     "titulo": "Organize as provas anteriores",
+     "texto": "Coloque os PDFs de provas e gabaritos numa pasta e peça ao Claude Desktop uma planilha com as questões classificadas por assunto. Você descobre o que mais cai.",
+     "modelos": [
+      "claude-desktop/cd-banco-questoes"
+     ]
+    },
+    {
+     "ferramenta": "gemini",
+     "titulo": "Tenha um tutor no estilo da banca",
+     "texto": "Crie um Gem com o edital anexado que faz uma questão por vez, corrige e aponta seus pontos fracos.",
+     "modelos": [
+      "gemini/gm-gem-tutor-concurso",
+      "concursos/cc-questoes-banca"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Transforme erros em revisão",
+     "texto": "Para cada questão errada, entenda a armadilha e anote no caderno de erros. Estude lei seca prestando atenção às palavras que as bancas trocam.",
+     "modelos": [
+      "concursos/cc-explicar-erro",
+      "concursos/cc-lei-seca"
+     ]
+    },
+    {
+     "ferramenta": "notebooklm",
+     "titulo": "Revise no caminho",
+     "texto": "Gere cartões, quizzes e um resumo em áudio a partir das suas fontes para revisar no ônibus ou na academia.",
+     "modelos": [
+      "notebooklm/nlm-quiz",
+      "notebooklm/nlm-audio",
+      "concursos/cc-revisao"
+     ]
+    }
+   ],
+   "cuidados": [
+    "Leis mudam: confira sempre a redação atual no site oficial.",
+    "Questões criadas pela IA ajudam a treinar, mas as provas anteriores da banca são o termômetro real.",
+    "A IA também erra gabarito. Quando discordar do gabarito oficial, investigue antes de acreditar."
+   ]
+  },
+  {
+   "id": "advocacia",
+   "titulo": "Escritórios de advocacia",
+   "icone": "fa-scale-balanced",
+   "cor": "#c084fc",
+   "colecao": "advocacia",
+   "resumo": "Ganhe tempo em leitura, organização, estrutura de peças e comunicação com clientes, mantendo sigilo, conferência de fontes e responsabilidade do advogado sobre tudo o que é assinado.",
+   "passos": [
+    {
+     "ferramenta": "claude-desktop",
+     "titulo": "Defina as regras do escritório",
+     "texto": "Escreva instruções permanentes: o que pode ser enviado à IA, como anonimizar, formatos de entrega e o que nunca fazer sem revisão. Use contas profissionais com termos de uso conhecidos.",
+     "modelos": [
+      "claude-desktop/cd-instrucoes"
+     ]
+    },
+    {
+     "ferramenta": "claude-desktop",
+     "titulo": "Organize a pasta do processo",
+     "texto": "Em uma cópia da pasta, o Claude Desktop identifica as peças, propõe nomes em ordem cronológica e monta uma planilha com os prazos que aparecem nos documentos, para você conferir.",
+     "modelos": [
+      "claude-desktop/cd-pasta-processo"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Resuma e organize os fatos",
+     "texto": "Com documentos anonimizados, gere o resumo do processo e a linha do tempo, separando fatos comprovados de alegações.",
+     "modelos": [
+      "advocacia/adv-resumo-autos",
+      "advocacia/adv-linha-tempo"
+     ]
+    },
+    {
+     "ferramenta": "notebooklm",
+     "titulo": "Pesquise e compare decisões",
+     "texto": "Planeje a busca de jurisprudência, pesquise nos sites dos tribunais e coloque o inteiro teor num caderno do NotebookLM para comparar fundamentos, com citação dos trechos.",
+     "modelos": [
+      "advocacia/adv-pesquisa",
+      "notebooklm/nlm-comparar-julgados"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Estruture e teste a peça",
+     "texto": "Peça a estrutura e os argumentos, redija você, e depois peça uma revisão como se a IA fosse a parte contrária.",
+     "modelos": [
+      "advocacia/adv-minuta",
+      "advocacia/adv-revisar-peca",
+      "advocacia/adv-contrato-riscos"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Explique ao cliente",
+     "texto": "Transforme decisões e andamentos em mensagens claras, sem juridiquês e sem prometer resultado.",
+     "modelos": [
+      "advocacia/adv-cliente",
+      "advocacia/adv-entrevista"
+     ]
+    }
+   ],
+   "cuidados": [
+    "Modelos de IA inventam leis, súmulas e julgados com números convincentes. Toda citação é conferida em fonte oficial antes de entrar numa peça.",
+    "Sigilo e LGPD: anonimize nomes, documentos e endereços; não envie dados de clientes para ferramentas sem contrato e política de dados adequados.",
+    "O Conselho Federal da OAB aprovou em novembro de 2024 recomendações para o uso de IA generativa na advocacia, com diretrizes sobre legislação aplicável, confidencialidade e privacidade, prática ética e comunicação ao cliente sobre o uso de IA. Leia o documento e as orientações da sua seccional.",
+    "A peça é sua: revise linha a linha antes de assinar e protocolar."
+   ],
+   "link": {
+    "href": "https://www.oab.org.br/noticia/62711/confira-versao-final-da-recomendacao-do-cfoab-sobre-o-uso-de-ia-na-pratica-juridica",
+    "rotulo": "Recomendações da OAB sobre IA generativa"
+   }
+  },
+  {
+   "id": "professores",
+   "titulo": "Professores que preparam aulas",
+   "icone": "fa-person-chalkboard",
+   "cor": "#22d3ee",
+   "colecao": "aulas",
+   "resumo": "Da sequência didática aos materiais prontos: explicações, exercícios, slides, quizzes e adaptações em menos tempo. A IA prepara o rascunho; você decide o que serve para a sua turma.",
+   "passos": [
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Planeje a sequência",
+     "texto": "Comece pelo objetivo e pela turma. Peça a sequência de aulas e ajuste antes de produzir qualquer material.",
+     "modelos": [
+      "aulas/au-sequencia",
+      "professores/plano-aula"
+     ]
+    },
+    {
+     "ferramenta": "notebooklm",
+     "titulo": "Use o seu material como fonte",
+     "texto": "Coloque o capítulo do livro didático ou seus textos num caderno do NotebookLM. A aula, o guia de leitura e o áudio para os alunos saem do material que você escolheu.",
+     "modelos": [
+      "aulas/au-material-base",
+      "notebooklm/nlm-aula-alunos"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Explique e exercite",
+     "texto": "Peça analogias para o conceito difícil e uma lista graduada com gabarito. Confira as contas.",
+     "modelos": [
+      "aulas/au-explicacao",
+      "aulas/au-exercicios",
+      "aulas/au-diagnostica"
+     ]
+    },
+    {
+     "ferramenta": "gemini",
+     "titulo": "Crie slides e quizzes",
+     "texto": "No Canvas do Gemini, transforme o roteiro em quiz interativo ou apresentação para projetar.",
+     "modelos": [
+      "gemini/gm-quiz-turma",
+      "aulas/au-slides"
+     ]
+    },
+    {
+     "ferramenta": "claude-desktop",
+     "titulo": "Prepare a semana de uma vez",
+     "texto": "Com o planejamento numa pasta, o Claude Desktop gera listas, roteiros e verificações para cada turma, salvos em Word.",
+     "modelos": [
+      "claude-desktop/cd-materiais-aula"
+     ]
+    },
+    {
+     "ferramenta": "qualquer",
+     "titulo": "Inclua todos e ensine a usar IA",
+     "texto": "Adapte atividades para níveis e necessidades diferentes e crie atividades em que os alunos usam IA com regras e reflexão.",
+     "modelos": [
+      "aulas/au-turma-heterogenea",
+      "professores/adaptar-atividade",
+      "aulas/au-ia-alunos"
+     ]
+    }
+   ],
+   "cuidados": [
+    "Não cole nomes, notas ou dados de saúde dos alunos: use iniciais ou descreva a situação.",
+    "Confira conteúdo, contas e gabaritos antes de levar para a sala.",
+    "Muitas ferramentas têm idade mínima de uso; siga as regras da escola quando os alunos forem usar IA."
+   ]
+  }
+ ],
+ "qualquer": {
+  "nome": "Qualquer assistente",
+  "icone": "fa-comments",
+  "cor": "#a5b4fc"
+ }
 }

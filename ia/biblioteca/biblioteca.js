@@ -36,7 +36,8 @@
         $('#blCols').innerHTML = '<button type="button" class="bl-chip' + (F.col === 'todas' ? ' on' : '') + '" data-c="todas"><i class="fa-solid fa-layer-group"></i>' + (F.grupo === 'todos' ? 'Todas' : 'Todas do grupo') + '</button>' +
             vis.map(c => '<button type="button" class="bl-chip' + (F.col === c.id ? ' on' : '') + '" data-c="' + c.id + '" style="--c:' + c.cor + '" title="' + esc(c.descricao || '') + '"><i class="fa-solid ' + c.icone + '"></i>' + esc(c.titulo) + ' <small>' + c.modelos.length + '</small></button>').join('');
         const colSel = COLS.find(c => c.id === F.col);
-        $('#blColDesc').innerHTML = colSel && colSel.descricao ? '<i class="fa-solid ' + colSel.icone + '" style="color:' + colSel.cor + '"></i> ' + esc(colSel.descricao) + (colSel._guia ? ' <a href="' + colSel._guia + '">Ver o guia da ferramenta</a>' : '') : '';
+        $('#blColDesc').innerHTML = colSel && colSel.descricao ? '<i class="fa-solid ' + colSel.icone + '" style="color:' + colSel.cor + '"></i> ' + esc(colSel.descricao) + (colSel._guia ? ' <a href="' + colSel._guia + '">' + (colSel._grupo === 'ferramentas' ? 'Ver o guia da ferramenta' : 'Ver o roteiro com ferramentas de IA') + '</a>' : '') +
+            (colSel.aviso ? '<span class="bl-aviso"><i class="fa-solid fa-triangle-exclamation"></i> ' + esc(colSel.aviso) + '</span>' : '') : '';
         $('#blColDesc').hidden = !$('#blColDesc').innerHTML;
         const list = filtered();
         $('#blCount').textContent = list.length ? list.length + (list.length === 1 ? ' modelo' : ' modelos') + (F.col !== 'todas' ? ' em ' + COLS.find(c => c.id === F.col).titulo : '') : '';
@@ -50,6 +51,7 @@
             '<h1>' + esc(m.titulo) + '</h1><p>' + esc(m.descricao || m.resumo || '') + '</p>' +
             '<div class="bl-mmeta"><span class="bl-lv ' + m.nivel + '">' + esc(nivelLabel(m.nivel)) + '</span>' +
             (m.estude ? '<a href="' + m.estude.href + '"><i class="fa-solid fa-book"></i> Estude: ' + esc(m.estude.titulo) + '</a>' : '') + '</div>' +
+            (c.aviso ? '<div class="lab-note bl-dica bl-aviso-m"><i class="fa-solid fa-triangle-exclamation"></i> ' + esc(c.aviso) + '</div>' : '') +
             (m.dica ? '<div class="lab-note bl-dica"><i class="fa-solid fa-lightbulb"></i> ' + esc(m.dica) + '</div>' : '');
     }
     function stateOf(m) { const k = keyOf(m); S.vals[k] = S.vals[k] || {}; S.opts[k] = S.opts[k] || {}; return { vals: S.vals[k], opts: S.opts[k] }; }
@@ -114,7 +116,7 @@
         return Promise.all(idx.colecoes.map(c => K.loadJSON(DATA + c.arquivo)));
     }).then(cols => {
         COLS = cols;
-        cols.forEach((c, i) => { c._grupo = IDX.colecoes[i].grupo; c._guia = IDX.colecoes[i].grupo === 'ferramentas' ? '../ferramentas/#' + c.id : ''; });
+        cols.forEach((c, i) => { c._grupo = IDX.colecoes[i].grupo; c._guia = IDX.colecoes[i].guia || ''; });
         cols.forEach(c => c.modelos.forEach(m => {
             K.prepare(m, c); m._col = c;
             m._txt = norm([m.titulo, m.resumo, m.descricao, c.titulo].concat(m.tags || []).join(' '));

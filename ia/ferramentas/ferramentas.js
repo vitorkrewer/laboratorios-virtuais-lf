@@ -1,5 +1,5 @@
 /* Guia de ferramentas de IA. Lê ia/dados/modelos/ferramentas.json e, em cada guia, a coleção da Biblioteca
-   com o mesmo id da ferramenta. Endereços: #id abre o guia de uma ferramenta. */
+   com o mesmo id da ferramenta. Endereços: #id abre o guia de uma ferramenta; #p=id abre um roteiro por público. */
 (function () {
     'use strict';
     const K = window.PromptKit, $ = K.$, esc = K.esc;
@@ -7,6 +7,11 @@
     let FR, NIV = {};
     const COLS = {};
     const byId = id => FR.ferramentas.find(f => f.id === id);
+    const pubById = id => (FR.publicos || []).find(p => p.id === id);
+    const toolInfo = id => byId(id) || FR.qualquer;
+    function loadCols(ids) {
+        return Promise.all(ids.filter(id => !COLS[id]).map(id => K.loadJSON(DATA + id + '.json').then(c => { COLS[id] = c; })));
+    }
 
     function toolCard(f) {
         return '<a class="fr-card" href="#' + f.id + '" style="--c:' + f.cor + '">' +
@@ -21,6 +26,9 @@
             const f = byId(e.usar);
             return '<a class="fr-pick-row" href="#' + f.id + '" style="--c:' + f.cor + '"><span>' + esc(e.quero) + '</span><b><i class="fa-solid ' + f.icone + '"></i> ' + esc(f.nome) + '</b></a>';
         }).join('');
+        $('#frPubs').innerHTML = (FR.publicos || []).map(p => '<a class="fr-card" href="#p=' + p.id + '" style="--c:' + p.cor + '">' +
+            '<span class="bl-ic"><i class="fa-solid ' + p.icone + '"></i></span><b>' + esc(p.titulo) + '</b>' +
+            '<span class="bl-res">' + esc(p.resumo) + '</span><span class="fr-go">Ver o roteiro <i class="fa-solid fa-arrow-right"></i></span></a>').join('');
         $('#frRules').innerHTML = FR.regras.map(r => '<div class="fr-rule"><i class="fa-solid ' + r.icone + '"></i><b>' + esc(r.titulo) + '</b><span>' + esc(r.texto) + '</span></div>').join('');
     }
 
@@ -60,7 +68,43 @@
         document.title = f.nome + ' | Guia de Ferramentas de IA';
     }
 
+    function modelLink(ref) {
+        const [cid, mid] = ref.split('/'), c = COLS[cid], m = c && c.modelos.find(x => x.id === mid);
+        if (!m) return '';
+        return '<a class="fr-mlink" href="../biblioteca/#m=' + cid + '/' + mid + '" style="--c:' + c.cor + '"><i class="fa-solid ' + c.icone + '"></i>' + esc(m.titulo) + '</a>';
+    }
+    function renderPub(p) {
+        const step = (s, i) => {
+            const t = toolInfo(s.ferramenta), tl = byId(s.ferramenta);
+            return '<li class="fr-step" style="--c:' + t.cor + '"><span class="fr-num">' + (i + 1) + '</span><div>' +
+                (tl ? '<a class="fr-tchip" href="#' + tl.id + '">' : '<span class="fr-tchip">') + '<i class="fa-solid ' + t.icone + '"></i> ' + esc(t.nome) + (tl ? '</a>' : '</span>') +
+                '<h3>' + esc(s.titulo) + '</h3><p>' + esc(s.texto) + '</p><div class="fr-mlinks">' + s.modelos.map(modelLink).join('') + '</div></div></li>';
+        };
+        const others = FR.publicos.filter(x => x !== p);
+        $('#frTool').innerHTML =
+            '<a class="bl-back" href="#"><i class="fa-solid fa-arrow-left"></i> Todas as ferramentas</a>' +
+            '<div class="fr-head" style="--c:' + p.cor + '"><span class="fr-hic"><i class="fa-solid ' + p.icone + '"></i></span>' +
+                '<div><span class="eyebrow">Roteiro por público</span><h1>' + esc(p.titulo) + '</h1><p>' + esc(p.resumo) + '</p>' +
+                '<div class="fr-actions"><a class="btn primary" href="../biblioteca/#c=' + p.colecao + '"><i class="fa-solid fa-book-open-reader"></i> Todos os prompts da coleção</a>' +
+                (p.link ? '<a class="btn small" href="' + p.link.href + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> ' + esc(p.link.rotulo) + '</a>' : '') + '</div></div></div>' +
+            '<section class="block"><div class="block-head"><span class="kicker">Passo a passo</span><h2>Como combinar as ferramentas</h2>' +
+                '<p class="muted-p">"Qualquer assistente" quer dizer que o passo funciona no chat que você já usa.</p></div>' +
+                '<ol class="fr-steps">' + p.passos.map(step).join('') + '</ol></section>' +
+            '<section class="block"><div class="fr-box warn"><h3><i class="fa-solid fa-triangle-exclamation"></i> Cuidados</h3><ul class="fr-list">' + p.cuidados.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div></section>' +
+            '<section class="block"><div class="block-head"><span class="kicker">Outros roteiros</span></div><div class="fr-tools small">' +
+                others.map(o => '<a class="fr-card" href="#p=' + o.id + '" style="--c:' + o.cor + '"><span class="bl-ic"><i class="fa-solid ' + o.icone + '"></i></span><b>' + esc(o.titulo) + '</b><span class="fr-go">Ver o roteiro <i class="fa-solid fa-arrow-right"></i></span></a>').join('') + '</div></section>';
+        document.title = p.titulo + ' | Guia de Ferramentas de IA';
+    }
+
     function route() {
+        const pm = decodeURIComponent(location.hash.slice(1)).match(/^p=([\w-]+)$/), pub = pm && pubById(pm[1]);
+        if (pub) {
+            $('#frHome').hidden = true; $('#frTool').hidden = false;
+            const refs = [...new Set(pub.passos.flatMap(s => s.modelos.map(r => r.split('/')[0])))];
+            loadCols(refs).then(() => renderPub(pub)).catch(e => K.loadError($('#frTool'), e));
+            window.scrollTo(0, 0);
+            return;
+        }
         const id = decodeURIComponent(location.hash.slice(1)), f = id && byId(id);
         $('#frHome').hidden = !!f; $('#frTool').hidden = !f;
         if (f) {

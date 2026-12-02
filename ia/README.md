@@ -25,7 +25,7 @@ Ferramentas para montar prompts do zero ao avançado, todas com o prompt **anota
 | Construtor passo a passo | `construtor/` | quem nunca usou IA | 6 etapas (o que quer, detalhes, para quem, formato, boas práticas, pronto) e 11 tipos de pedido |
 | Biblioteca de modelos | `biblioteca/` | todos os níveis | busca e filtros por grupo, coleção e nível; abre cada modelo como formulário (endereço `#m=colecao/modelo`, filtros `#g=grupo` e `#c=colecao`) |
 | Gerador de prompts didáticos | `gerador/` | professores e estudantes | os 6 modelos acadêmicos, com escolha por cartões; incorporado a partir do antigo `build-prompter-writer/` (que hoje só redireciona), idealizado por Vitor Krewer, CC BY-NC 4.0 |
-| Guia de ferramentas de IA | `ferramentas/` | todos | Claude Desktop, NotebookLM, Gemini, Cursor e Antigravity: recursos, primeiros passos, boas práticas, cuidados, regras para agentes e os prompts da coleção de cada ferramenta (endereço `#id`) |
+| Guia de ferramentas de IA | `ferramentas/` | todos | Claude Desktop, NotebookLM, Gemini, Cursor e Antigravity: recursos, primeiros passos, boas práticas, cuidados, regras para agentes, os prompts da coleção de cada ferramenta (endereço `#id`) e roteiros por público: concursos, advocacia e professores (endereço `#p=id`) |
 
 O código comum fica em `oficina/kit.js` (leitura dos modelos, formulário, composição, visão anotada, análise do que falta, cópia, download) e `oficina/oficina.css`.
 
@@ -33,9 +33,9 @@ O código comum fica em `oficina/kit.js` (leitura dos modelos, formulário, comp
 
 | Arquivo | Conteúdo |
 |---|---|
-| `indice.json` | níveis, grupos e lista de coleções da Biblioteca (a ordem aqui é a ordem na tela; cada coleção indica seu `grupo`) |
-| Vida pessoal: `casa`, `familia`, `dinheiro`, `saude`, `cidadania`, `primeiros` · Estudo e ensino: `estudos`, `idiomas`, `professores`, `pesquisa`, `didaticos` · Trabalho e negócios: `trabalho`, `escrita`, `negocios`, `carreira`, `decisoes`, `criar`, `dados` · Técnicas e código: `tecnicas`, `codigo` · Ferramentas de IA: `claude-desktop`, `notebooklm`, `gemini`, `cursor`, `antigravity` | as 25 coleções (`.json`), com 143 modelos no total |
-| `ferramentas.json` | os guias das ferramentas (o `id` de cada uma é também o id da sua coleção), a tabela "qual usar" e as regras para agentes |
+| `indice.json` | níveis, grupos e lista de coleções da Biblioteca (a ordem aqui é a ordem na tela; cada coleção indica seu `grupo` e, se houver, o `guia` ou roteiro de ferramentas ligado a ela) |
+| Vida pessoal: `casa`, `familia`, `dinheiro`, `saude`, `cidadania`, `primeiros` · Estudo e ensino: `estudos`, `concursos`, `idiomas`, `aulas`, `professores`, `pesquisa`, `didaticos` · Trabalho e negócios: `trabalho`, `escrita`, `advocacia`, `negocios`, `carreira`, `decisoes`, `criar`, `dados` · Técnicas e código: `tecnicas`, `codigo` · Ferramentas de IA: `claude-desktop`, `notebooklm`, `gemini`, `cursor`, `antigravity` | as 28 coleções (`.json`), com 177 modelos no total |
+| `ferramentas.json` | os guias das ferramentas (o `id` de cada uma é também o id da sua coleção), a tabela "qual usar", as regras para agentes e os roteiros por público (`publicos`, endereço `#p=id`), cujos passos apontam modelos como `colecao/modelo` |
 | `construtor.json` | etapas, 11 objetivos, campos e blocos comuns e dicas finais do Construtor |
 | `partes.json` | as partes de um prompt (rótulo, cor, ícone, para que serve, link para estudar) e os marcadores que não contam como "falta preencher" ([VERIFICAR], [INSERIR]...) |
 | `praticas.json` | boas práticas que a pessoa liga e desliga (perguntar antes, trabalhar por etapas, não inventar, texto de base, revisar) |
@@ -64,8 +64,8 @@ O código comum fica em `oficina/kit.js` (leitura dos modelos, formulário, comp
 - **Tipos de campo:** `texto`, `area` (com `linhas`), `select`, `seg` (botões) e `checks` (várias opções). Opções podem ser texto simples ou `{ id, rotulo, valor }`, em que `valor` é o texto que entra no prompt.
 - **Texto dos blocos:** `{{campo}}` insere o valor (vazio vira `[Rótulo]`, destacado como pendente); `{{campo|lista}}` ou `|lista2` transforma linhas ou opções marcadas em tópicos; `{{campo|virgula}}` junta com vírgulas e "e"; `{{campo|rotulo}}` usa o rótulo da opção. Trechos condicionais: `{{#campo}}...{{/campo}}` (só se preenchido), `{{^campo}}...{{/campo}}` (só se vazio) e `{{#campo=opcao}}...{{/campo=opcao}}`. Um bloco inteiro pode ter `"se"` ou `"senao"` com a mesma condição.
 - **Partes:** `parte` é uma das chaves de `partes.json` (papel, contexto, tarefa, publico, objetivos, conteudo, exemplos, estrutura, tom, formato, fontes, material, processo, restricoes, verificacao, seguranca). `formato` do modelo: `texto` (parágrafos) ou `secoes` (cada bloco com título `##`, como no Gerador).
-- **Opcionais:** `grupos` (seções do formulário), `padroes` (valores iniciais), `obrigatorios`, `aviso`, `descricao`, `icone`, `cor` e `praticas` (por prática: `false` esconde, `"sempre"` obriga, texto ou `{ "titulo", "texto" }` troca o bloco). Na coleção: `campos` compartilhados por id, `praticas` (quais aparecem), `praticasPadrao` e `praticasModelo`.
-- **Nova coleção:** crie o arquivo e acrescente `{ "id": "...", "arquivo": "....json" }` em `indice.json`. Os arquivos são lidos por `fetch`, então a página precisa estar num servidor (o site publicado ou um servidor local); aberta direto do disco, mostra um aviso.
+- **Opcionais:** `grupos` (seções do formulário), `padroes` (valores iniciais), `obrigatorios`, `aviso`, `descricao`, `icone`, `cor` e `praticas` (por prática: `false` esconde, `"sempre"` obriga, texto ou `{ "titulo", "texto" }` troca o bloco). Na coleção: `campos` compartilhados por id, `praticas` (quais aparecem), `praticasPadrao`, `praticasModelo` e `aviso` (mostrado na coleção e em todos os seus modelos).
+- **Nova coleção:** crie o arquivo e acrescente `{ "id": "...", "arquivo": "....json", "grupo": "..." }` em `indice.json` e o id na lista do grupo. Os arquivos são lidos por `fetch`, então a página precisa estar num servidor (o site publicado ou um servidor local); aberta direto do disco, mostra um aviso.
 
 ## Estrutura
 

@@ -1,0 +1,526 @@
+{
+ "id": "aulas",
+ "titulo": "Preparar aulas",
+ "icone": "fa-person-chalkboard",
+ "cor": "#22d3ee",
+ "descricao": "Sequências didáticas, explicações com exemplos, exercícios graduados, avaliações, slides, videoaulas e uso da IA pelos próprios alunos.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "etapas",
+  "revisar"
+ ],
+ "modelos": [
+  {
+   "id": "au-sequencia",
+   "titulo": "Sequência didática",
+   "resumo": "Várias aulas sobre um tema, com progressão",
+   "nivel": "intermediario",
+   "tags": [
+    "sequência didática",
+    "planejamento",
+    "aulas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: ecossistemas e cadeias alimentares",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano",
+     "obrigatorio": true
+    },
+    {
+     "id": "aulas",
+     "rotulo": "Número de aulas",
+     "tipo": "select",
+     "opcoes": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     "padrao": "4"
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração de cada aula",
+     "tipo": "texto",
+     "placeholder": "Ex.: 50 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma sequência didática de {{aulas}} aulas{{#duracao}} de {{duracao}}{{/duracao}} sobre {{tema}} para {{turma}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Para cada aula: objetivo, abertura (como despertar o interesse), atividade principal, fechamento e tarefa. A primeira aula levanta o que os alunos já sabem; a última tem uma produção que mostre o que aprenderam."
+    },
+    {
+     "parte": "formato",
+     "texto": "Depois das aulas, uma tabela resumo e a lista de materiais."
+    }
+   ],
+   "exemplo": {
+    "tema": "ecossistemas e cadeias alimentares",
+    "turma": "6º ano",
+    "aulas": "4",
+    "duracao": "50 minutos"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   }
+  },
+  {
+   "id": "au-explicacao",
+   "titulo": "Explicar um conceito difícil",
+   "resumo": "Analogias, exemplos e erros comuns",
+   "nivel": "iniciante",
+   "tags": [
+    "explicação",
+    "analogia",
+    "conceito"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conceito",
+     "rotulo": "Conceito",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5º ano",
+     "obrigatorio": true
+    },
+    {
+     "id": "realidade",
+     "rotulo": "Realidade dos alunos (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: escola rural, muitos ajudam na feira"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a explicar {{conceito}} para {{turma}}.{{#realidade}} Realidade dos alunos: {{realidade}}.{{/realidade}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Entregue: 3 analogias ou exemplos do cotidiano (diga qual funciona melhor e por quê), uma explicação passo a passo que eu possa falar em 5 minutos, os 3 erros mais comuns dos alunos com uma pergunta que revela cada erro, e um desenho simples para o quadro (descrito em palavras)."
+    }
+   ],
+   "exemplo": {
+    "conceito": "frações equivalentes",
+    "turma": "5º ano",
+    "realidade": "escola rural; muitos alunos ajudam a família na feira"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto: quem, para quem e para quê"
+   }
+  },
+  {
+   "id": "au-exercicios",
+   "titulo": "Lista de exercícios graduada",
+   "resumo": "Do básico ao desafio, com gabarito",
+   "nivel": "iniciante",
+   "tags": [
+    "exercícios",
+    "lista",
+    "gabarito"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conteudo",
+     "rotulo": "Conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: equações do 1º grau",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 7º ano"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantidade",
+     "tipo": "select",
+     "opcoes": [
+      "6",
+      "10",
+      "15"
+     ],
+     "padrao": "10"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma lista de {{qtd}} exercícios sobre {{conteudo}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Em 3 níveis: fixação, aplicação e desafio (com pelo menos um problema contextualizado). Indique o nível de cada exercício."
+    },
+    {
+     "parte": "formato",
+     "texto": "Folha do aluno primeiro (sem respostas). Depois, gabarito com a resolução de cada exercício."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Resolva cada exercício de novo antes de entregar e confira se o gabarito bate."
+    }
+   ],
+   "exemplo": {
+    "conteudo": "equações do 1º grau",
+    "turma": "7º ano",
+    "qtd": "10"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/autocritica",
+    "titulo": "Autocrítica, revisão e votação"
+   },
+   "dica": "Confira os cálculos do gabarito: modelos de IA ainda erram contas."
+  },
+  {
+   "id": "au-diagnostica",
+   "titulo": "Avaliação diagnóstica",
+   "resumo": "Descobrir o que a turma já sabe",
+   "nivel": "intermediario",
+   "tags": [
+    "diagnóstica",
+    "avaliação",
+    "pré-requisitos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema que vai começar",
+     "tipo": "texto",
+     "placeholder": "Ex.: porcentagem",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 8º ano",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma avaliação diagnóstica curta (8 questões, 20 minutos) para {{turma}} antes de começar {{tema}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Cada questão testa um pré-requisito ou uma ideia errada comum. Para cada uma, diga o que ela revela e o que fazer na aula se muitos errarem."
+    },
+    {
+     "parte": "formato",
+     "texto": "No fim, uma tabela para eu marcar acertos por aluno e por questão."
+    }
+   ],
+   "exemplo": {
+    "tema": "porcentagem",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/avaliacao",
+    "titulo": "Avaliar prompts com casos de teste"
+   }
+  },
+  {
+   "id": "au-slides",
+   "titulo": "Roteiro de slides",
+   "resumo": "Uma ideia por slide, com o que falar",
+   "nivel": "iniciante",
+   "tags": [
+    "slides",
+    "apresentação",
+    "aula expositiva"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema da aula",
+     "tipo": "texto",
+     "placeholder": "Ex.: Revolução Industrial",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 8º ano"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Número de slides",
+     "tipo": "select",
+     "opcoes": [
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "padrao": "8"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie o roteiro de {{qtd}} slides sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada slide: título que já diga a mensagem, até 3 tópicos curtos, sugestão de imagem ou esquema e notas do que falar. Inclua um slide de pergunta para a turma no meio e um de síntese no fim."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Pouco texto por slide; nada de parágrafos."
+    }
+   ],
+   "exemplo": {
+    "tema": "Revolução Industrial: causas e mudanças no trabalho",
+    "turma": "8º ano",
+    "qtd": "8"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   },
+   "dica": "No Gemini, o Canvas pode transformar o roteiro em apresentação; revise o conteúdo antes de usar."
+  },
+  {
+   "id": "au-material-base",
+   "titulo": "Aula a partir de um texto",
+   "resumo": "Do material que você já tem à aula pronta",
+   "nivel": "intermediario",
+   "tags": [
+    "texto base",
+    "leitura",
+    "aula"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1º ano do ensino médio",
+     "obrigatorio": true
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2 aulas de 50 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "A partir do texto que vou colar, prepare uma aula para {{turma}} ({{duracao}})."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Entregue: objetivos, 5 conceitos-chave com explicação curta, perguntas de leitura (antes, durante e depois), uma atividade em grupo e 3 questões de verificação com gabarito."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use só o conteúdo do texto; se algo importante para o tema não estiver nele, sugira como complemento, separado."
+    }
+   ],
+   "exemplo": {
+    "turma": "1º ano do ensino médio",
+    "duracao": "2 aulas de 50 minutos"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/busca-documentos",
+    "titulo": "Buscar em documentos (RAG) sem programar"
+   },
+   "dica": "No NotebookLM, coloque o capítulo do livro didático como fonte e use este prompt no chat do caderno.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "au-videoaula",
+   "titulo": "Roteiro de videoaula curta",
+   "resumo": "5 a 8 minutos, com começo forte",
+   "nivel": "intermediario",
+   "tags": [
+    "videoaula",
+    "roteiro",
+    "ensino remoto"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: como funciona a fotossíntese",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: alunos do 7º ano, para ver em casa"
+    },
+    {
+     "id": "minutos",
+     "rotulo": "Duração",
+     "tipo": "select",
+     "opcoes": [
+      "3",
+      "5",
+      "8",
+      "10"
+     ],
+     "padrao": "5"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o roteiro de uma videoaula de {{minutos}} minutos sobre {{tema}}{{#publico}} para {{publico}}{{/publico}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Duas colunas: o que eu falo (texto corrido, natural) e o que aparece na tela. Comece com uma pergunta ou situação curiosa nos primeiros 20 segundos, uma ideia por bloco, e termine com 2 perguntas para o aluno responder no caderno."
+    }
+   ],
+   "exemplo": {
+    "tema": "como funciona a fotossíntese",
+    "publico": "alunos do 7º ano, para ver em casa",
+    "minutos": "5"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   }
+  },
+  {
+   "id": "au-turma-heterogenea",
+   "titulo": "Uma aula para níveis diferentes",
+   "resumo": "Mesma atividade em três caminhos",
+   "nivel": "intermediario",
+   "tags": [
+    "diferenciação",
+    "turma heterogênea",
+    "níveis"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conteudo",
+     "rotulo": "Conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: interpretação de gráficos",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Como é a turma",
+     "tipo": "area",
+     "placeholder": "Ex.: 30 alunos; 8 ainda com dificuldade de leitura; 6 muito adiantados",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma aula sobre {{conteudo}} para esta turma: {{turma}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Uma abertura comum, a atividade principal em três versões (apoio, padrão e aprofundamento) com o mesmo objetivo, como organizar a sala e o meu tempo entre os grupos, e um fechamento em que todos compartilham."
+    }
+   ],
+   "exemplo": {
+    "conteudo": "interpretação de gráficos",
+    "turma": "30 alunos; 8 ainda com dificuldade de leitura; 6 muito adiantados que terminam tudo rápido"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto: quem, para quem e para quê"
+   }
+  },
+  {
+   "id": "au-ia-alunos",
+   "titulo": "Atividade em que os alunos usam IA",
+   "resumo": "Com regras, reflexão e autoria",
+   "nivel": "avancado",
+   "tags": [
+    "ia na educação",
+    "uso responsável",
+    "letramento digital"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: argumentação em textos de opinião",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 9º ano",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma atividade sobre {{tema}} para {{turma}} em que os alunos usem um assistente de IA de forma responsável."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Inclua: objetivo de aprendizagem (o que o aluno precisa fazer sozinho), em que etapa a IA entra e em que etapa não entra, regras de uso, como o aluno registra os prompts e confere as respostas, uma reflexão final e como avaliar o que foi aprendido, não o texto da IA."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Considere a idade mínima e as regras da escola para uso dessas ferramentas; inclua uma alternativa sem IA para quem não puder usar."
+    }
+   ],
+   "exemplo": {
+    "tema": "argumentação em textos de opinião",
+    "turma": "9º ano"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/avaliar",
+    "titulo": "Avaliar uma resposta"
+   }
+  }
+ ]
+}

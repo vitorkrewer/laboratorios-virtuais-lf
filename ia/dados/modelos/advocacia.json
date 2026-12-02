@@ -1,0 +1,544 @@
+{
+ "id": "advocacia",
+ "titulo": "Escritórios de advocacia",
+ "icone": "fa-scale-balanced",
+ "cor": "#c084fc",
+ "descricao": "Resumo de autos, linha do tempo, análise de contratos, minutas, pesquisa, revisão de peças e comunicação com clientes, com sigilo e conferência humana.",
+ "aviso": "Anonimize os documentos antes de colar (nomes, CPF, endereços), confira toda lei e jurisprudência em fontes oficiais e revise tudo antes de assinar. A responsabilidade pela peça é do advogado.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "adv-resumo-autos",
+   "titulo": "Resumo de processo",
+   "resumo": "Partes, pedidos, fases e pendências",
+   "nivel": "intermediario",
+   "tags": [
+    "processo",
+    "autos",
+    "resumo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tipo",
+     "rotulo": "Tipo de ação",
+     "tipo": "texto",
+     "placeholder": "Ex.: ação de cobrança, rito comum",
+     "obrigatorio": true
+    },
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "interno",
+       "rotulo": "uso interno",
+       "valor": "para a equipe do escritório, com termos técnicos"
+      },
+      {
+       "id": "cliente",
+       "rotulo": "cliente",
+       "valor": "para o cliente, em linguagem simples"
+      }
+     ],
+     "padrao": "interno"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Resuma as peças que vou colar ({{tipo}}), {{para}}."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Dados do cliente: use só o que eu colar, que já vem com nomes trocados por iniciais ou papéis (Autor, Réu, Empresa X)."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Seções: partes e papéis; pedidos e valores; argumentos de cada lado; decisões já proferidas; fase atual; prazos e pendências; pontos de atenção."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Indique a peça e a página de cada informação. O que não estiver nos documentos fica como [NÃO CONSTA]; não deduza datas nem valores."
+    }
+   ],
+   "exemplo": {
+    "tipo": "ação de cobrança, rito comum",
+    "para": "interno"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/documentos-longos",
+    "titulo": "Documentos longos: pergunte ao texto"
+   },
+   "dica": "Para dezenas de arquivos, use o modelo de pasta de processo no Claude Desktop.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "adv-linha-tempo",
+   "titulo": "Linha do tempo dos fatos",
+   "resumo": "Do relato do cliente aos fatos com prova",
+   "nivel": "iniciante",
+   "tags": [
+    "fatos",
+    "cronologia",
+    "relato do cliente"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "relato",
+     "rotulo": "Relato ou documentos",
+     "tipo": "area",
+     "placeholder": "Cole o relato do cliente, e-mails, mensagens",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma linha do tempo dos fatos a partir do material abaixo."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Dados do cliente: use só o que eu colar, que já vem com nomes trocados por iniciais ou papéis (Autor, Réu, Empresa X)."
+    },
+    {
+     "parte": "material",
+     "texto": "{{relato}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela: data, fato, quem participou, prova que existe (documento, mensagem, testemunha) e lacunas. Separe fatos comprovados de alegações. No fim, as perguntas que devo fazer ao cliente para fechar as lacunas."
+    }
+   ],
+   "exemplo": {
+    "relato": "Cliente (Empresa A) contratou a Empresa B em 10/02 para reformar a loja, prazo de 60 dias. Pagou 50% na assinatura. Em 20/04 a obra estava parada; trocaram e-mails em 22/04 e 05/05, a B prometeu retomar e não retomou. Em 30/05 a A contratou outra empresa para terminar."
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   }
+  },
+  {
+   "id": "adv-contrato-riscos",
+   "titulo": "Analisar riscos de um contrato",
+   "resumo": "Cláusulas sensíveis, do ponto de vista do seu cliente",
+   "nivel": "intermediario",
+   "tags": [
+    "contrato",
+    "cláusulas",
+    "riscos",
+    "due diligence"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "contrato",
+     "rotulo": "Tipo de contrato",
+     "tipo": "texto",
+     "placeholder": "Ex.: prestação de serviços de TI",
+     "obrigatorio": true
+    },
+    {
+     "id": "cliente",
+     "rotulo": "Seu cliente é",
+     "tipo": "texto",
+     "placeholder": "Ex.: a contratante",
+     "obrigatorio": true
+    },
+    {
+     "id": "preocupacoes",
+     "rotulo": "Preocupações do cliente",
+     "tipo": "area",
+     "placeholder": "Ex.: multa por rescisão; responsabilidade por vazamento de dados",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise o contrato abaixo ({{contrato}}) do ponto de vista de {{cliente}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Preocupações do cliente: {{preocupacoes}}.",
+     "se": "preocupacoes"
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Dados do cliente: use só o que eu colar, que já vem com nomes trocados por iniciais ou papéis (Autor, Réu, Empresa X)."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela por cláusula: número, o que diz (resumo), risco (alto, médio, baixo), por quê e sugestão de redação. Depois, cláusulas que faltam e 3 pontos para negociar primeiro."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Não invente leis, artigos, súmulas, julgados nem números de processo. Quando sugerir fundamento, descreva o que procurar e marque [VERIFICAR] para eu conferir em fonte oficial."
+    }
+   ],
+   "exemplo": {
+    "contrato": "prestação de serviços de TI",
+    "cliente": "a contratante",
+    "preocupacoes": "multa por rescisão antecipada; responsabilidade em caso de vazamento de dados; reajuste anual"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/documentos-longos",
+    "titulo": "Documentos longos: pergunte ao texto"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "adv-minuta",
+   "titulo": "Estrutura de uma peça",
+   "resumo": "Roteiro e tópicos para você redigir",
+   "nivel": "avancado",
+   "tags": [
+    "petição",
+    "peça",
+    "minuta",
+    "contestação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "peca",
+     "rotulo": "Peça",
+     "tipo": "select",
+     "opcoes": [
+      "petição inicial",
+      "contestação",
+      "réplica",
+      "recurso de apelação",
+      "contrarrazões",
+      "notificação extrajudicial",
+      "parecer"
+     ]
+    },
+    {
+     "id": "caso",
+     "rotulo": "Resumo do caso",
+     "tipo": "area",
+     "placeholder": "Fatos, pedidos e o que o cliente quer",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "tese",
+     "rotulo": "Tese principal",
+     "tipo": "texto",
+     "placeholder": "Ex.: inadimplemento contratual com direito à multa e perdas e danos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte a estrutura de uma {{peca}} para o caso abaixo{{#tese}}, com a tese: {{tese}}{{/tese}}."
+    },
+    {
+     "parte": "material",
+     "texto": "{{caso}}"
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Dados do cliente: use só o que eu colar, que já vem com nomes trocados por iniciais ou papéis (Autor, Réu, Empresa X)."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Entregue: esqueleto com os tópicos da peça na ordem, o argumento de cada tópico em 2 a 3 frases, provas que sustentam cada fato, pedidos numerados e os pontos fracos que a outra parte vai explorar."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Não invente leis, artigos, súmulas, julgados nem números de processo. Quando sugerir fundamento, descreva o que procurar e marque [VERIFICAR] para eu conferir em fonte oficial."
+    }
+   ],
+   "exemplo": {
+    "peca": "petição inicial",
+    "caso": "Empresa A contratou a Empresa B para reforma com prazo de 60 dias e pagou 50% adiantado. A obra parou no 70º dia, B não retomou após duas cobranças por e-mail e A contratou outra empresa para terminar, gastando R$ 38 mil a mais. O contrato prevê multa de 10% por atraso.",
+    "tese": "inadimplemento contratual, com multa contratual e perdas e danos"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/estrutura",
+    "titulo": "Estrutura: seções, marcações e ordem"
+   },
+   "dica": "Use a estrutura para redigir; não protocole texto gerado sem revisão linha a linha."
+  },
+  {
+   "id": "adv-pesquisa",
+   "titulo": "Planejar uma pesquisa de jurisprudência",
+   "resumo": "Termos, filtros e o que procurar nos julgados",
+   "nivel": "intermediario",
+   "tags": [
+    "jurisprudência",
+    "pesquisa",
+    "tribunais"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "questao",
+     "rotulo": "Questão jurídica",
+     "tipo": "area",
+     "placeholder": "Ex.: cabe dano moral por atraso de obra em contrato entre empresas?",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "tribunal",
+     "rotulo": "Tribunais de interesse",
+     "tipo": "texto",
+     "placeholder": "Ex.: STJ e TJSP"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a planejar uma pesquisa de jurisprudência sobre: {{questao}}{{#tribunal}} (foco: {{tribunal}}){{/tribunal}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Entregue: a questão decomposta em subperguntas; termos de busca e sinônimos, com operadores; filtros sugeridos; o que ler em cada julgado para saber se ele serve (fatos parecidos, fundamento, resultado); e uma tabela-modelo para registrar os julgados encontrados."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Não cite julgados, súmulas ou números de processo: a busca será feita por mim, nos sites oficiais dos tribunais."
+    }
+   ],
+   "exemplo": {
+    "questao": "cabe dano moral à pessoa jurídica por atraso de obra em contrato entre empresas?",
+    "tribunal": "STJ e TJSP"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/busca-documentos",
+    "titulo": "Buscar em documentos (RAG) sem programar"
+   },
+   "dica": "Modelos de IA inventam julgados com números convincentes. Pesquise nos sites dos tribunais e leia o inteiro teor."
+  },
+  {
+   "id": "adv-revisar-peca",
+   "titulo": "Revisar uma peça como a parte contrária",
+   "resumo": "Encontrar falhas antes do juiz",
+   "nivel": "avancado",
+   "tags": [
+    "revisão",
+    "peça",
+    "contraditório"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "peca",
+     "rotulo": "Peça",
+     "tipo": "select",
+     "opcoes": [
+      "petição inicial",
+      "contestação",
+      "recurso",
+      "parecer",
+      "contrato"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como o advogado da parte contrária, experiente e minucioso."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Leia a {{peca}} abaixo e aponte tudo o que você atacaria."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Dados do cliente: use só o que eu colar, que já vem com nomes trocados por iniciais ou papéis (Autor, Réu, Empresa X)."
+    },
+    {
+     "parte": "formato",
+     "texto": "Lista por gravidade: argumentos frágeis, fatos sem prova, contradições, pedidos mal formulados, problemas de forma e de clareza. Para cada item, o trecho e como fortalecê-lo."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não reescreva a peça; só a crítica."
+    }
+   ],
+   "exemplo": {
+    "peca": "contestação"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas, debate e pensamento crítico"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "adv-cliente",
+   "titulo": "Explicar ao cliente em linguagem simples",
+   "resumo": "Decisão, andamento ou próximos passos",
+   "nivel": "iniciante",
+   "tags": [
+    "cliente",
+    "comunicação",
+    "linguagem simples"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "O que explicar",
+     "tipo": "area",
+     "placeholder": "Ex.: a sentença julgou parcialmente procedente; cabe recurso em 15 dias úteis",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "canal",
+     "rotulo": "Por onde",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "email",
+       "rotulo": "e-mail",
+       "valor": "um e-mail"
+      },
+      {
+       "id": "whats",
+       "rotulo": "WhatsApp",
+       "valor": "uma mensagem curta de WhatsApp"
+      },
+      {
+       "id": "reuniao",
+       "rotulo": "roteiro de reunião",
+       "valor": "um roteiro para eu explicar numa reunião"
+      }
+     ],
+     "padrao": "email"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva {{canal}} explicando ao cliente: {{assunto}}."
+    },
+    {
+     "parte": "tom",
+     "texto": "Linguagem simples, sem juridiquês (quando um termo técnico for necessário, explique entre parênteses). Tom calmo e profissional."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "O que aconteceu, o que isso significa para ele, o que acontece agora, o que precisamos dele e quando."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não prometa resultado nem prazo de julgamento."
+    }
+   ],
+   "exemplo": {
+    "assunto": "A sentença julgou o pedido parcialmente procedente: a Empresa B foi condenada a devolver o valor pago a mais, mas o pedido de dano moral foi negado. Cabe recurso em 15 dias úteis; vamos avaliar com o cliente se vale recorrer.",
+    "canal": "email"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   }
+  },
+  {
+   "id": "adv-entrevista",
+   "titulo": "Roteiro da primeira conversa com o cliente",
+   "resumo": "Perguntas e documentos a pedir",
+   "nivel": "iniciante",
+   "tags": [
+    "atendimento",
+    "entrevista",
+    "documentos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "area",
+     "rotulo": "Área e assunto",
+     "tipo": "texto",
+     "placeholder": "Ex.: trabalhista, demissão sem pagamento das verbas",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um roteiro para a primeira reunião com um cliente sobre {{area}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Perguntas em blocos (fatos, datas, valores, provas, tentativas de acordo, expectativas), em linguagem simples; lista de documentos para pedir; e sinais de alerta (prazos que podem estar correndo, conflito de interesses)."
+    }
+   ],
+   "exemplo": {
+    "area": "trabalhista, demissão sem pagamento das verbas rescisórias"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/atendimento",
+    "titulo": "Atendimento e comunicação com clientes"
+   }
+  },
+  {
+   "id": "adv-comparar-versoes",
+   "titulo": "Comparar duas versões de um contrato",
+   "resumo": "O que mudou e quem ganha com a mudança",
+   "nivel": "intermediario",
+   "tags": [
+    "contrato",
+    "comparar",
+    "redline"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "cliente",
+     "rotulo": "Seu cliente é",
+     "tipo": "texto",
+     "placeholder": "Ex.: a locatária",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Compare as duas versões do contrato que vou colar (primeiro a versão anterior, depois a nova). Meu cliente é {{cliente}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela: cláusula, texto anterior (resumo), texto novo (resumo), efeito da mudança e se favorece ou prejudica meu cliente. Não deixe de fora mudanças pequenas de palavra que mudam o sentido (\"poderá\" e \"deverá\", prazos, valores)."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Dados do cliente: use só o que eu colar, que já vem com nomes trocados por iniciais ou papéis (Autor, Réu, Empresa X)."
+    }
+   ],
+   "exemplo": {
+    "cliente": "a locatária"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/documentos-longos",
+    "titulo": "Documentos longos: pergunte ao texto"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  }
+ ]
+}

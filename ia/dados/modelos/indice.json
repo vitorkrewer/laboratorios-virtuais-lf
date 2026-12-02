@@ -35,7 +35,9 @@
    "titulo": "Estudo e ensino",
    "colecoes": [
     "estudos",
+    "concursos",
     "idiomas",
+    "aulas",
     "professores",
     "pesquisa",
     "didaticos"
@@ -47,6 +49,7 @@
    "colecoes": [
     "trabalho",
     "escrita",
+    "advocacia",
     "negocios",
     "carreira",
     "decisoes",
@@ -111,14 +114,27 @@
    "grupo": "estudo"
   },
   {
+   "id": "concursos",
+   "arquivo": "concursos.json",
+   "grupo": "estudo",
+   "guia": "../ferramentas/#p=concursos"
+  },
+  {
    "id": "idiomas",
    "arquivo": "idiomas.json",
    "grupo": "estudo"
   },
   {
+   "id": "aulas",
+   "arquivo": "aulas.json",
+   "grupo": "estudo",
+   "guia": "../ferramentas/#p=professores"
+  },
+  {
    "id": "professores",
    "arquivo": "professores.json",
-   "grupo": "estudo"
+   "grupo": "estudo",
+   "guia": "../ferramentas/#p=professores"
   },
   {
    "id": "pesquisa",
@@ -139,6 +155,12 @@
    "id": "escrita",
    "arquivo": "escrita.json",
    "grupo": "trabalho"
+  },
+  {
+   "id": "advocacia",
+   "arquivo": "advocacia.json",
+   "grupo": "trabalho",
+   "guia": "../ferramentas/#p=advocacia"
   },
   {
    "id": "negocios",
@@ -178,27 +200,32 @@
   {
    "id": "claude-desktop",
    "arquivo": "claude-desktop.json",
-   "grupo": "ferramentas"
+   "grupo": "ferramentas",
+   "guia": "../ferramentas/#claude-desktop"
   },
   {
    "id": "notebooklm",
    "arquivo": "notebooklm.json",
-   "grupo": "ferramentas"
+   "grupo": "ferramentas",
+   "guia": "../ferramentas/#notebooklm"
   },
   {
    "id": "gemini",
    "arquivo": "gemini.json",
-   "grupo": "ferramentas"
+   "grupo": "ferramentas",
+   "guia": "../ferramentas/#gemini"
   },
   {
    "id": "cursor",
    "arquivo": "cursor.json",
-   "grupo": "ferramentas"
+   "grupo": "ferramentas",
+   "guia": "../ferramentas/#cursor"
   },
   {
    "id": "antigravity",
    "arquivo": "antigravity.json",
-   "grupo": "ferramentas"
+   "grupo": "ferramentas",
+   "guia": "../ferramentas/#antigravity"
   }
  ]
 }

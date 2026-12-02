@@ -340,6 +340,140 @@
     "titulo": "Guia do NotebookLM"
    },
    "dica": "Use na busca de fontes do NotebookLM e revise a lista antes de importar."
+  },
+  {
+   "id": "nlm-edital",
+   "titulo": "Caderno do edital",
+   "resumo": "Perguntas sobre o edital e o conteúdo cobrado",
+   "nivel": "iniciante",
+   "tags": [
+    "concursos",
+    "edital",
+    "fontes"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pergunta",
+     "rotulo": "Sua pergunta",
+     "tipo": "area",
+     "placeholder": "Ex.: quais assuntos de direito administrativo caem e qual o peso?",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "{{pergunta}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Responda só com base no edital e nas fontes deste caderno, citando o item. Se o edital não disser, responda \"o edital não informa\"."
+    }
+   ],
+   "exemplo": {
+    "pergunta": "Quais assuntos de direito administrativo estão no edital, qual o peso dessa matéria e quantas questões são?"
+   },
+   "estude": {
+    "href": "../ferramentas/#/notebooklm",
+    "titulo": "Guia do NotebookLM"
+   },
+   "dica": "Fontes sugeridas: o edital em PDF, as leis do conteúdo copiadas do site oficial e suas anotações."
+  },
+  {
+   "id": "nlm-comparar-julgados",
+   "titulo": "Comparar decisões que você reuniu",
+   "resumo": "Fundamentos e diferenças entre os casos",
+   "nivel": "intermediario",
+   "tags": [
+    "advocacia",
+    "jurisprudência",
+    "comparar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "questao",
+     "rotulo": "Questão jurídica",
+     "tipo": "texto",
+     "placeholder": "Ex.: dano moral à pessoa jurídica por atraso de obra",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Com base nas decisões deste caderno, compare como cada uma tratou: {{questao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela: decisão (como aparece na fonte), fatos principais, resultado, fundamento e trecho citado. Depois, os pontos em que as decisões concordam e divergem."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use só as fontes do caderno e cite o trecho. Não acrescente julgados de memória."
+    }
+   ],
+   "exemplo": {
+    "questao": "dano moral à pessoa jurídica por atraso de obra em contrato empresarial"
+   },
+   "estude": {
+    "href": "../ferramentas/#/notebooklm",
+    "titulo": "Guia do NotebookLM"
+   },
+   "dica": "Coloque como fontes o inteiro teor baixado dos sites dos tribunais, sem dados de clientes."
+  },
+  {
+   "id": "nlm-aula-alunos",
+   "titulo": "Material para os alunos a partir das fontes",
+   "resumo": "Guia de leitura e áudio para a turma",
+   "nivel": "iniciante",
+   "tags": [
+    "professores",
+    "guia de leitura",
+    "alunos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 9º ano",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: Segunda Guerra Mundial",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Com base nas fontes deste caderno, crie um guia de leitura sobre {{tema}} para alunos do {{turma}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Vocabulário com 10 palavras explicadas, 5 perguntas para responder durante a leitura, um resumo de meia página e 3 perguntas de reflexão que liguem o tema ao presente."
+    },
+    {
+     "parte": "tom",
+     "texto": "Linguagem adequada à idade, frases curtas."
+    }
+   ],
+   "exemplo": {
+    "turma": "9º ano",
+    "tema": "Segunda Guerra Mundial"
+   },
+   "estude": {
+    "href": "../ferramentas/#/notebooklm",
+    "titulo": "Guia do NotebookLM"
+   },
+   "dica": "Depois, gere um resumo em áudio personalizado para a turma no Studio (modelo \"Personalizar o resumo em áudio\")."
   }
  ]
 }

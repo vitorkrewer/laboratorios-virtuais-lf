@@ -305,6 +305,125 @@
     "href": "../ferramentas/#/gemini",
     "titulo": "Guia do Gemini"
    }
+  },
+  {
+   "id": "gm-quiz-turma",
+   "titulo": "Quiz interativo para a turma",
+   "resumo": "No Canvas, pronto para projetar",
+   "nivel": "iniciante",
+   "tags": [
+    "professores",
+    "quiz",
+    "canvas",
+    "gamificação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: sistema solar",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4º ano",
+     "obrigatorio": true
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Perguntas",
+     "tipo": "select",
+     "opcoes": [
+      "5",
+      "8",
+      "10"
+     ],
+     "padrao": "8"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "No Canvas, crie um quiz interativo de {{qtd}} perguntas sobre {{tema}} para {{turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Uma pergunta por tela, 4 alternativas, explicação curta depois de cada resposta e placar no fim. Visual simples e letras grandes para projetar na sala."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Antes de entregar, confira se cada resposta marcada como certa está correta."
+    }
+   ],
+   "exemplo": {
+    "tema": "sistema solar",
+    "turma": "4º ano",
+    "qtd": "8"
+   },
+   "estude": {
+    "href": "../ferramentas/#/gemini",
+    "titulo": "Guia do Gemini"
+   }
+  },
+  {
+   "id": "gm-gem-tutor-concurso",
+   "titulo": "Gem tutor para concurso",
+   "resumo": "Um assistente que te cobra como a banca",
+   "nivel": "intermediario",
+   "tags": [
+    "concursos",
+    "gem",
+    "tutor"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "concurso",
+     "rotulo": "Concurso",
+     "tipo": "texto",
+     "placeholder": "Ex.: INSS, técnico do seguro social",
+     "obrigatorio": true
+    },
+    {
+     "id": "banca",
+     "rotulo": "Banca",
+     "tipo": "select",
+     "opcoes": [
+      "Cebraspe (certo ou errado)",
+      "FGV",
+      "FCC",
+      "Vunesp",
+      "Cesgranrio"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é meu tutor para o concurso {{concurso}}, banca {{banca}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Quando eu disser um assunto: faça 1 questão no estilo da banca, espere minha resposta, corrija explicando a pegadinha e só então passe para a próxima. A cada 10 questões, diga meus pontos fracos."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use o edital anexado como referência do que é cobrado. Quando a resposta depender de lei, cite o artigo e me lembre de conferir na lei atualizada."
+    }
+   ],
+   "exemplo": {
+    "concurso": "INSS, técnico do seguro social",
+    "banca": "Cebraspe (certo ou errado)"
+   },
+   "estude": {
+    "href": "../ferramentas/#/gemini",
+    "titulo": "Guia do Gemini"
+   },
+   "dica": "Cole como instruções de um Gem e anexe o edital."
   }
  ]
 }

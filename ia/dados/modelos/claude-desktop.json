@@ -570,6 +570,174 @@
    "praticasPadrao": {
     "etapas": false
    }
+  },
+  {
+   "id": "cd-pasta-processo",
+   "titulo": "Organizar a pasta de um processo",
+   "resumo": "Peças em ordem e planilha de prazos",
+   "nivel": "intermediario",
+   "tags": [
+    "advocacia",
+    "processo",
+    "prazos",
+    "organizar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pasta",
+     "rotulo": "Pasta do processo",
+     "tipo": "texto",
+     "placeholder": "Ex.: Clientes/Empresa A x Empresa B",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize a pasta {{pasta}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "1) Liste os arquivos e identifique cada peça (tipo, data, quem juntou). 2) Proponha nomes no padrão AAAA-MM-DD_tipo-da-peca e uma ordem cronológica; espere minha aprovação antes de renomear. 3) Crie a planilha prazos.xlsx com: data da intimação ou publicação, ato, prazo indicado no documento e arquivo de origem."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não calcule prazos processuais por conta própria: copie só o que estiver escrito nos documentos e deixe uma coluna \"conferir\" para mim. Não abra links nem sistemas externos."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Regras de segurança: não apague nada (mova para uma pasta _revisar); não envie mensagens, não compre, não publique e não envie formulários sem me mostrar antes e esperar meu \"pode\"; não digite senhas nem dados de pagamento; se algo inesperado aparecer, pare e me pergunte."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, entregue um relatório: o que foi feito, onde ficou cada resultado, o que não deu para fazer e por quê, e o que precisa da minha decisão."
+    }
+   ],
+   "exemplo": {
+    "pasta": "Clientes/Empresa A x Empresa B"
+   },
+   "estude": {
+    "href": "../ferramentas/#/claude-desktop",
+    "titulo": "Guia do Claude Desktop"
+   },
+   "dica": "Trabalhe em uma cópia da pasta e confira os prazos no sistema do tribunal."
+  },
+  {
+   "id": "cd-banco-questoes",
+   "titulo": "Montar um banco de questões de provas anteriores",
+   "resumo": "PDFs de provas viram uma planilha por assunto",
+   "nivel": "intermediario",
+   "tags": [
+    "concursos",
+    "provas anteriores",
+    "planilha",
+    "questões"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pasta",
+     "rotulo": "Pasta com as provas",
+     "tipo": "texto",
+     "placeholder": "Ex.: Concurso/Provas anteriores",
+     "obrigatorio": true
+    },
+    {
+     "id": "materias",
+     "rotulo": "Matérias e assuntos do edital",
+     "tipo": "area",
+     "placeholder": "Cole a lista do conteúdo programático",
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Leia as provas em PDF da pasta {{pasta}} e monte a planilha banco-questoes.xlsx."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Classifique pelos assuntos do edital: {{materias}}",
+     "se": "materias"
+    },
+    {
+     "parte": "formato",
+     "texto": "Colunas: prova (órgão, ano, cargo), número da questão, matéria, assunto, gabarito oficial (se o PDF do gabarito estiver na pasta) e arquivo de origem. No fim, uma aba com a contagem de questões por assunto, do mais cobrado ao menos cobrado."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não resolva as questões nem invente gabaritos; questões que não conseguir ler ficam marcadas para eu conferir."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, entregue um relatório: o que foi feito, onde ficou cada resultado, o que não deu para fazer e por quê, e o que precisa da minha decisão."
+    }
+   ],
+   "exemplo": {
+    "pasta": "Concurso/Provas anteriores",
+    "materias": "Português: interpretação, crase, concordância. Direito Administrativo: atos, poderes, licitações. Direito Constitucional: direitos fundamentais, organização do Estado."
+   },
+   "estude": {
+    "href": "../ferramentas/#/claude-desktop",
+    "titulo": "Guia do Claude Desktop"
+   }
+  },
+  {
+   "id": "cd-materiais-aula",
+   "titulo": "Preparar os materiais da semana",
+   "resumo": "Da pasta de planejamento às folhas prontas",
+   "nivel": "intermediario",
+   "tags": [
+    "professores",
+    "aulas",
+    "materiais",
+    "lote"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pasta",
+     "rotulo": "Pasta do planejamento",
+     "tipo": "texto",
+     "placeholder": "Ex.: Aulas/2º bimestre/Semana 5",
+     "obrigatorio": true
+    },
+    {
+     "id": "turmas",
+     "rotulo": "Turmas e o que cada uma vê",
+     "tipo": "area",
+     "placeholder": "Ex.: 6ºA e 6ºB: frações; 7ºA: equações",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Na pasta {{pasta}}, prepare os materiais da semana para estas turmas: {{turmas}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Leia o planejamento e os materiais da pasta. Para cada turma, crie: lista de exercícios (com gabarito separado), roteiro da aula em uma página e uma atividade curta de verificação. Salve em subpastas por turma, em Word, com o nome da turma e a data."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use o conteúdo e o nível do planejamento; não avance matéria. Confira as contas de todos os gabaritos."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, entregue um relatório: o que foi feito, onde ficou cada resultado, o que não deu para fazer e por quê, e o que precisa da minha decisão."
+    }
+   ],
+   "exemplo": {
+    "pasta": "Aulas/2º bimestre/Semana 5",
+    "turmas": "6ºA e 6ºB: frações equivalentes; 7ºA: equações do 1º grau"
+   },
+   "estude": {
+    "href": "../ferramentas/#/claude-desktop",
+    "titulo": "Guia do Claude Desktop"
+   }
   }
  ]
 }
