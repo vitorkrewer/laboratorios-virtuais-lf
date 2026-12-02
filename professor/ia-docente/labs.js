@@ -178,7 +178,7 @@ MATH.labs = (function () {
                 ? [['Abertura', '5 min', 'Mostra uma folha dobrada ao meio e pergunta: "que parte é esta?"', 'Responde oralmente'], ['Mão na massa', '20 min', 'Distribui tiras de papel colorido para dobrar em 2, 4 e 6 partes', 'Dobra, pinta e compara: 1/2 cobre o mesmo que 2/4'], ['Registro', '15 min', 'Desenha as tiras no quadro, uma embaixo da outra', 'Cola as tiras no caderno e escreve as frações'], ['Verificação', '10 min', 'Faz a pergunta final', 'Responde no papel']]
                 : [['Introdução', '15 min', 'Exibe um vídeo sobre frações no projetor', 'Assiste'], ['Explicação', '20 min', 'Explica numerador e denominador com slides', 'Copia o conteúdo'], ['Exercícios', '30 min', 'Passa a lista do livro', 'Resolve 20 exercícios'], ['Correção', '15 min', 'Corrige no quadro', 'Confere']];
             if (o.fmt) h += table(['Momento', 'Tempo', 'Professor', 'Aluno'], M);
-            else h += M.map(m => P('<b>' + m[0] + ' (' + m[1] + '):</b> o professor ' + m[2].charAt(0).toLowerCase() + m[2].slice(1) + ', e os alunos ' + m[3].charAt(0).toLowerCase() + m[3].slice(1) + '.')).join('');
+            else h += M.map(m => P('<b>' + m[0] + ' (' + m[1] + '):</b> o professor ' + m[2].charAt(0).toLowerCase() + m[2].slice(1) + ', e a turma ' + m[3].charAt(0).toLowerCase() + m[3].slice(1) + '.')).join('');
             if (!o.tempo) h += P(small('Total: 80 minutos e uso de projetor.'));
             if (o.turma) h += P('<b>Para quem lê com dificuldade:</b> instruções faladas e mostradas com as tiras; duplas com um colega leitor.');
             h += P('<b>Verificação:</b> ' + (o.obj ? 'desenhe duas tiras iguais e mostre que 1/2 e 3/6 cobrem a mesma parte. Explique em uma frase.' : 'o que é uma fração? Dê exemplos.'));

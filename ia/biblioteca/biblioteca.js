@@ -6,7 +6,9 @@
     const DATA = '../dados/modelos/';
     const ST = K.store('ia.biblioteca.v1');
     let IDX, COLS = [], ALL = [], S, cur = null, jump = () => {};
-    const F = { q: '', nivel: 'todos', col: 'todas', grupo: 'todos' };
+    const F = { q: '', nivel: 'todos', col: 'todas', grupo: 'todos', page: 1 };
+    const PER = 24;
+    let lastSig = '';
     const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const nivelLabel = id => (IDX.niveis.find(n => n.id === id) || { rotulo: id }).rotulo;
     const keyOf = m => m.colecao + '/' + m.id;
@@ -41,7 +43,25 @@
         $('#blColDesc').hidden = !$('#blColDesc').innerHTML;
         const list = filtered();
         $('#blCount').textContent = list.length ? list.length + (list.length === 1 ? ' modelo' : ' modelos') + (F.col !== 'todas' ? ' em ' + COLS.find(c => c.id === F.col).titulo : '') : '';
-        $('#blGrid').innerHTML = list.length ? list.map(card).join('') : '<div class="lab-note">Nenhum modelo encontrado. Tente outra palavra ou <a href="../construtor/">monte o seu passo a passo</a>.</div>';
+        const sig = [F.q, F.nivel, F.col, F.grupo].join('|');
+        if (sig !== lastSig) { F.page = 1; lastSig = sig; }
+        const pages = Math.max(1, Math.ceil(list.length / PER));
+        F.page = Math.min(Math.max(1, F.page), pages);
+        const ini = (F.page - 1) * PER, pg = list.slice(ini, ini + PER);
+        if (list.length > PER) $('#blCount').textContent += ' · mostrando ' + (ini + 1) + ' a ' + (ini + pg.length);
+        $('#blGrid').innerHTML = list.length ? pg.map(card).join('') : '<div class="lab-note">Nenhum modelo encontrado. Tente outra palavra ou <a href="../construtor/">monte o seu passo a passo</a>.</div>';
+        $('#blPager').innerHTML = pagerHtml(F.page, pages);
+        $('#blPager').hidden = pages < 2;
+    }
+    function pagerHtml(p, n) {
+        if (n < 2) return '';
+        const nums = [];
+        for (let i = 1; i <= n; i++) if (i === 1 || i === n || Math.abs(i - p) <= 1 || (p <= 3 && i <= 4) || (p >= n - 2 && i >= n - 3)) nums.push(i);
+        const items = []; nums.forEach((i, k) => { if (k && i - nums[k - 1] > 1) items.push('<span class="bl-pg-gap" aria-hidden="true">…</span>'); items.push('<button type="button" class="bl-pg-n' + (i === p ? ' on' : '') + '" data-p="' + i + '"' + (i === p ? ' aria-current="page"' : '') + ' aria-label="Página ' + i + '">' + i + '</button>'); });
+        return '<button type="button" class="bl-pg-nav" data-p="' + (p - 1) + '"' + (p === 1 ? ' disabled' : '') + ' aria-label="Página anterior"><i class="fa-solid fa-chevron-left"></i><span>Anterior</span></button>' +
+            '<div class="bl-pg-nums">' + items.join('') + '</div>' +
+            '<button type="button" class="bl-pg-nav" data-p="' + (p + 1) + '"' + (p === n ? ' disabled' : '') + ' aria-label="Próxima página"><span>Próxima</span><i class="fa-solid fa-chevron-right"></i></button>' +
+            '<span class="bl-pg-info">Página ' + p + ' de ' + n + '</span>';
     }
 
     /* ---------- modelo ---------- */
@@ -97,6 +117,12 @@
         $('#blLevel').addEventListener('change', e => { F.nivel = e.target.value; renderList(); });
         const setHash = () => history.replaceState(null, '', F.col !== 'todas' ? '#c=' + F.col : F.grupo !== 'todos' ? '#g=' + F.grupo : location.pathname);
         $('#blGroups').addEventListener('change', e => { F.grupo = e.target.value; F.col = 'todas'; setHash(); renderList(); });
+        $('#blPager').addEventListener('click', e => {
+            const b = e.target.closest('[data-p]'); if (!b || b.disabled) return;
+            F.page = +b.dataset.p; renderList();
+            const top = $('#blCount').getBoundingClientRect().top + window.scrollY - 90;
+            window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
         $('#blCols').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; F.col = b.dataset.c; setHash(); renderList(); });
         $('.bl-back').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', F.col !== 'todas' ? '#c=' + F.col : F.grupo !== 'todos' ? '#g=' + F.grupo : location.pathname); route(); });
         $('#gpForm').addEventListener('input', onChange); $('#gpForm').addEventListener('change', onChange);

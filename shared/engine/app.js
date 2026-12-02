@@ -3,6 +3,9 @@
    Monta o layout a partir de MATH.book (book.js de cada livro) e cuida de:
    roteador por hash, início, trilhas + diagnóstico, wiki em Markdown com busca,
    quizzes, progresso (localStorage) e abas dos simuladores (MATH.labs.init). */
+/* menus suspensos estilizados (shared/engine/select.js) */
+(function () { var c = document.currentScript; if (!c || window.__lfSelect || !c.src) return; var s = document.createElement('script'); s.src = c.src.replace(/[^\/?#]*([?#].*)?$/, 'select.js'); document.head.appendChild(s); })();
+
 (function () {
     'use strict';
     const B = window.MATH.book, MD = window.MATH.md, LABS = (window.MATH.labs && window.MATH.labs.init) || {};
@@ -85,7 +88,7 @@
                 B.labs.map(l => '<div class="lab-panel" id="lab-' + l.id + '"></div>').join('') +
               '</section>' : '') +
             '</main>' +
-            '<footer class="foot"><span>' + esc(B.title) + ' · <a href="../">' + esc(AREA.eco) + '</a> · <a href="../../">Learning Fly</a></span><span>Fórmulas renderizadas com KaTeX.</span></footer>';
+            '<footer class="foot"><span>' + esc(B.title) + ' · <a href="../">' + esc(AREA.eco) + '</a> · <a href="../../">Learning Fly</a></span><span>Fórmulas renderizadas com KaTeX.</span><span class="foot-dev">Desenvolvido por <a href="https://aleatorioehipersensivel.com.br/" target="_blank" rel="noopener">Vitor Krewer</a></span></footer>';
         renderTexIn($('#view-home'));
         renderEco();
         $$('#labTabs button').forEach(b => b.addEventListener('click', () => { location.hash = '#/lab/' + b.dataset.lab; }));

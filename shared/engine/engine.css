@@ -538,3 +538,55 @@ a.map-node:hover { text-decoration: none; border-color: var(--accent); transform
 .pc-resp { border-color: rgba(45,212,191,.35); } .pc-resp .pc-head { color: #99f6e4; } .pc-resp pre code { font-family: var(--sans); color: #d1d5db; }
 .pc-bad { border-color: rgba(248,113,113,.4); } .pc-bad .pc-head { color: #fca5a5; }
 .pc-good { border-color: rgba(52,211,153,.45); } .pc-good .pc-head { color: #6ee7b7; }
+
+/* ---------- Menus suspensos (select) estilizados; a lista animada vem de select.js ---------- */
+select:not([multiple]):not([size]) {
+    -webkit-appearance: none; appearance: none;
+    padding-right: 30px;
+    color: var(--text);
+    background-color: var(--bg2);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2394a3b8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 11px center; background-size: 10px 7px;
+    border: 1px solid var(--line2); border-radius: 10px;
+    cursor: pointer; text-overflow: ellipsis;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+select:not([multiple]):not([size]):hover { border-color: rgba(129, 140, 248, .55); background-color: #111a2e; }
+select:not([multiple]):not([size]):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(129, 140, 248, .2); }
+select:not([multiple]):not([size]).lf-open {
+    border-color: var(--accent); box-shadow: 0 0 0 3px rgba(129, 140, 248, .2);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 6.5l5-5 5 5' fill='none' stroke='%23a5b4fc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+select:not([multiple]):not([size]):disabled { opacity: .5; cursor: not-allowed; }
+.ineq-row select:not([multiple]):not([size]), .int-row select:not([multiple]):not([size]), .pf-st select:not([multiple]):not([size]) { padding-right: 22px; background-position: right 7px center; }
+select option, select optgroup { color: #e5e7eb; background: #0f172a; }
+
+.lf-menu {
+    position: fixed; z-index: 9999; max-height: min(340px, 55vh); overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px; background: rgba(15, 23, 42, .98); border: 1px solid rgba(129, 140, 248, .35); border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(2, 6, 23, .55), 0 0 0 1px rgba(255, 255, 255, .02) inset;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    opacity: 0; transform: translateY(-6px) scale(.985); transform-origin: top center;
+    transition: opacity .15s ease, transform .18s cubic-bezier(.2, .8, .2, 1);
+    scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, .35) transparent;
+}
+.lf-menu.up { transform-origin: bottom center; transform: translateY(6px) scale(.985); }
+.lf-menu.on { opacity: 1; transform: none; }
+.lf-menu::-webkit-scrollbar { width: 8px; }
+.lf-menu::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, .3); border-radius: 8px; }
+.lf-opt {
+    position: relative; padding: 8px 12px 8px 32px; border-radius: 9px;
+    font: 500 .88rem/1.35 var(--sans); color: #e5e7eb; cursor: pointer;
+    transition: background-color .12s ease, color .12s ease;
+}
+.lf-opt.hi { color: #fff; background: rgba(129, 140, 248, .18); }
+.lf-opt[aria-selected="true"] { color: #c7d2fe; font-weight: 700; }
+.lf-opt[aria-selected="true"]::before { content: ""; position: absolute; left: 12px; top: 50%; width: 10px; height: 6px; margin-top: -5px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+.lf-opt.dis { opacity: .4; cursor: default; }
+.lf-grp { padding: 9px 12px 4px; font: 800 .68rem var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.lf-grp:first-child { padding-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .lf-menu, .lf-opt, select:not([multiple]):not([size]) { transition: none; } }
+
+/* ---------- crédito no rodapé ---------- */
+.foot-dev a { font-weight: 700; color: #a5b4fc; text-decoration: none; transition: color .15s; }
+.foot-dev a:hover { color: #fff; text-decoration: underline; }

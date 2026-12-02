@@ -11,6 +11,9 @@
      {{#cond}}...{{/cond}}  só entra se a condição valer; {{^cond}}...{{/cond}} só se não valer
      cond = "campo" (preenchido) ou "campo=opcao" (opção escolhida ou marcada)
    Um bloco pode ter "se" ou "senao" com a mesma sintaxe de condição. */
+/* menus suspensos estilizados (shared/engine/select.js) */
+(function () { var c = document.currentScript; if (!c || window.__lfSelect || !c.src) return; var s = document.createElement('script'); s.src = c.src.replace(/ia\/oficina\/[^\/?#]*([?#].*)?$/, 'shared/engine/select.js'); document.head.appendChild(s); })();
+
 (function () {
     'use strict';
     const $ = (s, r) => (r || document).querySelector(s);

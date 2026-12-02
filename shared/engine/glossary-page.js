@@ -1,4 +1,7 @@
 /* Página do glossário: Consultar, Memorizar (repetição espaçada), Testar e Folha para imprimir. */
+/* menus suspensos estilizados (shared/engine/select.js) */
+(function () { var c = document.currentScript; if (!c || window.__lfSelect || !c.src) return; var s = document.createElement('script'); s.src = c.src.replace(/[^\/?#]*([?#].*)?$/, 'select.js'); document.head.appendChild(s); })();
+
 (function () {
     'use strict';
     const G = MATH.glossary, CATS = MATH.glossaryCats, U = MATH.gloss, esc = U.esc;
