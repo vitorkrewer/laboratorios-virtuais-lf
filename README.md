@@ -66,7 +66,19 @@ Livros interativos de Física, no mesmo formato do ecossistema de Matemática e 
 - **Efemérides:** `fisica/dados/astro.js` (elementos orbitais do JPL e série lunar de baixa precisão), sem dependências externas.
 - **Glossário:** 235 verbetes de Mecânica, Oscilações e ondas, Termodinâmica, Eletromagnetismo, Óptica, Astronomia, Astrofísica e Cosmologia e Física Moderna, cada um ligado aos verbetes de Matemática que usa.
 
-### 6. 🤖 IA e Engenharia de Prompt
+### 6. ⚗️ Ecossistema de Química
+
+**Diretório:** `quimica`
+
+Livros interativos de Química para Farmácia, Engenharias, Engenharia Ambiental e demais cursos com química no primeiro ano, no mesmo formato e sobre o mesmo motor (`shared/engine`) dos ecossistemas de Matemática e Física, com mapa de pré-requisitos que aponta para os livros de Matemática e de Física de que cada assunto precisa.
+
+- **Livros disponíveis**, todos em três voltas de espiral (ver e explicar, medir e prever, analisar e criar): **Química Geral** (matéria e transformações, segurança e rótulos GHS, o átomo, isótopos e íons, tabela periódica, distribuição eletrônica, propriedades periódicas, ligações iônica, covalente e metálica, estruturas de Lewis, geometria molecular e polaridade, forças intermoleculares e solubilidade, ácidos, bases, sais e óxidos, reações e balanceamento, mitos e projetos). **Cálculos Químicos e Soluções** (unidades e notação científica, o mol, solubilidade, proporção nas reações, massa molar e fórmulas, estequiometria, reagente limitante, rendimento e pureza, concentrações em g/L, mol/L, porcentagem e ppm, diluição, titulação, cálculos de efluentes, tratamento de água e emissões, erros clássicos e projetos). **Físico-Química** (exotérmica e endotérmica, teoria das colisões e catalisadores, equilíbrio e Le Chatelier, escala de pH, termoquímica e lei de Hess, cinética, meia-vida e Arrhenius, constante de equilíbrio, pH de ácidos fortes e fracos, tampões e o pH do sangue, pilhas, baterias e corrosão, eletrólise e leis de Faraday, mitos e projetos).
+- **No mapa, em breve:** Química Orgânica, Química Analítica, Química Inorgânica, Bioquímica e Química Ambiental.
+- **Simuladores:** montador de átomos e íons com distribuição eletrônica; propriedades periódicas em gráfico e na tabela; tipo de ligação pela diferença de eletronegatividade; moléculas em 3D com setas de dipolo; balanceamento de 15 reações; massa molar de qualquer fórmula e fórmula mínima; reagente limitante com pureza e rendimento; solubilidade e concentração; diluição em série com pipeta e balão; titulação com curva de pH calculada pelo balanço de cargas; diagrama de energia, lei de Hess e combustíveis; colisões de partículas e curvas de meia-vida; equilíbrio N₂O₄ ⇌ 2 NO₂ com Le Chatelier; pH, tampão, fração ionizada e tampão do sangue; pilhas e eletrólise com Faraday.
+- **Rotas por curso:** Farmácia e saúde, Engenharia Ambiental, Engenharias e aulas de laboratório. Os laboratórios `tabela-periodica-interativa` e `build-quimical-elements` aparecem no hub como ferramentas, sem alteração no código deles.
+- **Glossário:** 72 verbetes de química (matéria e átomo, tabela periódica, ligações, mol e estequiometria, soluções, energia e velocidade, equilíbrio, ácidos e bases, eletroquímica), ligados aos verbetes de Matemática que usam.
+
+### 7. 🤖 IA e Engenharia de Prompt
 
 **Diretório:** `ia`
 
@@ -80,7 +92,7 @@ Livros interativos sobre como usar assistentes de IA (ChatGPT, Claude, Gemini, C
 - **Glossário:** 74 verbetes (token, janela de contexto, temperatura, alucinação, few-shot, injeção de prompt, delimitadores, LGPD, RAG, autoconsistência, IA juíza, prompt de sistema, chamada de ferramentas, MCP, agente, cache de prompt, saída não confiável, vibe coding e outros), com como se lê, exemplo, como lembrar e onde estudar.
 - **Oficina de Prompts** (`ia/oficina/`): ferramentas para montar prompts do zero ao avançado, todas com o prompt anotado parte por parte (com o motivo de cada parte e o capítulo onde a técnica é ensinada) e botão de copiar. **Construtor passo a passo** (`ia/construtor/`) para quem nunca usou IA: 6 etapas e 11 tipos de pedido. **Biblioteca de modelos** (`ia/biblioteca/`): 177 modelos em 28 coleções e 5 grupos (vida pessoal, estudo e ensino, trabalho e negócios, técnicas e código, ferramentas de IA), com busca e filtro por nível. **Guia de ferramentas de IA** (`ia/ferramentas/`): Claude Desktop, NotebookLM, Gemini, Cursor e Antigravity, com primeiros passos, cuidados, regras para agentes que trabalham sozinhos e prompts prontos para cada ferramenta, além de roteiros por público (quem estuda para concurso, escritórios de advocacia e professores que preparam aulas). **Gerador de Prompts Didáticos** (`ia/gerador/`): apostilas, capítulos, questões com Taxonomia de Bloom, concursos, fichamentos e artigos; o endereço antigo `build-prompter-writer/` redireciona para ele. Os modelos ficam em arquivos JSON (`ia/dados/modelos/`), e novos modelos entram sem mudar o código (formato descrito no README da área).
 
-### 7. 🧪 Tabela Periódica Interativa & Construtor Atômico
+### 8. 🧪 Tabela Periódica Interativa & Construtor Atômico
 
 **Diretório:** `tabela-periodica-interativa`
 
@@ -89,7 +101,7 @@ Ferramenta visual para o ensino de Química.
 - **Funcionalidades:** Tabela periódica completa e clicável com detalhes dos elementos.
 - **Destaque:** **Construtor de Átomos** onde alunos podem adicionar prótons/nêutrons e ver o elemento e massa resultante em tempo real.
 
-### 8. 📐 Desenho Universal para Engenharias
+### 9. 📐 Desenho Universal para Engenharias
 
 **Diretório:** `desenho-universal-engenharias`
 
@@ -98,7 +110,7 @@ Um material rico e interativo sobre Desenho Técnico e Acessibilidade.
 - **Funcionalidades:** Infográficos sobre instrumentos de desenho, gráficos interativos de normas ABNT (papel, linhas) e calculadora visual de inclinação de rampas (NBR 9050).
 - **Destaque:** Comparativo visual dos "7 Princípios do Desenho Universal" aplicados à engenharia.
 
-### 9. 💡 Laboratório de Design Thinking
+### 10. 💡 Laboratório de Design Thinking
 
 **Diretório:** `design-thinking-build-projects`
 
@@ -107,7 +119,7 @@ Um guia passo a passo para desenvolver projetos seguindo a metodologia de Design
 - **Funcionalidades:** Trilho interativo passando pelas 5 fases (Empatia, Definição, Ideação, Prototipagem, Teste).
 - **Destaque:** Permite exportar o projeto desenvolvido como um relatório PDF completo ao final do processo.
 
-### 10. ⚗️ Laboratório de Química Virtual (Combinador)
+### 11. ⚗️ Laboratório de Química Virtual (Combinador)
 
 **Diretório:** `build-quimical-elements`
 
@@ -115,7 +127,7 @@ Um ambiente gamificado para experimentação química.
 
 - **Funcionalidades:** Workspace para arrastar e combinar elementos, sugestões de "Receitas" e visualização de resultados.
 
-### 11. 🛡️ Laboratório Virtual - Kali Linux (Iniciante)
+### 12. 🛡️ Laboratório Virtual - Kali Linux (Iniciante)
 
 **Diretório:** `kali-linux-labs-beginner`
 
@@ -124,7 +136,7 @@ Uma interface interativa simulando o Kali Linux para ensino de cibersegurança e
 - **Funcionalidades:** Terminal simulado (Xterm.js), missões práticas (Nmap, SQLMap), guias de instalação e vídeos integrados.
 - **Destaque:** Ambiente seguro (sandbox) no navegador que recria a experiência de uso das ferramentas reais sem riscos.
 
-### 12. 🌿 Laboratório Virtual de Git & Controle de Versão (DAG Simulator)
+### 13. 🌿 Laboratório Virtual de Git & Controle de Versão (DAG Simulator)
 
 **Diretório:** `git-labs-simulator`
 
@@ -133,7 +145,7 @@ Simulador visual avançado de Git desenvolvido para estudantes de graduação em
 - **Funcionalidades:** Grafo Direcionado Acíclico (DAG) renderizado dinamicamente em SVG com nós de commits, ramificações (branches), merge commits de múltiplos pais, visualização das 4 áreas (Working Directory, Staging, Local Repo e Remote), terminal CLI interativo e 8 missões práticas guiadas com validação automática.
 - **Destaque:** Permite aos alunos visualizar instantaneamente o impacto de cada comando no grafo de versionamento e entender a fundo o modelo de ponteiros e snapshots do Git.
 
-### 13. 🧑‍🏫 Laboratório do Professor
+### 14. 🧑‍🏫 Laboratório do Professor
 
 **Diretório:** `professor`
 

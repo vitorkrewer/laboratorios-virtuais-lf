@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecossistema de Química | Learning Fly</title>
+    <meta name="description" content="Ecossistema gratuito de ensino de Química para Farmácia, Engenharias, Engenharia Ambiental e demais cursos: livros interativos de Química Geral, Cálculos Químicos e Soluções e Físico-Química, com trilhas, teoria em formato wiki, testes rápidos, simuladores, glossário e mapa de pré-requisitos ligado à Matemática e à Física.">
+    <link rel="icon" href="../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../shared/engine/engine.css">
+    <script src="../shared/engine/theme.js"></script>
+    <style>
+        .hub-hero.qui-hero { grid-template-columns: 1.1fr .9fr; max-width: none; }
+        .qui-hero .hero-art { position: relative; height: 420px; }
+        .qui-hero .hero-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .qui-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+        .qui-tool { display: flex; flex-direction: column; gap: 6px; padding: 16px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 14px; text-decoration: none; transition: .18s; }
+        .qui-tool:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--c); }
+        .qui-tool i { color: var(--c); font-size: 1.2rem; }
+        .qui-tool b { font-family: var(--head); }
+        .qui-tool span { font-size: .86rem; color: var(--muted); }
+        .qui-tool small { font-size: .74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+        @media (max-width: 900px) { .hub-hero.qui-hero { grid-template-columns: 1fr; } .qui-hero .hero-art { height: 240px; order: -1; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="hub-link" href="../" title="Voltar ao Hub de Laboratórios"><i class="fa-solid fa-arrow-left"></i><span>Hub</span></a>
+        <a class="brand" href="./"><img src="../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Química</strong><span>Ecossistema de ensino</span></div></a>
+        <nav class="main-nav" aria-label="Seções">
+            <a href="#comecar"><i class="fa-solid fa-signs-post"></i><span>Por onde começar</span></a>
+            <a href="#livros"><i class="fa-solid fa-book"></i><span>Livros</span></a>
+            <a href="#simuladores"><i class="fa-solid fa-flask"></i><span>Simuladores</span></a>
+            <a href="#mapa"><i class="fa-solid fa-diagram-project"></i><span>Mapa</span></a>
+            <a href="glossario/"><i class="fa-solid fa-spell-check"></i><span>Glossário</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div class="hero hub-hero qui-hero">
+                <div class="hero-copy">
+                    <span class="eyebrow"><i class="fa-solid fa-flask"></i> Ecossistema de Química</span>
+                    <h1>Do átomo ao laboratório, <em>a química que os cursos pedem.</em></h1>
+                    <p>A base comum de Farmácia, das Engenharias, da Engenharia Ambiental e de todo curso que tem química no primeiro ano. Livros interativos ligados por pré-requisitos e à Matemática e à Física de que cada assunto precisa, com trilhas por objetivo, teoria gratuita em formato wiki, testes rápidos com correção imediata e simuladores. Seu progresso fica salvo neste navegador.</p>
+                    <div class="cta-row">
+                        <a class="btn primary" href="#comecar"><i class="fa-solid fa-signs-post"></i> Por onde começar</a>
+                        <a class="btn ghost" href="#mapa"><i class="fa-solid fa-diagram-project"></i> Ver o mapa</a>
+                    </div>
+                    <div class="stats" id="hubStats"></div>
+                </div>
+                <div class="hero-art" aria-hidden="true"><canvas id="heroQui"></canvas></div>
+            </div>
+
+            <section class="block" id="comecar">
+                <div class="block-head"><span class="kicker">Rotas por objetivo e por curso</span><h2>Por onde começar?</h2></div>
+                <div class="routes" id="routes"></div>
+            </section>
+
+            <section class="block">
+                <a class="gloss-banner" href="glossario/">
+                    <div class="gb-syms" aria-hidden="true"><span>mol</span><span>pH</span><span>ΔH</span><span>Ka</span><span>χ</span><span>E°</span></div>
+                    <div class="gb-text"><span class="kicker">Glossário do ecossistema</span><h2>Esqueceu o que é um símbolo?</h2>
+                        <p><span data-gl="n">Os</span> símbolos, termos e fórmulas da química com <strong>como se lê</strong> (com áudio), o que significa, exemplo, <strong>como lembrar</strong> e onde estudar. Tem cartões de memorização com repetição espaçada, teste e uma folha para imprimir. Cada verbete aponta para a Matemática que ele usa.</p></div>
+                    <span class="btn primary"><i class="fa-solid fa-spell-check"></i> Abrir o glossário</span>
+                </a>
+            </section>
+
+            <section class="block" id="livros">
+                <div class="block-head"><span class="kicker">Biblioteca</span><h2>Livros do ecossistema</h2>
+                    <p class="muted-p">Três livros disponíveis formam o núcleo comum do primeiro ano. Os demais estão no mapa e serão publicados em seguida.</p></div>
+                <div class="book-grid" id="books"></div>
+            </section>
+
+            <section class="block" id="simuladores">
+                <div class="block-head"><span class="kicker">Simuladores</span><h2>Para experimentar agora</h2>
+                    <p class="muted-p">Cada simulador abre dentro do livro, ao lado da teoria. Os dois últimos são laboratórios independentes do site.</p></div>
+                <div class="qui-tools" id="quiTools"></div>
+            </section>
+
+            <section class="block" id="mapa">
+                <div class="block-head"><span class="kicker">Pré-requisitos</span><h2>Mapa do ecossistema</h2>
+                    <p class="muted-p">Cada seta indica "estude antes". A Química Geral é a porta de entrada de todos os outros livros.</p></div>
+                <div class="eco-map" id="ecoMap"><svg class="eco-edges" id="ecoEdges" aria-hidden="true"></svg></div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>Ecossistema de Química · <a href="../">Learning Fly · Laboratórios Virtuais</a></span>
+        <span>Experimentos só com orientação e equipamento de proteção. Os simuladores não substituem a aula prática.</span>
+        <span class="foot-dev">Desenvolvido por <a href="https://aleatorioehipersensivel.com.br/" target="_blank" rel="noopener">Vitor Krewer</a></span>
+    </footer>
+
+    <script src="dados/catalog.js"></script>
+    <script src="dados/glossary.js"></script>
+    <script src="../shared/engine/hub.js"></script>
+    <script src="hub-art.js"></script>
+    <script>
+    (function () {
+        var T = [
+            ['quimica-geral/#/lab/atomo', 'fa-atom', 'var(--green)', 'Química Geral', 'Montador de átomos', 'Prótons, nêutrons e elétrons: elemento, isótopo, íon e distribuição.'],
+            ['quimica-geral/#/lab/periodicas', 'fa-table-cells', 'var(--green)', 'Química Geral', 'Propriedades periódicas', 'Raio, energia de ionização e eletronegatividade no gráfico e na tabela.'],
+            ['quimica-geral/#/lab/geometria', 'fa-cube', 'var(--green)', 'Química Geral', 'Geometria e polaridade', 'Moléculas em 3D com setas de dipolo e pontos de ebulição.'],
+            ['quimica-geral/#/lab/balanceamento', 'fa-scale-balanced', 'var(--green)', 'Química Geral', 'Balanceamento', 'Quinze reações para equilibrar contando átomos.'],
+            ['calculos/#/lab/mol', 'fa-weight-scale', 'var(--sky)', 'Cálculos e Soluções', 'Massa molar e mol', 'Digite qualquer fórmula: massa molar, composição e conversões.'],
+            ['calculos/#/lab/estequiometria', 'fa-flask-vial', 'var(--sky)', 'Cálculos e Soluções', 'Reagente limitante', 'Ponha os reagentes e veja quem acaba primeiro.'],
+            ['calculos/#/lab/diluicao', 'fa-eye-dropper', 'var(--sky)', 'Cálculos e Soluções', 'Diluição', 'Pipeta, balão volumétrico e C₁V₁ = C₂V₂.'],
+            ['calculos/#/lab/titulacao', 'fa-vial', 'var(--sky)', 'Cálculos e Soluções', 'Titulação', 'Bureta, indicador e a curva de pH ponto a ponto.'],
+            ['fisico-quimica/#/lab/colisoes', 'fa-burst', 'var(--rose)', 'Físico-Química', 'Colisões e velocidade', 'Temperatura, concentração e catalisador nas partículas.'],
+            ['fisico-quimica/#/lab/equilibrio', 'fa-arrows-left-right', 'var(--rose)', 'Físico-Química', 'Equilíbrio e Le Chatelier', 'Perturbe o sistema e veja para onde ele se desloca.'],
+            ['fisico-quimica/#/lab/ph', 'fa-droplet', 'var(--rose)', 'Físico-Química', 'pH e tampões', 'Ácidos fortes e fracos, indicadores e o tampão do sangue.'],
+            ['fisico-quimica/#/lab/pilha', 'fa-car-battery', 'var(--rose)', 'Físico-Química', 'Pilhas e eletrólise', 'Escolha os metais, leia a tensão e calcule a massa depositada.'],
+            ['../tabela-periodica-interativa/', 'fa-table', 'var(--violet)', 'Laboratório do site', 'Tabela periódica interativa', 'Os 118 elementos com propriedades e um construtor atômico.'],
+            ['../build-quimical-elements/', 'fa-diagram-project', 'var(--violet)', 'Laboratório do site', 'Combinador de elementos', 'Monte moléculas na bancada combinando átomos.']
+        ];
+        document.getElementById('quiTools').innerHTML = T.map(function (t) {
+            return '<a class="qui-tool" href="' + t[0] + '" style="--c:' + t[2] + '"><i class="fa-solid ' + t[1] + '"></i><small>' + t[3] + '</small><b>' + t[4] + '</b><span>' + t[5] + '</span></a>';
+        }).join('');
+        if (window.MATH && MATH.glossary) document.querySelectorAll('[data-gl="n"]').forEach(function (el) { el.textContent = MATH.glossary.length; });
+    })();
+    </script>
+</body>
+</html>
