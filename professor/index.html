@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório do Professor | Learning Fly</title>
+    <meta name="description" content="Laboratório do Professor: inteligência artificial para planejar aulas alinhadas à BNCC, criar provas com gabarito comentado, rubricas e materiais adaptados, e educação inclusiva na prática: manejo de comportamento e crises, PEI, neurociência aplicada à alfabetização e recomposição da aprendizagem. Livros interativos com trilhas, simuladores e ferramentas que rodam no navegador.">
+    <link rel="icon" href="../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../shared/engine/engine.css">
+    <style>
+        .hub-hero.pf-hero { grid-template-columns: 1.1fr .9fr; max-width: none; }
+        .pf-hero .hero-art { position: relative; height: 420px; }
+        .pf-hero .hero-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .pf-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .pf-how > div { padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+        .pf-how b { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-family: var(--head); color: #fff; background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .pf-how h3 { margin: 10px 0 4px; font-family: var(--head); font-size: 1.05rem; }
+        .pf-how p { margin: 0; color: var(--muted); font-size: .9rem; }
+        .pf-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+        .pf-tool { display: flex; flex-direction: column; gap: 6px; padding: 16px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 14px; text-decoration: none; transition: .18s; }
+        .pf-tool:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--c); }
+        .pf-tool i { color: var(--c); font-size: 1.2rem; }
+        .pf-tool b { font-family: var(--head); }
+        .pf-tool span { font-size: .86rem; color: var(--muted); }
+        @media (max-width: 900px) { .hub-hero.pf-hero { grid-template-columns: 1fr; } .pf-hero .hero-art { height: 220px; order: -1; } .pf-how { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="hub-link" href="../" title="Voltar ao Hub de Laboratórios"><i class="fa-solid fa-arrow-left"></i><span>Hub</span></a>
+        <a class="brand" href="./"><img src="../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Laboratório do Professor</strong><span>IA e educação inclusiva</span></div></a>
+        <nav class="main-nav" aria-label="Seções">
+            <a href="#comecar"><i class="fa-solid fa-signs-post"></i><span>Por onde começar</span></a>
+            <a href="#livros"><i class="fa-solid fa-book"></i><span>Livros</span></a>
+            <a href="#ferramentas"><i class="fa-solid fa-screwdriver-wrench"></i><span>Ferramentas</span></a>
+            <a href="glossario/"><i class="fa-solid fa-spell-check"></i><span>Glossário</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div class="hero hub-hero pf-hero">
+                <div class="hero-copy">
+                    <span class="eyebrow"><i class="fa-solid fa-chalkboard-user"></i> Laboratório do Professor</span>
+                    <h1>Menos tempo com papel, <em>mais tempo com os alunos.</em></h1>
+                    <p>Dois livros interativos para quem está na sala de aula. No primeiro, você aprende a usar inteligência artificial para planejar, avaliar, adaptar e engajar sem perder qualidade pedagógica. No segundo, ganha segurança prática na educação inclusiva: comportamento e crises, PEI, alfabetização e recomposição. Tudo em linguagem simples, com exemplos para copiar e ferramentas que rodam no navegador. Seu progresso fica salvo neste aparelho.</p>
+                    <div class="cta-row">
+                        <a class="btn primary" href="#comecar"><i class="fa-solid fa-signs-post"></i> Por onde começar</a>
+                        <a class="btn ghost" href="#ferramentas"><i class="fa-solid fa-screwdriver-wrench"></i> Usar uma ferramenta</a>
+                    </div>
+                    <div class="stats" id="hubStats"></div>
+                </div>
+                <div class="hero-art" aria-hidden="true"><canvas id="heroLab"></canvas></div>
+            </div>
+
+            <section class="block">
+                <div class="pf-how">
+                    <div><b>1</b><h3>Escolha o seu objetivo</h3><p>Abaixo, cada rota leva direto ao que resolve o seu problema desta semana.</p></div>
+                    <div><b>2</b><h3>Leia um capítulo curto</h3><p>Cada capítulo explica em linguagem simples, mostra exemplos e traz um pedido pronto para copiar.</p></div>
+                    <div><b>3</b><h3>Use a ferramenta</h3><p>Monte, adapte ou registre na hora, no navegador. Nada do que você digita sai do seu aparelho.</p></div>
+                </div>
+            </section>
+
+            <section class="block" id="comecar">
+                <div class="block-head"><span class="kicker">Rotas por objetivo</span><h2>O que você precisa resolver?</h2></div>
+                <div class="routes" id="routes"></div>
+            </section>
+
+            <section class="block" id="livros">
+                <div class="block-head"><span class="kicker">Biblioteca</span><h2>Livros do laboratório</h2>
+                    <p class="muted-p">Os dois livros são independentes: comece pelo que mais precisa. Eles se citam quando um assunto aparece nos dois.</p></div>
+                <div class="book-grid" id="books"></div>
+            </section>
+
+            <section class="block" id="mapa">
+                <div class="block-head"><span class="kicker">Mapa</span><h2>Como os livros se ligam</h2>
+                    <p class="muted-p">Os dois livros podem ser estudados em qualquer ordem. O primeiro ensina a usar IA no trabalho docente; o segundo dá a base pedagógica da inclusão.</p></div>
+                <div class="eco-map" id="ecoMap"><svg class="eco-edges" id="ecoEdges" aria-hidden="true"></svg></div>
+            </section>
+
+            <section class="block" id="ferramentas">
+                <div class="block-head"><span class="kicker">Ferramentas</span><h2>Para usar agora</h2>
+                    <p class="muted-p">Cada ferramenta funciona sozinha e tem um capítulo que explica o porquê.</p></div>
+                <div class="pf-tools" id="pfTools"></div>
+            </section>
+
+            <section class="block">
+                <a class="gloss-banner" href="glossario/">
+                    <div class="gb-syms" aria-hidden="true"><span>PEI</span><span>DUA</span><span>AEE</span><span>TEA</span></div>
+                    <div class="gb-text"><span class="kicker">Glossário do laboratório</span><h2>PAEE, PEI, DUA, PCPM?</h2>
+                        <p>As siglas e os termos da educação inclusiva, da neuroeducação e da IA na escola, com o que significam em palavras simples, um exemplo, <strong>como lembrar</strong> e onde estudar. Tem cartões de memorização, teste e uma folha para imprimir.</p></div>
+                    <span class="btn primary"><i class="fa-solid fa-spell-check"></i> Abrir o glossário</span>
+                </a>
+            </section>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>Laboratório do Professor · <a href="../">Learning Fly · Laboratórios Virtuais</a></span>
+        <span>Informações legais revisadas em dezembro de 2026. Confira sempre as normas da sua rede.</span>
+    </footer>
+
+    <script src="dados/catalog.js"></script>
+    <script src="../shared/engine/hub.js"></script>
+    <script src="hub-art.js"></script>
+    <script>
+    (function () {
+        var T = [
+            ['ia-docente/#/lab/pedido', 'fa-puzzle-piece', '#34d399', 'Monte o pedido de aula', 'Ligue as partes do pedido e veja a resposta da IA melhorar.'],
+            ['ia-docente/#/lab/bncc', 'fa-barcode', '#38bdf8', 'Leitor de códigos da BNCC', 'Digite um código como EF05MA03 e entenda cada parte.'],
+            ['ia-docente/#/lab/questoes', 'fa-list-ol', '#fbbf24', 'Revisor de questões', 'Encontre os defeitos de uma questão antes de aplicar.'],
+            ['ia-docente/#/lab/rubrica', 'fa-table-cells', '#f472b6', 'Montador de rubrica', 'Critérios e níveis observáveis, prontos para copiar.'],
+            ['ia-docente/#/lab/adaptar', 'fa-universal-access', '#a78bfa', 'Adaptador de texto', 'Veja um texto ficar acessível para dislexia, TDAH e TEA.'],
+            ['ia-docente/#/lab/gamificacao', 'fa-trophy', '#fb923c', 'Monte uma trilha gamificada', 'Escolha os elementos e veja o equilíbrio entre jogo e aprendizagem.'],
+            ['inclusiva/#/lab/abc', 'fa-magnifying-glass', '#2dd4bf', 'Registro ABC', 'Antes, comportamento e depois: descubra o que está por trás.'],
+            ['inclusiva/#/lab/crise', 'fa-wave-square', '#f87171', 'O ciclo da crise', 'O que fazer e o que evitar em cada fase.'],
+            ['inclusiva/#/lab/pei', 'fa-file-signature', '#818cf8', 'Montador de PEI', 'O plano com o conteúdo mínimo, metas claras e registro.'],
+            ['inclusiva/#/lab/dua', 'fa-shapes', '#34d399', 'Planejador DUA', 'Uma atividade, vários caminhos para a mesma meta.'],
+            ['inclusiva/#/lab/fluencia', 'fa-stopwatch', '#fbbf24', 'Cronômetro de fluência', 'Palavras corretas por minuto, com marcação de erros.'],
+            ['inclusiva/#/lab/sondagem', 'fa-people-group', '#38bdf8', 'Sondagem e grupos', 'Registre a turma e receba grupos e atividades.']
+        ];
+        document.getElementById('pfTools').innerHTML = T.map(function (t) {
+            return '<a class="pf-tool" href="' + t[0] + '" style="--c:' + t[2] + '"><i class="fa-solid ' + t[1] + '"></i><b>' + t[3] + '</b><span>' + t[4] + '</span></a>';
+        }).join('');
+    })();
+    </script>
+</body>
+</html>

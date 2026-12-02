@@ -133,6 +133,16 @@ Simulador visual avançado de Git desenvolvido para estudantes de graduação em
 - **Funcionalidades:** Grafo Direcionado Acíclico (DAG) renderizado dinamicamente em SVG com nós de commits, ramificações (branches), merge commits de múltiplos pais, visualização das 4 áreas (Working Directory, Staging, Local Repo e Remote), terminal CLI interativo e 8 missões práticas guiadas com validação automática.
 - **Destaque:** Permite aos alunos visualizar instantaneamente o impacto de cada comando no grafo de versionamento e entender a fundo o modelo de ponteiros e snapshots do Git.
 
+### 13. 🧑‍🏫 Laboratório do Professor
+
+**Diretório:** `professor`
+
+Dois livros interativos para professores da educação básica, no mesmo motor dos outros ecossistemas (`shared/engine`), em linguagem simples e autoinstrutiva, com rotas por objetivo, trilhas, diagnóstico, testes rápidos e glossário.
+
+- **Professor + IA** (`professor/ia-docente/`, 14 capítulos em quatro partes): o que a IA faz e não faz pelo professor, o pedido do professor (turma, objetivo, tempo e recursos, formato e limites), dados dos alunos, autoria e conferência, que ferramenta usar, planos de aula alinhados à BNCC (ler códigos e conferir no documento oficial), sequência didática e bimestre, banco de questões com gabarito comentado e taxonomia de Bloom, rubricas e devolutivas, adaptação de textos para leitura acessível e dislexia, atividades e avaliações adaptadas para TDAH e TEA, Canva Educação com IA, quizzes e gamificação, trilhas de aprendizagem e a rotina semanal com IA. Ferramentas: monte o pedido de aula, leitor de códigos da BNCC (valida o formato e gera o pedido), revisor de questões, montador de rubrica (com alerta de palavras vagas, cópia e download), adaptador de texto (perfis dislexia, TDAH e TEA, análise de frases longas e pedido pronto) e trilha gamificada com medidor de equilíbrio.
+- **Educação inclusiva e neuroeducação** (`professor/inclusiva/`, 14 capítulos em quatro partes): a Política Nacional de Educação Especial Inclusiva (Decreto 12.686/2025, Decreto 12.773/2025 e Portaria MEC 421/2026: estudo de caso, PAEE, PEI e atendimento sem exigência de laudo), como o cérebro aprende e os neuromitos, Desenho Universal para a Aprendizagem, observação e registro ABC, prevenção com rotina e combinados, desatenção e TDAH, crises e regulação emocional, conflitos e práticas restaurativas, do estudo de caso ao PEI, estrutura do PEI com o conteúdo mínimo e metas observáveis, acompanhamento e devolutivas, como o cérebro aprende a ler, diagnóstico de início de semestre e recomposição em seis semanas. Ferramentas: registro ABC, ciclo da crise (gera o rascunho do plano de apoio), montador de PEI (confere o conteúdo mínimo, destaca metas vagas, gera documento e ficha de acompanhamento), planejador DUA, cronômetro de fluência (PCPM, precisão e histórico por aluno) e sondagem com grupos de intervenção. Os dados digitados ficam só no navegador.
+- **Glossário:** 51 verbetes (PEI, PAEE, AEE, estudo de caso, DUA, BNCC, rubrica, registro ABC, regulação emocional, consciência fonológica, PCPM, recomposição e outros).
+
 ---
 
 ## 🛠️ Tecnologias Utilizadas

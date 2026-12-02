@@ -85,7 +85,7 @@
                 B.labs.map(l => '<div class="lab-panel" id="lab-' + l.id + '"></div>').join('') +
               '</section>' : '') +
             '</main>' +
-            '<footer class="foot"><span>' + esc(B.title) + ' · <a href="../">' + esc(AREA.eco) + '</a> · <a href="../../">Learning Fly</a></span><span>Conteúdo aberto e gratuito. Fórmulas renderizadas com KaTeX.</span></footer>';
+            '<footer class="foot"><span>' + esc(B.title) + ' · <a href="../">' + esc(AREA.eco) + '</a> · <a href="../../">Learning Fly</a></span><span>Fórmulas renderizadas com KaTeX.</span></footer>';
         renderTexIn($('#view-home'));
         renderEco();
         $$('#labTabs button').forEach(b => b.addEventListener('click', () => { location.hash = '#/lab/' + b.dataset.lab; }));

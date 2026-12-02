@@ -568,7 +568,11 @@
     "Não cole nomes, notas ou dados de saúde dos alunos: use iniciais ou descreva a situação.",
     "Confira conteúdo, contas e gabaritos antes de levar para a sala.",
     "Muitas ferramentas têm idade mínima de uso; siga as regras da escola quando os alunos forem usar IA."
-   ]
+   ],
+   "link": {
+    "href": "../../professor/",
+    "rotulo": "Laboratório do Professor: cursos completos de IA e de educação inclusiva"
+   }
   }
  ],
  "qualquer": {

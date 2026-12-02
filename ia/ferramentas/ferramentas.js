@@ -86,7 +86,7 @@
             '<div class="fr-head" style="--c:' + p.cor + '"><span class="fr-hic"><i class="fa-solid ' + p.icone + '"></i></span>' +
                 '<div><span class="eyebrow">Roteiro por público</span><h1>' + esc(p.titulo) + '</h1><p>' + esc(p.resumo) + '</p>' +
                 '<div class="fr-actions"><a class="btn primary" href="../biblioteca/#c=' + p.colecao + '"><i class="fa-solid fa-book-open-reader"></i> Todos os prompts da coleção</a>' +
-                (p.link ? '<a class="btn small" href="' + p.link.href + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> ' + esc(p.link.rotulo) + '</a>' : '') + '</div></div></div>' +
+                (p.link ? (/^https?:/.test(p.link.href) ? '<a class="btn small" href="' + p.link.href + '" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> ' : '<a class="btn small" href="' + p.link.href + '"><i class="fa-solid fa-chalkboard-user"></i> ') + esc(p.link.rotulo) + '</a>' : '') + '</div></div></div>' +
             '<section class="block"><div class="block-head"><span class="kicker">Passo a passo</span><h2>Como combinar as ferramentas</h2>' +
                 '<p class="muted-p">"Qualquer assistente" quer dizer que o passo funciona no chat que você já usa.</p></div>' +
                 '<ol class="fr-steps">' + p.passos.map(step).join('') + '</ol></section>' +
