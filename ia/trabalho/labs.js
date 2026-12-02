@@ -30,21 +30,21 @@ MATH.labs = (function () {
         if (document.getElementById('ia-lab-css')) return;
         const st = document.createElement('style'); st.id = 'ia-lab-css';
         st.textContent = [
-            '.ia-stage{display:flex;flex-direction:column;gap:14px;min-height:460px;padding:18px;background:#0c1220;border:1px solid var(--line);border-radius:16px;min-width:0}',
+            '.ia-stage{display:flex;flex-direction:column;gap:14px;min-height:460px;padding:18px;background:var(--well2);border:1px solid var(--line);border-radius:16px;min-width:0}',
             '.ia-stage h4{margin:0;font-family:var(--head);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}',
-            '.ia-box{padding:14px 16px;background:#0a0f1c;border:1px solid var(--line2);border-radius:12px;font-size:.92rem;line-height:1.6;color:#d1d5db;overflow-wrap:anywhere}',
+            '.ia-box{padding:14px 16px;background:var(--well);border:1px solid var(--line2);border-radius:12px;font-size:.92rem;line-height:1.6;color:var(--text3);overflow-wrap:anywhere}',
             '.ia-box p{margin:.45em 0}.ia-box p:first-child{margin-top:0}.ia-box p:last-child{margin-bottom:0}.ia-box ul,.ia-box ol{margin:.4em 0;padding-left:1.3em}.ia-box li{margin:.2em 0}',
-            '.ia-prompt{border-color:rgba(129,140,248,.45);font-family:var(--mono);font-size:.84rem;white-space:pre-wrap;color:#c7d2fe}',
+            '.ia-prompt{border-color:rgba(129,140,248,.45);font-family:var(--mono);font-size:.84rem;white-space:pre-wrap;color:var(--indigo-t)}',
             '.ia-prompt .blk{border-radius:4px;padding:0 2px}',
             '.ia-resp{border-color:rgba(45,212,191,.35)}',
-            '.ia-tw{overflow-x:auto}.ia-tw table{border-collapse:collapse;width:100%;font-size:.86rem}.ia-tw th,.ia-tw td{border:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}.ia-tw th{background:rgba(148,163,184,.08);color:#fff}',
+            '.ia-tw{overflow-x:auto}.ia-tw table{border-collapse:collapse;width:100%;font-size:.86rem}.ia-tw th,.ia-tw td{border:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}.ia-tw th{background:rgba(148,163,184,.08);color:var(--hi)}',
             '.ia-pills{display:flex;flex-wrap:wrap;gap:8px}',
             '.ia-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--line2);border-radius:999px;background:var(--bg2);color:var(--text);font-size:.8rem;font-weight:600;cursor:pointer;user-select:none}',
-            '.ia-pill input{display:none}.ia-pill i{opacity:.5}.ia-pill.on{border-color:var(--c,#818cf8);background:color-mix(in srgb,var(--c,#818cf8) 18%,transparent)}.ia-pill.on i{opacity:1;color:var(--c,#818cf8)}',
+            '.ia-pill input{display:none}.ia-pill i{opacity:.5}.ia-pill.on{border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 18%,transparent)}.ia-pill.on i{opacity:1;color:color-mix(in srgb,var(--c,var(--accent)) var(--cmix),var(--hi))}',
             '.ia-meter{height:10px;border-radius:6px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}.ia-meter>div{height:100%;transition:width .3s}',
             '.ia-check{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.84rem}.ia-check li{display:flex;gap:8px;align-items:flex-start}.ia-check .ok{color:var(--green)}.ia-check .no{color:var(--faint)}',
             '.ia-chat{display:flex;flex-direction:column;gap:10px}.ia-msg{max-width:94%;padding:10px 14px;border-radius:14px;font-size:.9rem;line-height:1.55}',
-            '.ia-msg.user{align-self:flex-end;background:rgba(99,102,241,.2);border:1px solid rgba(129,140,248,.35);color:#e0e7ff}.ia-msg.ai{align-self:flex-start;background:#0a0f1c;border:1px solid var(--line2);color:#d1d5db}',
+            '.ia-msg.user{align-self:flex-end;background:rgba(99,102,241,.2);border:1px solid rgba(129,140,248,.35);color:var(--indigo-t2)}.ia-msg.ai{align-self:flex-start;background:var(--well);border:1px solid var(--line2);color:var(--text3)}',
             '.ia-msg .who{display:block;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}.ia-msg p{margin:.35em 0}.ia-msg ul,.ia-msg ol{margin:.3em 0;padding-left:1.2em}',
             '.ia-msg.out{opacity:.35;filter:grayscale(1)}',
             '.ia-btns{display:flex;flex-wrap:wrap;gap:8px}.ia-btns .btn{padding:8px 12px;font-size:.8rem}.ia-btns .btn[disabled]{opacity:.4;pointer-events:none}',
@@ -52,8 +52,8 @@ MATH.labs = (function () {
             '.ia-claim.sus{background:rgba(251,191,36,.18);border-bottom-color:var(--amber)}',
             '.ia-claim.right{background:rgba(52,211,153,.16);border-bottom:2px solid var(--green)}.ia-claim.wrong{background:rgba(248,113,113,.18);border-bottom:2px solid var(--red)}',
             '.ia-tok{display:inline;padding:1px 0;border-radius:3px;white-space:pre-wrap;font-family:var(--mono);font-size:.86rem;line-height:1.9}',
-            '.ia-bars{display:grid;gap:6px}.ia-bar{display:grid;grid-template-columns:120px 1fr 52px;gap:8px;align-items:center;font-size:.84rem}.ia-bar .t{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ia-bar .b{height:16px;background:var(--bg2);border-radius:5px;overflow:hidden}.ia-bar .b>div{height:100%;background:#6366f1;transition:width .25s}.ia-bar.hit .b>div{background:var(--green)}.ia-bar .v{text-align:right;font-family:var(--mono);color:var(--muted)}',
-            '.ia-red{cursor:pointer;border-radius:4px;padding:0 2px;border-bottom:1px dashed rgba(148,163,184,.5)}.ia-red:hover{background:rgba(148,163,184,.12)}.ia-red.mark{background:#1e293b;color:#1e293b;border-bottom-color:transparent;text-shadow:none}',
+            '.ia-bars{display:grid;gap:6px}.ia-bar{display:grid;grid-template-columns:120px 1fr 52px;gap:8px;align-items:center;font-size:.84rem}.ia-bar .t{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ia-bar .b{height:16px;background:var(--bg2);border-radius:5px;overflow:hidden}.ia-bar .b>div{height:100%;background:var(--accent-d);transition:width .25s}.ia-bar.hit .b>div{background:var(--green)}.ia-bar .v{text-align:right;font-family:var(--mono);color:var(--muted)}',
+            '.ia-red{cursor:pointer;border-radius:4px;padding:0 2px;border-bottom:1px dashed rgba(148,163,184,.5)}.ia-red:hover{background:rgba(148,163,184,.12)}.ia-red.mark{background:var(--well4);color:var(--well4);border-bottom-color:transparent;text-shadow:none}',
             '.ia-red.miss{outline:2px solid var(--red)}.ia-red.extra{outline:2px dashed var(--amber)}',
             '.ia-ta{width:100%;min-height:130px;padding:10px 12px;color:var(--text);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;font:500 .88rem/1.55 var(--mono);resize:vertical}',
             '.ia-hidden{font-size:.7rem}.ia-hidden.show{color:#b91c1c;background:rgba(248,113,113,.15)}',
@@ -119,7 +119,7 @@ MATH.labs = (function () {
                 '<div class="ctl"><label>Situação</label><select id="em-sc">' + Object.keys(SC).map(k => '<option value="' + k + '">' + SC[k].name + '</option>').join('') + '</select></div>' +
                 '<div class="ctl"><label>Formalidade <b id="em-fv"></b></label><input type="range" id="em-f" min="0" max="2" step="1" value="1"></div>' +
                 '<div class="ctl"><label>Firmeza do pedido <b id="em-gv"></b></label><input type="range" id="em-g" min="0" max="2" step="1" value="0"></div>' +
-                '<div class="ctl"><label>Instruções extras</label>' + pills('em', [['bluf', 'pedido no começo', 'fa-arrow-up', '#34d399'], ['subj', 'assunto claro', 'fa-heading', '#38bdf8'], ['next', 'próximo passo e prazo', 'fa-calendar-check', '#fbbf24'], ['short', 'até 120 palavras', 'fa-compress', '#f472b6']], []) + '</div>' +
+                '<div class="ctl"><label>Instruções extras</label>' + pills('em', [['bluf', 'pedido no começo', 'fa-arrow-up', 'var(--green)'], ['subj', 'assunto claro', 'fa-heading', 'var(--sky)'], ['next', 'próximo passo e prazo', 'fa-calendar-check', 'var(--amber)'], ['short', 'até 120 palavras', 'fa-compress', 'var(--rose)']], []) + '</div>' +
                 '<div class="readout" id="em-out"></div>' +
               '</div>' +
             '</div>' +
@@ -243,7 +243,7 @@ MATH.labs = (function () {
             S('cbtns').hidden = !isC;
             S('hint').textContent = isC ? 'Clique nos itens que você acha que NÃO estão na transcrição e depois em "conferir".' : 'Clique num item do resumo para ver de onde ele veio.';
             const hi = sel !== null && g.items[sel] && g.items[sel].s ? g.items[sel].s : [];
-            S('tr').innerHTML = T.map((x, i) => '<div style="padding:2px 6px;border-radius:6px;' + (hi.includes(i) ? 'background:rgba(52,211,153,.18);' : '') + '"><b style="color:#a5b4fc">' + x[0] + ':</b> ' + esc(x[1]) + '</div>').join('');
+            S('tr').innerHTML = T.map((x, i) => '<div style="padding:2px 6px;border-radius:6px;' + (hi.includes(i) ? 'background:rgba(52,211,153,.18);' : '') + '"><b style="color:var(--indigo-t3)">' + x[0] + ':</b> ' + esc(x[1]) + '</div>').join('');
             S('prompt').textContent = g.ask + '\n\n"""\n[transcrição colada aqui]\n"""';
             const it = (x, i) => { let st = 'cursor:pointer;border-radius:6px;padding:1px 4px;'; if (sel === i) st += 'background:rgba(52,211,153,.18);'; if (isC && marks.has(i)) st += 'background:rgba(251,191,36,.2);'; if (isC && checked) st += x.s ? (marks.has(i) ? 'outline:2px dashed var(--amber);' : '') : (marks.has(i) ? 'outline:2px solid var(--green);' : 'outline:2px solid var(--red);'); return '<span data-i="' + i + '" style="' + st + '">' + esc(x.t) + '</span>'; };
             let h = '';
@@ -392,14 +392,14 @@ MATH.labs = (function () {
                     R.map((r, i) => '<tr' + (hit[i] ? ' style="background:rgba(52,211,153,.14)"' : '') + '><td class="ia-small">' + (i + 2) + '</td><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td style="text-align:right">' + brl(r[3]) + '</td></tr>').join('') + '</tbody></table>';
                 S('prompt').textContent = 'Uso Excel em português. Na planilha abaixo, as colunas são A (data), B (vendedor), C (região) e D (valor), com dados da linha 2 à 13.\n' + x.q + '\nNão faça a conta: escreva a fórmula para eu colar numa célula e explique cada parte.';
                 const res = x.calc(R.filter(x.rows)), ok = res === x.head;
-                S('head').innerHTML = P('"' + x.q + '"') + P('<b style="font-size:1.1rem;color:' + (ok ? '#6ee7b7' : '#fca5a5') + '">' + x.head + '</b> ' + (ok ? '<span class="ia-tag" style="background:rgba(52,211,153,.2);color:#6ee7b7">certo</span>' : '<span class="ia-tag" style="background:rgba(248,113,113,.2);color:#fca5a5">errado</span>')) + P('<span class="ia-small">' + x.why + '</span>');
-                S('form').innerHTML = '<code style="font-family:var(--mono);font-size:.82rem;color:#c7d2fe;overflow-wrap:anywhere">' + esc(x.f) + '</code>' + P('Resultado na planilha: <b style="font-size:1.1rem;color:#6ee7b7">' + res + '</b>') + P('<span class="ia-small">Linhas usadas: destacadas na tabela (' + hit.filter(Boolean).length + ').</span>');
+                S('head').innerHTML = P('"' + x.q + '"') + P('<b style="font-size:1.1rem;color:' + (ok ? 'var(--green-t)' : 'var(--red-t)') + '">' + x.head + '</b> ' + (ok ? '<span class="ia-tag" style="background:rgba(52,211,153,.2);color:var(--green-t)">certo</span>' : '<span class="ia-tag" style="background:rgba(248,113,113,.2);color:var(--red-t)">errado</span>')) + P('<span class="ia-small">' + x.why + '</span>');
+                S('form').innerHTML = '<code style="font-family:var(--mono);font-size:.82rem;color:var(--indigo-t);overflow-wrap:anywhere">' + esc(x.f) + '</code>' + P('Resultado na planilha: <b style="font-size:1.1rem;color:var(--green-t)">' + res + '</b>') + P('<span class="ia-small">Linhas usadas: destacadas na tabela (' + hit.filter(Boolean).length + ').</span>');
                 S('out').innerHTML = cell('Conta de cabeça', x.head) + cell('Fórmula', res) + cell('Resultado', ok ? 'iguais desta vez' : 'diferentes: a fórmula está certa', true) +
                     cell('Regra', 'peça a fórmula e confira com um caso que você sabe de cabeça', true);
             } else {
                 S('raw').innerHTML = '<table><thead><tr><th>Nome</th><th>Data</th><th>Telefone</th></tr></thead><tbody>' + RAW.map(r => '<tr><td style="white-space:pre">' + esc('"' + r[0] + '"') + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>').join('') + '</tbody></table>';
                 S('cprompt').textContent = 'Padronize a tabela abaixo: nomes com só a primeira letra maiúscula e sem espaços sobrando; datas no formato DD/MM/AAAA; telefones como (11) 91234-5678. Não invente dados: se algo estiver ambíguo ou faltando, marque a célula e explique.\n\n"""\n[tabela colada aqui]\n"""';
-                S('clean').innerHTML = '<table><thead><tr><th>Nome</th><th>Data</th><th>Telefone</th><th>Observação</th></tr></thead><tbody>' + CLEAN.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td' + (r[3].startsWith('O telefone') ? ' style="color:#fca5a5"' : '') + '>' + esc(r[2]) + '</td><td class="ia-small" style="white-space:normal">' + esc(r[3]) + '</td></tr>').join('') + '</tbody></table>';
+                S('clean').innerHTML = '<table><thead><tr><th>Nome</th><th>Data</th><th>Telefone</th><th>Observação</th></tr></thead><tbody>' + CLEAN.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td' + (r[3].startsWith('O telefone') ? ' style="color:var(--red-t)"' : '') + '>' + esc(r[2]) + '</td><td class="ia-small" style="white-space:normal">' + esc(r[3]) + '</td></tr>').join('') + '</tbody></table>';
                 S('out').innerHTML = cell('Linhas', RAW.length) + cell('Para conferir', '3') + cell('Erro escondido', 'telefone da linha 2 trocado por um parecido', true) +
                     cell('Alternativa sem IA', 'fórmulas como =ARRUMAR(PRI.MAIÚSCULA(A2)) fazem a parte dos nomes sem risco de invenção', true);
             }
@@ -453,7 +453,7 @@ MATH.labs = (function () {
         function load() { const p = PRE[S('pre').value]; S('t').value = p.t; set = 0; vals = Object.assign({}, p.v[0]); fields(); draw(); }
         function fields() {
             const vs = varsOf(S('t').value);
-            S('f').innerHTML = vs.map(n => '<label style="display:grid;gap:4px;font-size:.8rem;color:var(--muted)"><span style="font-family:var(--mono);color:#c7d2fe">{{' + esc(n) + '}}</span>' +
+            S('f').innerHTML = vs.map(n => '<label style="display:grid;gap:4px;font-size:.8rem;color:var(--muted)"><span style="font-family:var(--mono);color:var(--indigo-t)">{{' + esc(n) + '}}</span>' +
                 (LONG.test(n) ? '<textarea class="ia-ta" data-v="' + esc(n) + '" style="min-height:64px">' + esc(vals[n] || '') + '</textarea>' : '<input class="ia-ta" data-v="' + esc(n) + '" style="min-height:0;padding:7px 10px" value="' + esc(vals[n] || '') + '">') + '</label>').join('') || '<p class="ia-small" style="margin:0">Nenhuma variável. Escreva {{nome}} no modelo para criar uma.</p>';
         }
         function delimited(t, n) {
@@ -481,7 +481,7 @@ MATH.labs = (function () {
             ].filter(c => c[1] !== null);
             const ok = C.filter(c => c[1]).length, f = ok / C.length;
             S('chk').innerHTML = C.map(c => '<li><i class="fa-solid ' + (c[1] ? 'fa-circle-check ok' : 'fa-circle-xmark" style="color:var(--red)') + '"></i><span>' + c[0] + '</span></li>').join('');
-            const bar = S('bar'); bar.style.width = Math.round(8 + 92 * f) + '%'; bar.style.background = f < 0.5 ? '#f87171' : f < 0.85 ? '#fbbf24' : '#34d399';
+            const bar = S('bar'); bar.style.width = Math.round(8 + 92 * f) + '%'; bar.style.background = f < 0.5 ? 'var(--red)' : f < 0.85 ? 'var(--amber)' : 'var(--green)';
             S('out').innerHTML = cell('Variáveis', vs.length ? vs.map(n => '{{' + n + '}}').join(' ') : 'nenhuma', true) + cell('Itens ok', ok + ' de ' + C.length) + cell('Prompt pronto', words(esc(filled)) + ' palavras');
         }
         S('pre').addEventListener('change', load);
@@ -497,7 +497,7 @@ MATH.labs = (function () {
        6. PODE COLAR? (classificar informações por ferramenta)
        ===================================================================== */
     function initSigilo(root) {
-        const DEST = [['pessoal', 'Assistente pessoal', 'fa-user', '#38bdf8'], ['aprovada', 'Ferramenta aprovada pela empresa', 'fa-building-shield', '#34d399'], ['nenhuma', 'Nenhuma IA (ou só anonimizado)', 'fa-ban', '#f87171']];
+        const DEST = [['pessoal', 'Assistente pessoal', 'fa-user', 'var(--sky)'], ['aprovada', 'Ferramenta aprovada pela empresa', 'fa-building-shield', 'var(--green)'], ['nenhuma', 'Nenhuma IA (ou só anonimizado)', 'fa-ban', 'var(--red)']];
         const CARDS = [
             ['Texto já publicado no site da empresa, para reescrever em tom mais leve', 'pessoal', 'É público. Mesmo assim, siga a regra da empresa sobre quais ferramentas usar.'],
             ['Dúvida sobre como fazer um PROCV, sem colar dados', 'pessoal', 'Não há informação da empresa, só uma dúvida técnica.'],
@@ -528,7 +528,7 @@ MATH.labs = (function () {
         function draw() {
             S('list').innerHTML = CARDS.map((c, i) => {
                 const a = ans[i], right = checked && a === c[1], wrong = checked && a && a !== c[1], miss = checked && !a;
-                return '<div class="ia-box" style="padding:10px 12px;' + (right ? 'border-color:var(--green)' : wrong || miss ? 'border-color:var(--red)' : '') + '"><div style="font-weight:600;color:#e5e7eb;margin-bottom:8px">' + esc(c[0]) + '</div><div class="ia-pills">' +
+                return '<div class="ia-box" style="padding:10px 12px;' + (right ? 'border-color:var(--green)' : wrong || miss ? 'border-color:var(--red)' : '') + '"><div style="font-weight:600;color:var(--text);margin-bottom:8px">' + esc(c[0]) + '</div><div class="ia-pills">' +
                     DEST.map(d => '<button type="button" class="ia-pill' + (a === d[0] ? ' on' : '') + '" data-i="' + i + '" data-d="' + d[0] + '" style="--c:' + d[3] + '"' + (checked ? ' disabled' : '') + '><i class="fa-solid ' + d[2] + '"></i>' + d[1] + '</button>').join('') + '</div>' +
                     (checked ? '<p class="ia-small" style="margin:8px 0 0"><b style="color:' + (right ? 'var(--green)' : 'var(--red)') + '">' + (right ? 'Isso.' : 'Melhor: ' + DEST.find(d => d[0] === c[1])[1].toLowerCase() + '.') + '</b> ' + esc(c[2]) + '</p>' : '') + '</div>';
             }).join('');

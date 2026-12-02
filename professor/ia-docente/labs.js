@@ -40,17 +40,17 @@ MATH.labs = (function () {
         if (document.getElementById('pf-lab-css')) return;
         const st = document.createElement('style'); st.id = 'pf-lab-css';
         st.textContent = [
-            '.pf-stage{display:flex;flex-direction:column;gap:14px;min-height:460px;padding:18px;background:#0c1220;border:1px solid var(--line);border-radius:16px;min-width:0}',
+            '.pf-stage{display:flex;flex-direction:column;gap:14px;min-height:460px;padding:18px;background:var(--well2);border:1px solid var(--line);border-radius:16px;min-width:0}',
             '.pf-stage h4{margin:0;font-family:var(--head);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}',
-            '.pf-box{padding:14px 16px;background:#0a0f1c;border:1px solid var(--line2);border-radius:12px;font-size:.92rem;line-height:1.6;color:#d1d5db;overflow-wrap:anywhere}',
+            '.pf-box{padding:14px 16px;background:var(--well);border:1px solid var(--line2);border-radius:12px;font-size:.92rem;line-height:1.6;color:var(--text3);overflow-wrap:anywhere}',
             '.pf-box p{margin:.45em 0}.pf-box p:first-child{margin-top:0}.pf-box p:last-child{margin-bottom:0}.pf-box ul,.pf-box ol{margin:.4em 0;padding-left:1.3em}.pf-box li{margin:.2em 0}',
-            '.pf-prompt{border-color:rgba(129,140,248,.45);font-family:var(--mono);font-size:.84rem;white-space:pre-wrap;color:#c7d2fe}',
+            '.pf-prompt{border-color:rgba(129,140,248,.45);font-family:var(--mono);font-size:.84rem;white-space:pre-wrap;color:var(--indigo-t)}',
             '.pf-prompt .blk{border-radius:4px;padding:0 2px}',
             '.pf-resp{border-color:rgba(45,212,191,.35)}',
-            '.pf-tw{overflow-x:auto}.pf-tw table{border-collapse:collapse;width:100%;font-size:.86rem}.pf-tw th,.pf-tw td{border:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}.pf-tw th{background:rgba(148,163,184,.08);color:#fff}',
+            '.pf-tw{overflow-x:auto}.pf-tw table{border-collapse:collapse;width:100%;font-size:.86rem}.pf-tw th,.pf-tw td{border:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}.pf-tw th{background:rgba(148,163,184,.08);color:var(--hi)}',
             '.pf-pills{display:flex;flex-wrap:wrap;gap:8px}',
             '.pf-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--line2);border-radius:999px;background:var(--bg2);color:var(--text);font-size:.8rem;font-weight:600;cursor:pointer;user-select:none}',
-            '.pf-pill input{display:none}.pf-pill i{opacity:.5}.pf-pill.on{border-color:var(--c,#818cf8);background:color-mix(in srgb,var(--c,#818cf8) 18%,transparent)}.pf-pill.on i{opacity:1;color:var(--c,#818cf8)}',
+            '.pf-pill input{display:none}.pf-pill i{opacity:.5}.pf-pill.on{border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 18%,transparent)}.pf-pill.on i{opacity:1;color:color-mix(in srgb,var(--c,var(--accent)) var(--cmix),var(--hi))}',
             '.pf-meter{height:10px;border-radius:6px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}.pf-meter>div{height:100%;transition:width .3s}',
             '.pf-btns{display:flex;flex-wrap:wrap;gap:8px}.pf-btns .btn{padding:8px 12px;font-size:.8rem}',
             '.pf-small{font-size:.8rem;color:var(--muted)}',
@@ -58,14 +58,14 @@ MATH.labs = (function () {
             '.pf-ta{min-height:110px;resize:vertical;line-height:1.5}',
             '.pf-in:focus,.pf-ta:focus{outline:none;border-color:var(--accent)}',
             '.pf-code{font-family:var(--mono);font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase}',
-            '.pf-parts{display:flex;flex-wrap:wrap;gap:8px}.pf-part{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line2);border-top:3px solid var(--c);border-radius:10px;background:#0a0f1c;min-width:110px}',
-            '.pf-part b{font-family:var(--mono);font-size:1.1rem;color:#fff}.pf-part span{font-size:.78rem;color:var(--muted)}',
+            '.pf-parts{display:flex;flex-wrap:wrap;gap:8px}.pf-part{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line2);border-top:3px solid var(--c);border-radius:10px;background:var(--well);min-width:110px}',
+            '.pf-part b{font-family:var(--mono);font-size:1.1rem;color:var(--hi)}.pf-part span{font-size:.78rem;color:var(--muted)}',
             '.pf-ok{color:var(--green)}.pf-bad{color:var(--red)}.pf-warn{color:var(--amber)}',
             '.pf-chips{display:flex;flex-wrap:wrap;gap:6px}.pf-chip{padding:4px 10px;border:1px solid var(--line2);border-radius:99px;background:var(--bg2);color:var(--text);font:600 .76rem var(--mono);cursor:pointer}.pf-chip:hover{border-color:var(--accent)}',
-            '.pf-q{padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:#0a0f1c}.pf-q .st{font-size:.92rem;color:#e5e7eb;margin-bottom:6px}.pf-q ol{margin:0;padding-left:1.4em;font-size:.88rem;color:#cbd5e1}',
+            '.pf-q{padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--well)}.pf-q .st{font-size:.92rem;color:var(--text);margin-bottom:6px}.pf-q ol{margin:0;padding-left:1.4em;font-size:.88rem;color:var(--text2)}',
             '.pf-flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pf-flag{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--line2);border-radius:8px;font-size:.76rem;font-weight:600;cursor:pointer;user-select:none;background:var(--bg2)}',
-            '.pf-flag input{margin:0;accent-color:#818cf8}.pf-flag.hit{border-color:var(--green);background:rgba(52,211,153,.12)}.pf-flag.miss{border-color:var(--red);background:rgba(248,113,113,.12)}.pf-flag.extra{border-color:var(--amber);background:rgba(251,191,36,.12)}',
-            '.pf-fix{margin-top:10px;padding:10px 12px;border-left:3px solid var(--green);background:rgba(52,211,153,.06);border-radius:6px;font-size:.86rem;color:#d1fae5}',
+            '.pf-flag input{margin:0;accent-color:var(--accent)}.pf-flag.hit{border-color:var(--green);background:rgba(52,211,153,.12)}.pf-flag.miss{border-color:var(--red);background:rgba(248,113,113,.12)}.pf-flag.extra{border-color:var(--amber);background:rgba(251,191,36,.12)}',
+            '.pf-fix{margin-top:10px;padding:10px 12px;border-left:3px solid var(--green);background:rgba(52,211,153,.06);border-radius:6px;font-size:.86rem;color:var(--green-t3)}',
             '.pf-rub td input{width:100%;min-width:120px;padding:6px 8px;color:var(--text);background:var(--bg2);border:1px solid var(--line2);border-radius:8px;font:500 .82rem var(--sans)}',
             '#rb-prev .pf-tw table{min-width:640px}',
             '.pf-rub td input.vago{border-color:var(--amber);background:rgba(251,191,36,.1)}',
@@ -87,13 +87,13 @@ MATH.labs = (function () {
         return '<div class="pf-pills">' + list.map(b => '<label class="pf-pill' + (on.includes(b[0]) ? ' on' : '') + '" style="--c:' + b[3] + '"><input type="checkbox" id="' + prefix + '-' + b[0] + '"' + (on.includes(b[0]) ? ' checked' : '') + '><i class="fa-solid ' + b[2] + '"></i>' + b[1] + '</label>').join('') + '</div>';
     }
     function syncPills(root) { $$('.pf-pill', root).forEach(l => l.classList.toggle('on', $('input', l).checked)); }
-    function meter(bar, f) { bar.style.width = Math.round(8 + 92 * f) + '%'; bar.style.background = f < 0.34 ? '#f87171' : f < 0.67 ? '#fbbf24' : '#34d399'; }
+    function meter(bar, f) { bar.style.width = Math.round(8 + 92 * f) + '%'; bar.style.background = f < 0.34 ? 'var(--red)' : f < 0.67 ? 'var(--amber)' : 'var(--green)'; }
 
     /* =====================================================================
        1. MONTE O PEDIDO DE AULA
        ===================================================================== */
     function initPedido(root) {
-        const BL = [['turma', 'Turma', 'fa-users', '#38bdf8'], ['obj', 'Objetivo', 'fa-bullseye', '#34d399'], ['tempo', 'Tempo e recursos', 'fa-clock', '#f472b6'], ['fmt', 'Formato', 'fa-table-list', '#fbbf24'], ['lim', 'Limites', 'fa-ban', '#fb923c']];
+        const BL = [['turma', 'Turma', 'fa-users', 'var(--sky)'], ['obj', 'Objetivo', 'fa-bullseye', 'var(--green)'], ['tempo', 'Tempo e recursos', 'fa-clock', 'var(--rose)'], ['fmt', 'Formato', 'fa-table-list', 'var(--amber)'], ['lim', 'Limites', 'fa-ban', 'var(--orange)']];
         const WHY = {
             turma: 'Sem a turma, a IA escreve para um aluno "médio" que não existe na sua sala.',
             obj: 'Sem objetivo, ela não sabe o que é sucesso e a verificação não mede nada específico.',
@@ -268,7 +268,7 @@ MATH.labs = (function () {
                 if (+n === 0) errs.push('A numeração das habilidades começa em 01.');
                 else if (+n > 40) warns.push('Número ' + n + ' é alto para um ano e componente. Pode ser código inventado: confira.');
                 if (suf) warns.push('Sufixo "' + suf + '": a BNCC não usa sufixos, mas alguns currículos de estados e municípios acrescentam. Confira no documento da sua rede.');
-                return { code: 'EF' + a + c + n + suf, etapa: 'Ensino Fundamental', parts: [['EF', 'Ensino Fundamental', '#818cf8'], [a, ANOS[a] || 'inválido', '#38bdf8'], [c, COMP[c] || 'inválido', '#34d399'], [n, 'habilidade nº ' + (+n), '#fbbf24']].concat(suf ? [[suf, 'sufixo da rede', '#f472b6']] : []), errs, warns, desc: (ANOS[a] && COMP[c]) ? COMP[c] + ', ' + ANOS[a] + ', habilidade ' + n : '' };
+                return { code: 'EF' + a + c + n + suf, etapa: 'Ensino Fundamental', parts: [['EF', 'Ensino Fundamental', 'var(--accent)'], [a, ANOS[a] || 'inválido', 'var(--sky)'], [c, COMP[c] || 'inválido', 'var(--green)'], [n, 'habilidade nº ' + (+n), 'var(--amber)']].concat(suf ? [[suf, 'sufixo da rede', 'var(--rose)']] : []), errs, warns, desc: (ANOS[a] && COMP[c]) ? COMP[c] + ', ' + ANOS[a] + ', habilidade ' + n : '' };
             }
             m = full.match(/^EI(\d{2})([A-Z]{2})(\d{2})(.*)$/);
             if (m) {
@@ -277,7 +277,7 @@ MATH.labs = (function () {
                 if (!CAMPO[c]) errs.push('"' + c + '" não é um campo de experiência (EO, CG, TS, EF, ET).');
                 if (+n === 0) errs.push('A numeração começa em 01.'); else if (+n > 12) warns.push('Número ' + n + ' é alto para um campo de experiência: confira.');
                 if (suf) warns.push('Sufixo "' + suf + '": confira no currículo da sua rede.');
-                return { code: 'EI' + f + c + n + suf, etapa: 'Educação Infantil', parts: [['EI', 'Educação Infantil', '#818cf8'], [f, FAIXA[f] || 'inválido', '#38bdf8'], [c, CAMPO[c] || 'inválido', '#34d399'], [n, 'objetivo nº ' + (+n), '#fbbf24']], errs, warns, desc: (FAIXA[f] && CAMPO[c]) ? 'campo "' + CAMPO[c] + '", ' + FAIXA[f].split(' (')[0].toLowerCase() + ', objetivo ' + n : '' };
+                return { code: 'EI' + f + c + n + suf, etapa: 'Educação Infantil', parts: [['EI', 'Educação Infantil', 'var(--accent)'], [f, FAIXA[f] || 'inválido', 'var(--sky)'], [c, CAMPO[c] || 'inválido', 'var(--green)'], [n, 'objetivo nº ' + (+n), 'var(--amber)']], errs, warns, desc: (FAIXA[f] && CAMPO[c]) ? 'campo "' + CAMPO[c] + '", ' + FAIXA[f].split(' (')[0].toLowerCase() + ', objetivo ' + n : '' };
             }
             m = full.match(/^EM13(LGG|MAT|CNT|CHS)(\d)(\d{2})(.*)$/);
             if (m) {
@@ -285,13 +285,13 @@ MATH.labs = (function () {
                 if (+comp < 1 || +comp > AREA[ar][1]) errs.push(AREA[ar][0] + ' tem ' + AREA[ar][1] + ' competências específicas; "' + comp + '" não existe.');
                 if (+n === 0) errs.push('A numeração começa em 01.'); else if (+n > 12) warns.push('Número ' + n + ' é alto para uma competência: confira.');
                 if (suf) warns.push('Sufixo "' + suf + '": confira no currículo da sua rede.');
-                return { code: 'EM13' + ar + comp + n + suf, etapa: 'Ensino Médio', parts: [['EM', 'Ensino Médio', '#818cf8'], ['13', 'qualquer série (1ª a 3ª)', '#38bdf8'], [ar, AREA[ar][0], '#34d399'], [comp, 'competência específica ' + comp, '#f472b6'], [n, 'habilidade nº ' + (+n), '#fbbf24']], errs, warns, desc: AREA[ar][0] + ', competência ' + comp + ', habilidade ' + n };
+                return { code: 'EM13' + ar + comp + n + suf, etapa: 'Ensino Médio', parts: [['EM', 'Ensino Médio', 'var(--accent)'], ['13', 'qualquer série (1ª a 3ª)', 'var(--sky)'], [ar, AREA[ar][0], 'var(--green)'], [comp, 'competência específica ' + comp, 'var(--rose)'], [n, 'habilidade nº ' + (+n), 'var(--amber)']], errs, warns, desc: AREA[ar][0] + ', competência ' + comp + ', habilidade ' + n };
             }
             m = full.match(/^EM13LP(\d{2})(.*)$/);
             if (m) {
                 const [, n, suf] = m, errs = [], warns = [];
                 if (+n === 0) errs.push('A numeração começa em 01.'); else if (+n > 60) warns.push('Número alto: confira.');
-                return { code: 'EM13LP' + n + suf, etapa: 'Ensino Médio', parts: [['EM', 'Ensino Médio', '#818cf8'], ['13', 'qualquer série (1ª a 3ª)', '#38bdf8'], ['LP', 'Língua Portuguesa', '#34d399'], [n, 'habilidade nº ' + (+n), '#fbbf24']], errs, warns, desc: 'Língua Portuguesa no ensino médio, habilidade ' + n };
+                return { code: 'EM13LP' + n + suf, etapa: 'Ensino Médio', parts: [['EM', 'Ensino Médio', 'var(--accent)'], ['13', 'qualquer série (1ª a 3ª)', 'var(--sky)'], ['LP', 'Língua Portuguesa', 'var(--green)'], [n, 'habilidade nº ' + (+n), 'var(--amber)']], errs, warns, desc: 'Língua Portuguesa no ensino médio, habilidade ' + n };
             }
             return null;
         }
@@ -489,8 +489,8 @@ MATH.labs = (function () {
        5. ADAPTADOR DE TEXTO
        ===================================================================== */
     function initAdaptar(root) {
-        const R = [['curtas', 'Frases curtas', 'fa-scissors', '#34d399'], ['partes', 'Partes com título', 'fa-heading', '#38bdf8'], ['negrito', 'Palavras-chave', 'fa-bold', '#fbbf24'], ['glossario', 'Glossário', 'fa-book', '#a78bfa'],
-            ['perguntas', 'Perguntas no caminho', 'fa-circle-question', '#f472b6'], ['formato', 'Fonte e espaço', 'fa-text-height', '#2dd4bf'], ['visual', 'Apoio visual', 'fa-image', '#fb923c'], ['checklist', 'Tarefa em passos', 'fa-list-check', '#818cf8'], ['rotina', 'Antecipar e ser literal', 'fa-calendar-check', '#0ea5e9']];
+        const R = [['curtas', 'Frases curtas', 'fa-scissors', 'var(--green)'], ['partes', 'Partes com título', 'fa-heading', 'var(--sky)'], ['negrito', 'Palavras-chave', 'fa-bold', 'var(--amber)'], ['glossario', 'Glossário', 'fa-book', 'var(--violet)'],
+            ['perguntas', 'Perguntas no caminho', 'fa-circle-question', 'var(--rose)'], ['formato', 'Fonte e espaço', 'fa-text-height', 'var(--teal)'], ['visual', 'Apoio visual', 'fa-image', 'var(--orange)'], ['checklist', 'Tarefa em passos', 'fa-list-check', 'var(--accent)'], ['rotina', 'Antecipar e ser literal', 'fa-calendar-check', 'var(--sky-d)']];
         const PERFIS = { nenhum: [], dislexia: ['curtas', 'partes', 'negrito', 'glossario', 'formato'], tdah: ['partes', 'perguntas', 'visual', 'checklist', 'formato'], tea: ['rotina', 'partes', 'visual', 'checklist', 'curtas'], todos: R.map(r => r[0]) };
         const T = {
             titulo: 'Fotossíntese: como as plantas produzem alimento',
@@ -600,17 +600,17 @@ MATH.labs = (function () {
     function initGamificacao(root) {
         /* [id, rótulo, ícone, cor, aprendizagem, engajamento, risco, texto na trilha] */
         const E = [
-            ['retorno', 'Retorno imediato', 'fa-bolt', '#34d399', 3, 1, 0, 'cada desafio mostra na hora se acertou e por quê'],
-            ['denovo', 'Tentar de novo', 'fa-rotate', '#2dd4bf', 3, 1, 0, 'quem errar recebe uma dica e tenta outra vez'],
-            ['niveis', 'Níveis crescentes', 'fa-stairs', '#38bdf8', 2, 2, 0, 'os desafios ficam mais difíceis a cada fase'],
-            ['escolha', 'Escolha de caminho', 'fa-signs-post', '#818cf8', 1, 2, 0, 'na fase 2, o aluno escolhe entre dois desafios'],
-            ['coletiva', 'Meta coletiva', 'fa-people-group', '#a78bfa', 1, 2, 0, 'se a turma somar 80% de acertos, desbloqueia a aula-surpresa'],
-            ['narrativa', 'Narrativa', 'fa-book-open', '#f472b6', 1, 2, 1, 'uma história liga as fases'],
-            ['pontos', 'Pontos', 'fa-star', '#fbbf24', 0, 2, 1, 'cada desafio vale pontos'],
-            ['emblemas', 'Emblemas', 'fa-medal', '#fb923c', 0, 1, 1, 'quem completa uma fase ganha um emblema'],
-            ['ranking', 'Ranking público', 'fa-ranking-star', '#f87171', -1, 1, 3, 'um ranking com o nome de todos fica no mural'],
+            ['retorno', 'Retorno imediato', 'fa-bolt', 'var(--green)', 3, 1, 0, 'cada desafio mostra na hora se acertou e por quê'],
+            ['denovo', 'Tentar de novo', 'fa-rotate', 'var(--teal)', 3, 1, 0, 'quem errar recebe uma dica e tenta outra vez'],
+            ['niveis', 'Níveis crescentes', 'fa-stairs', 'var(--sky)', 2, 2, 0, 'os desafios ficam mais difíceis a cada fase'],
+            ['escolha', 'Escolha de caminho', 'fa-signs-post', 'var(--accent)', 1, 2, 0, 'na fase 2, o aluno escolhe entre dois desafios'],
+            ['coletiva', 'Meta coletiva', 'fa-people-group', 'var(--violet)', 1, 2, 0, 'se a turma somar 80% de acertos, desbloqueia a aula-surpresa'],
+            ['narrativa', 'Narrativa', 'fa-book-open', 'var(--rose)', 1, 2, 1, 'uma história liga as fases'],
+            ['pontos', 'Pontos', 'fa-star', 'var(--amber)', 0, 2, 1, 'cada desafio vale pontos'],
+            ['emblemas', 'Emblemas', 'fa-medal', 'var(--orange)', 0, 1, 1, 'quem completa uma fase ganha um emblema'],
+            ['ranking', 'Ranking público', 'fa-ranking-star', 'var(--red)', -1, 1, 3, 'um ranking com o nome de todos fica no mural'],
             ['tempo', 'Tempo cronometrado', 'fa-stopwatch', '#ef4444', -1, 2, 2, 'cada desafio tem 30 segundos'],
-            ['premio', 'Prêmios', 'fa-gift', '#e879f9', -1, 2, 2, 'o primeiro lugar ganha um prêmio']
+            ['premio', 'Prêmios', 'fa-gift', 'var(--fuchsia)', -1, 2, 2, 'o primeiro lugar ganha um prêmio']
         ];
         const TEMAS = {
             fracoes: { n: 'Frações (5º ano)', hist: 'A turma precisa dividir as pizzas da festa da escola sem brigas', f: ['Fase 1 · Partes iguais: pintar 1/2, 1/4 e 1/8 de figuras', 'Fase 2 · Frações equivalentes: provar com tiras de papel que 1/2 = 2/4', 'Fase 3 · Problemas: dividir 3 pizzas para 4 pessoas'] },
@@ -642,7 +642,7 @@ MATH.labs = (function () {
             const sum = i => sel.reduce((a, e) => a + e[i], 0);
             const ap = Math.max(0, Math.min(1, (sum(4) + 2) / 12)), en = Math.max(0, Math.min(1, sum(5) / 10)), ri = Math.max(0, Math.min(1, sum(6) / 7));
             const bar = (lab, f, col) => '<div><span>' + lab + '</span><div class="b"><i style="width:' + Math.round(f * 100) + '%;background:' + col + '"></i></div><b>' + Math.round(f * 100) + '%</b></div>';
-            S('gauge').innerHTML = bar('Aprendizagem', ap, '#34d399') + bar('Engajamento', en, '#38bdf8') + bar('Risco', ri, ri > 0.5 ? '#f87171' : ri > 0.25 ? '#fbbf24' : '#34d399');
+            S('gauge').innerHTML = bar('Aprendizagem', ap, 'var(--green)') + bar('Engajamento', en, 'var(--sky)') + bar('Risco', ri, ri > 0.5 ? 'var(--red)' : ri > 0.25 ? 'var(--amber)' : 'var(--green)');
             const has = id => sel.some(e => e[0] === id);
             let h = '<p><b>' + esc(t.n) + '</b>' + (has('narrativa') ? ' · <i>' + esc(t.hist) + '</i>' : '') + '</p>';
             h += ol(t.f.map((f, i) => esc(f) + (has('escolha') && i === 1 ? ' ' + small('(ou um desafio alternativo, à escolha)') : '') + (has('niveis') ? ' ' + small('· nível ' + (i + 1)) : '')));

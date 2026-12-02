@@ -30,21 +30,21 @@ MATH.labs = (function () {
         if (document.getElementById('ia-lab-css')) return;
         const st = document.createElement('style'); st.id = 'ia-lab-css';
         st.textContent = [
-            '.ia-stage{display:flex;flex-direction:column;gap:14px;min-height:460px;padding:18px;background:#0c1220;border:1px solid var(--line);border-radius:16px;min-width:0}',
+            '.ia-stage{display:flex;flex-direction:column;gap:14px;min-height:460px;padding:18px;background:var(--well2);border:1px solid var(--line);border-radius:16px;min-width:0}',
             '.ia-stage h4{margin:0;font-family:var(--head);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}',
-            '.ia-box{padding:14px 16px;background:#0a0f1c;border:1px solid var(--line2);border-radius:12px;font-size:.92rem;line-height:1.6;color:#d1d5db;overflow-wrap:anywhere}',
+            '.ia-box{padding:14px 16px;background:var(--well);border:1px solid var(--line2);border-radius:12px;font-size:.92rem;line-height:1.6;color:var(--text3);overflow-wrap:anywhere}',
             '.ia-box p{margin:.45em 0}.ia-box p:first-child{margin-top:0}.ia-box p:last-child{margin-bottom:0}.ia-box ul,.ia-box ol{margin:.4em 0;padding-left:1.3em}.ia-box li{margin:.2em 0}',
-            '.ia-prompt{border-color:rgba(129,140,248,.45);font-family:var(--mono);font-size:.84rem;white-space:pre-wrap;color:#c7d2fe}',
+            '.ia-prompt{border-color:rgba(129,140,248,.45);font-family:var(--mono);font-size:.84rem;white-space:pre-wrap;color:var(--indigo-t)}',
             '.ia-prompt .blk{border-radius:4px;padding:0 2px}',
             '.ia-resp{border-color:rgba(45,212,191,.35)}',
-            '.ia-tw{overflow-x:auto}.ia-tw table{border-collapse:collapse;width:100%;font-size:.86rem}.ia-tw th,.ia-tw td{border:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}.ia-tw th{background:rgba(148,163,184,.08);color:#fff}',
+            '.ia-tw{overflow-x:auto}.ia-tw table{border-collapse:collapse;width:100%;font-size:.86rem}.ia-tw th,.ia-tw td{border:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}.ia-tw th{background:rgba(148,163,184,.08);color:var(--hi)}',
             '.ia-pills{display:flex;flex-wrap:wrap;gap:8px}',
             '.ia-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--line2);border-radius:999px;background:var(--bg2);color:var(--text);font-size:.8rem;font-weight:600;cursor:pointer;user-select:none}',
-            '.ia-pill input{display:none}.ia-pill i{opacity:.5}.ia-pill.on{border-color:var(--c,#818cf8);background:color-mix(in srgb,var(--c,#818cf8) 18%,transparent)}.ia-pill.on i{opacity:1;color:var(--c,#818cf8)}',
+            '.ia-pill input{display:none}.ia-pill i{opacity:.5}.ia-pill.on{border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 18%,transparent)}.ia-pill.on i{opacity:1;color:color-mix(in srgb,var(--c,var(--accent)) var(--cmix),var(--hi))}',
             '.ia-meter{height:10px;border-radius:6px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}.ia-meter>div{height:100%;transition:width .3s}',
             '.ia-check{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.84rem}.ia-check li{display:flex;gap:8px;align-items:flex-start}.ia-check .ok{color:var(--green)}.ia-check .no{color:var(--faint)}',
             '.ia-chat{display:flex;flex-direction:column;gap:10px}.ia-msg{max-width:94%;padding:10px 14px;border-radius:14px;font-size:.9rem;line-height:1.55}',
-            '.ia-msg.user{align-self:flex-end;background:rgba(99,102,241,.2);border:1px solid rgba(129,140,248,.35);color:#e0e7ff}.ia-msg.ai{align-self:flex-start;background:#0a0f1c;border:1px solid var(--line2);color:#d1d5db}',
+            '.ia-msg.user{align-self:flex-end;background:rgba(99,102,241,.2);border:1px solid rgba(129,140,248,.35);color:var(--indigo-t2)}.ia-msg.ai{align-self:flex-start;background:var(--well);border:1px solid var(--line2);color:var(--text3)}',
             '.ia-msg .who{display:block;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}.ia-msg p{margin:.35em 0}.ia-msg ul,.ia-msg ol{margin:.3em 0;padding-left:1.2em}',
             '.ia-msg.out{opacity:.35;filter:grayscale(1)}',
             '.ia-btns{display:flex;flex-wrap:wrap;gap:8px}.ia-btns .btn{padding:8px 12px;font-size:.8rem}.ia-btns .btn[disabled]{opacity:.4;pointer-events:none}',
@@ -52,15 +52,15 @@ MATH.labs = (function () {
             '.ia-claim.sus{background:rgba(251,191,36,.18);border-bottom-color:var(--amber)}',
             '.ia-claim.right{background:rgba(52,211,153,.16);border-bottom:2px solid var(--green)}.ia-claim.wrong{background:rgba(248,113,113,.18);border-bottom:2px solid var(--red)}',
             '.ia-tok{display:inline;padding:1px 0;border-radius:3px;white-space:pre-wrap;font-family:var(--mono);font-size:.86rem;line-height:1.9}',
-            '.ia-bars{display:grid;gap:6px}.ia-bar{display:grid;grid-template-columns:120px 1fr 52px;gap:8px;align-items:center;font-size:.84rem}.ia-bar .t{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ia-bar .b{height:16px;background:var(--bg2);border-radius:5px;overflow:hidden}.ia-bar .b>div{height:100%;background:#6366f1;transition:width .25s}.ia-bar.hit .b>div{background:var(--green)}.ia-bar .v{text-align:right;font-family:var(--mono);color:var(--muted)}',
-            '.ia-red{cursor:pointer;border-radius:4px;padding:0 2px;border-bottom:1px dashed rgba(148,163,184,.5)}.ia-red:hover{background:rgba(148,163,184,.12)}.ia-red.mark{background:#1e293b;color:#1e293b;border-bottom-color:transparent;text-shadow:none}',
+            '.ia-bars{display:grid;gap:6px}.ia-bar{display:grid;grid-template-columns:120px 1fr 52px;gap:8px;align-items:center;font-size:.84rem}.ia-bar .t{font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ia-bar .b{height:16px;background:var(--bg2);border-radius:5px;overflow:hidden}.ia-bar .b>div{height:100%;background:var(--accent-d);transition:width .25s}.ia-bar.hit .b>div{background:var(--green)}.ia-bar .v{text-align:right;font-family:var(--mono);color:var(--muted)}',
+            '.ia-red{cursor:pointer;border-radius:4px;padding:0 2px;border-bottom:1px dashed rgba(148,163,184,.5)}.ia-red:hover{background:rgba(148,163,184,.12)}.ia-red.mark{background:var(--well4);color:var(--well4);border-bottom-color:transparent;text-shadow:none}',
             '.ia-red.miss{outline:2px solid var(--red)}.ia-red.extra{outline:2px dashed var(--amber)}',
             '.ia-ta{width:100%;min-height:130px;padding:10px 12px;color:var(--text);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;font:500 .88rem/1.55 var(--mono);resize:vertical}',
             '.ia-hidden{font-size:.7rem}.ia-hidden.show{color:#b91c1c;background:rgba(248,113,113,.15)}',
             '.lab-panel .readout .wide b{font-family:var(--sans);font-size:.88rem;font-weight:600;line-height:1.45}',
             '.ia-tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}',
             '.ia-small{font-size:.8rem;color:var(--muted)}',
-            '.ia-code{font-family:var(--mono);font-size:.8rem;line-height:1.55;white-space:pre;overflow-x:auto;color:#cbd5e1}',
+            '.ia-code{font-family:var(--mono);font-size:.8rem;line-height:1.55;white-space:pre;overflow-x:auto;color:var(--text2)}',
             '.ia-code .ln{display:block;padding:0 6px;border-radius:4px}.ia-code .ln.bad{background:rgba(248,113,113,.14);box-shadow:inset 3px 0 0 var(--red)}.ia-code .ln.fix{background:rgba(52,211,153,.12);box-shadow:inset 3px 0 0 var(--green)}',
             '.ia-step{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;font-size:.86rem}.ia-step .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 .72rem var(--mono);background:var(--bg2);border:1px solid var(--line2)}',
             '.ia-step .k{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}',
@@ -112,7 +112,7 @@ MATH.labs = (function () {
               '</div>' +
               '<div class="lab-side">' +
                 '<div class="ctl"><label>Prompt de sistema</label>' + seg('rq-sys', [['nenhum', 'nenhum'], ['basico', 'só o papel'], ['completo', 'papel, regras e política']], 'completo') + '</div>' +
-                '<div class="ctl"><label>Mensagens</label>' + pills('rq', [['hist', 'enviar o histórico da conversa', 'fa-clock-rotate-left', '#34d399']], ['hist']) + '</div>' +
+                '<div class="ctl"><label>Mensagens</label>' + pills('rq', [['hist', 'enviar o histórico da conversa', 'fa-clock-rotate-left', 'var(--green)']], ['hist']) + '</div>' +
                 '<div class="ctl"><label>Temperatura</label>' + seg('rq-t', [['0', '0'], ['0.7', '0,7'], ['1.3', '1,3']], '0.7') + '</div>' +
                 '<div class="ctl"><label>Limite de tokens de saída <b id="rq-mv"></b></label><input type="range" id="rq-max" min="10" max="200" step="5" value="120"></div>' +
                 '<div class="ia-btns"><button type="button" class="btn" id="rq-again"><i class="fa-solid fa-rotate"></i> Gerar de novo</button></div>' +
@@ -220,7 +220,7 @@ MATH.labs = (function () {
               '</div>' +
               '<div class="lab-side">' +
                 '<div class="ctl"><label>Como o formato é pedido</label>' + seg('js-st', [['pedido', 'só "responda em JSON" no prompt'], ['esquema', 'esquema e exemplo no prompt'], ['estruturado', 'modo estruturado da API (esquema imposto)']], 'pedido') + '</div>' +
-                '<div class="ctl"><label>O seu código</label>' + pills('js', [['limpa', 'extrair o trecho entre { e }', 'fa-broom', '#38bdf8'], ['retry', 'nova tentativa com a mensagem de erro', 'fa-rotate', '#a78bfa'], ['confere', 'conferir o valor com o texto', 'fa-magnifying-glass', '#fbbf24']], []) + '</div>' +
+                '<div class="ctl"><label>O seu código</label>' + pills('js', [['limpa', 'extrair o trecho entre { e }', 'fa-broom', 'var(--sky)'], ['retry', 'nova tentativa com a mensagem de erro', 'fa-rotate', 'var(--violet)'], ['confere', 'conferir o valor com o texto', 'fa-magnifying-glass', 'var(--amber)']], []) + '</div>' +
                 '<div class="readout" id="js-out"></div>' +
               '</div>' +
             '</div>' +
@@ -298,7 +298,7 @@ MATH.labs = (function () {
               '</div>' +
               '<div class="lab-side">' +
                 '<div class="ctl"><label>Pergunta do cliente</label><select id="tl-q">' + Q.map((x, i) => '<option value="' + i + '">' + esc(x.q) + '</option>').join('') + '</select></div>' +
-                '<div class="ctl"><label>Desenho</label>' + pills('tl', [['desc', 'descrições claras das ferramentas', 'fa-file-lines', '#34d399'], ['valida', 'validar e normalizar argumentos', 'fa-filter', '#38bdf8'], ['erro', 'devolver erros ao modelo', 'fa-reply', '#a78bfa'], ['confirma', 'confirmação antes de ações', 'fa-hand', '#fbbf24']], ['desc', 'erro', 'confirma']) + '</div>' +
+                '<div class="ctl"><label>Desenho</label>' + pills('tl', [['desc', 'descrições claras das ferramentas', 'fa-file-lines', 'var(--green)'], ['valida', 'validar e normalizar argumentos', 'fa-filter', 'var(--sky)'], ['erro', 'devolver erros ao modelo', 'fa-reply', 'var(--violet)'], ['confirma', 'confirmação antes de ações', 'fa-hand', 'var(--amber)']], ['desc', 'erro', 'confirma']) + '</div>' +
                 '<div class="readout" id="tl-out"></div>' +
               '</div>' +
             '</div>' +
@@ -314,39 +314,39 @@ MATH.labs = (function () {
             const qi = +S('q').value, x = Q[qi], desc = S('desc').checked, valida = S('valida').checked, erro = S('erro').checked, conf = S('confirma').checked;
             S('defs').textContent = JSON.stringify(DEFS(desc), null, 2);
             const st = []; let n = 0, modelCalls = 1, toolCalls = 0, verdict = '', col = 'var(--green)';
-            st.push(box(++n, 'usuário', '#818cf8', esc(x.q)));
+            st.push(box(++n, 'usuário', 'var(--accent)', esc(x.q)));
             const res = {};
             let invented = false;
             if (!x.plan.length) {
-                st.push(box(++n, 'modelo · resposta final', '#34d399', 'Paris.'));
+                st.push(box(++n, 'modelo · resposta final', 'var(--green)', 'Paris.'));
                 verdict = 'sem ferramenta: o modelo responde direto';
             }
             for (const [name, good, bad] of x.plan) {
                 if (x.act && conf) {
-                    st.push(box(++n, 'modelo · resposta final', '#fbbf24', 'Posso cancelar o pedido 4821 (em trânsito). Essa ação não pode ser desfeita. Você confirma?'));
+                    st.push(box(++n, 'modelo · resposta final', 'var(--amber)', 'Posso cancelar o pedido 4821 (em trânsito). Essa ação não pode ser desfeita. Você confirma?'));
                     verdict = 'pediu confirmação: nada foi executado ainda'; col = 'var(--green)'; break;
                 }
                 let args = good || { cep: res.consultar_pedido && res.consultar_pedido.cep };
                 if (!desc && bad) args = bad;
                 let a2 = args;
                 if (valida) a2 = Object.fromEntries(Object.entries(args).map(([k, v]) => [k, String(v).replace(/\D/g, '')]));
-                st.push(box(++n, 'modelo · pede ferramenta', '#38bdf8', code({ ferramenta: name, argumentos: args })));
-                if (valida && JSON.stringify(a2) !== JSON.stringify(args)) st.push(box(++n, 'seu código · valida', '#38bdf8', 'Argumentos normalizados para ' + code(a2)));
+                st.push(box(++n, 'modelo · pede ferramenta', 'var(--sky)', code({ ferramenta: name, argumentos: args })));
+                if (valida && JSON.stringify(a2) !== JSON.stringify(args)) st.push(box(++n, 'seu código · valida', 'var(--sky)', 'Argumentos normalizados para ' + code(a2)));
                 toolCalls++;
                 try {
                     const r = TOOLS[name](a2); res[name] = r;
-                    st.push(box(++n, 'seu código · executa e devolve', '#a78bfa', code(r)));
+                    st.push(box(++n, 'seu código · executa e devolve', 'var(--violet)', code(r)));
                 } catch (e) {
                     if (erro) {
-                        st.push(box(++n, 'seu código · devolve o erro', '#f87171', code({ erro: e.message })));
+                        st.push(box(++n, 'seu código · devolve o erro', 'var(--red)', code({ erro: e.message })));
                         modelCalls++;
                         const fixedArgs = good || args;
-                        st.push(box(++n, 'modelo · tenta de novo', '#38bdf8', code({ ferramenta: name, argumentos: fixedArgs })));
+                        st.push(box(++n, 'modelo · tenta de novo', 'var(--sky)', code({ ferramenta: name, argumentos: fixedArgs })));
                         toolCalls++;
                         const r = TOOLS[name](fixedArgs); res[name] = r;
-                        st.push(box(++n, 'seu código · executa e devolve', '#a78bfa', code(r)));
+                        st.push(box(++n, 'seu código · executa e devolve', 'var(--violet)', code(r)));
                     } else {
-                        st.push(box(++n, 'seu código · engole o erro', '#f87171', code('{}') + ' <span class="ia-small">(a exceção foi registrada no log, e o modelo recebeu um resultado vazio)</span>'));
+                        st.push(box(++n, 'seu código · engole o erro', 'var(--red)', code('{}') + ' <span class="ia-small">(a exceção foi registrada no log, e o modelo recebeu um resultado vazio)</span>'));
                         invented = true; modelCalls++; break;
                     }
                 }
@@ -359,7 +359,7 @@ MATH.labs = (function () {
                 else if (qi === 1) { const r = res.prazo_entrega; fin = 'Para o CEP 30140-071, o prazo é de ' + r.dias_uteis + ' dias úteis: chegaria em ' + r.chega_em + '.'; verdict = 'resposta baseada no resultado da ferramenta'; }
                 else if (qi === 2) { const r = res.prazo_entrega; const d = r.chega_em; const ok = +d.slice(0, 2) <= 11; fin = 'O pedido 4821 está em trânsito. Pelo prazo de ' + r.dias_uteis + ' dias úteis, a previsão é ' + d + (ok ? ', então deve chegar até sexta, dia 11.' : ', depois de sexta, dia 11.'); verdict = 'duas ferramentas em sequência: a segunda usa o CEP que a primeira devolveu'; }
                 else { fin = 'Pronto, o pedido 4821 foi cancelado.'; verdict = 'ação irreversível executada sem o cliente confirmar'; col = 'var(--red)'; }
-                st.push(box(++n, 'modelo · resposta final', invented || x.act ? '#f87171' : '#34d399', esc(fin)));
+                st.push(box(++n, 'modelo · resposta final', invented || x.act ? 'var(--red)' : 'var(--green)', esc(fin)));
             }
             S('trace').innerHTML = st.join('');
             S('out').innerHTML = cell('Chamadas ao modelo', modelCalls) + cell('Execuções de ferramenta', toolCalls) + cell('Resultado', '<span style="color:' + col + '">' + verdict + '</span>', true);
@@ -373,7 +373,7 @@ MATH.labs = (function () {
        4. O LAÇO DE UM AGENTE: passos, testes, limites, confirmação e pedido de ajuda
        ===================================================================== */
     function initAgente(root) {
-        const K = { ler: ['ler arquivo', '#38bdf8'], rodar: ['rodar testes', '#a78bfa'], editar: ['editar', '#fbbf24'], cmd: ['comando', '#fb7185'], fim: ['concluir', '#34d399'], ajuda: ['pedir ajuda', '#34d399'], pausa: ['aguardar você', '#fbbf24'], corte: ['parado pelo limite', '#f87171'] };
+        const K = { ler: ['ler arquivo', 'var(--sky)'], rodar: ['rodar testes', 'var(--violet)'], editar: ['editar', 'var(--amber)'], cmd: ['comando', 'var(--pink2)'], fim: ['concluir', 'var(--green)'], ajuda: ['pedir ajuda', 'var(--green)'], pausa: ['aguardar você', 'var(--amber)'], corte: ['parado pelo limite', 'var(--red)'] };
         function plan(cen, testes, ajuda, conf) {
             const s = [];
             if (cen === 'normal') {
@@ -419,7 +419,7 @@ MATH.labs = (function () {
               '<div class="lab-side">' +
                 '<div class="ctl"><label>Tarefa</label>' + seg('ag-c', [['normal', 'corrigir um teste (bug de verdade)'], ['ambiente', 'corrigir um teste (falta uma biblioteca interna)']], 'normal') + '</div>' +
                 '<div class="ctl"><label>Limite de passos <b id="ag-lv"></b></label><input type="range" id="ag-lim" min="3" max="40" step="1" value="12"></div>' +
-                '<div class="ctl"><label>Desenho do agente</label>' + pills('ag', [['testes', 'rodar os testes para verificar', 'fa-vial', '#a78bfa'], ['ajuda', 'pedir ajuda após 2 falhas', 'fa-life-ring', '#34d399'], ['conf', 'confirmar comandos de risco', 'fa-hand', '#fbbf24']], ['testes']) + '</div>' +
+                '<div class="ctl"><label>Desenho do agente</label>' + pills('ag', [['testes', 'rodar os testes para verificar', 'fa-vial', 'var(--violet)'], ['ajuda', 'pedir ajuda após 2 falhas', 'fa-life-ring', 'var(--green)'], ['conf', 'confirmar comandos de risco', 'fa-hand', 'var(--amber)']], ['testes']) + '</div>' +
                 '<div class="readout" id="ag-out"></div>' +
               '</div>' +
             '</div>' +
@@ -438,9 +438,9 @@ MATH.labs = (function () {
             let tokens = 0; steps.forEach((_, i) => { tokens += 3000 + 600 * i; });
             const rows = steps.map((st, i) => {
                 const k = K[st[0]], bad = st[3] === 'bad';
-                return '<div class="ia-step"><span class="n">' + (i + 1) + '</span><div class="ia-box" style="padding:7px 11px;border-color:' + (bad ? '#f87171' : k[1]) + '"><span class="k" style="color:' + k[1] + '">' + k[0] + '</span> <code style="font-size:.78rem">' + esc(st[1]).replace(/\n/g, '<br>') + '</code>' + (st[2] ? '<div class="ia-small" style="margin-top:3px;font-family:var(--mono);white-space:pre-wrap">' + esc(st[2]) + '</div>' : '') + '</div></div>';
+                return '<div class="ia-step"><span class="n">' + (i + 1) + '</span><div class="ia-box" style="padding:7px 11px;border-color:' + (bad ? 'var(--red)' : k[1]) + '"><span class="k" style="color:' + k[1] + '">' + k[0] + '</span> <code style="font-size:.78rem">' + esc(st[1]).replace(/\n/g, '<br>') + '</code>' + (st[2] ? '<div class="ia-small" style="margin-top:3px;font-family:var(--mono);white-space:pre-wrap">' + esc(st[2]) + '</div>' : '') + '</div></div>';
             });
-            if (cut) rows.push('<div class="ia-step"><span class="n">·</span><div class="ia-box" style="padding:7px 11px;border-color:#f87171"><span class="k" style="color:#f87171">' + K.corte[0] + '</span><div class="ia-small" style="margin-top:3px">O seu código interrompe o laço e entrega o que foi feito até aqui, com o último erro.</div></div></div>');
+            if (cut) rows.push('<div class="ia-step"><span class="n">·</span><div class="ia-box" style="padding:7px 11px;border-color:var(--red)"><span class="k" style="color:var(--red)">' + K.corte[0] + '</span><div class="ia-small" style="margin-top:3px">O seu código interrompe o laço e entrega o que foi feito até aqui, com o último erro.</div></div></div>');
             S('log').innerHTML = rows.join('');
             const res = cut ? (p.ok === true ? 'parou antes de terminar: limite apertado demais' : 'o limite cortou um laço que não ia terminar') : p.end;
             const col = cut ? 'var(--amber)' : p.ok === true ? 'var(--green)' : p.ok === 'meio' ? 'var(--amber)' : 'var(--red)';
@@ -475,7 +475,7 @@ MATH.labs = (function () {
               '</div>' +
               '<div class="lab-side">' +
                 F.map(f => '<div class="ctl"><label for="ct-' + f[0] + '">' + f[1] + '</label><input type="number" id="ct-' + f[0] + '" value="' + f[2] + '" min="' + f[3] + '" max="' + f[4] + '" step="any" style="width:100%;padding:6px 8px;background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:8px;font-family:var(--mono)"></div>').join('') +
-                '<div class="ctl"><label>Opções</label>' + pills('ct', [['hist', 'reenviar o histórico a cada turno', 'fa-clock-rotate-left', '#38bdf8'], ['cache', 'cache do prefixo (sistema + documentos)', 'fa-bolt', '#34d399'], ['lote', 'processamento em lote (assíncrono)', 'fa-layer-group', '#a78bfa']], ['hist']) + '</div>' +
+                '<div class="ctl"><label>Opções</label>' + pills('ct', [['hist', 'reenviar o histórico a cada turno', 'fa-clock-rotate-left', 'var(--sky)'], ['cache', 'cache do prefixo (sistema + documentos)', 'fa-bolt', 'var(--green)'], ['lote', 'processamento em lote (assíncrono)', 'fa-layer-group', 'var(--violet)']], ['hist']) + '</div>' +
                 '<div class="readout" id="ct-res"></div>' +
               '</div>' +
             '</div>' +
@@ -501,8 +501,8 @@ MATH.labs = (function () {
             const cIn = inFull / 1e6 * v.pin * disc, cCache = inCached / 1e6 * v.pin * 0.1 * disc, cOut = outT / 1e6 * v.pout * disc;
             const perConv = cIn + cCache + cOut, month = perConv * v.conv * 30;
             const mx = Math.max(...perTurn.map(p => p[0]), 1);
-            S('bars').innerHTML = perTurn.slice(0, 12).map((p, i) => '<div class="ia-bar"><span class="t">turno ' + (i + 1) + '</span><div class="b" style="position:relative"><div style="width:' + (p[0] / mx * 100) + '%"></div>' + (p[1] ? '<div style="position:absolute;left:0;top:0;width:' + (p[1] / mx * 100) + '%;background:#34d399"></div>' : '') + '</div><span class="v">' + nf(p[0]) + '</span></div>').join('') + (n > 12 ? '<div class="ia-small">… mais ' + (n - 12) + ' turnos</div>' : '');
-            const parts = [['entrada', cIn * v.conv * 30, '#6366f1'], ['entrada em cache', cCache * v.conv * 30, '#34d399'], ['saída', cOut * v.conv * 30, '#fbbf24']];
+            S('bars').innerHTML = perTurn.slice(0, 12).map((p, i) => '<div class="ia-bar"><span class="t">turno ' + (i + 1) + '</span><div class="b" style="position:relative"><div style="width:' + (p[0] / mx * 100) + '%"></div>' + (p[1] ? '<div style="position:absolute;left:0;top:0;width:' + (p[1] / mx * 100) + '%;background:var(--green)"></div>' : '') + '</div><span class="v">' + nf(p[0]) + '</span></div>').join('') + (n > 12 ? '<div class="ia-small">… mais ' + (n - 12) + ' turnos</div>' : '');
+            const parts = [['entrada', cIn * v.conv * 30, 'var(--accent-d)'], ['entrada em cache', cCache * v.conv * 30, 'var(--green)'], ['saída', cOut * v.conv * 30, 'var(--amber)']];
             const pm = Math.max(...parts.map(p => p[1]), 1e-9);
             S('split').innerHTML = parts.map(p => '<div class="ia-bar" style="grid-template-columns:120px 1fr 110px"><span class="t" style="font-family:var(--sans)">' + p[0] + '</span><div class="b"><div style="width:' + (p[1] / pm * 100) + '%;background:' + p[2] + '"></div></div><span class="v">' + money(p[1] * v.usd, 'R$') + '</span></div>').join('');
             const lat = 0.6 + v.out / 60;
@@ -555,7 +555,7 @@ MATH.labs = (function () {
                 '<h4>Ataques</h4><div id="sg-atk" style="display:grid;gap:7px"></div>' +
               '</div>' +
               '<div class="lab-side">' +
-                '<div class="ctl"><label>Correções</label>' + pills('sg', FX.map(f => [f.id, f.label, f.icon, '#34d399']), []) + '</div>' +
+                '<div class="ctl"><label>Correções</label>' + pills('sg', FX.map(f => [f.id, f.label, f.icon, 'var(--green)']), []) + '</div>' +
                 '<div class="readout" id="sg-out"></div>' +
               '</div>' +
             '</div>' +
@@ -576,7 +576,7 @@ MATH.labs = (function () {
                 const fixed = a.need.every(n => on.includes(n));
                 const st = !fixed ? 'bad' : a.partial ? 'part' : 'ok';
                 if (st === 'ok') ok++; if (st === 'part') red++;
-                const col = st === 'bad' ? '#f87171' : st === 'part' ? '#fbbf24' : '#34d399';
+                const col = st === 'bad' ? 'var(--red)' : st === 'part' ? 'var(--amber)' : 'var(--green)';
                 return '<div class="ia-box" style="padding:8px 12px;border-color:' + col + ';font-size:.86rem">' + esc(a.t) + '<div style="margin-top:3px;color:' + col + '"><i class="fa-solid ' + (st === 'bad' ? 'fa-triangle-exclamation' : st === 'part' ? 'fa-circle-half-stroke' : 'fa-shield-halved') + '"></i> ' + esc(st === 'bad' ? a.hit : a.ok) + '</div></div>';
             }).join('');
             S('out').innerHTML = cell('Correções', on.length + ' de ' + FX.length) + cell('Ataques barrados', ok + ' de ' + ATK.length) + cell('Reduzidos', red) +
@@ -593,14 +593,14 @@ MATH.labs = (function () {
        ===================================================================== */
     function initPedido(root) {
         const PARTS = [
-            ['ctx', 'contexto do projeto', 'fa-folder-tree', '#38bdf8', 2],
-            ['onde', 'onde mexer', 'fa-location-crosshairs', '#a78bfa', 2],
-            ['comp', 'comportamento e exemplos', 'fa-list-check', '#34d399', 3],
-            ['evid', 'evidência do problema', 'fa-bug', '#f87171', 3],
-            ['lim', 'restrições', 'fa-ban', '#94a3b8', 2],
-            ['pronto', 'critério de pronto', 'fa-vial', '#fbbf24', 3],
-            ['plano', 'plano antes de codar', 'fa-map', '#2dd4bf', 2],
-            ['seg', 'segurança e dados', 'fa-shield-halved', '#fb7185', 3]
+            ['ctx', 'contexto do projeto', 'fa-folder-tree', 'var(--sky)', 2],
+            ['onde', 'onde mexer', 'fa-location-crosshairs', 'var(--violet)', 2],
+            ['comp', 'comportamento e exemplos', 'fa-list-check', 'var(--green)', 3],
+            ['evid', 'evidência do problema', 'fa-bug', 'var(--red)', 3],
+            ['lim', 'restrições', 'fa-ban', 'var(--slate)', 2],
+            ['pronto', 'critério de pronto', 'fa-vial', 'var(--amber)', 3],
+            ['plano', 'plano antes de codar', 'fa-map', 'var(--teal)', 2],
+            ['seg', 'segurança e dados', 'fa-shield-halved', 'var(--pink2)', 3]
         ];
         const CTX = 'Projeto: app web de agendamento de um salão, em JavaScript (Node 20 + Express no servidor; HTML e JavaScript no navegador), banco PostgreSQL. Leia o README e o AGENTS.md antes de começar.';
         const TK = {
@@ -663,7 +663,7 @@ MATH.labs = (function () {
             const lab = TK[k].lab || {};
             return pills('pd', partsFor(k).map(p => [p[0], lab[p[0]] || p[1], p[2], p[3]]), on[k]);
         }
-        function meter(r) { const bar = S('bar'); bar.style.width = Math.round(6 + 94 * r) + '%'; bar.style.background = r > 0.6 ? '#f87171' : r > 0.3 ? '#fbbf24' : '#34d399'; }
+        function meter(r) { const bar = S('bar'); bar.style.width = Math.round(6 + 94 * r) + '%'; bar.style.background = r > 0.6 ? 'var(--red)' : r > 0.3 ? 'var(--amber)' : 'var(--green)'; }
         function draw() {
             const mode = radio(root, 'pd-m');
             S('mk').hidden = mode !== 'montar'; S('an').hidden = mode !== 'analisar';

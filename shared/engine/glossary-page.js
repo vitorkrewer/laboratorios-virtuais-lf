@@ -247,7 +247,7 @@
             return;
         }
         box.innerHTML = '<div class="g-card"><div class="g-card-meta"><span>Questão ' + (quiz.i + 1) + ' de ' + quiz.qs.length + '</span><span>' + quiz.right + ' acertos</span></div>' +
-            (TERMS ? (q.rev ? '<div class="g-card-front"><p style="font-size:1.02rem;color:#e5e7eb">' + inl(firstSentence(q.e.d)) + '</p><p>Que termo é este?</p></div>'
+            (TERMS ? (q.rev ? '<div class="g-card-front"><p style="font-size:1.02rem;color:var(--text)">' + inl(firstSentence(q.e.d)) + '</p><p>Que termo é este?</p></div>'
                             : '<div class="g-card-front"><div class="g-card-term">' + esc(q.e.t) + '</div><p>O que significa?</p></div>')
                    : q.rev ? '<div class="g-card-front"><div class="g-card-term">' + esc(q.e.t) + '</div><p>Qual é o símbolo?</p></div>'
                    : '<div class="g-card-front"><div class="g-card-sym">' + tex(q.e.s, true) + '</div><p>Que símbolo é este?</p></div>') +

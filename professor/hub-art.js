@@ -5,6 +5,7 @@
     const cv = document.getElementById('heroLab');
     if (!cv) return;
     const c = cv.getContext('2d');
+    const light = () => document.documentElement.getAttribute('data-theme') === 'light';
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const COLS = ['#34d399', '#38bdf8', '#fbbf24', '#f472b6', '#a78bfa', '#fb923c', '#2dd4bf'];
     const ROUTES = [
@@ -40,15 +41,15 @@
             for (let k = 0; k <= 60; k++) { const p = pos(i, k / 60); k ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }
             c.strokeStyle = 'rgba(148,163,184,.22)'; c.lineWidth = 2; c.setLineDash([4, 6]); c.stroke(); c.setLineDash([]);
             const m = pos(i, 0.5);
-            rr(m[0] - 46, m[1] - 13, 92, 26, 13); c.fillStyle = 'rgba(15,23,42,.92)'; c.fill(); c.strokeStyle = 'rgba(129,140,248,.35)'; c.stroke();
-            c.fillStyle = '#c7d2fe'; c.font = '600 11px "Plus Jakarta Sans", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+            rr(m[0] - 46, m[1] - 13, 92, 26, 13); c.fillStyle = light() ? 'rgba(255,255,255,.95)' : 'rgba(15,23,42,.92)'; c.fill(); c.strokeStyle = 'rgba(129,140,248,.35)'; c.stroke();
+            c.fillStyle = light() ? '#3730a3' : '#c7d2fe'; c.font = '600 11px "Plus Jakarta Sans", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
             c.fillText(r.icon + '  ' + r.label, m[0], m[1] + 1);
         });
         /* plano e objetivo */
         const box = (x, y, t1, t2, col) => {
-            rr(x - 52, y - 30, 104, 60, 14); c.fillStyle = 'rgba(15,23,42,.96)'; c.fill(); c.strokeStyle = col; c.lineWidth = 2; c.stroke();
-            c.fillStyle = '#fff'; c.font = '700 13px Outfit, sans-serif'; c.fillText(t1, x, y - 7);
-            c.fillStyle = '#94a3b8'; c.font = '500 10px "Plus Jakarta Sans", sans-serif'; c.fillText(t2, x, y + 11);
+            rr(x - 52, y - 30, 104, 60, 14); c.fillStyle = light() ? '#ffffff' : 'rgba(15,23,42,.96)'; c.fill(); c.strokeStyle = col; c.lineWidth = 2; c.stroke();
+            c.fillStyle = light() ? '#0b1220' : '#fff'; c.font = '700 13px Outfit, sans-serif'; c.fillText(t1, x, y - 7);
+            c.fillStyle = light() ? '#64748b' : '#94a3b8'; c.font = '500 10px "Plus Jakarta Sans", sans-serif'; c.fillText(t2, x, y + 11);
         };
         /* alunos */
         if (run && now - last > 520) { spawn(now); last = now; }

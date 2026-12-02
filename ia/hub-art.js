@@ -5,6 +5,7 @@
     const cv = document.getElementById('heroTokens');
     if (!cv) return;
     const c = cv.getContext('2d');
+    const light = () => document.documentElement.getAttribute('data-theme') === 'light';
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const PROMPT = ['Sugira', ' um', ' jantar', ' rápido', ' para', ' quatro', ' pessoas'];
     const STEPS = [
@@ -14,7 +15,8 @@
         [[' omelete', 0.38], [' risoto', 0.34], [' wrap', 0.28]]
     ];
     const PICK = [0, 0, 0, 1];
-    const COLS = ['#818cf8', '#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#2dd4bf'];
+    const DARK = ['#818cf8', '#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#2dd4bf'];
+    const LIGHT = ['#4f46e5', '#0369a1', '#047857', '#b45309', '#be185d', '#6d28d9', '#0f766e'];
     const LAYERS = [4, 6, 6, 4];
     let W = 0, H = 0, run = !reduce, visible = true, t0 = performance.now();
     function size() {
@@ -36,10 +38,11 @@
             c.strokeStyle = 'rgba(129,140,248,' + (0.05 + 0.3 * k * lit + 0.04).toFixed(3) + ')'; c.lineWidth = 1;
             c.beginPath(); c.moveTo(nx(i), ny(i, a)); c.lineTo(nx(i + 1), ny(i + 1, b)); c.stroke();
         }
-        LAYERS.forEach((n, i) => { for (let j = 0; j < n; j++) { const lit = Math.max(0, 1 - Math.abs(pulse * (LAYERS.length - 1) - i) * 1.6); c.fillStyle = 'rgba(' + (lit > 0.1 ? '199,210,254' : '99,102,241') + ',' + (0.55 + 0.45 * lit).toFixed(2) + ')'; c.beginPath(); c.arc(nx(i), ny(i, j), (4 + 3 * lit) * s, 0, Math.PI * 2); c.fill(); } });
+        LAYERS.forEach((n, i) => { for (let j = 0; j < n; j++) { const lit = Math.max(0, 1 - Math.abs(pulse * (LAYERS.length - 1) - i) * 1.6); c.fillStyle = 'rgba(' + (lit > 0.1 ? (light() ? '67,56,202' : '199,210,254') : '99,102,241') + ',' + (0.55 + 0.45 * lit).toFixed(2) + ')'; c.beginPath(); c.arc(nx(i), ny(i, j), (4 + 3 * lit) * s, 0, Math.PI * 2); c.fill(); } });
         /* pedido em tokens, no alto */
         const shown = Math.min(PROMPT.length, Math.floor(t * 3));
         let x = 14 * s, y = 34 * s;
+        const COLS = light() ? LIGHT : DARK;
         for (let i = 0; i < shown; i++) {
             const w = c.measureText(PROMPT[i]).width + 10 * s;
             if (x + w > W - 10) { x = 14 * s; y += 30 * s; }
@@ -52,7 +55,7 @@
         const done = Math.min(k, STEPS.length);
         let resp = ''; for (let i = 0; i < done; i++) resp += STEPS[i][PICK[i]][0];
         const by = H - 40 * s;
-        c.fillStyle = '#e5e7eb'; c.font = '600 ' + Math.round(15 * s) + 'px "Plus Jakarta Sans", sans-serif';
+        c.fillStyle = light() ? '#1e293b' : '#e5e7eb'; c.font = '600 ' + Math.round(15 * s) + 'px "Plus Jakarta Sans", sans-serif';
         c.fillText(resp + (t > 3 && Math.floor(now / 450) % 2 ? '▍' : ''), 14 * s, by);
         if (t > 3 && k < STEPS.length) {
             const cand = STEPS[k], bx = W * 0.68, bw = W * 0.3;
@@ -61,7 +64,7 @@
                 const yy = H * 0.5 - (cand.length - 1) * 13 * s + i * 26 * s, grow = Math.min(1, ph * 2.5);
                 const sel = ph > 0.7 && i === PICK[k];
                 c.fillStyle = sel ? 'rgba(52,211,153,.85)' : 'rgba(148,163,184,.35)'; c.fillRect(bx, yy - 8 * s, bw * p * grow, 16 * s);
-                c.fillStyle = sel ? '#ecfdf5' : '#cbd5e1'; c.fillText(w.trim() + ' ' + Math.round(p * 100) + '%', bx + 4 * s, yy);
+                c.fillStyle = sel ? (light() ? '#064e3b' : '#ecfdf5') : (light() ? '#334155' : '#cbd5e1'); c.fillText(w.trim() + ' ' + Math.round(p * 100) + '%', bx + 4 * s, yy);
             });
         }
         if (run && visible) requestAnimationFrame(frame);

@@ -191,7 +191,7 @@
     function previewHtml(model, blocks, view) {
         if (view === 'txt') return '<pre>' + esc(toText(model, blocks)) + '</pre>';
         return blocks.map(b => {
-            const P = PARTES[b.parte] || { rotulo: b.parte, cor: '#818cf8', icone: 'fa-tag', porque: '' };
+            const P = PARTES[b.parte] || { rotulo: b.parte, cor: 'var(--accent)', icone: 'fa-tag', porque: '' };
             const tag = esc(P.rotulo) + (b.titulo && b.titulo !== P.rotulo ? ' · ' + esc(b.titulo) : '');
             return '<div class="gp-block" style="--c:' + P.cor + '"><button type="button" class="gp-tag" aria-expanded="false" title="Por que esta parte?"><i class="fa-solid ' + P.icone + '"></i>' + tag + ' <i class="fa-regular fa-circle-question"></i></button>' +
                 '<div class="gp-why">' + esc(P.porque) + (P.estude ? ' <a href="' + P.estude.href + '">Estude: ' + esc(P.estude.titulo) + '</a>' : '') + '</div><pre>' + hl(b.texto) + '</pre></div>';

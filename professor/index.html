@@ -18,13 +18,14 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../shared/engine/engine.css">
+    <script src="../shared/engine/theme.js"></script>
     <style>
         .hub-hero.pf-hero { grid-template-columns: 1.1fr .9fr; max-width: none; }
         .pf-hero .hero-art { position: relative; height: 420px; }
         .pf-hero .hero-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
         .pf-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
         .pf-how > div { padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
-        .pf-how b { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-family: var(--head); color: #fff; background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .pf-how b { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-family: var(--head); color: #fff; background: linear-gradient(135deg, var(--accent-d), #4f46e5); }
         .pf-how h3 { margin: 10px 0 4px; font-family: var(--head); font-size: 1.05rem; }
         .pf-how p { margin: 0; color: var(--muted); font-size: .9rem; }
         .pf-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
@@ -118,18 +119,18 @@
     <script>
     (function () {
         var T = [
-            ['ia-docente/#/lab/pedido', 'fa-puzzle-piece', '#34d399', 'Monte o pedido de aula', 'Ligue as partes do pedido e veja a resposta da IA melhorar.'],
-            ['ia-docente/#/lab/bncc', 'fa-barcode', '#38bdf8', 'Leitor de códigos da BNCC', 'Digite um código como EF05MA03 e entenda cada parte.'],
-            ['ia-docente/#/lab/questoes', 'fa-list-ol', '#fbbf24', 'Revisor de questões', 'Encontre os defeitos de uma questão antes de aplicar.'],
-            ['ia-docente/#/lab/rubrica', 'fa-table-cells', '#f472b6', 'Montador de rubrica', 'Critérios e níveis observáveis, prontos para copiar.'],
-            ['ia-docente/#/lab/adaptar', 'fa-universal-access', '#a78bfa', 'Adaptador de texto', 'Veja um texto ficar acessível para dislexia, TDAH e TEA.'],
-            ['ia-docente/#/lab/gamificacao', 'fa-trophy', '#fb923c', 'Monte uma trilha gamificada', 'Escolha os elementos e veja o equilíbrio entre jogo e aprendizagem.'],
-            ['inclusiva/#/lab/abc', 'fa-magnifying-glass', '#2dd4bf', 'Registro ABC', 'Antes, comportamento e depois: descubra o que está por trás.'],
-            ['inclusiva/#/lab/crise', 'fa-wave-square', '#f87171', 'O ciclo da crise', 'O que fazer e o que evitar em cada fase.'],
-            ['inclusiva/#/lab/pei', 'fa-file-signature', '#818cf8', 'Montador de PEI', 'O plano com o conteúdo mínimo, metas claras e registro.'],
-            ['inclusiva/#/lab/dua', 'fa-shapes', '#34d399', 'Planejador DUA', 'Uma atividade, vários caminhos para a mesma meta.'],
-            ['inclusiva/#/lab/fluencia', 'fa-stopwatch', '#fbbf24', 'Cronômetro de fluência', 'Palavras corretas por minuto, com marcação de erros.'],
-            ['inclusiva/#/lab/sondagem', 'fa-people-group', '#38bdf8', 'Sondagem e grupos', 'Registre a turma e receba grupos e atividades.']
+            ['ia-docente/#/lab/pedido', 'fa-puzzle-piece', 'var(--green)', 'Monte o pedido de aula', 'Ligue as partes do pedido e veja a resposta da IA melhorar.'],
+            ['ia-docente/#/lab/bncc', 'fa-barcode', 'var(--sky)', 'Leitor de códigos da BNCC', 'Digite um código como EF05MA03 e entenda cada parte.'],
+            ['ia-docente/#/lab/questoes', 'fa-list-ol', 'var(--amber)', 'Revisor de questões', 'Encontre os defeitos de uma questão antes de aplicar.'],
+            ['ia-docente/#/lab/rubrica', 'fa-table-cells', 'var(--rose)', 'Montador de rubrica', 'Critérios e níveis observáveis, prontos para copiar.'],
+            ['ia-docente/#/lab/adaptar', 'fa-universal-access', 'var(--violet)', 'Adaptador de texto', 'Veja um texto ficar acessível para dislexia, TDAH e TEA.'],
+            ['ia-docente/#/lab/gamificacao', 'fa-trophy', 'var(--orange)', 'Monte uma trilha gamificada', 'Escolha os elementos e veja o equilíbrio entre jogo e aprendizagem.'],
+            ['inclusiva/#/lab/abc', 'fa-magnifying-glass', 'var(--teal)', 'Registro ABC', 'Antes, comportamento e depois: descubra o que está por trás.'],
+            ['inclusiva/#/lab/crise', 'fa-wave-square', 'var(--red)', 'O ciclo da crise', 'O que fazer e o que evitar em cada fase.'],
+            ['inclusiva/#/lab/pei', 'fa-file-signature', 'var(--accent)', 'Montador de PEI', 'O plano com o conteúdo mínimo, metas claras e registro.'],
+            ['inclusiva/#/lab/dua', 'fa-shapes', 'var(--green)', 'Planejador DUA', 'Uma atividade, vários caminhos para a mesma meta.'],
+            ['inclusiva/#/lab/fluencia', 'fa-stopwatch', 'var(--amber)', 'Cronômetro de fluência', 'Palavras corretas por minuto, com marcação de erros.'],
+            ['inclusiva/#/lab/sondagem', 'fa-people-group', 'var(--sky)', 'Sondagem e grupos', 'Registre a turma e receba grupos e atividades.']
         ];
         document.getElementById('pfTools').innerHTML = T.map(function (t) {
             return '<a class="pf-tool" href="' + t[0] + '" style="--c:' + t[2] + '"><i class="fa-solid ' + t[1] + '"></i><b>' + t[3] + '</b><span>' + t[4] + '</span></a>';
