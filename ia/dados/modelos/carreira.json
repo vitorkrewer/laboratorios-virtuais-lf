@@ -1,0 +1,381 @@
+{
+ "id": "carreira",
+ "titulo": "Carreira e emprego",
+ "icone": "fa-user-tie",
+ "cor": "#818cf8",
+ "descricao": "Entrevistas, LinkedIn, negociação, mudança de área e desenvolvimento profissional.",
+ "praticas": [
+  "perguntar",
+  "seguras"
+ ],
+ "praticasPadrao": {
+  "seguras": false
+ },
+ "modelos": [
+  {
+   "id": "simular-entrevista",
+   "titulo": "Simular uma entrevista de emprego",
+   "resumo": "Perguntas uma a uma, com feedback",
+   "nivel": "intermediario",
+   "tags": [
+    "entrevista",
+    "emprego",
+    "simulação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "vaga",
+     "rotulo": "Vaga",
+     "tipo": "texto",
+     "placeholder": "Ex.: analista de marketing júnior",
+     "obrigatorio": true
+    },
+    {
+     "id": "perfil",
+     "rotulo": "Seu perfil",
+     "tipo": "area",
+     "placeholder": "Ex.: formada em Publicidade; 1 ano de estágio em agência",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Tipo de entrevista",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "rh",
+       "rotulo": "RH (comportamental)",
+       "valor": "comportamental, com o RH"
+      },
+      {
+       "id": "tec",
+       "rotulo": "técnica",
+       "valor": "técnica, com o gestor da área"
+      }
+     ],
+     "padrao": "rh"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como recrutador experiente."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Faça comigo uma entrevista {{tipo}} para a vaga de {{vaga}}. Meu perfil: {{perfil}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Uma pergunta por vez. Depois de cada resposta, dê um feedback curto (o que foi bom e o que melhorar, com um exemplo) e siga. No fim, uma avaliação geral com os 3 pontos a treinar."
+    }
+   ],
+   "exemplo": {
+    "vaga": "analista de marketing júnior",
+    "perfil": "formada em Publicidade; 1 ano de estágio em agência, cuidando de redes sociais de 4 clientes",
+    "tipo": "rh"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/papeis",
+    "titulo": "Papéis e limites"
+   }
+  },
+  {
+   "id": "linkedin",
+   "titulo": "Perfil do LinkedIn",
+   "resumo": "Título, resumo e experiências",
+   "nivel": "iniciante",
+   "tags": [
+    "linkedin",
+    "perfil",
+    "carreira"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "area",
+     "rotulo": "Sua área",
+     "tipo": "texto",
+     "placeholder": "Ex.: logística",
+     "obrigatorio": true
+    },
+    {
+     "id": "experiencia",
+     "rotulo": "Experiência e conquistas",
+     "tipo": "area",
+     "placeholder": "Ex.: 5 anos em logística; reduzi atrasos de entrega em 18%",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "O que você busca",
+     "tipo": "texto",
+     "placeholder": "Ex.: vaga de coordenação"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o título e o resumo do meu perfil do LinkedIn. Área: {{area}}.{{#objetivo}} Busco: {{objetivo}}.{{/objetivo}}"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Experiência e conquistas: {{experiencia}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "3 opções de título (até 220 caracteres) e um resumo de até 1.000 caracteres em primeira pessoa, com conquistas em números quando eu tiver informado."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só o que eu informei; nada de inventar cargos ou resultados."
+    }
+   ],
+   "exemplo": {
+    "area": "logística",
+    "experiencia": "5 anos em logística de e-commerce; reduzi atrasos de entrega em 18% reorganizando rotas; liderei equipe de 6 pessoas",
+    "objetivo": "vaga de coordenação de operações"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   }
+  },
+  {
+   "id": "negociar-salario",
+   "titulo": "Preparar uma negociação de salário",
+   "resumo": "Argumentos, números e roteiro",
+   "nivel": "intermediario",
+   "tags": [
+    "salário",
+    "aumento",
+    "negociação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Situação",
+     "tipo": "texto",
+     "placeholder": "Ex.: proposta de nova empresa; pedido de aumento",
+     "obrigatorio": true
+    },
+    {
+     "id": "argumentos",
+     "rotulo": "Seus argumentos",
+     "tipo": "area",
+     "placeholder": "Ex.: assumi 2 clientes novos; certificação concluída",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "valores",
+     "rotulo": "Valores (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: ganho R$ 5.200; quero R$ 6.000"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a preparar uma negociação salarial: {{situacao}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Meus argumentos: {{argumentos}}.{{#valores}} Valores: {{valores}}.{{/valores}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Roteiro da conversa: abertura, argumentos em ordem de força, como responder a 4 objeções comuns, alternativas além do salário e como encerrar. Frases prontas, mas naturais."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Não cite faixas salariais como fatos: diga onde pesquisar."
+    }
+   ],
+   "exemplo": {
+    "situacao": "pedido de aumento na empresa atual",
+    "argumentos": "assumi 2 clientes novos este ano; concluí uma certificação; cubro as férias da coordenadora",
+    "valores": "ganho R$ 5.200; quero R$ 6.000"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   }
+  },
+  {
+   "id": "mudar-carreira",
+   "titulo": "Planejar uma mudança de carreira",
+   "resumo": "Habilidades que você leva e o caminho",
+   "nivel": "intermediario",
+   "tags": [
+    "transição de carreira",
+    "carreira",
+    "plano"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "de",
+     "rotulo": "Área atual",
+     "tipo": "texto",
+     "placeholder": "Ex.: professora de ensino fundamental",
+     "obrigatorio": true
+    },
+    {
+     "id": "para",
+     "rotulo": "Área desejada",
+     "tipo": "texto",
+     "placeholder": "Ex.: design instrucional",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo e recursos",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 horas por semana; posso investir pouco"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Quero sair de {{de}} para {{para}}. Me ajude a planejar."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Tempo e recursos: {{tempo}}.",
+     "se": "tempo"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Mostre: habilidades que eu já tenho e que valem na nova área, o que preciso aprender (em ordem), projetos pequenos para montar portfólio, um plano de 6 meses e como testar a área antes de largar a atual."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Não cite cursos ou salários específicos como fatos atuais."
+    }
+   ],
+   "exemplo": {
+    "de": "professora de ensino fundamental",
+    "para": "design instrucional",
+    "tempo": "6 horas por semana; posso investir pouco dinheiro"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   }
+  },
+  {
+   "id": "autoavaliacao",
+   "titulo": "Autoavaliação de desempenho",
+   "resumo": "Resultados, aprendizados e metas",
+   "nivel": "iniciante",
+   "tags": [
+    "avaliação",
+    "desempenho",
+    "metas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "fez",
+     "rotulo": "O que você fez no período",
+     "tipo": "area",
+     "placeholder": "Ex.: implantei o novo sistema de estoque; treinei 3 pessoas",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "dificuldades",
+     "rotulo": "Dificuldades (opcional)",
+     "tipo": "area",
+     "placeholder": "Ex.: atrasos no 2º trimestre",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a escrever minha autoavaliação de desempenho."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que fiz: {{fez}}{{#dificuldades}}\nDificuldades: {{dificuldades}}{{/dificuldades}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Seções: principais resultados (com impacto), aprendizados, o que farei diferente e 3 metas para o próximo período. Tom profissional, sem exageros."
+    }
+   ],
+   "exemplo": {
+    "fez": "implantei o novo sistema de estoque; treinei 3 pessoas da equipe; reduzi o tempo de inventário de 3 dias para 1",
+    "dificuldades": "atrasos no segundo trimestre por falta de fornecedor"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   }
+  },
+  {
+   "id": "networking",
+   "titulo": "Mensagem para fazer contato profissional",
+   "resumo": "Curta, específica e sem parecer pedido genérico",
+   "nivel": "iniciante",
+   "tags": [
+    "networking",
+    "contato",
+    "mensagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: gerente de dados que trabalhou na empresa X",
+     "obrigatorio": true
+    },
+    {
+     "id": "motivo",
+     "rotulo": "Por que essa pessoa",
+     "tipo": "texto",
+     "placeholder": "Ex.: vi a palestra dela sobre análise de churn"
+    },
+    {
+     "id": "pedido",
+     "rotulo": "O que você pede",
+     "tipo": "texto",
+     "placeholder": "Ex.: 20 minutos de conversa sobre a área",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma mensagem curta (até 80 palavras) para {{para}}, pedindo: {{pedido}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Por que escolhi essa pessoa: {{motivo}}.",
+     "se": "motivo"
+    },
+    {
+     "parte": "tom",
+     "texto": "Tom respeitoso, direto e específico. Facilite dizer sim (proponha formato e duração) e deixe à vontade para dizer não."
+    }
+   ],
+   "exemplo": {
+    "para": "gerente de dados que trabalhou numa fintech",
+    "motivo": "vi a palestra dela sobre análise de cancelamento de clientes",
+    "pedido": "20 minutos de conversa sobre como entrar na área"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   }
+  }
+ ]
+}

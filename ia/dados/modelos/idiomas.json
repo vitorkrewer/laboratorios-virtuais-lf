@@ -1,0 +1,365 @@
+{
+ "id": "idiomas",
+ "praticasPadrao": {
+  "seguras": false
+ },
+ "titulo": "Aprender idiomas",
+ "icone": "fa-language",
+ "cor": "#a3e635",
+ "descricao": "Conversação, correção, vocabulário e preparação para viagens e provas.",
+ "praticas": [
+  "perguntar"
+ ],
+ "modelos": [
+  {
+   "id": "conversar",
+   "titulo": "Praticar conversação",
+   "resumo": "A IA conversa e corrige você",
+   "nivel": "iniciante",
+   "tags": [
+    "inglês",
+    "espanhol",
+    "conversação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idioma",
+     "rotulo": "Idioma",
+     "tipo": "select",
+     "opcoes": [
+      "inglês",
+      "espanhol",
+      "francês",
+      "italiano",
+      "alemão"
+     ]
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Seu nível",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "a",
+       "rotulo": "básico",
+       "valor": "básico (frases simples)"
+      },
+      {
+       "id": "b",
+       "rotulo": "intermediário",
+       "valor": "intermediário"
+      },
+      {
+       "id": "c",
+       "rotulo": "avançado",
+       "valor": "avançado"
+      }
+     ],
+     "padrao": "a"
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema da conversa",
+     "tipo": "texto",
+     "placeholder": "Ex.: pedir comida num restaurante",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Vamos praticar {{idioma}}. Você é meu parceiro de conversa, com paciência de professor."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Converse comigo sobre: {{tema}}. Meu nível é {{nivel}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Uma pergunta por vez, frases do meu nível. Depois de cada resposta minha, corrija os erros entre colchetes, explique em português em uma linha e continue a conversa."
+    }
+   ],
+   "exemplo": {
+    "idioma": "inglês",
+    "nivel": "a",
+    "tema": "pedir comida num restaurante"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/papeis",
+    "titulo": "Papéis e limites"
+   },
+   "dica": "No celular, use o modo de voz do assistente para treinar a fala."
+  },
+  {
+   "id": "corrigir-texto-idioma",
+   "titulo": "Corrigir um texto em outro idioma",
+   "resumo": "Correções explicadas para aprender",
+   "nivel": "iniciante",
+   "tags": [
+    "correção",
+    "gramática",
+    "escrita"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idioma",
+     "rotulo": "Idioma",
+     "tipo": "select",
+     "opcoes": [
+      "inglês",
+      "espanhol",
+      "francês",
+      "italiano",
+      "alemão"
+     ]
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Que texto é",
+     "tipo": "texto",
+     "placeholder": "Ex.: e-mail para um cliente"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Corrija o texto em {{idioma}} que vou colar abaixo{{#tipo}} ({{tipo}}){{/tipo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mostre o texto corrigido e, depois, uma tabela: erro, correção e explicação em português. No fim, os 2 padrões de erro que eu mais repito."
+    }
+   ],
+   "exemplo": {
+    "idioma": "inglês",
+    "tipo": "e-mail para um cliente"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "vocabulario",
+   "titulo": "Vocabulário de um tema",
+   "resumo": "Palavras, frases prontas e exercícios",
+   "nivel": "iniciante",
+   "tags": [
+    "vocabulário",
+    "palavras",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idioma",
+     "rotulo": "Idioma",
+     "tipo": "select",
+     "opcoes": [
+      "inglês",
+      "espanhol",
+      "francês",
+      "italiano",
+      "alemão"
+     ]
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: entrevista de emprego",
+     "obrigatorio": true
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantas palavras",
+     "tipo": "select",
+     "opcoes": [
+      "10",
+      "20",
+      "30"
+     ],
+     "padrao": "20"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma lista de {{qtd}} palavras e expressões em {{idioma}} sobre: {{tema}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela: expressão, tradução, frase de exemplo e dica de pronúncia em português. Depois, 5 exercícios de completar lacunas, com respostas no fim."
+    }
+   ],
+   "exemplo": {
+    "idioma": "inglês",
+    "tema": "entrevista de emprego",
+    "qtd": "20"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   }
+  },
+  {
+   "id": "frases-viagem",
+   "titulo": "Kit de frases para viagem",
+   "resumo": "O essencial para se virar",
+   "nivel": "iniciante",
+   "tags": [
+    "viagem",
+    "frases",
+    "turismo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idioma",
+     "rotulo": "Idioma",
+     "tipo": "select",
+     "opcoes": [
+      "inglês",
+      "espanhol",
+      "francês",
+      "italiano",
+      "alemão"
+     ]
+    },
+    {
+     "id": "destino",
+     "rotulo": "Destino",
+     "tipo": "texto",
+     "placeholder": "Ex.: Buenos Aires"
+    },
+    {
+     "id": "situacoes",
+     "rotulo": "Situações",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "aero",
+       "rotulo": "aeroporto e hotel",
+       "valor": "aeroporto e hotel"
+      },
+      {
+       "id": "rest",
+       "rotulo": "restaurante",
+       "valor": "restaurante"
+      },
+      {
+       "id": "transp",
+       "rotulo": "transporte",
+       "valor": "transporte"
+      },
+      {
+       "id": "comp",
+       "rotulo": "compras",
+       "valor": "compras"
+      },
+      {
+       "id": "emerg",
+       "rotulo": "emergência e saúde",
+       "valor": "emergência e saúde"
+      }
+     ],
+     "padrao": [
+      "aero",
+      "rest",
+      "transp",
+      "emerg"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um kit de frases em {{idioma}} para uma viagem{{#destino}} a {{destino}}{{/destino}}, para estas situações: {{situacoes|virgula}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Por situação: 8 frases úteis, com tradução e pronúncia aproximada em português. No fim, 5 frases para entender o que as pessoas costumam responder."
+    }
+   ],
+   "exemplo": {
+    "idioma": "espanhol",
+    "destino": "Buenos Aires"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/casa",
+    "titulo": "Em casa: cozinha, viagens, estudos e contas"
+   }
+  },
+  {
+   "id": "plano-idioma",
+   "titulo": "Plano de estudo de idioma",
+   "resumo": "Rotina realista com metas",
+   "nivel": "intermediario",
+   "tags": [
+    "plano de estudos",
+    "fluência",
+    "rotina"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idioma",
+     "rotulo": "Idioma",
+     "tipo": "select",
+     "opcoes": [
+      "inglês",
+      "espanhol",
+      "francês",
+      "italiano",
+      "alemão"
+     ]
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "texto",
+     "placeholder": "Ex.: conversar em reuniões de trabalho em 6 meses",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo por dia",
+     "tipo": "texto",
+     "placeholder": "Ex.: 30 minutos",
+     "obrigatorio": true
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Nível atual",
+     "tipo": "texto",
+     "placeholder": "Ex.: entendo leitura, travo na fala"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano para eu estudar {{idioma}} com este objetivo: {{objetivo}}. Tenho {{tempo}} por dia.{{#nivel}} Nível atual: {{nivel}}.{{/nivel}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Plano por mês, com rotina diária (ouvir, falar, ler, escrever), metas que eu consiga medir e como usar a IA em cada etapa (conversação, correção, vocabulário)."
+    }
+   ],
+   "exemplo": {
+    "idioma": "inglês",
+    "objetivo": "participar de reuniões de trabalho em 6 meses",
+    "tempo": "30 minutos",
+    "nivel": "entendo leitura, travo na fala"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto: quem, para quem e para quê"
+   }
+  }
+ ]
+}

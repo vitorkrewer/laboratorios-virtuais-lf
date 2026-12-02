@@ -1,0 +1,282 @@
+{
+ "id": "dinheiro",
+ "titulo": "Dinheiro e consumo",
+ "icone": "fa-wallet",
+ "cor": "#34d399",
+ "descricao": "Entender juros, sair de dívidas, comparar compras e planejar metas. Educativo, não é recomendação de investimento.",
+ "praticas": [
+  "perguntar",
+  "seguras"
+ ],
+ "modelos": [
+  {
+   "id": "entender-juros",
+   "titulo": "Entender juros e parcelas",
+   "resumo": "Quanto você paga de verdade",
+   "nivel": "iniciante",
+   "tags": [
+    "juros",
+    "parcelas",
+    "compras",
+    "matemática financeira"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "oferta",
+     "rotulo": "A oferta ou dívida",
+     "tipo": "area",
+     "placeholder": "Ex.: TV de R$ 2.400 à vista ou 12x de R$ 240",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me explique, com as contas, quanto eu pago de verdade nesta situação: {{oferta}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mostre: total pago, diferença para o valor à vista, juros aproximados ao mês e o que isso significa em palavras simples. Mostre cada conta."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "É para eu entender, não uma recomendação financeira."
+    }
+   ],
+   "exemplo": {
+    "oferta": "TV de R$ 2.400 à vista ou 12x de R$ 240 no cartão"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "dica": "Confira as contas numa calculadora: modelos podem errar cálculos."
+  },
+  {
+   "id": "sair-dividas",
+   "titulo": "Plano para sair das dívidas",
+   "resumo": "Ordem de pagamento e conversa com credores",
+   "nivel": "intermediario",
+   "tags": [
+    "dívidas",
+    "cartão",
+    "negociação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "dividas",
+     "rotulo": "Suas dívidas",
+     "tipo": "area",
+     "placeholder": "Uma por linha: credor, valor, juros, parcela. Ex.:\ncartão, R$ 3.000, 12% ao mês\nempréstimo, R$ 8.000, 3% ao mês",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "sobra",
+     "rotulo": "Quanto sobra por mês para pagar",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 600",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a montar um plano para sair destas dívidas. Posso pagar {{sobra}} por mês."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Dívidas:\n{{dividas|lista}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Explique a ordem de pagamento que reduz mais os juros e por quê, monte uma tabela mês a mês até quitar e sugira um roteiro para negociar com os credores. Mostre as contas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Plano educativo. Avise quando valer procurar orientação (serviços de defesa do consumidor ou de renegociação de dívidas)."
+    }
+   ],
+   "exemplo": {
+    "dividas": "cartão de crédito, R$ 3.000, 12% ao mês\nempréstimo pessoal, R$ 8.000, 3% ao mês\nloja de móveis, R$ 1.200, sem juros, 6 parcelas restantes",
+    "sobra": "R$ 600"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "dica": "Leve a tabela para uma planilha: as contas mês a mês ficam mais confiáveis."
+  },
+  {
+   "id": "comparar-compra",
+   "titulo": "Comparar antes de comprar",
+   "resumo": "Critérios, perguntas e o que conferir",
+   "nivel": "iniciante",
+   "tags": [
+    "compras",
+    "consumo",
+    "comparar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "O que você quer comprar",
+     "tipo": "texto",
+     "placeholder": "Ex.: máquina de lavar de 12 kg",
+     "obrigatorio": true
+    },
+    {
+     "id": "uso",
+     "rotulo": "Como vai usar",
+     "tipo": "texto",
+     "placeholder": "Ex.: família de 4, uso diário"
+    },
+    {
+     "id": "valor",
+     "rotulo": "Quanto pode gastar",
+     "tipo": "texto",
+     "placeholder": "Ex.: até R$ 2.500"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Vou comprar {{produto}}. Me ajude a escolher bem."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Uso: {{uso}}. Orçamento: {{valor}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Diga os 6 critérios que mais importam para esse produto, o que observar na ficha técnica, as perguntas a fazer ao vendedor e os sinais de oferta enganosa."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Não cite preços nem modelos específicos como se fossem atuais: diga onde eu devo conferir."
+    }
+   ],
+   "exemplo": {
+    "produto": "máquina de lavar de 12 kg",
+    "uso": "família de 4 pessoas, uso diário",
+    "valor": "até R$ 2.500"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas, debate e pensamento crítico"
+   }
+  },
+  {
+   "id": "meta-guardar",
+   "titulo": "Plano para juntar dinheiro",
+   "resumo": "Meta, prazo e cortes realistas",
+   "nivel": "iniciante",
+   "tags": [
+    "poupar",
+    "meta",
+    "orçamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "meta",
+     "rotulo": "Para quê",
+     "tipo": "texto",
+     "placeholder": "Ex.: viagem de férias",
+     "obrigatorio": true
+    },
+    {
+     "id": "valor",
+     "rotulo": "Quanto e até quando",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 4.000 em 10 meses",
+     "obrigatorio": true
+    },
+    {
+     "id": "renda",
+     "rotulo": "Renda e gastos fixos (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: ganho R$ 3.500; fixos de R$ 2.700"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Quero juntar {{valor}} para {{meta}}. Monte um plano."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{renda}}",
+     "se": "renda"
+    },
+    {
+     "parte": "formato",
+     "texto": "Quanto guardar por mês (mostre a conta), 5 cortes ou ganhos extras realistas e um jeito simples de acompanhar o progresso."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Plano educativo; não indique investimentos específicos."
+    }
+   ],
+   "exemplo": {
+    "meta": "viagem de férias com a família",
+    "valor": "R$ 4.000 em 10 meses",
+    "renda": "ganho R$ 3.500 por mês; gastos fixos de R$ 2.700"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   }
+  },
+  {
+   "id": "golpe-financeiro",
+   "titulo": "Isso é golpe?",
+   "resumo": "Sinais de alerta em ofertas, cobranças e mensagens",
+   "nivel": "iniciante",
+   "tags": [
+    "golpe",
+    "segurança",
+    "pix",
+    "fraude"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "mensagem",
+     "rotulo": "O que você recebeu",
+     "tipo": "area",
+     "placeholder": "Cole ou descreva a mensagem, ligação ou oferta",
+     "ajuda": "Tire seus dados pessoais antes de colar.",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Recebi isto: \"{{mensagem}}\". Me ajude a avaliar se pode ser golpe."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Liste os sinais de alerta presentes, o que um golpe desse tipo costuma pedir em seguida, como confirmar pelos canais oficiais (sem usar telefones ou links da mensagem) e o que fazer se eu já tiver respondido."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Se não der para ter certeza, diga isso. Nunca recomende clicar no link ou ligar para o número da mensagem."
+    }
+   ],
+   "exemplo": {
+    "mensagem": "SMS: Seu CPF tem uma pendência na Receita. Regularize hoje para evitar bloqueio da conta: bit.ly/xxxx"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/privacidade",
+    "titulo": "Privacidade e segurança"
+   },
+   "dica": "Na dúvida, não clique, não pague e confirme pelo canal oficial que você mesmo procurou."
+  }
+ ]
+}

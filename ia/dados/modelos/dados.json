@@ -1,0 +1,293 @@
+{
+ "id": "dados",
+ "titulo": "Dados e planilhas",
+ "icone": "fa-chart-column",
+ "cor": "#38bdf8",
+ "descricao": "Analisar tabelas, montar painéis, escrever SQL e explicar números para quem decide.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material"
+ ],
+ "modelos": [
+  {
+   "id": "analisar-tabela",
+   "titulo": "Analisar uma tabela",
+   "resumo": "Perguntas certas e conclusões com cuidado",
+   "nivel": "intermediario",
+   "tags": [
+    "análise de dados",
+    "tabela",
+    "vendas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "dados",
+     "rotulo": "Que dados são",
+     "tipo": "texto",
+     "placeholder": "Ex.: vendas por loja e mês de 2026",
+     "obrigatorio": true
+    },
+    {
+     "id": "perguntas",
+     "rotulo": "O que você quer saber",
+     "tipo": "area",
+     "placeholder": "Ex.: qual loja cresceu mais? há sazonalidade?",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise a tabela que vou colar ({{dados}}) para responder: {{perguntas}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada pergunta: a resposta, os números que a sustentam e o cálculo feito. Depois, 3 padrões que você notou e 3 perguntas que valeria investigar."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Separe o que os dados mostram do que é hipótese. Avise sobre dados faltando, valores estranhos e conclusões que a amostra não permite."
+    }
+   ],
+   "exemplo": {
+    "dados": "vendas por loja e por mês de 2026",
+    "perguntas": "qual loja cresceu mais? há algum mês fora do padrão?"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "dica": "Para tabelas grandes, peça a fórmula ou o código e rode você mesmo: as contas ficam confiáveis.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "sql",
+   "titulo": "Consulta SQL",
+   "resumo": "Com as tabelas certas e explicação",
+   "nivel": "intermediario",
+   "tags": [
+    "sql",
+    "banco de dados",
+    "consulta"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tabelas",
+     "rotulo": "Tabelas e colunas",
+     "tipo": "area",
+     "placeholder": "Ex.: pedidos(id, cliente_id, data, valor), clientes(id, nome, cidade)",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "pergunta",
+     "rotulo": "O que você quer saber",
+     "tipo": "area",
+     "placeholder": "Ex.: as 10 cidades com maior faturamento em 2026",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "banco",
+     "rotulo": "Banco de dados",
+     "tipo": "select",
+     "opcoes": [
+      "PostgreSQL",
+      "MySQL",
+      "SQL Server",
+      "SQLite",
+      "BigQuery"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma consulta {{banco}} para: {{pergunta}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Tabelas:\n{{tabelas}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "A consulta formatada, uma explicação de cada parte e um exemplo pequeno de resultado esperado. Avise sobre armadilhas (NULLs, duplicidade em junções, fuso de datas)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só as tabelas e colunas informadas; se faltar alguma, pergunte."
+    }
+   ],
+   "exemplo": {
+    "tabelas": "pedidos(id, cliente_id, data, valor, status)\nclientes(id, nome, cidade)",
+    "pergunta": "as 10 cidades com maior faturamento em 2026, só pedidos com status 'pago'",
+    "banco": "PostgreSQL"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   }
+  },
+  {
+   "id": "painel",
+   "titulo": "Desenhar um painel de indicadores",
+   "resumo": "Quais números, gráficos e para quem",
+   "nivel": "intermediario",
+   "tags": [
+    "dashboard",
+    "indicadores",
+    "kpi"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "area",
+     "rotulo": "Para qual área",
+     "tipo": "texto",
+     "placeholder": "Ex.: atendimento ao cliente",
+     "obrigatorio": true
+    },
+    {
+     "id": "quem",
+     "rotulo": "Quem vai usar",
+     "tipo": "texto",
+     "placeholder": "Ex.: supervisores, toda manhã"
+    },
+    {
+     "id": "dados",
+     "rotulo": "Dados disponíveis",
+     "tipo": "area",
+     "placeholder": "Ex.: chamados com data, canal, tempo de resposta, nota",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a desenhar um painel de indicadores para {{area}}{{#quem}}, usado por {{quem}}{{/quem}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Dados disponíveis: {{dados}}.",
+     "se": "dados"
+    },
+    {
+     "parte": "formato",
+     "texto": "Liste 6 a 8 indicadores com: definição exata (fórmula), por que importa, meta sugerida, tipo de gráfico mais adequado e o que fazer quando piorar. Sugira a disposição na tela, do mais ao menos importante."
+    }
+   ],
+   "exemplo": {
+    "area": "atendimento ao cliente",
+    "quem": "supervisores, toda manhã",
+    "dados": "chamados com data de abertura e fechamento, canal, assunto e nota de satisfação"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/medir-ganho",
+    "titulo": "Medir o ganho"
+   }
+  },
+  {
+   "id": "explicar-numeros",
+   "titulo": "Explicar números para quem decide",
+   "resumo": "Do gráfico à mensagem principal",
+   "nivel": "iniciante",
+   "tags": [
+    "comunicação",
+    "dados",
+    "relatório"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: diretoria",
+     "obrigatorio": true
+    },
+    {
+     "id": "numeros",
+     "rotulo": "Os números",
+     "tipo": "area",
+     "placeholder": "Ex.: vendas caíram 8% no trimestre; ticket médio subiu 5%",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme estes números em uma mensagem clara para {{para}}: {{numeros}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Uma frase com a mensagem principal, 3 tópicos de apoio e uma sugestão de gráfico. Não exagere a interpretação: diga o que os números não permitem concluir."
+    }
+   ],
+   "exemplo": {
+    "para": "diretoria",
+    "numeros": "vendas caíram 8% no trimestre; ticket médio subiu 5%; número de clientes caiu 12%; a queda foi maior nas lojas do interior"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   }
+  },
+  {
+   "id": "limpar-dados",
+   "titulo": "Limpar uma planilha bagunçada",
+   "resumo": "Passos e fórmulas para padronizar",
+   "nivel": "intermediario",
+   "tags": [
+    "limpeza de dados",
+    "planilha",
+    "padronizar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "problemas",
+     "rotulo": "Problemas na planilha",
+     "tipo": "area",
+     "placeholder": "Ex.: nomes com espaços sobrando, datas em formatos diferentes, CPFs com e sem ponto",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "programa",
+     "rotulo": "Programa",
+     "tipo": "select",
+     "opcoes": [
+      "Excel",
+      "Google Planilhas",
+      "Python (pandas)"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a limpar uma planilha em {{programa}} com estes problemas: {{problemas}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada problema: a fórmula ou o código, onde aplicar, um exemplo antes e depois e como conferir que deu certo. Comece pedindo para eu fazer uma cópia da planilha."
+    }
+   ],
+   "exemplo": {
+    "problemas": "nomes com espaços sobrando e maiúsculas misturadas; datas em formatos diferentes (10/03/2026 e 2026-03-10); linhas duplicadas",
+    "programa": "Google Planilhas"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   }
+  }
+ ]
+}

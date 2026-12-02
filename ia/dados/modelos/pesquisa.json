@@ -1,0 +1,296 @@
+{
+ "id": "pesquisa",
+ "titulo": "Pesquisa acadêmica",
+ "icone": "fa-microscope",
+ "cor": "#a78bfa",
+ "descricao": "Perguntas de pesquisa, revisão de literatura, metodologia, questionários e apresentação de TCC.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "pergunta-pesquisa",
+   "titulo": "Lapidar a pergunta de pesquisa",
+   "resumo": "De tema amplo a pergunta investigável",
+   "nivel": "intermediario",
+   "tags": [
+    "tcc",
+    "pergunta de pesquisa",
+    "metodologia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Seu tema",
+     "tipo": "area",
+     "placeholder": "Ex.: uso de celular e aprendizagem no ensino médio",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "curso",
+     "rotulo": "Curso e tipo de trabalho",
+     "tipo": "texto",
+     "placeholder": "Ex.: TCC de Pedagogia"
+    },
+    {
+     "id": "recursos",
+     "rotulo": "Tempo e acesso",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 meses; acesso a 2 escolas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a transformar este tema numa pergunta de pesquisa: {{tema}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Trabalho: {{curso}}.{{#recursos}} Tempo e acesso: {{recursos}}.{{/recursos}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Proponha 5 perguntas, da mais ampla à mais específica. Para cada uma: se é investigável no meu prazo, que dados exigiria e um risco. Recomende uma e explique por quê."
+    }
+   ],
+   "exemplo": {
+    "tema": "uso de celular e aprendizagem no ensino médio",
+    "curso": "TCC de Pedagogia",
+    "recursos": "6 meses; acesso a 2 escolas públicas"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto: quem, para quem e para quê"
+   }
+  },
+  {
+   "id": "revisao-literatura",
+   "titulo": "Planejar a revisão de literatura",
+   "resumo": "Termos de busca, bases e critérios",
+   "nivel": "intermediario",
+   "tags": [
+    "revisão de literatura",
+    "busca",
+    "bases"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: gamificação no ensino de matemática",
+     "obrigatorio": true
+    },
+    {
+     "id": "periodo",
+     "rotulo": "Período",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2016 a 2026"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a planejar uma revisão de literatura sobre {{tema}}{{#periodo}}, de {{periodo}}{{/periodo}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Entregue: palavras-chave em português e inglês com sinônimos, strings de busca com operadores (AND, OR), bases indicadas para a área, critérios de inclusão e exclusão e uma tabela-modelo para fichar os estudos."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Não liste artigos específicos como se existissem: a busca e a leitura dos estudos são minhas."
+    }
+   ],
+   "exemplo": {
+    "tema": "gamificação no ensino de matemática",
+    "periodo": "2016 a 2026"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/busca-documentos",
+    "titulo": "Buscar em documentos (RAG) sem programar"
+   },
+   "dica": "Use as strings nas bases de dados; a IA não substitui a busca."
+  },
+  {
+   "id": "questionario",
+   "titulo": "Questionário de pesquisa",
+   "resumo": "Perguntas claras e sem viés",
+   "nivel": "intermediario",
+   "tags": [
+    "questionário",
+    "survey",
+    "pesquisa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "O que você quer medir",
+     "tipo": "texto",
+     "placeholder": "Ex.: satisfação dos estudantes com o ensino remoto",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Quem responde",
+     "tipo": "texto",
+     "placeholder": "Ex.: universitários de 18 a 30 anos"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Número de perguntas",
+     "tipo": "select",
+     "opcoes": [
+      "8",
+      "12",
+      "15",
+      "20"
+     ],
+     "padrao": "12"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um questionário de {{qtd}} perguntas para medir: {{objetivo}}{{#publico}}. Respondentes: {{publico}}{{/publico}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Perguntas neutras (sem induzir resposta), uma ideia por pergunta, escalas consistentes, perguntas sensíveis no fim e opção \"prefiro não responder\" quando couber."
+    },
+    {
+     "parte": "formato",
+     "texto": "Agrupe por tema, indique o tipo de cada pergunta (escala, múltipla escolha, aberta) e inclua o texto de apresentação com consentimento e tempo estimado."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "satisfação dos estudantes com o ensino remoto",
+    "publico": "universitários de 18 a 30 anos",
+    "qtd": "12"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/vieses-modelo",
+    "titulo": "Vieses e limites dos modelos"
+   }
+  },
+  {
+   "id": "metodologia",
+   "titulo": "Escrever a metodologia",
+   "resumo": "Clara e replicável",
+   "nivel": "avancado",
+   "tags": [
+    "metodologia",
+    "tcc",
+    "artigo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "como",
+     "rotulo": "Como foi (ou será) a pesquisa",
+     "tipo": "area",
+     "placeholder": "Ex.: entrevistas semiestruturadas com 12 professores; análise de conteúdo",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Abordagem",
+     "tipo": "texto",
+     "placeholder": "Ex.: qualitativa"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Redija a seção de metodologia a partir destas informações: {{como}}{{#tipo}} (abordagem {{tipo}}){{/tipo}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Subseções: tipo de pesquisa, participantes e seleção, instrumentos, procedimentos de coleta, análise dos dados e cuidados éticos. Escreva o suficiente para outra pessoa repetir o estudo."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Não invente números, datas nem aprovações de comitê de ética: onde faltar, escreva [INSERIR]."
+    }
+   ],
+   "exemplo": {
+    "como": "entrevistas semiestruturadas com 12 professores de 3 escolas, gravadas com consentimento; transcrição e análise de conteúdo por categorias",
+    "tipo": "qualitativa"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/estrutura",
+    "titulo": "Estrutura: seções, marcações e ordem"
+   }
+  },
+  {
+   "id": "apresentar-tcc",
+   "titulo": "Roteiro da defesa do TCC",
+   "resumo": "Slides, fala e perguntas da banca",
+   "nivel": "intermediario",
+   "tags": [
+    "tcc",
+    "defesa",
+    "apresentação",
+    "banca"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "titulo",
+     "rotulo": "Título do trabalho",
+     "tipo": "texto",
+     "placeholder": "Ex.: celular em sala de aula: percepções de professores",
+     "obrigatorio": true
+    },
+    {
+     "id": "resumo",
+     "rotulo": "Resumo do trabalho",
+     "tipo": "area",
+     "placeholder": "Problema, método, principais resultados",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo de apresentação",
+     "tipo": "texto",
+     "placeholder": "Ex.: 15 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o roteiro da apresentação do meu TCC \"{{titulo}}\"{{#tempo}}, com {{tempo}}{{/tempo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Resumo: {{resumo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Slide a slide: título com a mensagem principal, conteúdo em tópicos e o que falar. Depois, 8 perguntas prováveis da banca com dicas de resposta."
+    }
+   ],
+   "exemplo": {
+    "titulo": "celular em sala de aula: percepções de professores do ensino médio",
+    "resumo": "investiguei como professores percebem o uso do celular; entrevistei 12 professores; a maioria vê potencial pedagógico, mas aponta falta de formação e regras claras",
+    "tempo": "15 minutos"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   }
+  }
+ ]
+}

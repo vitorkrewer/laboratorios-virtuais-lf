@@ -1,0 +1,575 @@
+{
+ "id": "claude-desktop",
+ "titulo": "Claude Desktop",
+ "icone": "fa-desktop",
+ "cor": "#d97757",
+ "descricao": "Prompts para o Claude trabalhar sozinho no computador: pastas, arquivos, pesquisas, navegador e tarefas agendadas.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras"
+ ],
+ "praticasPadrao": {
+  "etapas": true,
+  "perguntar": false
+ },
+ "modelos": [
+  {
+   "id": "cd-organizar-pasta",
+   "titulo": "Organizar uma pasta bagunçada",
+   "resumo": "Plano primeiro, depois move (nunca apaga)",
+   "nivel": "iniciante",
+   "tags": [
+    "organizar",
+    "arquivos",
+    "pastas",
+    "agente"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pasta",
+     "rotulo": "Qual pasta",
+     "tipo": "texto",
+     "placeholder": "Ex.: Downloads",
+     "obrigatorio": true
+    },
+    {
+     "id": "criterio",
+     "rotulo": "Organizar por",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "tipo",
+       "rotulo": "tipo de arquivo",
+       "valor": "tipo de arquivo (documentos, imagens, planilhas...)"
+      },
+      {
+       "id": "assunto",
+       "rotulo": "assunto",
+       "valor": "assunto, lendo o nome e o conteúdo"
+      },
+      {
+       "id": "data",
+       "rotulo": "data",
+       "valor": "ano e mês"
+      }
+     ],
+     "padrao": "assunto"
+    },
+    {
+     "id": "manter",
+     "rotulo": "O que não mexer",
+     "tipo": "texto",
+     "placeholder": "Ex.: a subpasta Contratos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize a pasta {{pasta}} por {{criterio}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Primeiro, liste o que encontrou e me mostre a estrutura de pastas que pretende criar, com quantos arquivos vão para cada uma. Só comece a mover depois que eu aprovar. Duplicados e arquivos sem uso claro vão para _revisar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não mexa em: {{manter}}.",
+     "se": "manter"
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Regras de segurança: não apague nada (mova para uma pasta _revisar); não envie mensagens, não compre, não publique e não envie formulários sem me mostrar antes e esperar meu \"pode\"; não digite senhas nem dados de pagamento; se algo inesperado aparecer, pare e me pergunte."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, entregue um relatório: o que foi feito, onde ficou cada resultado, o que não deu para fazer e por quê, e o que precisa da minha decisão."
+    }
+   ],
+   "exemplo": {
+    "pasta": "Downloads",
+    "criterio": "assunto",
+    "manter": "a subpasta Contratos"
+   },
+   "estude": {
+    "href": "../ferramentas/#/claude-desktop",
+    "titulo": "Guia do Claude Desktop"
+   },
+   "dica": "Dê acesso só à pasta da tarefa, não ao computador inteiro."
+  },
+  {
+   "id": "cd-renomear",
+   "titulo": "Renomear arquivos em lote",
+   "resumo": "Padrão de nomes, com prévia",
+   "nivel": "iniciante",
+   "tags": [
+    "renomear",
+    "lote",
+    "arquivos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pasta",
+     "rotulo": "Pasta",
+     "tipo": "texto",
+     "placeholder": "Ex.: Fotos/Viagem 2026",
+     "obrigatorio": true
+    },
+    {
+     "id": "padrao",
+     "rotulo": "Padrão de nome",
+     "tipo": "texto",
+     "placeholder": "Ex.: AAAA-MM-DD_lugar_numero",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Renomeie os arquivos da pasta {{pasta}} seguindo o padrão {{padrao}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Antes, mostre uma tabela com 10 exemplos (nome atual → nome novo) e como vai tratar os casos sem informação. Depois da minha aprovação, renomeie tudo e salve uma lista nome antigo → nome novo em renomeados.csv, para poder desfazer."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Regras de segurança: não apague nada (mova para uma pasta _revisar); não envie mensagens, não compre, não publique e não envie formulários sem me mostrar antes e esperar meu \"pode\"; não digite senhas nem dados de pagamento; se algo inesperado aparecer, pare e me pergunte."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, entregue um relatório: o que foi feito, onde ficou cada resultado, o que não deu para fazer e por quê, e o que precisa da minha decisão."
+    }
+   ],
+   "exemplo": {
+    "pasta": "Fotos/Viagem 2026",
+    "padrao": "AAAA-MM-DD_lugar_numero (data da foto)"
+   },
+   "estude": {
+    "href": "../ferramentas/#/claude-desktop",
+    "titulo": "Guia do Claude Desktop"
+   }
+  },
+  {
+   "id": "cd-ler-documentos",
+   "titulo": "Ler vários documentos e resumir",
+   "resumo": "Uma tabela comparando tudo",
+   "nivel": "intermediario",
+   "tags": [
+    "documentos",
+    "comparar",
+    "extrair",
+    "planilha"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pasta",
+     "rotulo": "Pasta com os documentos",
+     "tipo": "texto",
+     "placeholder": "Ex.: Propostas fornecedores",
+     "obrigatorio": true
+    },
+    {
+     "id": "extrair",
+     "rotulo": "O que extrair de cada um",
+     "tipo": "area",
+     "placeholder": "Ex.: empresa, valor total, prazo, garantia, multa",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "saida",
+     "rotulo": "Formato do resultado",
+     "tipo": "select",
+     "opcoes": [
+      "planilha Excel",
+      "documento Word",
+      "tabela em Markdown"
+     ],
+     "padrao": "planilha Excel"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Leia todos os documentos da pasta {{pasta}} e monte uma {{saida}} com: {{extrair}}."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Para cada dado, anote o arquivo e a página de onde saiu. O que não estiver no documento fica como \"não encontrado\"; não deduza valores."
+    },
+    {
+     "parte": "formato",
+     "texto": "Depois da tabela, escreva um resumo de 5 linhas com as diferenças mais importantes e os pontos que merecem atenção."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, entregue um relatório: o que foi feito, onde ficou cada resultado, o que não deu para fazer e por quê, e o que precisa da minha decisão."
+    }
+   ],
+   "exemplo": {
+    "pasta": "Propostas fornecedores",
+    "extrair": "empresa, valor total, prazo de entrega, garantia e multa por atraso",
+    "saida": "planilha Excel"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/busca-documentos",
+    "titulo": "Buscar em documentos (RAG) sem programar"
+   }
+  },
+  {
+   "id": "cd-pesquisa-planilha",
+   "titulo": "Pesquisar na web e montar uma planilha",
+   "resumo": "Com fontes e data de consulta",
+   "nivel": "intermediario",
+   "tags": [
+    "pesquisa",
+    "web",
+    "planilha"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "O que pesquisar",
+     "tipo": "texto",
+     "placeholder": "Ex.: cursos gratuitos de Excel com certificado",
+     "obrigatorio": true
+    },
+    {
+     "id": "colunas",
+     "rotulo": "Colunas da planilha",
+     "tipo": "area",
+     "placeholder": "Ex.: nome, instituição, carga horária, link, data da consulta",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantos itens",
+     "tipo": "select",
+     "opcoes": [
+      "10",
+      "15",
+      "20",
+      "30"
+     ],
+     "padrao": "15"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Pesquise na web {{tema}} e monte uma planilha com {{qtd}} itens e as colunas: {{colunas}}."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use sites oficiais sempre que possível. Inclua o link de cada item e a data da consulta. Se uma informação não estiver na página, deixe a célula vazia e marque em uma coluna de observações."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não crie contas, não aceite termos e não preencha formulários durante a pesquisa."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, entregue um relatório: o que foi feito, onde ficou cada resultado, o que não deu para fazer e por quê, e o que precisa da minha decisão."
+    }
+   ],
+   "exemplo": {
+    "tema": "cursos gratuitos de Excel com certificado, em português",
+    "colunas": "nome, instituição, carga horária, se tem certificado, link, data da consulta",
+    "qtd": "15"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/avaliar",
+    "titulo": "Avaliar uma resposta"
+   },
+   "dica": "Confira alguns links da planilha: sites mudam e a busca pode errar."
+  },
+  {
+   "id": "cd-agendada",
+   "titulo": "Tarefa agendada (relatório semanal)",
+   "resumo": "Um prompt que roda sozinho toda semana",
+   "nivel": "avancado",
+   "tags": [
+    "agendada",
+    "automação",
+    "relatório",
+    "rotina"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quando",
+     "rotulo": "Quando roda",
+     "tipo": "texto",
+     "placeholder": "Ex.: toda segunda às 8h",
+     "obrigatorio": true
+    },
+    {
+     "id": "o_que",
+     "rotulo": "O que fazer",
+     "tipo": "area",
+     "placeholder": "Ex.: ler as planilhas da pasta Vendas e resumir a semana anterior",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "onde",
+     "rotulo": "Onde salvar o resultado",
+     "tipo": "texto",
+     "placeholder": "Ex.: pasta Relatórios, com a data no nome"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "contexto",
+     "texto": "Esta tarefa roda sozinha ({{quando}}), sem ninguém acompanhando. Trabalhe só com o que estiver disponível e não espere respostas minhas."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "{{o_que}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Salve o resultado em {{onde}}. Comece o arquivo com 3 linhas: o que mudou desde a semana anterior, o que precisa de atenção e o que ficou faltando.",
+     "se": "onde"
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Se faltar um arquivo ou algo estiver estranho, registre no início do relatório e siga com o resto. Não apague, não envie e não publique nada."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, entregue um relatório: o que foi feito, onde ficou cada resultado, o que não deu para fazer e por quê, e o que precisa da minha decisão."
+    }
+   ],
+   "exemplo": {
+    "quando": "toda segunda às 8h",
+    "o_que": "Ler as planilhas da pasta Vendas, comparar a semana anterior com a média das 4 semanas antes dela e apontar produtos com queda acima de 15%.",
+    "onde": "pasta Relatórios, com a data no nome do arquivo"
+   },
+   "estude": {
+    "href": "../ferramentas/#/claude-desktop",
+    "titulo": "Guia do Claude Desktop"
+   },
+   "dica": "Rode a tarefa uma vez acompanhando antes de deixá-la agendada.",
+   "praticasPadrao": {
+    "perguntar": false,
+    "etapas": false
+   }
+  },
+  {
+   "id": "cd-navegador",
+   "titulo": "Tarefa no navegador com confirmação",
+   "resumo": "Ele faz, você aprova o passo final",
+   "nivel": "intermediario",
+   "tags": [
+    "navegador",
+    "web",
+    "formulário",
+    "agente"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "site",
+     "rotulo": "Site",
+     "tipo": "texto",
+     "placeholder": "Ex.: site da prefeitura",
+     "obrigatorio": true
+    },
+    {
+     "id": "tarefa",
+     "rotulo": "O que fazer lá",
+     "tipo": "area",
+     "placeholder": "Ex.: encontrar como pedir a segunda via do IPTU e preencher até antes de enviar",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "No navegador, acesse {{site}} e: {{tarefa}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Antes de qualquer envio, pagamento, aceite de termos ou criação de conta, pare, mostre o que está na tela e o que vai acontecer, e espere minha confirmação."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Regras de segurança: não apague nada (mova para uma pasta _revisar); não envie mensagens, não compre, não publique e não envie formulários sem me mostrar antes e esperar meu \"pode\"; não digite senhas nem dados de pagamento; se algo inesperado aparecer, pare e me pergunte."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, entregue um relatório: o que foi feito, onde ficou cada resultado, o que não deu para fazer e por quê, e o que precisa da minha decisão."
+    }
+   ],
+   "exemplo": {
+    "site": "site da prefeitura da minha cidade",
+    "tarefa": "encontrar como pedir a segunda via do IPTU, juntar os documentos necessários e preencher o formulário até antes de enviar"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/agentes",
+    "titulo": "Agentes: o laço e os limites"
+   },
+   "dica": "Senhas e códigos de verificação você digita; o Claude não deve receber essas informações."
+  },
+  {
+   "id": "cd-converter",
+   "titulo": "Converter arquivos em lote",
+   "resumo": "PDFs, imagens e planilhas",
+   "nivel": "iniciante",
+   "tags": [
+    "converter",
+    "pdf",
+    "lote"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pasta",
+     "rotulo": "Pasta",
+     "tipo": "texto",
+     "placeholder": "Ex.: Notas fiscais 2026",
+     "obrigatorio": true
+    },
+    {
+     "id": "de",
+     "rotulo": "De",
+     "tipo": "texto",
+     "placeholder": "Ex.: PDF",
+     "obrigatorio": true
+    },
+    {
+     "id": "para",
+     "rotulo": "Para",
+     "tipo": "texto",
+     "placeholder": "Ex.: uma planilha com os dados de cada nota",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Converta os arquivos {{de}} da pasta {{pasta}} em {{para}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Faça primeiro com 2 arquivos e me mostre o resultado. Depois da minha aprovação, faça o resto. Mantenha os originais intactos e salve os novos numa subpasta convertidos."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "No fim, entregue um relatório: o que foi feito, onde ficou cada resultado, o que não deu para fazer e por quê, e o que precisa da minha decisão."
+    }
+   ],
+   "exemplo": {
+    "pasta": "Notas fiscais 2026",
+    "de": "PDF",
+    "para": "uma planilha com número, data, fornecedor e valor de cada nota"
+   },
+   "estude": {
+    "href": "../ferramentas/#/claude-desktop",
+    "titulo": "Guia do Claude Desktop"
+   }
+  },
+  {
+   "id": "cd-instrucoes",
+   "titulo": "Instruções permanentes para o Claude",
+   "resumo": "O texto que ele lê antes de toda tarefa",
+   "nivel": "intermediario",
+   "tags": [
+    "instruções",
+    "personalizar",
+    "configuração"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "sobre",
+     "rotulo": "Sobre você e seu trabalho",
+     "tipo": "area",
+     "placeholder": "Ex.: sou contadora autônoma; atendo 30 pequenas empresas",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "preferencias",
+     "rotulo": "Como você gosta das entregas",
+     "tipo": "area",
+     "placeholder": "Ex.: planilhas em Excel; textos curtos; datas dd/mm/aaaa",
+     "linhas": 2
+    },
+    {
+     "id": "nunca",
+     "rotulo": "O que ele nunca deve fazer",
+     "tipo": "area",
+     "placeholder": "Ex.: enviar e-mail a clientes sem eu ler",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um texto de instruções permanentes para um assistente de IA que trabalha nos meus arquivos, com no máximo 250 palavras, em tópicos curtos."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Sobre mim: {{sobre}}.{{#preferencias}}\nPreferências: {{preferencias}}.{{/preferencias}}{{#nunca}}\nNunca: {{nunca}}.{{/nunca}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Seções: quem sou, como entregar (formatos, nomes de arquivo, idioma), como trabalhar (planejar antes, perguntar quando houver dúvida importante, relatório no fim) e limites (o que nunca fazer sem pedir)."
+    }
+   ],
+   "exemplo": {
+    "sobre": "sou contadora autônoma; atendo 30 pequenas empresas; cada cliente tem uma pasta com o CNPJ no nome",
+    "preferencias": "planilhas em Excel; textos curtos; datas no formato dd/mm/aaaa",
+    "nunca": "enviar e-mail a clientes sem eu ler; apagar arquivos; mexer na pasta Fiscal"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/modelos-equipe",
+    "titulo": "Modelos de prompt para a equipe"
+   },
+   "dica": "Cole o resultado nas instruções do aplicativo (gerais ou da pasta) e ajuste com o uso.",
+   "praticasPadrao": {
+    "etapas": false
+   }
+  },
+  {
+   "id": "cd-relatorio-final",
+   "titulo": "Pedir um relatório do que foi feito",
+   "resumo": "Para revisar o trabalho do agente",
+   "nivel": "iniciante",
+   "tags": [
+    "relatório",
+    "revisão",
+    "auditoria"
+   ],
+   "formato": "texto",
+   "campos": [],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Antes de encerrar, faça um relatório desta sessão de trabalho."
+    },
+    {
+     "parte": "formato",
+     "texto": "Seções: arquivos criados (com caminho), arquivos alterados ou movidos (de onde → para onde), o que ficou pela metade, decisões que você tomou sozinho e por quê, e o que eu devo conferir primeiro."
+    }
+   ],
+   "exemplo": {},
+   "estude": {
+    "href": "../programadores/#/teoria/agentes",
+    "titulo": "Agentes: o laço e os limites"
+   },
+   "praticasPadrao": {
+    "etapas": false
+   }
+  }
+ ]
+}

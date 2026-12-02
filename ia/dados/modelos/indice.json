@@ -1,5 +1,5 @@
 {
- "sobre": "Índice da Biblioteca de modelos da Oficina de Prompts. Para acrescentar uma coleção, crie o arquivo JSON nesta pasta e inclua uma linha aqui.",
+ "sobre": "Índice da Biblioteca de modelos da Oficina de Prompts.",
  "niveis": [
   {
    "id": "iniciante",
@@ -17,46 +17,188 @@
    "descricao": "Técnicas como exemplos, etapas, autocrítica e saídas estruturadas."
   }
  ],
- "colecoes": [
+ "grupos": [
   {
-   "id": "casa",
-   "arquivo": "casa.json"
+   "id": "pessoal",
+   "titulo": "Vida pessoal",
+   "colecoes": [
+    "casa",
+    "familia",
+    "dinheiro",
+    "saude",
+    "cidadania",
+    "primeiros"
+   ]
   },
   {
-   "id": "estudos",
-   "arquivo": "estudos.json"
-  },
-  {
-   "id": "escrita",
-   "arquivo": "escrita.json"
+   "id": "estudo",
+   "titulo": "Estudo e ensino",
+   "colecoes": [
+    "estudos",
+    "idiomas",
+    "professores",
+    "pesquisa",
+    "didaticos"
+   ]
   },
   {
    "id": "trabalho",
-   "arquivo": "trabalho.json"
+   "titulo": "Trabalho e negócios",
+   "colecoes": [
+    "trabalho",
+    "escrita",
+    "negocios",
+    "carreira",
+    "decisoes",
+    "criar",
+    "dados"
+   ]
   },
   {
-   "id": "decisoes",
-   "arquivo": "decisoes.json"
+   "id": "tecnologia",
+   "titulo": "Técnicas e código",
+   "colecoes": [
+    "tecnicas",
+    "codigo"
+   ]
+  },
+  {
+   "id": "ferramentas",
+   "titulo": "Ferramentas de IA",
+   "colecoes": [
+    "claude-desktop",
+    "notebooklm",
+    "gemini",
+    "cursor",
+    "antigravity"
+   ]
+  }
+ ],
+ "colecoes": [
+  {
+   "id": "casa",
+   "arquivo": "casa.json",
+   "grupo": "pessoal"
+  },
+  {
+   "id": "familia",
+   "arquivo": "familia.json",
+   "grupo": "pessoal"
+  },
+  {
+   "id": "dinheiro",
+   "arquivo": "dinheiro.json",
+   "grupo": "pessoal"
   },
   {
    "id": "saude",
-   "arquivo": "saude.json"
+   "arquivo": "saude.json",
+   "grupo": "pessoal"
   },
   {
-   "id": "criar",
-   "arquivo": "criar.json"
+   "id": "cidadania",
+   "arquivo": "cidadania.json",
+   "grupo": "pessoal"
   },
   {
-   "id": "codigo",
-   "arquivo": "codigo.json"
+   "id": "primeiros",
+   "arquivo": "primeiros.json",
+   "grupo": "pessoal"
   },
   {
-   "id": "tecnicas",
-   "arquivo": "tecnicas.json"
+   "id": "estudos",
+   "arquivo": "estudos.json",
+   "grupo": "estudo"
+  },
+  {
+   "id": "idiomas",
+   "arquivo": "idiomas.json",
+   "grupo": "estudo"
+  },
+  {
+   "id": "professores",
+   "arquivo": "professores.json",
+   "grupo": "estudo"
+  },
+  {
+   "id": "pesquisa",
+   "arquivo": "pesquisa.json",
+   "grupo": "estudo"
   },
   {
    "id": "didaticos",
-   "arquivo": "didaticos.json"
+   "arquivo": "didaticos.json",
+   "grupo": "estudo"
+  },
+  {
+   "id": "trabalho",
+   "arquivo": "trabalho.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "escrita",
+   "arquivo": "escrita.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "negocios",
+   "arquivo": "negocios.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "carreira",
+   "arquivo": "carreira.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "decisoes",
+   "arquivo": "decisoes.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "criar",
+   "arquivo": "criar.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "dados",
+   "arquivo": "dados.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "tecnicas",
+   "arquivo": "tecnicas.json",
+   "grupo": "tecnologia"
+  },
+  {
+   "id": "codigo",
+   "arquivo": "codigo.json",
+   "grupo": "tecnologia"
+  },
+  {
+   "id": "claude-desktop",
+   "arquivo": "claude-desktop.json",
+   "grupo": "ferramentas"
+  },
+  {
+   "id": "notebooklm",
+   "arquivo": "notebooklm.json",
+   "grupo": "ferramentas"
+  },
+  {
+   "id": "gemini",
+   "arquivo": "gemini.json",
+   "grupo": "ferramentas"
+  },
+  {
+   "id": "cursor",
+   "arquivo": "cursor.json",
+   "grupo": "ferramentas"
+  },
+  {
+   "id": "antigravity",
+   "arquivo": "antigravity.json",
+   "grupo": "ferramentas"
   }
  ]
 }

@@ -1,0 +1,442 @@
+{
+ "id": "professores",
+ "titulo": "Sala de aula",
+ "icone": "fa-chalkboard-user",
+ "cor": "#2dd4bf",
+ "descricao": "Planos de aula, atividades, rubricas, adaptações, comunicação com famílias e feedback.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "etapas"
+ ],
+ "modelos": [
+  {
+   "id": "plano-aula",
+   "titulo": "Plano de aula",
+   "resumo": "Objetivos, sequência e avaliação",
+   "nivel": "iniciante",
+   "tags": [
+    "plano de aula",
+    "professor",
+    "bncc"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5º ano, 28 alunos",
+     "obrigatorio": true
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 50 minutos"
+    },
+    {
+     "id": "recursos",
+     "rotulo": "Recursos disponíveis",
+     "tipo": "texto",
+     "placeholder": "Ex.: quadro, papel, sem projetor"
+    },
+    {
+     "id": "bncc",
+     "rotulo": "Habilidade da BNCC (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: EF05MA03"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de aula sobre {{tema}} para {{turma}}, com {{duracao}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Recursos: {{recursos}}.{{#bncc}} Habilidade: {{bncc}}.{{/bncc}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Seções: objetivos (com verbos observáveis), sequência com tempo de cada momento (abertura, desenvolvimento ativo, fechamento), atividade prática, como verificar a aprendizagem e adaptação para quem terminar antes ou tiver dificuldade."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Se citar uma habilidade da BNCC, marque [VERIFICAR] para eu conferir o código e o texto."
+    }
+   ],
+   "exemplo": {
+    "tema": "frações equivalentes",
+    "turma": "5º ano, 28 alunos",
+    "duracao": "50 minutos",
+    "recursos": "quadro, papel colorido e tesoura; sem projetor",
+    "bncc": "EF05MA03"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto: quem, para quem e para quê"
+   }
+  },
+  {
+   "id": "rubrica",
+   "titulo": "Rubrica de avaliação",
+   "resumo": "Critérios e níveis claros",
+   "nivel": "intermediario",
+   "tags": [
+    "rubrica",
+    "avaliação",
+    "critérios"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "atividade",
+     "rotulo": "Atividade",
+     "tipo": "texto",
+     "placeholder": "Ex.: apresentação oral sobre biomas",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 7º ano"
+    },
+    {
+     "id": "criterios",
+     "rotulo": "Critérios (opcional)",
+     "tipo": "area",
+     "placeholder": "Um por linha, se já tiver",
+     "linhas": 3
+    },
+    {
+     "id": "niveis",
+     "rotulo": "Níveis",
+     "tipo": "select",
+     "opcoes": [
+      "3",
+      "4",
+      "5"
+     ],
+     "padrao": "4"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma rubrica para avaliar: {{atividade}}{{#turma}} ({{turma}}){{/turma}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Use estes critérios:\n{{criterios|lista}}",
+     "se": "criterios"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com {{niveis}} níveis por critério, descrições observáveis (o que o aluno faz em cada nível), sem termos vagos como \"bom\" ou \"ruim\". Inclua a pontuação e uma versão em linguagem simples para os alunos."
+    }
+   ],
+   "exemplo": {
+    "atividade": "apresentação oral sobre biomas brasileiros",
+    "turma": "7º ano",
+    "criterios": "conteúdo correto\norganização\nuso de recursos visuais\ncomunicação oral",
+    "niveis": "4"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/avaliacao",
+    "titulo": "Avaliar prompts com casos de teste"
+   }
+  },
+  {
+   "id": "adaptar-atividade",
+   "titulo": "Adaptar uma atividade para inclusão",
+   "resumo": "Mesmo objetivo, outros caminhos",
+   "nivel": "intermediario",
+   "tags": [
+    "inclusão",
+    "adaptação",
+    "acessibilidade",
+    "educação especial"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "atividade",
+     "rotulo": "A atividade original",
+     "tipo": "area",
+     "placeholder": "Ex.: texto de 2 páginas sobre o ciclo da água com 10 perguntas",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "necessidade",
+     "rotulo": "Necessidades dos estudantes",
+     "tipo": "area",
+     "placeholder": "Ex.: aluno com dislexia; aluna com TDAH",
+     "ajuda": "Não use nomes reais.",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Adapte esta atividade mantendo o mesmo objetivo de aprendizagem: {{atividade}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Necessidades: {{necessidade}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada necessidade: o que muda (formato, quantidade, apoio visual, tempo, forma de resposta) e a versão adaptada pronta. No fim, o que observar para saber se a adaptação funcionou."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Orientações gerais de sala de aula; o acompanhamento individual é com a equipe pedagógica e os profissionais que atendem o estudante."
+    }
+   ],
+   "exemplo": {
+    "atividade": "texto de 2 páginas sobre o ciclo da água com 10 perguntas discursivas",
+    "necessidade": "um estudante com dislexia; uma estudante com TDAH"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto: quem, para quem e para quê"
+   }
+  },
+  {
+   "id": "comunicado-familias",
+   "titulo": "Comunicado para as famílias",
+   "resumo": "Claro, curto e acolhedor",
+   "nivel": "iniciante",
+   "tags": [
+    "comunicado",
+    "famílias",
+    "escola"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "area",
+     "placeholder": "Ex.: passeio ao museu dia 15, autorização até dia 10, levar lanche",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2º ano B"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um comunicado para as famílias{{#turma}} do {{turma}}{{/turma}} sobre: {{assunto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 120 palavras, com as informações importantes em destaque (data, horário, o que levar, prazo) e uma versão ainda mais curta para WhatsApp."
+    }
+   ],
+   "exemplo": {
+    "assunto": "passeio ao museu dia 15, saída às 8h e volta às 12h; autorização assinada até dia 10; levar lanche e garrafa de água",
+    "turma": "2º ano B"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   }
+  },
+  {
+   "id": "feedback-aluno",
+   "titulo": "Feedback para um trabalho de aluno",
+   "resumo": "Específico e encorajador",
+   "nivel": "iniciante",
+   "tags": [
+    "feedback",
+    "correção",
+    "aluno"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "atividade",
+     "rotulo": "Atividade",
+     "tipo": "texto",
+     "placeholder": "Ex.: redação sobre meio ambiente",
+     "obrigatorio": true
+    },
+    {
+     "id": "observacoes",
+     "rotulo": "Suas observações",
+     "tipo": "area",
+     "placeholder": "Ex.: boas ideias, parágrafos sem ligação, conclusão fraca",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "idade",
+     "rotulo": "Idade ou série",
+     "tipo": "texto",
+     "placeholder": "Ex.: 8º ano"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um feedback para o trabalho \"{{atividade}}\"{{#idade}} de um aluno do {{idade}}{{/idade}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Minhas observações: {{observacoes}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Estrutura: o que está bom (específico), 2 pontos para melhorar com um exemplo de como fazer, e uma pergunta que faça o aluno pensar. Até 100 palavras, tom encorajador."
+    }
+   ],
+   "exemplo": {
+    "atividade": "redação sobre meio ambiente",
+    "observacoes": "boas ideias e exemplos; parágrafos sem ligação; conclusão repete a introdução",
+    "idade": "8º ano"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/autocritica",
+    "titulo": "Autocrítica, revisão e votação"
+   }
+  },
+  {
+   "id": "atividade-ativa",
+   "titulo": "Atividade de aprendizagem ativa",
+   "resumo": "Dinâmica com o conteúdo da aula",
+   "nivel": "intermediario",
+   "tags": [
+    "metodologia ativa",
+    "dinâmica",
+    "atividade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conteudo",
+     "rotulo": "Conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: cadeias alimentares",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma e tempo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 minutos",
+     "obrigatorio": true
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Formato",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "grupo",
+       "rotulo": "em grupos",
+       "valor": "em grupos pequenos"
+      },
+      {
+       "id": "jogo",
+       "rotulo": "jogo",
+       "valor": "em forma de jogo"
+      },
+      {
+       "id": "caso",
+       "rotulo": "estudo de caso",
+       "valor": "com um estudo de caso"
+      },
+      {
+       "id": "sala",
+       "rotulo": "sala invertida",
+       "valor": "como sala de aula invertida"
+      }
+     ],
+     "padrao": "grupo"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma atividade {{tipo}} sobre {{conteudo}} para {{turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Inclua: objetivo, materiais, passo a passo com tempo, papel de cada aluno, instruções para os alunos em linguagem simples e como fechar a atividade verificando o que aprenderam."
+    }
+   ],
+   "exemplo": {
+    "conteudo": "cadeias alimentares",
+    "turma": "6º ano, 30 minutos",
+    "tipo": "jogo"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   }
+  },
+  {
+   "id": "pei",
+   "titulo": "Resumo de reunião pedagógica",
+   "resumo": "Decisões e encaminhamentos por estudante",
+   "nivel": "intermediario",
+   "tags": [
+    "conselho de classe",
+    "registro",
+    "reunião"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "reuniao",
+     "rotulo": "Que reunião",
+     "tipo": "texto",
+     "placeholder": "Ex.: conselho de classe do 2º bimestre",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize as anotações abaixo ({{reuniao}}) em um registro claro."
+    },
+    {
+     "parte": "formato",
+     "texto": "Por estudante (use só iniciais): situação, decisões e encaminhamentos com responsável e prazo. Depois, encaminhamentos gerais da turma."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só o que está nas anotações; não acrescente diagnósticos nem julgamentos. Onde faltar responsável ou prazo, escreva [FALTA DADO]."
+    }
+   ],
+   "exemplo": {
+    "reuniao": "conselho de classe do 2º bimestre"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   },
+   "dica": "Use iniciais em vez de nomes e não cole dados de saúde dos estudantes.",
+   "praticas": {
+    "material": "sempre"
+   }
+  }
+ ]
+}

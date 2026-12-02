@@ -11,7 +11,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblioteca de Modelos de Prompt | Learning Fly</title>
-    <meta name="description" content="Modelos de prompt prontos para preencher e copiar: casa, estudos, escrita, trabalho, decisões, saúde, criatividade, programação, técnicas avançadas e material didático. Do iniciante ao avançado, com o prompt anotado parte por parte.">
+    <meta name="description" content="Modelos de prompt prontos para preencher e copiar: casa, família, dinheiro, estudos, sala de aula, trabalho, pequenos negócios, carreira, dados, programação e ferramentas como Claude Desktop, NotebookLM, Gemini, Cursor e Antigravity. Do iniciante ao avançado, com o prompt anotado parte por parte.">
     <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@
             <a href="../construtor/"><i class="fa-solid fa-shoe-prints"></i><span>Passo a passo</span></a>
             <a href="./" class="on"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
             <a href="../gerador/"><i class="fa-solid fa-chalkboard-user"></i><span>Didáticos</span></a>
+            <a href="../ferramentas/"><i class="fa-solid fa-toolbox"></i><span>Ferramentas</span></a>
         </nav>
     </header>
 
@@ -37,13 +38,15 @@
                 <div class="page-head gp-head">
                     <span class="eyebrow"><i class="fa-solid fa-book-open-reader"></i> Oficina de Prompts</span>
                     <h1>Biblioteca de modelos</h1>
-                    <p>Modelos de prompt prontos para o dia a dia, os estudos, o trabalho e a programação. Escolha um, preencha os campos e copie. Cada prompt aparece <strong>anotado</strong>: você vê para que serve cada parte e aprende a escrever os seus.</p>
+                    <p>Modelos de prompt prontos para a vida pessoal, os estudos, o trabalho e as ferramentas de IA mais usadas. Escolha um, preencha os campos e copie. Cada prompt aparece <strong>anotado</strong>: você vê para que serve cada parte e aprende a escrever os seus.</p>
                 </div>
                 <div class="bl-filters">
-                    <label class="bl-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="blQ" placeholder="Buscar: e-mail, viagem, redação, planilha, bug..." autocomplete="off"></label>
+                    <label class="bl-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="blQ" placeholder="Buscar: e-mail, viagem, redação, preço, NotebookLM, pasta..." autocomplete="off"></label>
                     <div class="gp-seg" id="blLevel" role="radiogroup" aria-label="Nível"></div>
                 </div>
+                <div class="gp-seg bl-groups" id="blGroups" role="radiogroup" aria-label="Grupos"></div>
                 <div class="bl-chips" id="blCols" role="group" aria-label="Coleções"></div>
+                <p class="bl-coldesc" id="blColDesc" hidden></p>
                 <p class="bl-count" id="blCount" aria-live="polite"></p>
                 <div class="bl-grid" id="blGrid"></div>
             </div>
@@ -84,7 +87,7 @@
 
     <footer class="foot">
         <span>Biblioteca de Modelos · <a href="../oficina/">Oficina de Prompts</a> · <a href="../">IA e Engenharia de Prompt</a> · <a href="../../">Learning Fly</a></span>
-        <span>Os modelos ficam em arquivos JSON: novos modelos entram sem mudar o código.</span>
+        <span>Preencha, copie e cole no assistente de IA que você usa.</span>
     </footer>
 
     <script src="../oficina/kit.js"></script>

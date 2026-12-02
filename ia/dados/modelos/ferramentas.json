@@ -1,0 +1,361 @@
+{
+ "sobre": "Guias das ferramentas de IA da Oficina de Prompts.",
+ "atualizado": "dezembro de 2026",
+ "aviso": "Recursos, nomes de menus, planos e preços dessas ferramentas mudam com frequência. Use este guia para entender o que cada uma faz e como pedir bem; confirme os detalhes no site oficial antes de assinar ou instalar.",
+ "regras": [
+  {
+   "icone": "fa-folder-open",
+   "titulo": "Dê o mínimo de acesso",
+   "texto": "Uma pasta de trabalho, não o disco inteiro. Um projeto, não todos. Conexões só com as contas que a tarefa usa."
+  },
+  {
+   "icone": "fa-list-check",
+   "titulo": "Plano antes, ação depois",
+   "texto": "Peça para o agente mostrar o plano e espere seu \"pode\". Corrigir o rumo no plano custa muito menos do que desfazer o trabalho."
+  },
+  {
+   "icone": "fa-hand",
+   "titulo": "Você aprova o que não tem volta",
+   "texto": "Enviar, publicar, pagar, apagar, aceitar termos: o agente para e pergunta. Senhas e códigos você digita."
+  },
+  {
+   "icone": "fa-box-archive",
+   "titulo": "Mover em vez de apagar",
+   "texto": "Peça que arquivos duvidosos vão para uma pasta _revisar. Antes de tarefas grandes, faça uma cópia."
+  },
+  {
+   "icone": "fa-clipboard-check",
+   "titulo": "Relatório no fim",
+   "texto": "O que foi feito, onde está, o que ficou faltando e o que você precisa conferir. Confira por amostragem."
+  },
+  {
+   "icone": "fa-shield-halved",
+   "titulo": "Desconfie de ordens escondidas",
+   "texto": "Páginas e arquivos podem conter instruções para a IA. O agente só deve seguir o que você pediu no chat."
+  }
+ ],
+ "escolher": [
+  {
+   "quero": "Estudar um material ou pesquisar só nas minhas fontes",
+   "usar": "notebooklm"
+  },
+  {
+   "quero": "Ouvir um resumo em formato de conversa enquanto faço outra coisa",
+   "usar": "notebooklm"
+  },
+  {
+   "quero": "Organizar arquivos, ler muitos documentos e montar planilhas no meu computador",
+   "usar": "claude-desktop"
+  },
+  {
+   "quero": "Deixar uma tarefa rodando sozinha toda semana",
+   "usar": "claude-desktop"
+  },
+  {
+   "quero": "Pesquisa longa na web com relatório e fontes",
+   "usar": "gemini"
+  },
+  {
+   "quero": "Um assistente meu, com instruções fixas, para uma tarefa que repito",
+   "usar": "gemini"
+  },
+  {
+   "quero": "Programar com ajuda, revisando cada mudança no editor",
+   "usar": "cursor"
+  },
+  {
+   "quero": "Delegar tarefas de programação para agentes que testam no navegador",
+   "usar": "antigravity"
+  }
+ ],
+ "ferramentas": [
+  {
+   "id": "claude-desktop",
+   "nome": "Claude Desktop",
+   "empresa": "Anthropic",
+   "icone": "fa-desktop",
+   "cor": "#d97757",
+   "tipo": "Assistente que trabalha no seu computador",
+   "resumo": "O aplicativo do Claude para Windows e macOS. Além de conversar, ele pode trabalhar sozinho em pastas que você escolhe: ler e organizar arquivos, montar planilhas, documentos e apresentações, pesquisar na web, usar um navegador e rodar tarefas agendadas.",
+   "paraQuem": "Quem tem tarefas repetitivas com arquivos e documentos, e quer delegar o trabalho inteiro, não só pedir um texto.",
+   "recursos": [
+    {
+     "titulo": "Conversa, trabalho e código",
+     "texto": "O aplicativo reúne a conversa comum, o modo em que o Claude executa tarefas longas com seus arquivos e um modo para programação. Os nomes e a forma de alternar entre eles podem mudar entre versões."
+    },
+    {
+     "titulo": "Pastas que você escolhe",
+     "texto": "Você conecta uma pasta e o Claude lê, cria e altera arquivos ali dentro. Ele entrega o resultado para você revisar."
+    },
+    {
+     "titulo": "Tarefas agendadas",
+     "texto": "Um pedido pode rodar sozinho em um horário fixo, como um relatório toda segunda de manhã."
+    },
+    {
+     "titulo": "Navegador e conectores",
+     "texto": "Ele pode navegar em sites e se conectar a aplicativos como e-mail, agenda e armazenamento em nuvem, quando você autoriza."
+    },
+    {
+     "titulo": "Instruções permanentes",
+     "texto": "Você escreve uma vez quem é e como gosta das entregas, e ele segue em toda tarefa. Pode haver instruções gerais e por pasta."
+    },
+    {
+     "titulo": "Habilidades e plugins",
+     "texto": "Pacotes de instruções para tarefas específicas, como criar planilhas no padrão da sua empresa."
+    }
+   ],
+   "passos": [
+    "Baixe o aplicativo no site oficial e entre com sua conta (o trabalho com arquivos exige um plano pago).",
+    "Crie uma pasta só para testar, com cópias de alguns arquivos.",
+    "Conecte essa pasta e peça uma tarefa pequena, como o modelo \"Organizar uma pasta bagunçada\".",
+    "Leia o plano que ele mostrar, ajuste e aprove. Acompanhe a primeira execução.",
+    "Escreva suas instruções permanentes com o modelo \"Instruções permanentes para o Claude\".",
+    "Só depois de confiar no resultado, agende tarefas e conecte outros aplicativos."
+   ],
+   "praticas": [
+    "Peça o plano antes e o relatório depois, sempre.",
+    "Comece com cópias dos arquivos, não com os originais.",
+    "Diga o critério de pronto: como você vai saber que ficou certo.",
+    "Em tarefas agendadas, escreva o prompt como se ninguém fosse responder dúvidas."
+   ],
+   "cuidados": [
+    "Ele age de verdade: arquivos movidos e mensagens enviadas são reais.",
+    "Páginas e documentos podem conter instruções escondidas; ele deve seguir só o que você pediu.",
+    "Não entregue senhas nem dados de cartão; você digita o que for sensível.",
+    "Revise por amostragem: abra alguns arquivos e confira alguns números."
+   ],
+   "site": {
+    "href": "https://claude.com/download",
+    "rotulo": "claude.com/download"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/agentes",
+    "titulo": "Agentes: o laço e os limites"
+   }
+  },
+  {
+   "id": "notebooklm",
+   "nome": "NotebookLM",
+   "empresa": "Google",
+   "icone": "fa-book-open-reader",
+   "cor": "#60a5fa",
+   "tipo": "Caderno de estudo e pesquisa com as suas fontes",
+   "resumo": "Você coloca suas fontes (PDFs, sites, vídeos, documentos, anotações) num caderno e conversa com elas. As respostas vêm com citações que levam ao trecho original. O painel Studio transforma as fontes em resumos em áudio e vídeo, mapas mentais, relatórios, cartões, quizzes, infográficos e apresentações.",
+   "paraQuem": "Estudantes, professores, pesquisadores e qualquer pessoa que precisa entender bem um material específico.",
+   "recursos": [
+    {
+     "titulo": "Respostas presas às fontes",
+     "texto": "Ele responde com base no que está no caderno e mostra de onde tirou cada afirmação. Isso reduz invenções, mas não elimina: clique nas citações."
+    },
+    {
+     "titulo": "Resumo em áudio",
+     "texto": "Uma conversa entre duas vozes sobre o seu material. Dá para personalizar o foco, o público e o tamanho."
+    },
+    {
+     "titulo": "Resumo em vídeo",
+     "texto": "Uma explicação narrada com imagens e esquemas, também personalizável."
+    },
+    {
+     "titulo": "Estudo ativo",
+     "texto": "Mapas mentais, cartões de memorização, quizzes, guias de estudo e relatórios gerados a partir das fontes."
+    },
+    {
+     "titulo": "Busca de fontes",
+     "texto": "Ele pode procurar fontes na web sobre um tema para você escolher o que entra no caderno."
+    }
+   ],
+   "passos": [
+    "Entre em notebooklm.google.com com uma conta Google.",
+    "Crie um caderno por assunto (uma disciplina, um projeto) e adicione as fontes.",
+    "Comece perguntando: \"Quais são os temas centrais destas fontes?\"",
+    "Use os modelos desta coleção para guias de estudo e para personalizar o áudio.",
+    "Gere um quiz e responda sem olhar; volte às fontes no que errar."
+   ],
+   "praticas": [
+    "Um caderno por assunto: fontes misturadas geram respostas confusas.",
+    "Prefira fontes confiáveis e com data.",
+    "Peça comparações entre fontes e o que elas não respondem.",
+    "Personalize o áudio e o vídeo: diga o público e o foco."
+   ],
+   "cuidados": [
+    "Citações apontam o trecho, mas a interpretação pode errar: confira o que importa.",
+    "Não envie documentos com dados pessoais de outras pessoas.",
+    "Há limite de fontes por caderno, que varia conforme o plano."
+   ],
+   "site": {
+    "href": "https://notebooklm.google.com",
+    "rotulo": "notebooklm.google.com"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/busca-documentos",
+    "titulo": "Buscar em documentos (RAG) sem programar"
+   }
+  },
+  {
+   "id": "gemini",
+   "nome": "Gemini",
+   "empresa": "Google",
+   "icone": "fa-gem",
+   "cor": "#8ab4f8",
+   "tipo": "Assistente de conversa integrado ao Google",
+   "resumo": "O assistente do Google, na web, no celular e dentro de Gmail, Docs e Drive. Além da conversa, tem pesquisa aprofundada com relatório, Gems (assistentes personalizados), Canvas para criar documentos e páginas, aprendizado guiado e conversa por voz e câmera.",
+   "paraQuem": "Quem já vive no ecossistema Google e quer pesquisa, escrita e organização ligadas ao e-mail e aos arquivos.",
+   "recursos": [
+    {
+     "titulo": "Gems",
+     "texto": "Assistentes com instruções fixas e arquivos de referência, para tarefas que você repete."
+    },
+    {
+     "titulo": "Pesquisa aprofundada",
+     "texto": "Ele monta um plano, pesquisa muitas páginas e entrega um relatório com fontes. Você revisa o plano antes de começar."
+    },
+    {
+     "titulo": "Canvas",
+     "texto": "Um espaço para criar e editar documentos, páginas e pequenos aplicativos junto com o Gemini."
+    },
+    {
+     "titulo": "Aprendizado guiado",
+     "texto": "Um modo que ensina em partes, faz perguntas e verifica se você entendeu."
+    },
+    {
+     "titulo": "Conexão com Gmail e Drive",
+     "texto": "Com sua autorização, ele busca e resume e-mails e arquivos."
+    }
+   ],
+   "passos": [
+    "Entre em gemini.google.com ou abra o aplicativo.",
+    "Teste uma pergunta do seu dia a dia com contexto e formato (veja o construtor passo a passo).",
+    "Crie seu primeiro Gem com o modelo \"Instruções de um Gem\".",
+    "Para pesquisas longas, use o modelo de pesquisa aprofundada e revise o plano antes de começar."
+   ],
+   "praticas": [
+    "Em pesquisas, peça a data de cada dado e onde as fontes discordam.",
+    "Em Gems, anexe os arquivos de referência e diga o que fazer quando algo não estiver neles.",
+    "Ajuste por partes no Canvas, em vez de pedir tudo de novo."
+   ],
+   "cuidados": [
+    "Relatórios longos parecem completos, mas podem conter erros: confira os números.",
+    "Revise as permissões de acesso ao e-mail e aos arquivos.",
+    "Não cole dados sigilosos da empresa sem saber a política de uso."
+   ],
+   "site": {
+    "href": "https://gemini.google.com",
+    "rotulo": "gemini.google.com"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/avaliar",
+    "titulo": "Avaliar uma resposta"
+   }
+  },
+  {
+   "id": "cursor",
+   "nome": "Cursor",
+   "empresa": "Anysphere",
+   "icone": "fa-i-cursor",
+   "cor": "#e5e7eb",
+   "tipo": "Editor de código com agente",
+   "resumo": "Um editor de código baseado no VS Code, com um agente que lê o projeto, propõe e aplica mudanças, roda comandos e testes. Tem modos para perguntar, planejar e executar, regras de projeto e agentes que trabalham em segundo plano.",
+   "paraQuem": "Quem programa, do iniciante em vibe coding ao profissional, e quer revisar cada mudança no próprio editor.",
+   "recursos": [
+    {
+     "titulo": "Agente no editor",
+     "texto": "Você descreve a tarefa e ele altera os arquivos, mostrando as diferenças para você aceitar ou recusar."
+    },
+    {
+     "titulo": "Modo de planejamento",
+     "texto": "Antes de mexer no código, ele pesquisa o projeto e propõe um plano editável."
+    },
+    {
+     "titulo": "Regras do projeto",
+     "texto": "Arquivos de regras (como .cursor/rules ou AGENTS.md) dizem ao agente as convenções e os limites do projeto."
+    },
+    {
+     "titulo": "Agentes em segundo plano",
+     "texto": "Tarefas que rodam sem você acompanhar, entregando as mudanças para revisão."
+    },
+    {
+     "titulo": "Ferramentas externas",
+     "texto": "Conexões por MCP com bancos, documentação e outros serviços."
+    }
+   ],
+   "passos": [
+    "Baixe no site oficial e abra a pasta de um projeto (ou crie um novo).",
+    "Escreva as regras do projeto com o modelo \"Regras do projeto\".",
+    "Para cada tarefa grande, comece pelo modo de planejamento e edite o plano.",
+    "Revise as mudanças antes de aceitar e rode os testes.",
+    "Faça commits pequenos para poder voltar atrás."
+   ],
+   "praticas": [
+    "Pedidos pequenos e verificáveis.",
+    "Teste que falha antes do conserto, depois o conserto.",
+    "Mande o agente parar quando ele entrar em laço de tentativas."
+   ],
+   "cuidados": [
+    "Não deixe senhas e chaves no código nem nos prompts.",
+    "Revise comandos de terminal antes de liberar a execução automática.",
+    "Mudanças fora do pedido são sinal para parar e revisar."
+   ],
+   "site": {
+    "href": "https://cursor.com",
+    "rotulo": "cursor.com"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/vibe-coding",
+    "titulo": "Vibe coding com método"
+   }
+  },
+  {
+   "id": "antigravity",
+   "nome": "Antigravity",
+   "empresa": "Google",
+   "icone": "fa-rocket",
+   "cor": "#4ade80",
+   "tipo": "Ambiente de desenvolvimento centrado em agentes",
+   "resumo": "Um ambiente de programação do Google, baseado no VS Code, em que agentes planejam, escrevem código, usam o terminal e testam no navegador. Além do editor, tem um painel para gerenciar vários agentes ao mesmo tempo. Os agentes entregam artefatos para você revisar e comentar: lista de tarefas, plano de implementação, capturas de tela e gravações do navegador.",
+   "paraQuem": "Quem quer delegar tarefas inteiras de programação e revisar pelo resultado, acompanhando vários agentes em paralelo.",
+   "recursos": [
+    {
+     "titulo": "Editor e gerenciador de agentes",
+     "texto": "Você trabalha no código como num editor comum ou delega tarefas e acompanha vários agentes ao mesmo tempo."
+    },
+    {
+     "titulo": "Artefatos",
+     "texto": "Planos, listas de tarefas, resumos, capturas de tela e gravações que mostram o que o agente fez e como verificou."
+    },
+    {
+     "titulo": "Comentários no plano",
+     "texto": "Você comenta nos artefatos e o agente ajusta o trabalho sem recomeçar."
+    },
+    {
+     "titulo": "Teste no navegador",
+     "texto": "O agente abre a aplicação, clica, preenche e registra o que viu."
+    }
+   ],
+   "passos": [
+    "Baixe no site oficial e entre com uma conta Google.",
+    "Abra um projeto pequeno ou peça um protótipo com o modelo \"Protótipo a partir de uma ideia\".",
+    "Use o modelo \"Missão para um agente\": objetivo, limites e critério de pronto.",
+    "Revise e comente o plano antes de liberar a execução.",
+    "Confira o resultado pelos artefatos e rode a aplicação você mesmo."
+   ],
+   "praticas": [
+    "Uma missão por agente, com arquivos que ele pode alterar.",
+    "Critério de pronto verificável.",
+    "Divida em tarefas independentes antes de usar vários agentes."
+   ],
+   "cuidados": [
+    "Agentes em paralelo podem mexer nos mesmos arquivos: separe o escopo.",
+    "Revise permissões de terminal e navegador.",
+    "Teste você mesmo antes de publicar."
+   ],
+   "site": {
+    "href": "https://antigravity.google",
+    "rotulo": "antigravity.google"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/agentes",
+    "titulo": "Agentes: o laço e os limites"
+   }
+  }
+ ]
+}

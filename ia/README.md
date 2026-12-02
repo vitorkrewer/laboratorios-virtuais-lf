@@ -23,8 +23,9 @@ Ferramentas para montar prompts do zero ao avançado, todas com o prompt **anota
 |---|---|---|---|
 | Página da Oficina | `oficina/` | todos | apresenta as ferramentas, um caminho do zero ao avançado e as partes de um prompt |
 | Construtor passo a passo | `construtor/` | quem nunca usou IA | 6 etapas (o que quer, detalhes, para quem, formato, boas práticas, pronto) e 11 tipos de pedido |
-| Biblioteca de modelos | `biblioteca/` | todos os níveis | busca e filtros por coleção e nível; abre cada modelo como formulário (endereço `#m=colecao/modelo`, filtro `#c=colecao`) |
+| Biblioteca de modelos | `biblioteca/` | todos os níveis | busca e filtros por grupo, coleção e nível; abre cada modelo como formulário (endereço `#m=colecao/modelo`, filtros `#g=grupo` e `#c=colecao`) |
 | Gerador de prompts didáticos | `gerador/` | professores e estudantes | os 6 modelos acadêmicos, com escolha por cartões; incorporado a partir do antigo `build-prompter-writer/` (que hoje só redireciona), idealizado por Vitor Krewer, CC BY-NC 4.0 |
+| Guia de ferramentas de IA | `ferramentas/` | todos | Claude Desktop, NotebookLM, Gemini, Cursor e Antigravity: recursos, primeiros passos, boas práticas, cuidados, regras para agentes e os prompts da coleção de cada ferramenta (endereço `#id`) |
 
 O código comum fica em `oficina/kit.js` (leitura dos modelos, formulário, composição, visão anotada, análise do que falta, cópia, download) e `oficina/oficina.css`.
 
@@ -32,8 +33,9 @@ O código comum fica em `oficina/kit.js` (leitura dos modelos, formulário, comp
 
 | Arquivo | Conteúdo |
 |---|---|
-| `indice.json` | níveis e lista de coleções da Biblioteca (a ordem aqui é a ordem na tela) |
-| `casa.json`, `estudos.json`, `escrita.json`, `trabalho.json`, `decisoes.json`, `saude.json`, `criar.json`, `codigo.json`, `tecnicas.json`, `didaticos.json` | as coleções, com 58 modelos no total |
+| `indice.json` | níveis, grupos e lista de coleções da Biblioteca (a ordem aqui é a ordem na tela; cada coleção indica seu `grupo`) |
+| Vida pessoal: `casa`, `familia`, `dinheiro`, `saude`, `cidadania`, `primeiros` · Estudo e ensino: `estudos`, `idiomas`, `professores`, `pesquisa`, `didaticos` · Trabalho e negócios: `trabalho`, `escrita`, `negocios`, `carreira`, `decisoes`, `criar`, `dados` · Técnicas e código: `tecnicas`, `codigo` · Ferramentas de IA: `claude-desktop`, `notebooklm`, `gemini`, `cursor`, `antigravity` | as 25 coleções (`.json`), com 143 modelos no total |
+| `ferramentas.json` | os guias das ferramentas (o `id` de cada uma é também o id da sua coleção), a tabela "qual usar" e as regras para agentes |
 | `construtor.json` | etapas, 11 objetivos, campos e blocos comuns e dicas finais do Construtor |
 | `partes.json` | as partes de um prompt (rótulo, cor, ícone, para que serve, link para estudar) e os marcadores que não contam como "falta preencher" ([VERIFICAR], [INSERIR]...) |
 | `praticas.json` | boas práticas que a pessoa liga e desliga (perguntar antes, trabalhar por etapas, não inventar, texto de base, revisar) |
@@ -80,6 +82,7 @@ ia/
 ├── construtor/           # Construtor passo a passo
 ├── biblioteca/           # Biblioteca de modelos
 ├── gerador/              # Gerador de Prompts Didáticos (index.html, gerador.js)
+├── ferramentas/          # Guia de ferramentas de IA (index.html, ferramentas.js)
 ├── dia-a-dia/
 │   ├── index.html        # casca mínima (carrega o motor e os dados)
 │   ├── book.js           # três voltas (Bloom e currículo em espiral), diagnóstico de concepções

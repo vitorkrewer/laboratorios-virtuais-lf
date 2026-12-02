@@ -85,7 +85,7 @@
    },
    "estude": {
     "href": "../dia-a-dia/#/teoria/contexto",
-    "titulo": "Contexto, público e objetivo"
+    "titulo": "Contexto: quem, para quem e para quê"
    },
    "dica": "Responda às 2 perguntas no fim na mesma conversa: a IA corrige e explica o que faltou."
   },
@@ -160,7 +160,7 @@
    },
    "estude": {
     "href": "../dia-a-dia/#/teoria/contexto",
-    "titulo": "Contexto, público e objetivo"
+    "titulo": "Contexto: quem, para quem e para quê"
    }
   },
   {
@@ -243,7 +243,7 @@
    },
    "estude": {
     "href": "../dia-a-dia/#/teoria/contexto",
-    "titulo": "Contexto, público e objetivo"
+    "titulo": "Contexto: quem, para quem e para quê"
    },
    "dica": "Peça \"faça uma pergunta por vez e espere a minha resposta\" para estudar em forma de conversa."
   },
@@ -408,7 +408,7 @@
    },
    "estude": {
     "href": "../avancado/#/teoria/autocritica",
-    "titulo": "Autocrítica com critérios"
+    "titulo": "Autocrítica, revisão e votação"
    },
    "dica": "As notas da IA são estimativas: use a correção para entender o que melhorar.",
    "praticas": {
@@ -461,7 +461,7 @@
    },
    "estude": {
     "href": "../trabalho/#/teoria/documentos-longos",
-    "titulo": "Documentos longos"
+    "titulo": "Documentos longos: pergunte ao texto"
    },
    "praticas": {
     "material": "sempre"

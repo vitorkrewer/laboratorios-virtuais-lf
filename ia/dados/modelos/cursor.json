@@ -1,0 +1,320 @@
+{
+ "id": "cursor",
+ "titulo": "Cursor",
+ "icone": "fa-i-cursor",
+ "cor": "#e5e7eb",
+ "descricao": "Editor de código com agente: regras do projeto, modo de planejamento, depuração e revisão.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras"
+ ],
+ "praticasPadrao": {
+  "perguntar": true
+ },
+ "modelos": [
+  {
+   "id": "cu-regras",
+   "titulo": "Regras do projeto",
+   "resumo": "O arquivo que o agente segue em toda conversa",
+   "nivel": "intermediario",
+   "tags": [
+    "regras",
+    "cursor rules",
+    "agents.md",
+    "configuração"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "stack",
+     "rotulo": "Tecnologias",
+     "tipo": "texto",
+     "placeholder": "Ex.: Next.js 15, TypeScript, Tailwind, Prisma",
+     "obrigatorio": true
+    },
+    {
+     "id": "convencoes",
+     "rotulo": "Convenções do time",
+     "tipo": "area",
+     "placeholder": "Ex.: componentes em PascalCase; sem any; testes com Vitest",
+     "linhas": 3
+    },
+    {
+     "id": "proibido",
+     "rotulo": "O que o agente não deve fazer",
+     "tipo": "area",
+     "placeholder": "Ex.: instalar bibliotecas sem perguntar; mexer em migrations",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um arquivo de regras para o agente de código deste projeto, em Markdown, com no máximo 60 linhas."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Tecnologias: {{stack}}.{{#convencoes}}\nConvenções: {{convencoes}}.{{/convencoes}}{{#proibido}}\nNunca: {{proibido}}.{{/proibido}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Seções: visão do projeto, comandos (instalar, rodar, testar), estilo de código, como trabalhar (planejar antes de mudanças grandes, rodar os testes, mudanças pequenas) e limites."
+    }
+   ],
+   "exemplo": {
+    "stack": "Next.js 15, TypeScript, Tailwind, Prisma com PostgreSQL",
+    "convencoes": "componentes em PascalCase; sem any; testes com Vitest ao lado do arquivo",
+    "proibido": "instalar bibliotecas sem perguntar; alterar migrations já aplicadas; mexer em .env"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/ia-para-programar",
+    "titulo": "IA para programar"
+   },
+   "dica": "Salve em .cursor/rules (ou como AGENTS.md na raiz) e revise quando o projeto mudar."
+  },
+  {
+   "id": "cu-plano",
+   "titulo": "Planejar antes de codar",
+   "resumo": "Use o modo de planejamento para tarefas grandes",
+   "nivel": "intermediario",
+   "tags": [
+    "plano",
+    "planejamento",
+    "agente"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "O que você quer",
+     "tipo": "area",
+     "placeholder": "Ex.: adicionar login com Google mantendo o login por e-mail",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "restricoes",
+     "rotulo": "Restrições",
+     "tipo": "area",
+     "placeholder": "Ex.: não mudar o banco; manter a API atual",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Quero: {{objetivo}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Restrições: {{restricoes}}.",
+     "se": "restricoes"
+    },
+    {
+     "parte": "processo",
+     "texto": "Não escreva código ainda. Leia os arquivos relevantes e proponha um plano: arquivos que vai criar ou alterar, ordem dos passos, riscos e como vamos testar cada passo. Faça perguntas se algo estiver ambíguo."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "adicionar login com Google mantendo o login por e-mail e senha",
+    "restricoes": "não mudar o esquema do banco além do necessário; manter as rotas da API atuais"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/vibe-coding",
+    "titulo": "Vibe coding com método"
+   },
+   "dica": "Edite o plano antes de aprovar: é o momento mais barato de corrigir o rumo."
+  },
+  {
+   "id": "cu-debug",
+   "titulo": "Investigar um bug",
+   "resumo": "Hipóteses e evidência antes do conserto",
+   "nivel": "intermediario",
+   "tags": [
+    "bug",
+    "debug",
+    "depurar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "sintoma",
+     "rotulo": "O que acontece",
+     "tipo": "area",
+     "placeholder": "Ex.: ao salvar o pedido, às vezes duplica",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "erro",
+     "rotulo": "Mensagem de erro ou log",
+     "tipo": "area",
+     "placeholder": "Cole aqui",
+     "linhas": 3
+    },
+    {
+     "id": "reproduzir",
+     "rotulo": "Como reproduzir",
+     "tipo": "texto",
+     "placeholder": "Ex.: clicar duas vezes rápido em Salvar"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Investigue este bug: {{sintoma}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Erro ou log:\n{{erro}}",
+     "se": "erro"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Para reproduzir: {{reproduzir}}.",
+     "se": "reproduzir"
+    },
+    {
+     "parte": "processo",
+     "texto": "Liste hipóteses em ordem de probabilidade. Para cada uma, diga como confirmar (log, teste, leitura de código). Só proponha o conserto depois de ter evidência, e escreva um teste que falha antes e passa depois."
+    }
+   ],
+   "exemplo": {
+    "sintoma": "ao salvar o pedido, às vezes ele aparece duplicado",
+    "erro": "",
+    "reproduzir": "clicar duas vezes rápido em Salvar"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/revisar-testar",
+    "titulo": "Revisar, testar e depurar com IA"
+   }
+  },
+  {
+   "id": "cu-revisar-diff",
+   "titulo": "Revisar as mudanças do agente",
+   "resumo": "Antes de aceitar e fazer commit",
+   "nivel": "intermediario",
+   "tags": [
+    "revisão",
+    "diff",
+    "code review"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "foco",
+     "rotulo": "Verificar",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "seg",
+       "rotulo": "segurança",
+       "valor": "segurança"
+      },
+      {
+       "id": "testes",
+       "rotulo": "testes",
+       "valor": "testes"
+      },
+      {
+       "id": "escopo",
+       "rotulo": "mudanças fora do pedido",
+       "valor": "mudanças fora do pedido"
+      },
+      {
+       "id": "perf",
+       "rotulo": "desempenho",
+       "valor": "desempenho"
+      }
+     ],
+     "padrao": [
+      "seg",
+      "testes",
+      "escopo"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise todas as mudanças feitas nesta conversa antes do commit."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Verifique: {{foco|virgula}}. Liste os problemas por gravidade, com arquivo e linha, e diga o que foi alterado sem eu ter pedido."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não corrija nada ainda; só a lista."
+    }
+   ],
+   "exemplo": {
+    "foco": [
+     "seg",
+     "testes",
+     "escopo"
+    ]
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/revisar-testar",
+    "titulo": "Revisar, testar e depurar com IA"
+   }
+  },
+  {
+   "id": "cu-tarefa-agente",
+   "titulo": "Tarefa para o agente em segundo plano",
+   "resumo": "Pedido completo para rodar sem você",
+   "nivel": "avancado",
+   "tags": [
+    "agente",
+    "segundo plano",
+    "automação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tarefa",
+     "rotulo": "Tarefa",
+     "tipo": "area",
+     "placeholder": "Ex.: migrar os 14 componentes de classe para hooks",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "pronto",
+     "rotulo": "Como saber que terminou",
+     "tipo": "texto",
+     "placeholder": "Ex.: todos os testes passam e não há mais class components",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "{{tarefa}}"
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Critério de pronto: {{pronto}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Trabalhe em passos pequenos, rode os testes a cada passo e faça um commit por passo com mensagem clara. Se um teste quebrar e você não souber por quê em 2 tentativas, pare e registre o problema."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não altere arquivos fora do escopo da tarefa e não instale dependências novas."
+    }
+   ],
+   "exemplo": {
+    "tarefa": "migrar os 14 componentes de classe da pasta src/legacy para componentes de função com hooks",
+    "pronto": "todos os testes passam e não há mais class components em src/legacy"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/vibe-coding",
+    "titulo": "Vibe coding com método"
+   }
+  }
+ ]
+}

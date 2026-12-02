@@ -1,0 +1,292 @@
+{
+ "id": "cidadania",
+ "titulo": "Direitos e burocracia",
+ "icone": "fa-landmark",
+ "cor": "#94a3b8",
+ "descricao": "Entender direitos, preparar documentos e falar com órgãos públicos. Informativo: não substitui orientação jurídica.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material"
+ ],
+ "modelos": [
+  {
+   "id": "meus-direitos",
+   "titulo": "Entender meus direitos numa situação",
+   "resumo": "Linguagem simples e onde confirmar",
+   "nivel": "iniciante",
+   "tags": [
+    "direitos",
+    "consumidor",
+    "jurídico"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "O que aconteceu",
+     "tipo": "area",
+     "placeholder": "Ex.: o voo foi cancelado e a companhia só ofereceu remarcar para daqui a 3 dias",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "onde",
+     "rotulo": "Cidade ou estado (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: São Paulo"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me explique, em linguagem simples, que direitos eu posso ter nesta situação: {{situacao}}{{#onde}} ({{onde}}){{/onde}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Diga: os direitos que costumam se aplicar, o que guardar como prova, a ordem dos passos (empresa, canais de consumidor, órgãos públicos) e quando vale procurar a Defensoria Pública ou um advogado."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Não invente números de lei nem prazos. Quando citar uma regra, marque [VERIFICAR] para eu confirmar na fonte oficial."
+    }
+   ],
+   "exemplo": {
+    "situacao": "o voo foi cancelado e a companhia só ofereceu remarcar para daqui a 3 dias, sem hotel",
+    "onde": "São Paulo"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   },
+   "dica": "Informação para se orientar, não aconselhamento jurídico."
+  },
+  {
+   "id": "requerimento",
+   "titulo": "Requerimento ou pedido formal",
+   "resumo": "Para órgão público, faculdade ou empresa",
+   "nivel": "intermediario",
+   "tags": [
+    "requerimento",
+    "documento",
+    "formal"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: secretaria da faculdade",
+     "obrigatorio": true
+    },
+    {
+     "id": "pedido",
+     "rotulo": "O que você pede",
+     "tipo": "area",
+     "placeholder": "Ex.: revisão da matrícula, que não incluiu a disciplina X",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "motivos",
+     "rotulo": "Motivos e documentos",
+     "tipo": "area",
+     "placeholder": "Ex.: comprovante de pagamento; e-mail da coordenação de 10/02",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Redija um requerimento formal para {{para}}, pedindo: {{pedido}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Motivos e documentos que tenho: {{motivos}}.",
+     "se": "motivos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Estrutura: identificação (com campos [NOME], [CPF], [MATRÍCULA] para eu preencher), pedido claro, justificativa em tópicos, lista de anexos, local, data e assinatura. Linguagem formal e objetiva."
+    }
+   ],
+   "exemplo": {
+    "para": "secretaria acadêmica da faculdade",
+    "pedido": "inclusão da disciplina Estatística I, que não apareceu na matrícula",
+    "motivos": "comprovante de pagamento; e-mail da coordenação de 10/02 confirmando a vaga"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   },
+   "dica": "Os campos entre colchetes são para você preencher depois de colar."
+  },
+  {
+   "id": "explicar-contrato",
+   "titulo": "Explicar um contrato antes de assinar",
+   "resumo": "Pontos de atenção em linguagem simples",
+   "nivel": "intermediario",
+   "tags": [
+    "contrato",
+    "aluguel",
+    "cláusulas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tipo",
+     "rotulo": "Tipo de contrato",
+     "tipo": "select",
+     "opcoes": [
+      "aluguel",
+      "prestação de serviço",
+      "academia ou escola",
+      "plano de telefone ou internet",
+      "outro"
+     ]
+    },
+    {
+     "id": "preocupa",
+     "rotulo": "O que mais te preocupa (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: multa se eu sair antes"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique em linguagem simples o contrato de {{tipo}} que vou colar abaixo.{{#preocupa}} Minha preocupação principal: {{preocupa}}.{{/preocupa}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Organize: o que eu me comprometo a fazer, o que a outra parte promete, valores e reajustes, prazos, multas e como cancelar, e cláusulas que parecem desequilibradas. Cite a cláusula de cada ponto."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não diga se devo ou não assinar. Aponte o que vale perguntar ou negociar e quando procurar orientação jurídica."
+    }
+   ],
+   "exemplo": {
+    "tipo": "aluguel",
+    "preocupa": "multa se eu sair antes de 30 meses"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/documentos-longos",
+    "titulo": "Documentos longos: pergunte ao texto"
+   },
+   "dica": "Tire nomes, CPF e endereços antes de colar.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "passo-burocracia",
+   "titulo": "Passo a passo de um serviço público",
+   "resumo": "Documentos, ordem e onde fazer",
+   "nivel": "iniciante",
+   "tags": [
+    "documentos",
+    "governo",
+    "serviço público"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "servico",
+     "rotulo": "O que você precisa fazer",
+     "tipo": "texto",
+     "placeholder": "Ex.: tirar a segunda via do RG",
+     "obrigatorio": true
+    },
+    {
+     "id": "onde",
+     "rotulo": "Cidade e estado",
+     "tipo": "texto",
+     "placeholder": "Ex.: Recife, PE"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me explique o passo a passo para {{servico}}{{#onde}} em {{onde}}{{/onde}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Lista numerada: documentos normalmente pedidos, se precisa agendar, custos possíveis e cuidados com sites falsos."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Regras e valores mudam e variam por estado: diga claramente que eu devo confirmar no site oficial do governo e marque [VERIFICAR] em valores e prazos."
+    }
+   ],
+   "exemplo": {
+    "servico": "tirar a segunda via do RG",
+    "onde": "Recife, PE"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   }
+  },
+  {
+   "id": "carta-reclamacao-orgao",
+   "titulo": "Reclamação para um órgão público",
+   "resumo": "Ouvidoria, prefeitura, agência reguladora",
+   "nivel": "intermediario",
+   "tags": [
+    "ouvidoria",
+    "prefeitura",
+    "reclamação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "orgao",
+     "rotulo": "Para qual órgão",
+     "tipo": "texto",
+     "placeholder": "Ex.: ouvidoria da prefeitura",
+     "obrigatorio": true
+    },
+    {
+     "id": "problema",
+     "rotulo": "O problema",
+     "tipo": "area",
+     "placeholder": "Ex.: buraco na rua X há 4 meses; já abri 2 protocolos",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "protocolos",
+     "rotulo": "Protocolos anteriores (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2026/0012 e 2026/0388"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma reclamação para {{orgao}} sobre: {{problema}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Protocolos anteriores: {{protocolos}}.",
+     "se": "protocolos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetiva e formal: fatos com datas, impacto, pedido concreto e prazo razoável para resposta. Até 200 palavras."
+    }
+   ],
+   "exemplo": {
+    "orgao": "ouvidoria da prefeitura",
+    "problema": "buraco na rua das Flores, em frente ao número 120, há 4 meses; dois carros já furaram o pneu",
+    "protocolos": "2026/0012 e 2026/0388"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   }
+  }
+ ]
+}

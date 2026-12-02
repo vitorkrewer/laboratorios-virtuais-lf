@@ -1,0 +1,345 @@
+{
+ "id": "notebooklm",
+ "titulo": "NotebookLM",
+ "icone": "fa-book-open-reader",
+ "cor": "#60a5fa",
+ "descricao": "Estudar e pesquisar com base nas suas fontes: perguntas, guias de estudo, áudios e vídeos explicativos.",
+ "praticas": [
+  "perguntar",
+  "seguras"
+ ],
+ "praticasPadrao": {
+  "seguras": false
+ },
+ "modelos": [
+  {
+   "id": "nlm-perguntar-fontes",
+   "titulo": "Perguntar às suas fontes",
+   "resumo": "Respostas com citações, comparando documentos",
+   "nivel": "iniciante",
+   "tags": [
+    "fontes",
+    "citações",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pergunta",
+     "rotulo": "Sua pergunta",
+     "tipo": "area",
+     "placeholder": "Ex.: o que os autores dizem sobre avaliação formativa?",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "modo",
+     "rotulo": "Tipo de resposta",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "comparar",
+       "rotulo": "comparar fontes",
+       "valor": "Compare o que cada fonte diz, apontando onde concordam e onde discordam."
+      },
+      {
+       "id": "resumo",
+       "rotulo": "resumo",
+       "valor": "Responda de forma resumida."
+      },
+      {
+       "id": "lacunas",
+       "rotulo": "o que falta",
+       "valor": "Diga o que as fontes não respondem e que eu precisaria buscar em outro lugar."
+      }
+     ],
+     "padrao": "comparar"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "{{pergunta}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "{{modo}} Cite a fonte de cada afirmação. Se as fontes não tratarem do assunto, diga isso em vez de completar com conhecimento geral."
+    }
+   ],
+   "exemplo": {
+    "pergunta": "O que os autores dizem sobre avaliação formativa?",
+    "modo": "comparar"
+   },
+   "estude": {
+    "href": "../ferramentas/#/notebooklm",
+    "titulo": "Guia do NotebookLM"
+   }
+  },
+  {
+   "id": "nlm-guia-estudo",
+   "titulo": "Guia de estudo das fontes",
+   "resumo": "Conceitos, perguntas e roteiro de revisão",
+   "nivel": "iniciante",
+   "tags": [
+    "estudo",
+    "revisão",
+    "prova"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "prova",
+     "rotulo": "Para quê",
+     "tipo": "texto",
+     "placeholder": "Ex.: prova de Fisiologia na sexta",
+     "obrigatorio": true
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Seu nível",
+     "tipo": "texto",
+     "placeholder": "Ex.: estou começando no assunto"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Com base nas fontes deste caderno, monte um guia de estudo para {{prova}}.{{#nivel}} {{nivel}}.{{/nivel}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Seções: os 10 conceitos centrais explicados em 2 linhas cada, como eles se ligam, 10 perguntas de revisão (com resposta e a fonte), os erros mais comuns e um roteiro de estudo para 3 dias."
+    }
+   ],
+   "exemplo": {
+    "prova": "prova de Fisiologia na sexta",
+    "nivel": "Estou começando no assunto"
+   },
+   "estude": {
+    "href": "../ferramentas/#/notebooklm",
+    "titulo": "Guia do NotebookLM"
+   }
+  },
+  {
+   "id": "nlm-audio",
+   "titulo": "Personalizar o resumo em áudio",
+   "resumo": "Foco, público e duração do \"podcast\"",
+   "nivel": "iniciante",
+   "tags": [
+    "áudio",
+    "podcast",
+    "resumo em áudio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "publico",
+     "rotulo": "Para quem é o áudio",
+     "tipo": "texto",
+     "placeholder": "Ex.: estudantes do 1º ano que nunca viram o tema",
+     "obrigatorio": true
+    },
+    {
+     "id": "focar",
+     "rotulo": "No que focar",
+     "tipo": "area",
+     "placeholder": "Ex.: as causas e as consequências; deixar datas de lado",
+     "linhas": 2
+    },
+    {
+     "id": "evitar",
+     "rotulo": "O que evitar",
+     "tipo": "texto",
+     "placeholder": "Ex.: jargão sem explicação"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "publico",
+     "texto": "O público deste áudio: {{publico}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Foque em: {{focar}}.",
+     "se": "focar"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Evite: {{evitar}}.",
+     "se": "evitar"
+    },
+    {
+     "parte": "formato",
+     "texto": "Comece com uma pergunta que desperte curiosidade, use um exemplo do cotidiano para cada ideia difícil e termine com os 3 pontos para lembrar."
+    }
+   ],
+   "exemplo": {
+    "publico": "estudantes do 1º ano que nunca viram o tema",
+    "focar": "as causas e as consequências; deixar datas e nomes secundários de lado",
+    "evitar": "jargão sem explicação"
+   },
+   "estude": {
+    "href": "../ferramentas/#/notebooklm",
+    "titulo": "Guia do NotebookLM"
+   },
+   "dica": "Cole este texto no campo de personalização do resumo em áudio, no painel Studio."
+  },
+  {
+   "id": "nlm-video",
+   "titulo": "Personalizar o resumo em vídeo",
+   "resumo": "Roteiro visual para uma aula curta",
+   "nivel": "intermediario",
+   "tags": [
+    "vídeo",
+    "resumo em vídeo",
+    "aula"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo do vídeo",
+     "tipo": "texto",
+     "placeholder": "Ex.: explicar o ciclo de Krebs passo a passo",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: estudantes de enfermagem"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Objetivo: {{objetivo}}.{{#publico}} Público: {{publico}}.{{/publico}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Organize em etapas numeradas, com uma ideia por cena, esquemas simples em vez de blocos de texto e uma recapitulação no final."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "explicar o ciclo de Krebs passo a passo",
+    "publico": "estudantes de enfermagem do 2º semestre"
+   },
+   "estude": {
+    "href": "../ferramentas/#/notebooklm",
+    "titulo": "Guia do NotebookLM"
+   },
+   "dica": "Cole no campo de personalização do resumo em vídeo, no painel Studio."
+  },
+  {
+   "id": "nlm-quiz",
+   "titulo": "Quiz e cartões a partir das fontes",
+   "resumo": "Para testar o que aprendeu",
+   "nivel": "iniciante",
+   "tags": [
+    "quiz",
+    "flashcards",
+    "cartões"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou capítulo",
+     "tipo": "texto",
+     "placeholder": "Ex.: capítulo 3, sistema nervoso",
+     "obrigatorio": true
+    },
+    {
+     "id": "dificuldade",
+     "rotulo": "Dificuldade",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "facil",
+       "rotulo": "fácil",
+       "valor": "fácil, para fixar o básico"
+      },
+      {
+       "id": "media",
+       "rotulo": "média",
+       "valor": "média, com aplicação"
+      },
+      {
+       "id": "dificil",
+       "rotulo": "difícil",
+       "valor": "difícil, com casos e pegadinhas"
+      }
+     ],
+     "padrao": "media"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie perguntas sobre {{tema}}, de dificuldade {{dificuldade}}, usando só as fontes deste caderno."
+    },
+    {
+     "parte": "formato",
+     "texto": "Indique a fonte de cada resposta."
+    }
+   ],
+   "exemplo": {
+    "tema": "capítulo 3, sistema nervoso",
+    "dificuldade": "media"
+   },
+   "estude": {
+    "href": "../ferramentas/#/notebooklm",
+    "titulo": "Guia do NotebookLM"
+   },
+   "dica": "Use como instrução nas opções de personalização de Quiz ou Cartões no Studio, ou direto no chat."
+  },
+  {
+   "id": "nlm-pesquisa",
+   "titulo": "Encontrar fontes para um caderno novo",
+   "resumo": "Antes de perguntar, junte boas fontes",
+   "nivel": "intermediario",
+   "tags": [
+    "pesquisa",
+    "fontes",
+    "descobrir"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: energia solar em residências no Brasil",
+     "obrigatorio": true
+    },
+    {
+     "id": "tipos",
+     "rotulo": "Tipos de fonte desejados",
+     "tipo": "area",
+     "placeholder": "Ex.: órgãos oficiais, artigos científicos, guias práticos",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Encontre fontes confiáveis sobre {{tema}}."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Prefira: {{tipos}}. Evite páginas de vendas e conteúdos sem autor ou data.",
+     "se": "tipos"
+    }
+   ],
+   "exemplo": {
+    "tema": "energia solar em residências no Brasil",
+    "tipos": "órgãos oficiais, artigos científicos, guias práticos de associações do setor"
+   },
+   "estude": {
+    "href": "../ferramentas/#/notebooklm",
+    "titulo": "Guia do NotebookLM"
+   },
+   "dica": "Use na busca de fontes do NotebookLM e revise a lista antes de importar."
+  }
+ ]
+}

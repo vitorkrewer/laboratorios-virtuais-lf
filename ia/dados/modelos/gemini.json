@@ -1,0 +1,310 @@
+{
+ "id": "gemini",
+ "titulo": "Gemini",
+ "icone": "fa-gem",
+ "cor": "#8ab4f8",
+ "descricao": "Gems (assistentes personalizados), pesquisa aprofundada, Canvas e aprendizado guiado.",
+ "praticas": [
+  "perguntar",
+  "seguras"
+ ],
+ "praticasPadrao": {
+  "seguras": false
+ },
+ "modelos": [
+  {
+   "id": "gm-gem",
+   "titulo": "Instruções de um Gem",
+   "resumo": "Um assistente seu, para uma tarefa que se repete",
+   "nivel": "intermediario",
+   "tags": [
+    "gem",
+    "assistente personalizado",
+    "instruções"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "nome",
+     "rotulo": "Nome do assistente",
+     "tipo": "texto",
+     "placeholder": "Ex.: Revisor de propostas",
+     "obrigatorio": true
+    },
+    {
+     "id": "faz",
+     "rotulo": "O que ele faz",
+     "tipo": "area",
+     "placeholder": "Ex.: revisa propostas comerciais antes de eu enviar",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "como",
+     "rotulo": "Como deve responder",
+     "tipo": "area",
+     "placeholder": "Ex.: lista de problemas por gravidade, depois a versão corrigida",
+     "linhas": 2
+    },
+    {
+     "id": "arquivos",
+     "rotulo": "Arquivos de referência (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: tabela de preços e modelo de proposta"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Você é o {{nome}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Sua função: {{faz}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Como responder: {{como}}.",
+     "se": "como"
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use como referência os arquivos anexados ({{arquivos}}). Quando algo não estiver neles, diga isso.",
+     "se": "arquivos"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se faltar informação para fazer bem a tarefa, pergunte antes. Não invente dados."
+    }
+   ],
+   "exemplo": {
+    "nome": "Revisor de propostas",
+    "faz": "revisa propostas comerciais antes de eu enviar, conferindo preços, prazos e clareza",
+    "como": "lista de problemas por gravidade (grave, médio, detalhe), depois a versão corrigida",
+    "arquivos": "tabela de preços e modelo de proposta"
+   },
+   "estude": {
+    "href": "../ferramentas/#/gemini",
+    "titulo": "Guia do Gemini"
+   },
+   "dica": "Cole nas instruções ao criar um Gem e anexe os arquivos de referência."
+  },
+  {
+   "id": "gm-deep-research",
+   "titulo": "Pedido de pesquisa aprofundada",
+   "resumo": "Escopo, perguntas e formato do relatório",
+   "nivel": "intermediario",
+   "tags": [
+    "pesquisa aprofundada",
+    "deep research",
+    "relatório"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: mercado de cafeterias especiais em Belo Horizonte",
+     "obrigatorio": true
+    },
+    {
+     "id": "perguntas",
+     "rotulo": "Perguntas que o relatório deve responder",
+     "tipo": "area",
+     "placeholder": "Uma por linha",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "periodo",
+     "rotulo": "Período e região",
+     "tipo": "texto",
+     "placeholder": "Ex.: últimos 3 anos, Brasil"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Faça uma pesquisa aprofundada sobre {{tema}}{{#periodo}} ({{periodo}}){{/periodo}}."
+    },
+    {
+     "parte": "objetivos",
+     "texto": "O relatório deve responder:\n{{perguntas|lista}}"
+    },
+    {
+     "parte": "fontes",
+     "texto": "Priorize fontes oficiais e recentes; indique a data de cada dado. Separe fatos de estimativas e aponte onde as fontes discordam."
+    },
+    {
+     "parte": "formato",
+     "texto": "Comece com um resumo de 10 linhas e termine com as perguntas que ficaram sem resposta."
+    }
+   ],
+   "exemplo": {
+    "tema": "mercado de cafeterias especiais em Belo Horizonte",
+    "perguntas": "Quantas cafeterias especiais existem e onde se concentram?\nQual o ticket médio?\nQuais as tendências de consumo?",
+    "periodo": "últimos 3 anos, Brasil"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/avaliar",
+    "titulo": "Avaliar uma resposta"
+   },
+   "dica": "Revise o plano de pesquisa que o Gemini mostra antes de começar e ajuste o que estiver fora do foco."
+  },
+  {
+   "id": "gm-canvas",
+   "titulo": "Criar no Canvas",
+   "resumo": "Documento ou página que vocês editam juntos",
+   "nivel": "iniciante",
+   "tags": [
+    "canvas",
+    "documento",
+    "página"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tipo",
+     "rotulo": "O que criar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "doc",
+       "rotulo": "documento",
+       "valor": "um documento"
+      },
+      {
+       "id": "pagina",
+       "rotulo": "página web",
+       "valor": "uma página web simples"
+      },
+      {
+       "id": "quiz",
+       "rotulo": "quiz interativo",
+       "valor": "um quiz interativo"
+      }
+     ],
+     "padrao": "doc"
+    },
+    {
+     "id": "sobre",
+     "rotulo": "Sobre o quê",
+     "tipo": "area",
+     "placeholder": "Ex.: guia de boas-vindas para novos voluntários da ONG",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "No Canvas, crie {{tipo}}: {{sobre}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Comece com uma primeira versão curta. Depois, vou pedir ajustes por partes."
+    }
+   ],
+   "exemplo": {
+    "tipo": "doc",
+    "sobre": "guia de boas-vindas para novos voluntários da ONG, com horários, regras e contatos"
+   },
+   "estude": {
+    "href": "../ferramentas/#/gemini",
+    "titulo": "Guia do Gemini"
+   }
+  },
+  {
+   "id": "gm-aprender",
+   "titulo": "Aprender um assunto passo a passo",
+   "resumo": "O Gemini como tutor que pergunta",
+   "nivel": "iniciante",
+   "tags": [
+    "aprender",
+    "tutor",
+    "aprendizado guiado"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "texto",
+     "placeholder": "Ex.: como funciona a inflação",
+     "obrigatorio": true
+    },
+    {
+     "id": "sei",
+     "rotulo": "O que você já sabe",
+     "tipo": "texto",
+     "placeholder": "Ex.: quase nada"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Quero aprender {{assunto}}. {{#sei}}O que já sei: {{sei}}.{{/sei}}"
+    },
+    {
+     "parte": "processo",
+     "texto": "Me ensine em partes pequenas. Depois de cada parte, faça uma pergunta para ver se entendi e só avance quando eu acertar. Use exemplos do dia a dia."
+    }
+   ],
+   "exemplo": {
+    "assunto": "como funciona a inflação",
+    "sei": "quase nada"
+   },
+   "estude": {
+    "href": "../ferramentas/#/gemini",
+    "titulo": "Guia do Gemini"
+   },
+   "dica": "No Gemini, o modo de aprendizado guiado faz isso de forma nativa."
+  },
+  {
+   "id": "gm-email-drive",
+   "titulo": "Resumir e-mails e arquivos do Google",
+   "resumo": "Com o Gemini conectado ao Gmail e Drive",
+   "nivel": "intermediario",
+   "tags": [
+    "gmail",
+    "drive",
+    "resumo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto ou projeto",
+     "tipo": "texto",
+     "placeholder": "Ex.: reforma do escritório",
+     "obrigatorio": true
+    },
+    {
+     "id": "periodo",
+     "rotulo": "Período",
+     "tipo": "texto",
+     "placeholder": "Ex.: últimas 2 semanas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Procure no meu Gmail e no meu Drive tudo sobre {{assunto}}{{#periodo}} nas {{periodo}}{{/periodo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Entregue: linha do tempo do que aconteceu, decisões tomadas, pendências com responsável e as mensagens que ainda esperam resposta minha. Cite o e-mail ou arquivo de cada item."
+    }
+   ],
+   "exemplo": {
+    "assunto": "reforma do escritório",
+    "periodo": "últimas 2 semanas"
+   },
+   "estude": {
+    "href": "../ferramentas/#/gemini",
+    "titulo": "Guia do Gemini"
+   }
+  }
+ ]
+}

@@ -254,11 +254,16 @@
 
     /* celular: botão flutuante que leva ao prompt, escondido quando o prompt já está na tela */
     function mobileJump() {
-        const pv = $('.gp-preview'); if (!pv || $('.gp-jump')) return;
+        const pv = $('.gp-preview'); if (!pv || $('.gp-jump')) return () => {};
         const b = document.createElement('button'); b.type = 'button'; b.className = 'gp-jump'; b.innerHTML = '<i class="fa-regular fa-eye"></i> Ver e copiar o prompt';
         b.addEventListener('click', () => pv.scrollIntoView({ behavior: 'smooth', block: 'start' }));
         document.body.appendChild(b);
-        if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => b.classList.toggle('off', en.isIntersecting))).observe(pv);
+        let vis = false;
+        const upd = () => b.classList.toggle('off', vis || !pv.offsetParent);
+        if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(en => { vis = en.isIntersecting; upd(); })).observe(pv);
+        window.addEventListener('hashchange', () => setTimeout(upd, 0)); window.addEventListener('popstate', () => setTimeout(upd, 0));
+        upd();
+        return upd;
     }
     window.PromptKit = { $, $$, esc, loadJSON, setMeta, loadError, prepare, effective, compose, toText, analyze, formHtml, praticasHtml, previewHtml, statsHtml, warnHtml, partesGrid, readField, bindPreviewToggles, toast, copy, download, store, mobileJump, get partes() { return PARTES; } };
 })();

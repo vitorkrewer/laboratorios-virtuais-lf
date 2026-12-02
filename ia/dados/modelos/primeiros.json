@@ -1,0 +1,244 @@
+{
+ "id": "primeiros",
+ "praticasPadrao": {
+  "seguras": false
+ },
+ "titulo": "Primeiros passos com tecnologia",
+ "icone": "fa-mobile-screen",
+ "cor": "#38bdf8",
+ "descricao": "Para quem está começando ou ajudando pais e avós: celular, aplicativos, segurança e o próprio uso da IA.",
+ "praticas": [
+  "perguntar"
+ ],
+ "modelos": [
+  {
+   "id": "ensinar-celular",
+   "titulo": "Aprender a usar algo no celular",
+   "resumo": "Passo a passo bem explicado",
+   "nivel": "iniciante",
+   "tags": [
+    "celular",
+    "whatsapp",
+    "idosos",
+    "iniciante"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tarefa",
+     "rotulo": "O que você quer fazer",
+     "tipo": "texto",
+     "placeholder": "Ex.: mandar foto pelo WhatsApp",
+     "obrigatorio": true
+    },
+    {
+     "id": "celular",
+     "rotulo": "Que celular (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: Android Samsung; iPhone"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ensine a {{tarefa}}{{#celular}} num {{celular}}{{/celular}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Estou começando a usar o celular: explique como para alguém que nunca fez isso."
+    },
+    {
+     "parte": "formato",
+     "texto": "Passos numerados e curtos, um botão por passo, dizendo onde ele fica na tela (em cima, embaixo, à direita). No fim, o que fazer se algo der diferente."
+    }
+   ],
+   "exemplo": {
+    "tarefa": "mandar uma foto pelo WhatsApp",
+    "celular": "Android Samsung"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/primeiro-pedido",
+    "titulo": "Seu primeiro bom pedido"
+   },
+   "dica": "Peça \"mais devagar\" ou \"explique o passo 3\" na mesma conversa."
+  },
+  {
+   "id": "primeira-vez-ia",
+   "titulo": "Primeira conversa com a IA",
+   "resumo": "Um pedido para descobrir o que ela faz por você",
+   "nivel": "iniciante",
+   "tags": [
+    "primeira vez",
+    "começar",
+    "iniciante"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Conte um pouco de você",
+     "tipo": "texto",
+     "placeholder": "Ex.: sou aposentada, gosto de cozinhar e cuido dos netos",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "contexto",
+     "texto": "Estou usando um assistente de inteligência artificial pela primeira vez. {{quem}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Me dê 10 exemplos de coisas úteis que você pode fazer por mim no dia a dia, cada um com a frase exata que eu posso escrever para pedir."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Linguagem simples. No fim, 3 cuidados importantes ao usar inteligência artificial."
+    }
+   ],
+   "exemplo": {
+    "quem": "sou aposentada, gosto de cozinhar e cuido dos netos duas vezes por semana"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/o-que-e-ia",
+    "titulo": "O que é (e o que não é) um assistente de IA"
+   }
+  },
+  {
+   "id": "ajudar-parente",
+   "titulo": "Ensinar tecnologia para um parente",
+   "resumo": "Roteiro paciente para pais e avós",
+   "nivel": "iniciante",
+   "tags": [
+    "idosos",
+    "família",
+    "ensinar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: minha mãe, 74 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "oque",
+     "rotulo": "O que ensinar",
+     "tipo": "texto",
+     "placeholder": "Ex.: fazer videochamada",
+     "obrigatorio": true
+    },
+    {
+     "id": "dificuldade",
+     "rotulo": "Dificuldades (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: enxerga pouco, tem medo de apertar errado"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a ensinar {{quem}} a {{oque}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Dificuldades: {{dificuldade}}.",
+     "se": "dificuldade"
+    },
+    {
+     "parte": "formato",
+     "texto": "Um roteiro de aula curta: como explicar, um passo a passo com letras grandes para imprimir, um exercício para ela repetir sozinha e frases de encorajamento."
+    }
+   ],
+   "exemplo": {
+    "quem": "minha mãe, 74 anos",
+    "oque": "fazer videochamada pelo WhatsApp",
+    "dificuldade": "enxerga pouco e tem medo de apertar algo errado"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto: quem, para quem e para quê"
+   }
+  },
+  {
+   "id": "seguranca-digital",
+   "titulo": "Proteger as contas e o celular",
+   "resumo": "Checklist de segurança simples",
+   "nivel": "iniciante",
+   "tags": [
+    "segurança",
+    "senhas",
+    "golpes",
+    "proteção"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "usa",
+     "rotulo": "O que você usa",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "whats",
+       "rotulo": "WhatsApp",
+       "valor": "WhatsApp"
+      },
+      {
+       "id": "banco",
+       "rotulo": "aplicativo de banco",
+       "valor": "aplicativo de banco"
+      },
+      {
+       "id": "email",
+       "rotulo": "e-mail",
+       "valor": "e-mail"
+      },
+      {
+       "id": "redes",
+       "rotulo": "redes sociais",
+       "valor": "redes sociais"
+      },
+      {
+       "id": "compras",
+       "rotulo": "lojas online",
+       "valor": "lojas online"
+      }
+     ],
+     "padrao": [
+      "whats",
+      "banco",
+      "email"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um checklist de segurança para alguém que usa: {{usa|virgula}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Itens curtos, em ordem de importância (verificação em duas etapas, senhas, golpes comuns, o que nunca informar). Para cada item, onde encontrar a opção, de forma geral."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Linguagem simples, sem termos técnicos. Lembre que bancos e empresas não pedem senha nem código por mensagem."
+    }
+   ],
+   "exemplo": {
+    "usa": [
+     "whats",
+     "banco",
+     "email",
+     "compras"
+    ]
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/privacidade",
+    "titulo": "Privacidade e segurança"
+   }
+  }
+ ]
+}

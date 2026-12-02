@@ -1,0 +1,368 @@
+{
+ "id": "familia",
+ "praticasPadrao": {
+  "seguras": false
+ },
+ "titulo": "Família e filhos",
+ "icone": "fa-children",
+ "cor": "#fb923c",
+ "descricao": "Rotina das crianças, conversas difíceis, lição de casa, festas e convivência.",
+ "praticas": [
+  "perguntar",
+  "seguras"
+ ],
+ "modelos": [
+  {
+   "id": "conversa-filho",
+   "titulo": "Preparar uma conversa difícil com um filho",
+   "resumo": "O que dizer, como começar, o que evitar",
+   "nivel": "iniciante",
+   "tags": [
+    "filhos",
+    "conversa",
+    "emoções",
+    "família"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idade",
+     "rotulo": "Idade da criança ou adolescente",
+     "tipo": "texto",
+     "placeholder": "Ex.: 9 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "assunto",
+     "rotulo": "Sobre o quê",
+     "tipo": "area",
+     "placeholder": "Ex.: a separação dos pais; a morte do avô; uso excessivo do celular",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "jeito",
+     "rotulo": "Como ela é (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: sensível, fica quieta quando está triste"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a preparar uma conversa com meu filho ou filha de {{idade}} sobre: {{assunto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Como a criança é: {{jeito}}.",
+     "se": "jeito"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Sugira: como começar (2 opções de primeira frase), o que dizer com palavras adequadas à idade, perguntas para ouvir o que ela sente, o que evitar dizer e sinais de que vale procurar um profissional."
+    },
+    {
+     "parte": "tom",
+     "texto": "Tom acolhedor e honesto, sem esconder a verdade e sem detalhes desnecessários."
+    }
+   ],
+   "exemplo": {
+    "idade": "9 anos",
+    "assunto": "a separação dos pais",
+    "jeito": "sensível, fica quieta quando está triste"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/papeis",
+    "titulo": "Papéis e limites"
+   },
+   "dica": "Use como roteiro, não como script decorado: a conversa real vai pedir ajustes."
+  },
+  {
+   "id": "rotina-criancas",
+   "titulo": "Rotina das crianças",
+   "resumo": "Manhã, tarde e noite com horários possíveis",
+   "nivel": "iniciante",
+   "tags": [
+    "rotina",
+    "crianças",
+    "organização"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "criancas",
+     "rotulo": "Crianças e idades",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ana (6) e Leo (11)",
+     "obrigatorio": true
+    },
+    {
+     "id": "compromissos",
+     "rotulo": "Compromissos fixos",
+     "tipo": "area",
+     "placeholder": "Ex.: escola das 7h às 12h; natação terça e quinta às 15h",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "desafio",
+     "rotulo": "O que mais dá trabalho (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: hora de dormir e lição de casa"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma rotina semanal para {{criancas}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Compromissos fixos: {{compromissos}}.{{#desafio}} O que mais dá trabalho: {{desafio}}.{{/desafio}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Uma tabela por dia da semana, com horários. Inclua tempo livre, tela com limite e um ritual simples para a hora de dormir. Depois, 3 dicas para a rotina pegar nas primeiras semanas."
+    }
+   ],
+   "exemplo": {
+    "criancas": "Ana (6 anos) e Leo (11 anos)",
+    "compromissos": "escola das 7h às 12h; natação do Leo terça e quinta às 15h",
+    "desafio": "hora de dormir e lição de casa"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/casa",
+    "titulo": "Em casa: cozinha, viagens, estudos e contas"
+   }
+  },
+  {
+   "id": "ajudar-licao",
+   "titulo": "Ajudar na lição de casa sem dar a resposta",
+   "resumo": "Explicações e perguntas para os pais usarem",
+   "nivel": "iniciante",
+   "tags": [
+    "lição de casa",
+    "escola",
+    "pais"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "serie",
+     "rotulo": "Série",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4º ano",
+     "obrigatorio": true
+    },
+    {
+     "id": "licao",
+     "rotulo": "A lição",
+     "tipo": "area",
+     "placeholder": "Ex.: problemas de divisão com resto",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Meu filho do {{serie}} está fazendo esta lição: {{licao}}. Quero ajudar sem entregar a resposta."
+    },
+    {
+     "parte": "formato",
+     "texto": "Me explique o conteúdo de forma simples, para eu entender primeiro. Depois, me dê 5 perguntas que eu posso fazer para guiá-lo, uma dica para quando ele travar e um exemplo parecido (não igual) resolvido."
+    }
+   ],
+   "exemplo": {
+    "serie": "4º ano",
+    "licao": "problemas de divisão com resto"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto: quem, para quem e para quê"
+   }
+  },
+  {
+   "id": "festa-infantil",
+   "titulo": "Planejar uma festa infantil",
+   "resumo": "Lista, cronograma e orçamento",
+   "nivel": "iniciante",
+   "tags": [
+    "festa",
+    "aniversário",
+    "planejamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "crianca",
+     "rotulo": "Aniversariante e idade",
+     "tipo": "texto",
+     "placeholder": "Ex.: Pedro, 7 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "convidados",
+     "rotulo": "Quantos convidados",
+     "tipo": "texto",
+     "placeholder": "Ex.: 20 crianças e 15 adultos"
+    },
+    {
+     "id": "local",
+     "rotulo": "Onde",
+     "tipo": "texto",
+     "placeholder": "Ex.: salão do prédio"
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: espaço"
+    },
+    {
+     "id": "valor",
+     "rotulo": "Orçamento",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 1.200"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a planejar a festa de {{crianca}}{{#tema}}, com tema {{tema}}{{/tema}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Convidados: {{convidados}}. Local: {{local}}. Orçamento: {{valor}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Entregue: lista de compras com quantidades e custo estimado, cronograma das 3 semanas antes, roteiro do dia (hora a hora) e 4 brincadeiras para a idade. Some os custos e diga onde dá para economizar."
+    }
+   ],
+   "exemplo": {
+    "crianca": "Pedro, 7 anos",
+    "convidados": "20 crianças e 15 adultos",
+    "local": "salão do prédio",
+    "tema": "espaço",
+    "valor": "R$ 1.200"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/casa",
+    "titulo": "Em casa: cozinha, viagens, estudos e contas"
+   },
+   "dica": "Confira as somas e os preços na sua cidade."
+  },
+  {
+   "id": "regras-telas",
+   "titulo": "Combinado sobre telas e celular",
+   "resumo": "Regras claras, negociadas com a família",
+   "nivel": "intermediario",
+   "tags": [
+    "celular",
+    "telas",
+    "regras",
+    "adolescentes"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idades",
+     "rotulo": "Idades",
+     "tipo": "texto",
+     "placeholder": "Ex.: 10 e 14 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "situacao",
+     "rotulo": "Como está hoje",
+     "tipo": "area",
+     "placeholder": "Ex.: celular até meia-noite, brigas na hora do jantar",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a montar um combinado familiar sobre telas e celular para filhos de {{idades}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Como está hoje: {{situacao}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Proponha regras simples (horários, lugares sem tela, o que acontece se não cumprir), diferentes por idade, e um roteiro para conversar com eles e ouvir as propostas deles. Inclua o que os adultos também vão cumprir."
+    }
+   ],
+   "exemplo": {
+    "idades": "10 e 14 anos",
+    "situacao": "celular até meia-noite, brigas na hora do jantar, notas caindo"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/papeis",
+    "titulo": "Papéis e limites"
+   }
+  },
+  {
+   "id": "mensagem-escola",
+   "titulo": "Mensagem para a escola",
+   "resumo": "Clara, respeitosa e com o pedido certo",
+   "nivel": "iniciante",
+   "tags": [
+    "escola",
+    "mensagem",
+    "professora"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: professora do 3º ano",
+     "obrigatorio": true
+    },
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "area",
+     "placeholder": "Ex.: meu filho está sendo excluído no recreio",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "quero",
+     "rotulo": "O que você quer",
+     "tipo": "texto",
+     "placeholder": "Ex.: uma conversa presencial esta semana"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma mensagem para {{para}} sobre: {{assunto}}."
+    },
+    {
+     "parte": "objetivos",
+     "texto": "O que eu quero: {{quero}}.",
+     "se": "quero"
+    },
+    {
+     "parte": "tom",
+     "texto": "Tom respeitoso e colaborativo, sem acusações. Fatos, o pedido e disponibilidade de horários. Até 120 palavras."
+    }
+   ],
+   "exemplo": {
+    "para": "professora do 3º ano",
+    "assunto": "meu filho contou que está sendo excluído das brincadeiras no recreio",
+    "quero": "uma conversa presencial esta semana"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   }
+  }
+ ]
+}

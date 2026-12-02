@@ -74,7 +74,7 @@
    },
    "estude": {
     "href": "../avancado/#/teoria/few-shot",
-    "titulo": "Exemplos que ensinam"
+    "titulo": "Exemplos bem escolhidos (few-shot)"
    }
   },
   {
@@ -172,7 +172,7 @@
    },
    "estude": {
     "href": "../avancado/#/teoria/autocritica",
-    "titulo": "Autocrítica com critérios"
+    "titulo": "Autocrítica, revisão e votação"
    }
   },
   {
@@ -219,7 +219,7 @@
    },
    "estude": {
     "href": "../avancado/#/teoria/busca-documentos",
-    "titulo": "Busca em documentos"
+    "titulo": "Buscar em documentos (RAG) sem programar"
    },
    "praticas": {
     "material": "sempre",

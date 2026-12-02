@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Ferramentas de IA | Learning Fly</title>
+    <meta name="description" content="Como usar Claude Desktop, NotebookLM, Gemini, Cursor e Antigravity: para que serve cada ferramenta, primeiros passos, boas práticas, cuidados e prompts prontos, inclusive para agentes que trabalham sozinhos.">
+    <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/engine/engine.css">
+    <link rel="stylesheet" href="../oficina/oficina.css">
+</head>
+<body class="gp-page">
+    <header class="topbar">
+        <a class="hub-link" href="../oficina/" title="Voltar à Oficina de Prompts"><i class="fa-solid fa-arrow-left"></i><span>Oficina</span></a>
+        <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Ferramentas de IA</strong><span>Oficina de Prompts</span></div></a>
+        <nav class="main-nav" aria-label="Ferramentas">
+            <a href="../construtor/"><i class="fa-solid fa-shoe-prints"></i><span>Passo a passo</span></a>
+            <a href="../biblioteca/"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
+            <a href="../gerador/"><i class="fa-solid fa-chalkboard-user"></i><span>Didáticos</span></a>
+            <a href="./" class="on"><i class="fa-solid fa-toolbox"></i><span>Ferramentas</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div id="frHome">
+                <div class="page-head gp-head">
+                    <span class="eyebrow"><i class="fa-solid fa-toolbox"></i> Oficina de Prompts</span>
+                    <h1>Guia de ferramentas de IA</h1>
+                    <p>O que cada ferramenta conhecida faz, por onde começar, como pedir bem e onde tomar cuidado. Cada guia traz prompts prontos para preencher e copiar, inclusive para assistentes que trabalham sozinhos no seu computador.</p>
+                </div>
+                <div class="fr-tools" id="frTools"></div>
+
+                <section class="block">
+                    <div class="block-head"><span class="kicker">Qual usar</span><h2>Eu quero...</h2></div>
+                    <div class="fr-pick" id="frPick"></div>
+                </section>
+
+                <section class="block">
+                    <div class="block-head"><span class="kicker">Agentes</span><h2>Regras para deixar a IA trabalhar sozinha</h2>
+                        <p class="muted-p">Valem para qualquer assistente que mexe em arquivos, navega ou executa tarefas por você.</p></div>
+                    <div class="fr-rules" id="frRules"></div>
+                </section>
+            </div>
+
+            <div id="frTool" hidden></div>
+            <div class="lab-note fr-aviso" id="frAviso"></div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>Ferramentas de IA · <a href="../oficina/">Oficina de Prompts</a> · <a href="../">IA e Engenharia de Prompt</a> · <a href="../../">Learning Fly</a></span>
+        <span>Os nomes das ferramentas pertencem às suas empresas. Este guia é independente.</span>
+    </footer>
+
+    <script src="../oficina/kit.js"></script>
+    <script src="ferramentas.js"></script>
+</body>
+</html>

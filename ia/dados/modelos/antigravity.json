@@ -1,0 +1,218 @@
+{
+ "id": "antigravity",
+ "titulo": "Antigravity",
+ "icone": "fa-rocket",
+ "cor": "#4ade80",
+ "descricao": "Ambiente do Google em que agentes planejam, programam, testam no navegador e entregam artefatos para você revisar.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras"
+ ],
+ "modelos": [
+  {
+   "id": "ag-missao",
+   "titulo": "Missão para um agente",
+   "resumo": "Objetivo, limites e o que entregar",
+   "nivel": "intermediario",
+   "tags": [
+    "agente",
+    "missão",
+    "artefatos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "area",
+     "placeholder": "Ex.: criar uma página de cadastro de clientes com validação",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "pronto",
+     "rotulo": "Critério de pronto",
+     "tipo": "texto",
+     "placeholder": "Ex.: cadastro funciona no navegador e os testes passam",
+     "obrigatorio": true
+    },
+    {
+     "id": "limites",
+     "rotulo": "Limites",
+     "tipo": "area",
+     "placeholder": "Ex.: usar só os componentes já existentes",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Objetivo: {{objetivo}}."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Critério de pronto: {{pronto}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Limites: {{limites}}.",
+     "se": "limites"
+    },
+    {
+     "parte": "processo",
+     "texto": "Antes de codar, crie um plano de implementação e espere meu comentário. Ao terminar, teste no navegador e entregue um resumo com capturas de tela do que funciona e do que não funciona."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "criar uma página de cadastro de clientes com validação de CPF e e-mail",
+    "pronto": "o cadastro funciona no navegador, mostra erros claros e os testes passam",
+    "limites": "usar só os componentes de formulário que já existem no projeto"
+   },
+   "estude": {
+    "href": "../ferramentas/#/antigravity",
+    "titulo": "Guia do Antigravity"
+   },
+   "dica": "Comente no plano antes de aprovar: o agente usa seus comentários para ajustar o rumo."
+  },
+  {
+   "id": "ag-paralelo",
+   "titulo": "Dividir o trabalho entre vários agentes",
+   "resumo": "Tarefas independentes em paralelo",
+   "nivel": "avancado",
+   "tags": [
+    "paralelo",
+    "agentes",
+    "gerenciador"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "projeto",
+     "rotulo": "O projeto",
+     "tipo": "area",
+     "placeholder": "Ex.: app de agenda para salão de beleza",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Divida a próxima etapa de {{projeto}} em 3 a 5 tarefas que possam ser feitas por agentes diferentes ao mesmo tempo, sem mexer nos mesmos arquivos."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada tarefa: objetivo, arquivos que pode alterar, critério de pronto e dependências. Aponte o que precisa ser feito antes de tudo e o que só pode ser integrado no fim."
+    }
+   ],
+   "exemplo": {
+    "projeto": "app de agenda para salão de beleza (já tem login e cadastro de clientes)"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   }
+  },
+  {
+   "id": "ag-testar-navegador",
+   "titulo": "Testar a aplicação no navegador",
+   "resumo": "Roteiro de teste com evidências",
+   "nivel": "intermediario",
+   "tags": [
+    "teste",
+    "navegador",
+    "qa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "fluxos",
+     "rotulo": "Fluxos a testar",
+     "tipo": "area",
+     "placeholder": "Ex.: cadastro, login, recuperar senha",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "endereco",
+     "rotulo": "Onde está rodando",
+     "tipo": "texto",
+     "placeholder": "Ex.: localhost:3000"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Abra a aplicação em {{endereco}} e teste estes fluxos:\n{{fluxos|lista}}"
+    },
+    {
+     "parte": "processo",
+     "texto": "Para cada fluxo, teste o caminho certo e pelo menos 2 erros comuns (campo vazio, dado inválido). Grave ou capture a tela dos problemas."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela: fluxo, o que testou, resultado esperado, resultado obtido, evidência. Não corrija nada ainda."
+    }
+   ],
+   "exemplo": {
+    "fluxos": "cadastro\nlogin\nrecuperar senha",
+    "endereco": "localhost:3000"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/revisar-testar",
+    "titulo": "Revisar, testar e depurar com IA"
+   }
+  },
+  {
+   "id": "ag-prototipo",
+   "titulo": "Protótipo a partir de uma ideia",
+   "resumo": "Do texto ao app funcionando",
+   "nivel": "iniciante",
+   "tags": [
+    "protótipo",
+    "vibe coding",
+    "app"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ideia",
+     "rotulo": "Sua ideia",
+     "tipo": "area",
+     "placeholder": "Ex.: um app para a turma dividir as contas do churrasco",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "publico",
+     "rotulo": "Quem vai usar",
+     "tipo": "texto",
+     "placeholder": "Ex.: amigos, pelo celular"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um protótipo simples: {{ideia}}.{{#publico}} Quem vai usar: {{publico}}.{{/publico}}"
+    },
+    {
+     "parte": "processo",
+     "texto": "Antes de começar, liste as 3 a 5 funções essenciais e pergunte se estão certas. Use tecnologia simples, sem banco de dados externo, e me mostre funcionando no navegador."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Nada de cadastro, pagamento ou dados pessoais reais no protótipo."
+    }
+   ],
+   "exemplo": {
+    "ideia": "um app para a turma dividir as contas do churrasco, mostrando quem deve para quem",
+    "publico": "amigos, pelo celular"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/vibe-coding",
+    "titulo": "Vibe coding com método"
+   }
+  }
+ ]
+}

@@ -1,22 +1,182 @@
 {
   "sobre": "Partes de um prompt: rótulo, cor, ícone, para que serve e onde estudar. Usadas na visão anotada da Oficina de Prompts.",
   "partes": {
-    "papel": { "rotulo": "Papel", "icone": "fa-user-tie", "cor": "#818cf8", "porque": "Define quem a IA deve ser e com que critério trabalha: vocabulário, profundidade e padrão de qualidade mudam com o papel.", "estude": { "href": "../dia-a-dia/#/teoria/papeis", "titulo": "Papéis e limites" } },
-    "contexto": { "rotulo": "Contexto", "icone": "fa-circle-info", "cor": "#38bdf8", "porque": "Dá à IA o que ela não tem como saber: a sua situação, os detalhes, o que já foi feito. Sem contexto, ela responde para uma pessoa média imaginária.", "estude": { "href": "../dia-a-dia/#/teoria/contexto", "titulo": "Contexto, público e objetivo" } },
-    "tarefa": { "rotulo": "Tarefa", "icone": "fa-bullseye", "cor": "#34d399", "porque": "Diz exatamente o que você quer, com um verbo claro (explique, escreva, compare, resuma). É a parte que mais muda o resultado.", "estude": { "href": "../dia-a-dia/#/teoria/primeiro-pedido", "titulo": "O primeiro bom pedido" } },
-    "publico": { "rotulo": "Público", "icone": "fa-users", "cor": "#2dd4bf", "porque": "O mesmo assunto muda de palavras, exemplos e profundidade conforme quem vai ler. Dizer o que o leitor já sabe evita explicações demais ou de menos.", "estude": { "href": "../dia-a-dia/#/teoria/contexto", "titulo": "Contexto, público e objetivo" } },
-    "objetivos": { "rotulo": "Objetivos", "icone": "fa-flag-checkered", "cor": "#a3e635", "porque": "Dizer para que serve o resultado (e como saber se ficou bom) orienta o que a IA precisa desenvolver.", "estude": { "href": "../dia-a-dia/#/teoria/contexto", "titulo": "Contexto, público e objetivo" } },
-    "conteudo": { "rotulo": "Conteúdo", "icone": "fa-list-ul", "cor": "#fbbf24", "porque": "A lista do que deve entrar é o esqueleto. Quanto mais específica, menos a IA preenche com o que é comum.", "estude": { "href": "../dia-a-dia/#/teoria/contexto", "titulo": "Contexto, público e objetivo" } },
-    "exemplos": { "rotulo": "Exemplos", "icone": "fa-clone", "cor": "#f59e0b", "porque": "Um ou dois exemplos do que você quer ensinam o padrão melhor que muitas palavras de descrição.", "estude": { "href": "../dia-a-dia/#/teoria/exemplos", "titulo": "Mostrar exemplos" } },
-    "estrutura": { "rotulo": "Estrutura", "icone": "fa-sitemap", "cor": "#fb923c", "porque": "Seções e elementos fixos deixam o resultado previsível e fácil de conferir.", "estude": { "href": "../avancado/#/teoria/estrutura", "titulo": "Estrutura: seções, marcações e ordem" } },
-    "tom": { "rotulo": "Tom", "icone": "fa-comment", "cor": "#f472b6", "porque": "Tom e linguagem definidos evitam textos que mudam de jeito no meio e combinam com quem vai ler.", "estude": { "href": "../dia-a-dia/#/teoria/formato", "titulo": "Formato, tamanho e tom" } },
-    "formato": { "rotulo": "Formato", "icone": "fa-file-lines", "cor": "#c084fc", "porque": "Dizer o formato (lista, tabela, passo a passo, tamanho) poupa retrabalho na hora de usar a resposta.", "estude": { "href": "../dia-a-dia/#/teoria/formato", "titulo": "Formato, tamanho e tom" } },
-    "fontes": { "rotulo": "Fontes", "icone": "fa-book-bookmark", "cor": "#f87171", "porque": "A IA pode inventar fatos, nomes e referências com aparência perfeita. Pedir que ela avise quando não tem certeza ajuda a saber o que conferir.", "estude": { "href": "../dia-a-dia/#/teoria/alucinacao", "titulo": "Quando a IA inventa" } },
-    "material": { "rotulo": "Material de base", "icone": "fa-paste", "cor": "#38bdf8", "porque": "Quando o texto vai junto, a IA trabalha sobre ele em vez de \"lembrar\". Marcadores separam o material das instruções.", "estude": { "href": "../trabalho/#/teoria/documentos-longos", "titulo": "Documentos longos" } },
-    "processo": { "rotulo": "Processo", "icone": "fa-stairs", "cor": "#34d399", "porque": "Pedidos grandes saem melhores em etapas: plano primeiro, depois uma parte por vez, com você conferindo no meio.", "estude": { "href": "../avancado/#/teoria/decompor", "titulo": "Decompor tarefas" } },
-    "restricoes": { "rotulo": "Restrições", "icone": "fa-ban", "cor": "#94a3b8", "porque": "Dizer o que evitar e o que fazer em vez disso reduz surpresas.", "estude": { "href": "../dia-a-dia/#/teoria/papeis", "titulo": "Papéis e limites" } },
-    "verificacao": { "rotulo": "Verificação", "icone": "fa-list-check", "cor": "#a78bfa", "porque": "Pedir uma revisão com critérios antes da entrega faz a IA achar erros que passariam. A conferência final continua sendo sua.", "estude": { "href": "../avancado/#/teoria/autocritica", "titulo": "Autocrítica e revisão" } },
-    "seguranca": { "rotulo": "Segurança", "icone": "fa-shield-halved", "cor": "#fb7185", "porque": "Em código e em dados de pessoas, dizer o que proteger (senhas, permissões, dados pessoais) evita os erros mais caros.", "estude": { "href": "../programadores/#/teoria/vibe-coding", "titulo": "Vibe coding com método" } }
+    "papel": {
+      "rotulo": "Papel",
+      "icone": "fa-user-tie",
+      "cor": "#818cf8",
+      "porque": "Define quem a IA deve ser e com que critério trabalha: vocabulário, profundidade e padrão de qualidade mudam com o papel.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/papeis",
+        "titulo": "Papéis e limites"
+      }
+    },
+    "contexto": {
+      "rotulo": "Contexto",
+      "icone": "fa-circle-info",
+      "cor": "#38bdf8",
+      "porque": "Dá à IA o que ela não tem como saber: a sua situação, os detalhes, o que já foi feito. Sem contexto, ela responde para uma pessoa média imaginária.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/contexto",
+        "titulo": "Contexto, público e objetivo"
+      }
+    },
+    "tarefa": {
+      "rotulo": "Tarefa",
+      "icone": "fa-bullseye",
+      "cor": "#34d399",
+      "porque": "Diz exatamente o que você quer, com um verbo claro (explique, escreva, compare, resuma). É a parte que mais muda o resultado.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/primeiro-pedido",
+        "titulo": "O primeiro bom pedido"
+      }
+    },
+    "publico": {
+      "rotulo": "Público",
+      "icone": "fa-users",
+      "cor": "#2dd4bf",
+      "porque": "O mesmo assunto muda de palavras, exemplos e profundidade conforme quem vai ler. Dizer o que o leitor já sabe evita explicações demais ou de menos.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/contexto",
+        "titulo": "Contexto, público e objetivo"
+      }
+    },
+    "objetivos": {
+      "rotulo": "Objetivos",
+      "icone": "fa-flag-checkered",
+      "cor": "#a3e635",
+      "porque": "Dizer para que serve o resultado (e como saber se ficou bom) orienta o que a IA precisa desenvolver.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/contexto",
+        "titulo": "Contexto, público e objetivo"
+      }
+    },
+    "conteudo": {
+      "rotulo": "Conteúdo",
+      "icone": "fa-list-ul",
+      "cor": "#fbbf24",
+      "porque": "A lista do que deve entrar é o esqueleto. Quanto mais específica, menos a IA preenche com o que é comum.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/contexto",
+        "titulo": "Contexto, público e objetivo"
+      }
+    },
+    "exemplos": {
+      "rotulo": "Exemplos",
+      "icone": "fa-clone",
+      "cor": "#f59e0b",
+      "porque": "Um ou dois exemplos do que você quer ensinam o padrão melhor que muitas palavras de descrição.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/exemplos",
+        "titulo": "Mostrar exemplos"
+      }
+    },
+    "estrutura": {
+      "rotulo": "Estrutura",
+      "icone": "fa-sitemap",
+      "cor": "#fb923c",
+      "porque": "Seções e elementos fixos deixam o resultado previsível e fácil de conferir.",
+      "estude": {
+        "href": "../avancado/#/teoria/estrutura",
+        "titulo": "Estrutura: seções, marcações e ordem"
+      }
+    },
+    "tom": {
+      "rotulo": "Tom",
+      "icone": "fa-comment",
+      "cor": "#f472b6",
+      "porque": "Tom e linguagem definidos evitam textos que mudam de jeito no meio e combinam com quem vai ler.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/formato",
+        "titulo": "Formato, tamanho e tom"
+      }
+    },
+    "formato": {
+      "rotulo": "Formato",
+      "icone": "fa-file-lines",
+      "cor": "#c084fc",
+      "porque": "Dizer o formato (lista, tabela, passo a passo, tamanho) poupa retrabalho na hora de usar a resposta.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/formato",
+        "titulo": "Formato, tamanho e tom"
+      }
+    },
+    "fontes": {
+      "rotulo": "Fontes",
+      "icone": "fa-book-bookmark",
+      "cor": "#f87171",
+      "porque": "A IA pode inventar fatos, nomes e referências com aparência perfeita. Pedir que ela avise quando não tem certeza ajuda a saber o que conferir.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/alucinacao",
+        "titulo": "Quando a IA inventa"
+      }
+    },
+    "material": {
+      "rotulo": "Material de base",
+      "icone": "fa-paste",
+      "cor": "#38bdf8",
+      "porque": "Quando o texto vai junto, a IA trabalha sobre ele em vez de \"lembrar\". Marcadores separam o material das instruções.",
+      "estude": {
+        "href": "../trabalho/#/teoria/documentos-longos",
+        "titulo": "Documentos longos"
+      }
+    },
+    "processo": {
+      "rotulo": "Processo",
+      "icone": "fa-stairs",
+      "cor": "#34d399",
+      "porque": "Pedidos grandes saem melhores em etapas: plano primeiro, depois uma parte por vez, com você conferindo no meio.",
+      "estude": {
+        "href": "../avancado/#/teoria/decompor",
+        "titulo": "Decompor tarefas"
+      }
+    },
+    "restricoes": {
+      "rotulo": "Restrições",
+      "icone": "fa-ban",
+      "cor": "#94a3b8",
+      "porque": "Dizer o que evitar e o que fazer em vez disso reduz surpresas.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/papeis",
+        "titulo": "Papéis e limites"
+      }
+    },
+    "verificacao": {
+      "rotulo": "Verificação",
+      "icone": "fa-list-check",
+      "cor": "#a78bfa",
+      "porque": "Pedir uma revisão com critérios antes da entrega faz a IA achar erros que passariam. A conferência final continua sendo sua.",
+      "estude": {
+        "href": "../avancado/#/teoria/autocritica",
+        "titulo": "Autocrítica e revisão"
+      }
+    },
+    "seguranca": {
+      "rotulo": "Segurança",
+      "icone": "fa-shield-halved",
+      "cor": "#fb7185",
+      "porque": "Em código e em dados de pessoas, dizer o que proteger (senhas, permissões, dados pessoais) evita os erros mais caros.",
+      "estude": {
+        "href": "../programadores/#/teoria/vibe-coding",
+        "titulo": "Vibe coding com método"
+      }
+    }
   },
-  "marcadores": ["VERIFICAR", "CONFERIR", "INSERIR", "CITAÇÃO NECESS", "FIGURA", "TABELA", "SOBRENOME", "CONFIRMAR", "FALTA DADO"]
+  "marcadores": [
+    "VERIFICAR",
+    "CONFERIR",
+    "INSERIR",
+    "CITAÇÃO NECESS",
+    "FIGURA",
+    "TABELA",
+    "SOBRENOME",
+    "CONFIRMAR",
+    "FALTA DADO",
+    "COMPLETAR",
+    "DESCOBRIR",
+    "ESTIMATIVA",
+    "NOME",
+    "CPF",
+    "MATRÍCULA"
+  ]
 }

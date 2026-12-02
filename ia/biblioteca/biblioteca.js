@@ -1,12 +1,12 @@
 /* Biblioteca de modelos da Oficina de Prompts. Lê ia/dados/modelos/indice.json e as coleções listadas nele;
-   cada modelo é montado pelo kit (ia/oficina/kit.js). Endereços: #m=colecao/modelo abre um modelo; #c=colecao filtra. */
+   cada modelo é montado pelo kit (ia/oficina/kit.js). Endereços: #m=colecao/modelo abre um modelo; #c=colecao e #g=grupo filtram. */
 (function () {
     'use strict';
     const K = window.PromptKit, $ = K.$, $$ = K.$$, esc = K.esc;
     const DATA = '../dados/modelos/';
     const ST = K.store('ia.biblioteca.v1');
-    let IDX, COLS = [], ALL = [], S, cur = null;
-    const F = { q: '', nivel: 'todos', col: 'todas' };
+    let IDX, COLS = [], ALL = [], S, cur = null, jump = () => {};
+    const F = { q: '', nivel: 'todos', col: 'todas', grupo: 'todos' };
     const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const nivelLabel = id => (IDX.niveis.find(n => n.id === id) || { rotulo: id }).rotulo;
     const keyOf = m => m.colecao + '/' + m.id;
@@ -23,12 +23,21 @@
     function filtered() {
         const q = norm(F.q).split(/\s+/).filter(Boolean);
         return ALL.filter(m => (F.nivel === 'todos' || m.nivel === F.nivel) && (F.col === 'todas' || m.colecao === F.col) &&
+            (F.grupo === 'todos' || m._col._grupo === F.grupo) &&
             q.every(w => m._txt.includes(w)));
     }
     function renderList() {
         $('#blLevel').innerHTML = [['todos', 'Todos os níveis']].concat(IDX.niveis.map(n => [n.id, n.rotulo])).map(n => '<label class="' + (F.nivel === n[0] ? 'on' : '') + '" title="' + esc((IDX.niveis.find(x => x.id === n[0]) || {}).descricao || '') + '"><input type="radio" name="blLevel" value="' + n[0] + '"' + (F.nivel === n[0] ? ' checked' : '') + '>' + esc(n[1]) + '</label>').join('');
-        $('#blCols').innerHTML = '<button type="button" class="bl-chip' + (F.col === 'todas' ? ' on' : '') + '" data-c="todas"><i class="fa-solid fa-layer-group"></i>Todas <small>' + ALL.length + '</small></button>' +
-            COLS.map(c => '<button type="button" class="bl-chip' + (F.col === c.id ? ' on' : '') + '" data-c="' + c.id + '" style="--c:' + c.cor + '" title="' + esc(c.descricao || '') + '"><i class="fa-solid ' + c.icone + '"></i>' + esc(c.titulo) + ' <small>' + c.modelos.length + '</small></button>').join('');
+        const gs = IDX.grupos || [];
+        $('#blGroups').hidden = !gs.length;
+        $('#blGroups').innerHTML = [['todos', 'Todos', ALL.length]].concat(gs.map(g => [g.id, g.titulo, ALL.filter(m => m._col._grupo === g.id).length])).map(g =>
+            '<label class="' + (F.grupo === g[0] ? 'on' : '') + '"><input type="radio" name="blGroup" value="' + g[0] + '"' + (F.grupo === g[0] ? ' checked' : '') + '>' + esc(g[1]) + ' <small>' + g[2] + '</small></label>').join('');
+        const vis = COLS.filter(c => F.grupo === 'todos' || c._grupo === F.grupo);
+        $('#blCols').innerHTML = '<button type="button" class="bl-chip' + (F.col === 'todas' ? ' on' : '') + '" data-c="todas"><i class="fa-solid fa-layer-group"></i>' + (F.grupo === 'todos' ? 'Todas' : 'Todas do grupo') + '</button>' +
+            vis.map(c => '<button type="button" class="bl-chip' + (F.col === c.id ? ' on' : '') + '" data-c="' + c.id + '" style="--c:' + c.cor + '" title="' + esc(c.descricao || '') + '"><i class="fa-solid ' + c.icone + '"></i>' + esc(c.titulo) + ' <small>' + c.modelos.length + '</small></button>').join('');
+        const colSel = COLS.find(c => c.id === F.col);
+        $('#blColDesc').innerHTML = colSel && colSel.descricao ? '<i class="fa-solid ' + colSel.icone + '" style="color:' + colSel.cor + '"></i> ' + esc(colSel.descricao) + (colSel._guia ? ' <a href="' + colSel._guia + '">Ver o guia da ferramenta</a>' : '') : '';
+        $('#blColDesc').hidden = !$('#blColDesc').innerHTML;
         const list = filtered();
         $('#blCount').textContent = list.length ? list.length + (list.length === 1 ? ' modelo' : ' modelos') + (F.col !== 'todas' ? ' em ' + COLS.find(c => c.id === F.col).titulo : '') : '';
         $('#blGrid').innerHTML = list.length ? list.map(card).join('') : '<div class="lab-note">Nenhum modelo encontrado. Tente outra palavra ou <a href="../construtor/">monte o seu passo a passo</a>.</div>';
@@ -58,7 +67,7 @@
         renderModelHead(m); renderForm(); render();
         const rel = ALL.filter(x => x.colecao === m.colecao && x !== m).slice(0, 4);
         $('#blRelated').innerHTML = rel.length ? '<div class="block-head"><span class="kicker">Mais em ' + esc(m._col.titulo) + '</span></div><div class="bl-grid">' + rel.map(card).join('') + '</div>' : '';
-        $('#blList').hidden = true; $('#blModel').hidden = false;
+        $('#blList').hidden = true; $('#blModel').hidden = false; jump();
         document.title = m.titulo + ' | Biblioteca de Modelos';
         window.scrollTo(0, 0);
     }
@@ -66,9 +75,11 @@
         const h = decodeURIComponent(location.hash.slice(1));
         const mm = h.match(/^m=([\w-]+)\/([\w-]+)$/), cm = h.match(/^c=([\w-]+)$/);
         if (mm) { const m = ALL.find(x => x.colecao === mm[1] && x.id === mm[2]); if (m) return openModel(m); }
-        if (cm && COLS.some(c => c.id === cm[1])) F.col = cm[1];
+        const gm = h.match(/^g=([\w-]+)$/);
+        if (cm && COLS.some(c => c.id === cm[1])) { F.col = cm[1]; F.grupo = COLS.find(c => c.id === cm[1])._grupo || 'todos'; }
+        if (gm && (IDX.grupos || []).some(g => g.id === gm[1])) { F.grupo = gm[1]; F.col = 'todas'; }
         cur = null; $('#blModel').hidden = true; $('#blList').hidden = false; document.title = 'Biblioteca de Modelos de Prompt | Learning Fly';
-        renderList();
+        renderList(); jump();
     }
 
     function onChange(e) {
@@ -82,13 +93,15 @@
         S = ST.get({ vals: {}, opts: {}, view: 'ann' });
         $('#blQ').addEventListener('input', e => { F.q = e.target.value; renderList(); });
         $('#blLevel').addEventListener('change', e => { F.nivel = e.target.value; renderList(); });
-        $('#blCols').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; F.col = b.dataset.c; history.replaceState(null, '', F.col === 'todas' ? location.pathname : '#c=' + F.col); renderList(); });
-        $('.bl-back').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', F.col === 'todas' ? location.pathname : '#c=' + F.col); route(); });
+        const setHash = () => history.replaceState(null, '', F.col !== 'todas' ? '#c=' + F.col : F.grupo !== 'todos' ? '#g=' + F.grupo : location.pathname);
+        $('#blGroups').addEventListener('change', e => { F.grupo = e.target.value; F.col = 'todas'; setHash(); renderList(); });
+        $('#blCols').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; F.col = b.dataset.c; setHash(); renderList(); });
+        $('.bl-back').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', F.col !== 'todas' ? '#c=' + F.col : F.grupo !== 'todos' ? '#g=' + F.grupo : location.pathname); route(); });
         $('#gpForm').addEventListener('input', onChange); $('#gpForm').addEventListener('change', onChange);
         $('#gpOpts').addEventListener('change', onChange);
         $$('.gp-tabs button').forEach(b => b.addEventListener('click', () => { S.view = b.dataset.view; save(); if (cur) render(); }));
         K.bindPreviewToggles($('#gpOut'));
-        K.mobileJump();
+        jump = K.mobileJump();
         $('#gpCopy').addEventListener('click', () => K.copy(render()));
         $('#gpDown').addEventListener('click', () => K.download('prompt-' + cur.id + '.md', render()));
         $('#gpEx').addEventListener('click', () => { const st = stateOf(cur); Object.keys(st.vals).forEach(k => delete st.vals[k]); Object.assign(st.vals, JSON.parse(JSON.stringify(cur.exemplo || {}))); save(); renderForm(); render(); K.toast('Exemplo preenchido. Troque pelos seus dados.'); });
@@ -101,6 +114,7 @@
         return Promise.all(idx.colecoes.map(c => K.loadJSON(DATA + c.arquivo)));
     }).then(cols => {
         COLS = cols;
+        cols.forEach((c, i) => { c._grupo = IDX.colecoes[i].grupo; c._guia = IDX.colecoes[i].grupo === 'ferramentas' ? '../ferramentas/#' + c.id : ''; });
         cols.forEach(c => c.modelos.forEach(m => {
             K.prepare(m, c); m._col = c;
             m._txt = norm([m.titulo, m.resumo, m.descricao, c.titulo].concat(m.tags || []).join(' '));
