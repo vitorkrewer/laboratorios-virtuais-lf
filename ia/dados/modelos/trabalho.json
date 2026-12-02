@@ -1,0 +1,424 @@
+{
+ "id": "trabalho",
+ "titulo": "Trabalho e produtividade",
+ "icone": "fa-briefcase",
+ "cor": "#818cf8",
+ "descricao": "Reuniões, relatórios, planejamento, apresentações, planilhas e feedback.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas",
+  "revisar"
+ ],
+ "modelos": [
+  {
+   "id": "ata",
+   "titulo": "Resumo de reunião com decisões",
+   "resumo": "Decisões, responsáveis e prazos",
+   "nivel": "iniciante",
+   "tags": [
+    "reunião",
+    "ata",
+    "resumo",
+    "tarefas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "reuniao",
+     "rotulo": "Que reunião foi",
+     "tipo": "texto",
+     "placeholder": "Ex.: reunião semanal da equipe de vendas",
+     "obrigatorio": true
+    },
+    {
+     "id": "data",
+     "rotulo": "Data (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: 02/12"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "A partir das anotações ou da transcrição abaixo ({{reuniao}}{{#data}}, {{data}}{{/data}}), faça o resumo da reunião."
+    },
+    {
+     "parte": "formato",
+     "texto": "Estrutura: (1) decisões tomadas; (2) tarefas numa tabela com responsável e prazo; (3) pontos em aberto; (4) próxima reunião, se houver. Até uma página."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use só o que está nas anotações. Se uma tarefa não tiver responsável ou prazo, escreva [FALTA DADO] em vez de supor."
+    }
+   ],
+   "exemplo": {
+    "reuniao": "reunião semanal da equipe de vendas",
+    "data": "02/12"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões e projetos"
+   },
+   "dica": "Confira nomes e prazos antes de enviar a ata para a equipe.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "plano-projeto",
+   "titulo": "Plano de projeto em etapas",
+   "resumo": "Etapas, prazos, riscos e responsáveis",
+   "nivel": "intermediario",
+   "tags": [
+    "projeto",
+    "planejamento",
+    "cronograma",
+    "gestão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo do projeto",
+     "tipo": "area",
+     "placeholder": "Ex.: abrir uma loja virtual da papelaria até março",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Prazo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 12 semanas"
+    },
+    {
+     "id": "equipe",
+     "rotulo": "Equipe e recursos",
+     "tipo": "texto",
+     "placeholder": "Ex.: eu e uma funcionária, 10 horas por semana; R$ 3.000"
+    },
+    {
+     "id": "restricoes",
+     "rotulo": "Limitações (opcional)",
+     "tipo": "area",
+     "placeholder": "Ex.: não sei programar; preciso manter a loja física aberta",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de projeto para: {{objetivo}}{{#prazo}}. Prazo: {{prazo}}{{/prazo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Equipe e recursos: {{equipe}}.{{#restricoes}} Limitações: {{restricoes}}.{{/restricoes}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Entregue: etapas com duração e dependências; uma tabela com tarefas, responsável e semana; os 5 principais riscos com o que fazer em cada um; e o que precisa estar pronto para eu dizer que o projeto terminou."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "abrir uma loja virtual da papelaria até março",
+    "prazo": "12 semanas",
+    "equipe": "eu e uma funcionária, 10 horas por semana cada; orçamento de R$ 3.000",
+    "restricoes": "não sei programar; preciso manter a loja física aberta"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões e projetos"
+   },
+   "praticasPadrao": {
+    "etapas": true
+   }
+  },
+  {
+   "id": "relatorio",
+   "titulo": "Resumo executivo de um relatório",
+   "resumo": "O essencial para quem decide",
+   "nivel": "intermediario",
+   "tags": [
+    "relatório",
+    "executivo",
+    "síntese"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Quem vai ler",
+     "tipo": "texto",
+     "placeholder": "Ex.: diretoria, com 5 minutos para ler",
+     "obrigatorio": true
+    },
+    {
+     "id": "decisao",
+     "rotulo": "Que decisão o texto deve apoiar",
+     "tipo": "texto",
+     "placeholder": "Ex.: renovar ou não o contrato com o fornecedor"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um resumo executivo do documento abaixo para {{para}}."
+    },
+    {
+     "parte": "objetivos",
+     "texto": "O resumo deve ajudar a decidir: {{decisao}}.",
+     "se": "decisao"
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 250 palavras: contexto em uma frase, 3 a 5 pontos principais com números, riscos e a recomendação (se o documento tiver uma). Use só dados que estão no documento."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Depois do resumo, liste os números que você citou e onde cada um aparece no documento, para eu conferir."
+    }
+   ],
+   "exemplo": {
+    "para": "diretoria, com 5 minutos para ler",
+    "decisao": "renovar ou não o contrato com o fornecedor"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "apresentacao",
+   "titulo": "Roteiro de apresentação",
+   "resumo": "Slides com mensagem principal e o que falar",
+   "nivel": "intermediario",
+   "tags": [
+    "apresentação",
+    "slides",
+    "reunião"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: resultados do 3º trimestre",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: gestores de outras áreas, sem detalhes técnicos",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 10 minutos"
+    },
+    {
+     "id": "pontos",
+     "rotulo": "Pontos que precisam entrar (opcional)",
+     "tipo": "area",
+     "placeholder": "Um por linha",
+     "linhas": 3
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "O que o público deve fazer depois",
+     "tipo": "texto",
+     "placeholder": "Ex.: aprovar o orçamento do projeto"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o roteiro de uma apresentação sobre {{tema}}{{#tempo}}, com {{tempo}}{{/tempo}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.{{#objetivo}} Ao final, eles devem: {{objetivo}}.{{/objetivo}}"
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Pontos que precisam entrar:\n{{pontos|lista}}",
+     "se": "pontos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada slide: título que já diz a mensagem principal, até 3 tópicos, sugestão de gráfico ou imagem e o que eu devo falar (2 a 3 frases). Um slide por minuto, no máximo."
+    }
+   ],
+   "exemplo": {
+    "tema": "resultados do 3º trimestre",
+    "publico": "gestores de outras áreas, sem detalhes técnicos",
+    "tempo": "10 minutos",
+    "pontos": "vendas cresceram 12%\ncusto de frete subiu\nproposta de novo fornecedor",
+    "objetivo": "aprovar a troca de fornecedor de frete"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   }
+  },
+  {
+   "id": "formula-planilha",
+   "titulo": "Fórmula de planilha",
+   "resumo": "Fórmula explicada e testável",
+   "nivel": "intermediario",
+   "tags": [
+    "planilha",
+    "excel",
+    "fórmula",
+    "dados"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "programa",
+     "rotulo": "Programa",
+     "tipo": "select",
+     "opcoes": [
+      "Excel",
+      "Google Planilhas",
+      "LibreOffice Calc"
+     ]
+    },
+    {
+     "id": "dados",
+     "rotulo": "Como estão os dados",
+     "tipo": "area",
+     "placeholder": "Ex.: coluna A data, B cliente, C valor, D status (pago/aberto); linhas 2 a 500",
+     "ajuda": "Diga as colunas e um exemplo de linha.",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "quero",
+     "rotulo": "O que você quer calcular",
+     "tipo": "area",
+     "placeholder": "Ex.: total em aberto por cliente no mês atual",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma fórmula para {{programa}} que calcule: {{quero}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Meus dados: {{dados}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Dê a fórmula pronta para colar, explique cada parte em uma linha e mostre um exemplo pequeno com o resultado esperado, para eu testar. Se houver uma forma mais simples (tabela dinâmica, filtro), diga."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Avise sobre os erros comuns: separador de argumentos (ponto e vírgula ou vírgula, conforme o idioma do programa), datas guardadas como texto e linhas vazias."
+    }
+   ],
+   "exemplo": {
+    "programa": "Google Planilhas",
+    "dados": "coluna A data, B cliente, C valor, D status (pago ou aberto); linhas 2 a 500",
+    "quero": "total em aberto por cliente no mês atual"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   }
+  },
+  {
+   "id": "feedback",
+   "titulo": "Feedback para alguém da equipe",
+   "resumo": "Específico, respeitoso e com próximo passo",
+   "nivel": "intermediario",
+   "tags": [
+    "feedback",
+    "gestão",
+    "equipe",
+    "liderança"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pessoa",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: analista júnior, 6 meses na equipe",
+     "obrigatorio": true
+    },
+    {
+     "id": "situacao",
+     "rotulo": "O que aconteceu",
+     "tipo": "area",
+     "placeholder": "Ex.: entregou dois relatórios com erros de cálculo esta semana",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "positivo",
+     "rotulo": "O que a pessoa faz bem (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: muito boa no atendimento aos clientes"
+    },
+    {
+     "id": "canal",
+     "rotulo": "Como vai ser",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "conversa",
+       "rotulo": "conversa",
+       "valor": "um roteiro para conversa presencial"
+      },
+      {
+       "id": "escrito",
+       "rotulo": "mensagem escrita",
+       "valor": "uma mensagem escrita"
+      }
+     ],
+     "padrao": "conversa"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a preparar {{canal}} de feedback para {{pessoa}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação: {{situacao}}{{#positivo}}\nPonto forte: {{positivo}}{{/positivo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Use a estrutura situação, comportamento e impacto, com um pedido claro e um próximo passo combinado. Inclua 2 perguntas para ouvir a versão da pessoa."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Fale do comportamento, não da personalidade. Nada de rótulos (\"desatento\", \"preguiçoso\")."
+    }
+   ],
+   "exemplo": {
+    "pessoa": "analista júnior, 6 meses na equipe",
+    "situacao": "entregou dois relatórios com erros de cálculo esta semana; um chegou ao cliente",
+    "positivo": "muito boa no atendimento aos clientes",
+    "canal": "conversa"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   }
+  }
+ ]
+}

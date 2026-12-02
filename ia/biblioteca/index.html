@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de Modelos de Prompt | Learning Fly</title>
+    <meta name="description" content="Modelos de prompt prontos para preencher e copiar: casa, estudos, escrita, trabalho, decisões, saúde, criatividade, programação, técnicas avançadas e material didático. Do iniciante ao avançado, com o prompt anotado parte por parte.">
+    <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/engine/engine.css">
+    <link rel="stylesheet" href="../oficina/oficina.css">
+</head>
+<body class="gp-page">
+    <header class="topbar">
+        <a class="hub-link" href="../oficina/" title="Voltar à Oficina de Prompts"><i class="fa-solid fa-arrow-left"></i><span>Oficina</span></a>
+        <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Biblioteca de Modelos</strong><span>Oficina de Prompts</span></div></a>
+        <nav class="main-nav" aria-label="Ferramentas">
+            <a href="../construtor/"><i class="fa-solid fa-shoe-prints"></i><span>Passo a passo</span></a>
+            <a href="./" class="on"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
+            <a href="../gerador/"><i class="fa-solid fa-chalkboard-user"></i><span>Didáticos</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div id="blList">
+                <div class="page-head gp-head">
+                    <span class="eyebrow"><i class="fa-solid fa-book-open-reader"></i> Oficina de Prompts</span>
+                    <h1>Biblioteca de modelos</h1>
+                    <p>Modelos de prompt prontos para o dia a dia, os estudos, o trabalho e a programação. Escolha um, preencha os campos e copie. Cada prompt aparece <strong>anotado</strong>: você vê para que serve cada parte e aprende a escrever os seus.</p>
+                </div>
+                <div class="bl-filters">
+                    <label class="bl-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="blQ" placeholder="Buscar: e-mail, viagem, redação, planilha, bug..." autocomplete="off"></label>
+                    <div class="gp-seg" id="blLevel" role="radiogroup" aria-label="Nível"></div>
+                </div>
+                <div class="bl-chips" id="blCols" role="group" aria-label="Coleções"></div>
+                <p class="bl-count" id="blCount" aria-live="polite"></p>
+                <div class="bl-grid" id="blGrid"></div>
+            </div>
+
+            <div id="blModel" hidden>
+                <a class="bl-back" href="#"><i class="fa-solid fa-arrow-left"></i> Todos os modelos</a>
+                <div class="bl-mhead" id="blMHead"></div>
+                <div class="gp-layout">
+                    <div class="gp-left">
+                        <form id="gpForm" autocomplete="off" onsubmit="return false"></form>
+                        <div class="gp-card" id="gpOpts"></div>
+                    </div>
+                    <aside class="gp-right">
+                        <div class="gp-preview">
+                            <div class="gp-pv-head">
+                                <span class="kicker">Seu prompt</span>
+                                <div class="gp-tabs" role="tablist">
+                                    <button type="button" class="on" data-view="ann"><i class="fa-solid fa-tags"></i> Anotado</button>
+                                    <button type="button" data-view="txt"><i class="fa-solid fa-align-left"></i> Texto</button>
+                                </div>
+                            </div>
+                            <div class="gp-stats" id="gpStats"></div>
+                            <div class="gp-out" id="gpOut" aria-live="polite"></div>
+                            <ul class="gp-warn" id="gpWarn"></ul>
+                            <div class="gp-actions">
+                                <button type="button" class="btn primary" id="gpCopy"><i class="fa-regular fa-copy"></i> Copiar prompt</button>
+                                <button type="button" class="btn small" id="gpDown"><i class="fa-solid fa-download"></i> Baixar .md</button>
+                                <button type="button" class="btn small ghost" id="gpEx"><i class="fa-solid fa-flask"></i> Exemplo</button>
+                                <button type="button" class="btn small ghost" id="gpClear"><i class="fa-solid fa-eraser"></i> Limpar</button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+                <div class="block" id="blRelated"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>Biblioteca de Modelos · <a href="../oficina/">Oficina de Prompts</a> · <a href="../">IA e Engenharia de Prompt</a> · <a href="../../">Learning Fly</a></span>
+        <span>Os modelos ficam em arquivos JSON: novos modelos entram sem mudar o código.</span>
+    </footer>
+
+    <script src="../oficina/kit.js"></script>
+    <script src="biblioteca.js"></script>
+</body>
+</html>

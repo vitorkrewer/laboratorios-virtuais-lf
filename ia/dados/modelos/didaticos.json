@@ -1,0 +1,1425 @@
+{
+ "id": "didaticos",
+ "titulo": "Material didático e acadêmico",
+ "icone": "fa-chalkboard-user",
+ "cor": "#38bdf8",
+ "descricao": "Modelos do Gerador de Prompts Didáticos: apostilas, capítulos, questões, concursos, fichamentos e artigos.",
+ "formato": "secoes",
+ "praticas": [
+  "etapas",
+  "seguras",
+  "material",
+  "perguntar",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "etapas": true,
+  "seguras": true
+ },
+ "praticasModelo": {
+  "etapas": {
+   "texto": "Antes de escrever o texto completo, apresente o plano: sumário com as seções e o que cada uma vai cobrir. Aguarde a minha aprovação. Depois, escreva uma seção por vez e pergunte se pode continuar."
+  },
+  "seguras": {
+   "titulo": "Referências seguras",
+   "texto": "- Cite apenas obras e autores que você conhece com segurança. Não invente títulos, páginas, DOIs nem links.\n- Quando não tiver certeza de uma referência, dado ou data, marque [VERIFICAR].\n- Ao final, liste à parte as referências e afirmações que devem ser conferidas antes do uso."
+  },
+  "revisar": {
+   "titulo": "Revisão final",
+   "texto": "Antes de entregar cada parte, confira: todos os objetivos e tópicos pedidos foram cobertos? Há afirmações sem fonte, números sem origem ou termos sem definição? Liste no fim o que precisa de verificação humana."
+  },
+  "perguntar": {
+   "texto": "Se faltar alguma informação essencial, faça até 3 perguntas antes de começar."
+  }
+ },
+ "campos": {
+  "disciplina": {
+   "rotulo": "Disciplina ou área",
+   "tipo": "texto",
+   "placeholder": "Ex.: Bioquímica, Direito Administrativo, Estatística"
+  },
+  "tipoMaterial": {
+   "rotulo": "Tipo de material",
+   "tipo": "select",
+   "opcoes": [
+    {
+     "id": "apostila",
+     "rotulo": "apostila",
+     "valor": "uma apostila"
+    },
+    {
+     "id": "roteiro",
+     "rotulo": "roteiro de aula",
+     "valor": "um roteiro de aula"
+    },
+    {
+     "id": "guia",
+     "rotulo": "guia de estudos",
+     "valor": "um guia de estudos"
+    },
+    {
+     "id": "ebook",
+     "rotulo": "e-book curto",
+     "valor": "um e-book curto"
+    },
+    {
+     "id": "invertida",
+     "rotulo": "material para aula invertida",
+     "valor": "um material de apoio para aula invertida"
+    }
+   ]
+  },
+  "tema": {
+   "rotulo": "Tema, unidade ou capítulo",
+   "tipo": "texto",
+   "placeholder": "Ex.: Unidade 3: Enzimas e cinética enzimática"
+  },
+  "foco": {
+   "rotulo": "Foco do material",
+   "tipo": "texto",
+   "placeholder": "Ex.: aplicações clínicas e interpretação de gráficos",
+   "ajuda": "O que deve receber mais atenção dentro do tema."
+  },
+  "publico": {
+   "rotulo": "Quem vai ler",
+   "tipo": "texto",
+   "placeholder": "Ex.: estudantes do 2º semestre de Enfermagem"
+  },
+  "nivel": {
+   "rotulo": "O que o público já sabe",
+   "tipo": "texto",
+   "placeholder": "Ex.: noções de química geral; nunca viu cinética",
+   "ajuda": "Conhecimento prévio esperado. Evita explicações demais ou de menos."
+  },
+  "contextoAluno": {
+   "rotulo": "Interesses e experiências do público (opcional)",
+   "tipo": "area",
+   "linhas": 2,
+   "placeholder": "Ex.: muitos já trabalham como técnicos em hospitais"
+  },
+  "andragogia": {
+   "rotulo": "Público adulto",
+   "tipo": "checks",
+   "opcoes": [
+    {
+     "id": "andra",
+     "rotulo": "aplicar princípios de andragogia (relevância, experiência, autonomia, problemas)",
+     "valor": "andragogia"
+    }
+   ]
+  },
+  "relevancia": {
+   "rotulo": "Relevância imediata",
+   "tipo": "area",
+   "linhas": 2,
+   "placeholder": "Ex.: ligar cada conceito a decisões que o profissional toma no plantão"
+  },
+  "conexao": {
+   "rotulo": "Conexão com experiências prévias",
+   "tipo": "area",
+   "linhas": 2,
+   "placeholder": "Ex.: partir de casos que os alunos já viram no estágio"
+  },
+  "problemas": {
+   "rotulo": "Orientação para problemas",
+   "tipo": "area",
+   "linhas": 2,
+   "placeholder": "Ex.: cada seção começa com um caso clínico a resolver"
+  },
+  "objetivos": {
+   "rotulo": "Objetivos de aprendizagem",
+   "tipo": "area",
+   "linhas": 3,
+   "placeholder": "Um por linha, com verbo observável:\nexplicar como a temperatura afeta a atividade enzimática\ninterpretar um gráfico de Michaelis-Menten",
+   "ajuda": "Use verbos que dá para observar: explicar, calcular, comparar, aplicar, avaliar."
+  },
+  "conteudo": {
+   "rotulo": "Tópicos do conteúdo",
+   "tipo": "area",
+   "linhas": 5,
+   "placeholder": "Um tópico por linha:\n1. O que são enzimas\n2. Energia de ativação\n3. Cinética de Michaelis-Menten",
+   "ajuda": "Quanto mais específico, menos a IA preenche com o que é comum."
+  },
+  "extensao": {
+   "rotulo": "Extensão",
+   "tipo": "select",
+   "opcoes": [
+    {
+     "id": "curta",
+     "rotulo": "curta (cerca de 1.500 palavras)",
+     "valor": "curta (cerca de 1.500 palavras)"
+    },
+    {
+     "id": "media",
+     "rotulo": "média (cerca de 4.000 palavras)",
+     "valor": "média (cerca de 4.000 palavras)"
+    },
+    {
+     "id": "longa",
+     "rotulo": "longa (8.000 palavras ou mais, em partes)",
+     "valor": "longa (8.000 palavras ou mais, entregue em partes)"
+    }
+   ]
+  },
+  "tom": {
+   "rotulo": "Linguagem e tom",
+   "tipo": "seg",
+   "opcoes": [
+    {
+     "id": "academica",
+     "rotulo": "acadêmica, clara e objetiva",
+     "valor": "- Estilo: acadêmico, claro, conciso e objetivo.\n- Tom: neutro e didático.\n- Defina cada termo técnico na primeira vez que aparecer e use analogias para conceitos abstratos."
+    },
+    {
+     "id": "conversa",
+     "rotulo": "conversa com o estudante",
+     "valor": "- Estilo: conversa com o estudante, próxima e acolhedora, sem perder a precisão.\n- Use exemplos do cotidiano do público para tornar o conteúdo mais leve.\n- Explique cada termo técnico na primeira vez que aparecer, como para alguém que está começando."
+    }
+   ]
+  },
+  "normas": {
+   "rotulo": "Citações",
+   "tipo": "select",
+   "opcoes": [
+    {
+     "id": "abnt",
+     "rotulo": "ABNT (NBR 10520 e NBR 6023)",
+     "valor": "- Fundamente o conteúdo em livros e artigos acadêmicos, de preferência em português (SciELO, Periódicos CAPES, repositórios de universidades).\n- Cite no texto no formato (SOBRENOME, ANO) para paráfrases e (SOBRENOME, ANO, p. X) para citações diretas.\n- Ao final, crie a seção \"Referências\" só com as obras citadas, em ordem alfabética, conforme a ABNT NBR 6023."
+    },
+    {
+     "id": "apa",
+     "rotulo": "APA (7ª edição)",
+     "valor": "- Fundamente o conteúdo em livros e artigos acadêmicos.\n- Cite no texto no formato (Sobrenome, ano) e, em citações diretas, (Sobrenome, ano, p. X).\n- Ao final, liste as referências citadas conforme a APA, 7ª edição."
+    },
+    {
+     "id": "livre",
+     "rotulo": "sem citações formais (só leituras sugeridas)",
+     "valor": "- Não é preciso citar no corpo do texto.\n- Ao final, sugira de 3 a 5 leituras para aprofundamento, com autor, título e ano."
+    }
+   ]
+  },
+  "elementos": {
+   "rotulo": "Elementos didáticos",
+   "tipo": "checks",
+   "opcoes": [
+    {
+     "id": "obj",
+     "rotulo": "objetivos no início de cada seção",
+     "valor": "Objetivos específicos no início de cada seção."
+    },
+    {
+     "id": "ex",
+     "rotulo": "exemplos resolvidos",
+     "valor": "Ao menos um exemplo resolvido, passo a passo, por seção."
+    },
+    {
+     "id": "vis",
+     "rotulo": "indicação de figuras e tabelas",
+     "valor": "Indicação de onde inserir figuras e tabelas, no formato [FIGURA: descrição] e [TABELA: descrição]."
+    },
+    {
+     "id": "atencao",
+     "rotulo": "quadros \"Atenção\" e \"Nota\"",
+     "valor": "Quadros \"Atenção\" (erros comuns, limitações) e \"Nota\" (complementos)."
+    },
+    {
+     "id": "exerc",
+     "rotulo": "exercícios com gabarito",
+     "valor": "Exercícios ao final de cada seção, com gabarito comentado no fim do material."
+    },
+    {
+     "id": "resumo",
+     "rotulo": "resumo ao final de cada seção",
+     "valor": "Resumo de 3 a 5 tópicos ao final de cada seção."
+    },
+    {
+     "id": "gloss",
+     "rotulo": "glossário",
+     "valor": "Glossário ao final, com os termos técnicos usados."
+    }
+   ]
+  },
+  "elementosLivro": {
+   "rotulo": "Quadros e recursos",
+   "tipo": "checks",
+   "opcoes": [
+    {
+     "id": "obj",
+     "rotulo": "objetivos por seção",
+     "valor": "Objetivos específicos no início de cada seção."
+    },
+    {
+     "id": "vis",
+     "rotulo": "marcações de [TABELA] e [FIGURA]",
+     "valor": "Marcações de [TABELA: descrição] e [FIGURA: descrição] onde um recurso visual ajudar."
+    },
+    {
+     "id": "atencao",
+     "rotulo": "quadro \"Atenção\"",
+     "valor": "Quadro \"Atenção\": pontos críticos, erros comuns ou limitações."
+    },
+    {
+     "id": "nota",
+     "rotulo": "quadro \"Nota\"",
+     "valor": "Quadro \"Nota\": informações complementares."
+    },
+    {
+     "id": "saiba",
+     "rotulo": "quadro \"Saiba mais\"",
+     "valor": "Quadro \"Saiba mais\": sugestões de leitura para aprofundar."
+    },
+    {
+     "id": "caso",
+     "rotulo": "estudo de caso",
+     "valor": "Quadro \"Estudo de caso\": a teoria aplicada a um exemplo detalhado."
+    },
+    {
+     "id": "exerc",
+     "rotulo": "questões de revisão",
+     "valor": "Questões de revisão ao final do capítulo."
+    }
+   ]
+  },
+  "quantidade": {
+   "rotulo": "Quantas questões",
+   "tipo": "select",
+   "opcoes": [
+    "5",
+    "10",
+    "15",
+    "20",
+    "30"
+   ]
+  },
+  "tiposQ": {
+   "rotulo": "Tipos de questão",
+   "tipo": "checks",
+   "opcoes": [
+    {
+     "id": "me",
+     "rotulo": "múltipla escolha (5 alternativas)",
+     "valor": "múltipla escolha com 5 alternativas (A a E) e uma única correta"
+    },
+    {
+     "id": "vf",
+     "rotulo": "verdadeiro ou falso com justificativa",
+     "valor": "verdadeiro ou falso, pedindo a justificativa"
+    },
+    {
+     "id": "disc",
+     "rotulo": "discursiva curta",
+     "valor": "discursiva curta (resposta de 3 a 6 linhas)"
+    },
+    {
+     "id": "caso",
+     "rotulo": "estudo de caso",
+     "valor": "estudo de caso, com uma situação e 2 ou 3 perguntas"
+    },
+    {
+     "id": "assoc",
+     "rotulo": "associação de colunas",
+     "valor": "associação de colunas"
+    }
+   ]
+  },
+  "bloom": {
+   "rotulo": "Níveis da Taxonomia de Bloom",
+   "tipo": "checks",
+   "ajuda": "Distribua as questões entre os níveis marcados. Os de cima exigem mais do que memorizar.",
+   "opcoes": [
+    {
+     "id": "lembrar",
+     "rotulo": "lembrar",
+     "valor": "Lembrar (definir, listar, identificar)"
+    },
+    {
+     "id": "entender",
+     "rotulo": "entender",
+     "valor": "Entender (explicar, resumir, classificar)"
+    },
+    {
+     "id": "aplicar",
+     "rotulo": "aplicar",
+     "valor": "Aplicar (resolver, calcular, usar em situação nova)"
+    },
+    {
+     "id": "analisar",
+     "rotulo": "analisar",
+     "valor": "Analisar (comparar, diferenciar, relacionar causas)"
+    },
+    {
+     "id": "avaliar",
+     "rotulo": "avaliar",
+     "valor": "Avaliar (julgar, justificar, criticar com critérios)"
+    },
+    {
+     "id": "criar",
+     "rotulo": "criar",
+     "valor": "Criar (propor, planejar, elaborar algo novo)"
+    }
+   ]
+  },
+  "dificuldade": {
+   "rotulo": "Dificuldade",
+   "tipo": "seg",
+   "opcoes": [
+    {
+     "id": "facil",
+     "rotulo": "fácil",
+     "valor": "a maioria fácil"
+    },
+    {
+     "id": "misto",
+     "rotulo": "misto",
+     "valor": "um terço fácil, um terço média e um terço difícil"
+    },
+    {
+     "id": "dificil",
+     "rotulo": "difícil",
+     "valor": "a maioria difícil"
+    }
+   ]
+  },
+  "gabarito": {
+   "rotulo": "Gabarito",
+   "tipo": "checks",
+   "opcoes": [
+    {
+     "id": "coment",
+     "rotulo": "gabarito comentado",
+     "valor": "gabarito comentado, explicando o raciocínio"
+    },
+    {
+     "id": "distr",
+     "rotulo": "por que cada alternativa errada está errada",
+     "valor": "para cada alternativa errada, o equívoco que ela representa"
+    },
+    {
+     "id": "rubrica",
+     "rotulo": "critérios de correção das discursivas",
+     "valor": "critérios de correção das discursivas, com o que vale nota total e parcial"
+    },
+    {
+     "id": "nivel",
+     "rotulo": "nível de Bloom de cada questão",
+     "valor": "o nível de Bloom e a dificuldade de cada questão"
+    }
+   ]
+  },
+  "concurso": {
+   "rotulo": "Concurso, cargo ou banca",
+   "tipo": "texto",
+   "placeholder": "Ex.: Analista Judiciário (TRF), banca organizadora X"
+  },
+  "nivelCandidato": {
+   "rotulo": "Nível do candidato",
+   "tipo": "seg",
+   "opcoes": [
+    {
+     "id": "iniciante",
+     "rotulo": "iniciante",
+     "valor": "iniciante (começando a estudar a matéria)"
+    },
+    {
+     "id": "intermediario",
+     "rotulo": "intermediário",
+     "valor": "intermediário (já viu a matéria, precisa consolidar)"
+    },
+    {
+     "id": "avancado",
+     "rotulo": "avançado",
+     "valor": "avançado (precisa de detalhes e exceções cobradas em prova)"
+    }
+   ]
+  },
+  "edital": {
+   "rotulo": "Tópicos do edital",
+   "tipo": "area",
+   "linhas": 5,
+   "placeholder": "Copie os tópicos do edital, um por linha",
+   "ajuda": "Use o texto do edital: a IA não sabe qual edital é o seu."
+  },
+  "tomConcurso": {
+   "rotulo": "Tom de voz",
+   "tipo": "select",
+   "opcoes": [
+    "direto e objetivo",
+    "didático e explicativo",
+    "motivacional",
+    "técnico e formal"
+   ]
+  },
+  "linguagem": {
+   "rotulo": "Linguagem",
+   "tipo": "select",
+   "opcoes": [
+    "clara e simples",
+    "formal e técnica",
+    "mista (clara, com os termos técnicos da prova)"
+   ]
+  },
+  "recursos": {
+   "rotulo": "Recursos",
+   "tipo": "checks",
+   "opcoes": [
+    {
+     "id": "bizu",
+     "rotulo": "\"bizus\" e dicas de memorização",
+     "valor": "\"Bizus\": quadros curtos com dicas de memorização e pegadinhas comuns."
+    },
+    {
+     "id": "quest",
+     "rotulo": "questões comentadas",
+     "valor": "Questões comentadas: de 1 a 3 por tópico, com resolução."
+    },
+    {
+     "id": "comp",
+     "rotulo": "quadros comparativos",
+     "valor": "Quadros comparativos entre institutos parecidos, com semelhanças e diferenças."
+    },
+    {
+     "id": "mapa",
+     "rotulo": "mapas mentais em tópicos",
+     "valor": "Mapa mental em tópicos hierárquicos ao final de cada tópico, para revisão."
+    },
+    {
+     "id": "juris",
+     "rotulo": "jurisprudência e doutrina",
+     "valor": "Jurisprudência e doutrina relevantes, com o órgão e o número do julgado."
+    },
+    {
+     "id": "lei",
+     "rotulo": "trechos da lei destacados",
+     "valor": "Trechos da lei destacados, com o número do artigo."
+    }
+   ]
+  },
+  "glossario": {
+   "rotulo": "Termos para o glossário (opcional)",
+   "tipo": "area",
+   "linhas": 2,
+   "placeholder": "Ex.: ato vinculado, ato discricionário, autotutela"
+  },
+  "tipoObra": {
+   "rotulo": "Tipo de texto",
+   "tipo": "select",
+   "opcoes": [
+    "livro",
+    "capítulo de livro",
+    "artigo científico",
+    "tese",
+    "dissertação",
+    "apostila"
+   ]
+  },
+  "tituloObra": {
+   "rotulo": "Título",
+   "tipo": "texto",
+   "placeholder": "Ex.: A interpretação das culturas"
+  },
+  "autores": {
+   "rotulo": "Autor(es)",
+   "tipo": "texto",
+   "placeholder": "Ex.: Clifford Geertz"
+  },
+  "fonteObra": {
+   "rotulo": "Editora, periódico ou instituição",
+   "tipo": "texto",
+   "placeholder": "Ex.: LTC"
+  },
+  "ano": {
+   "rotulo": "Ano",
+   "tipo": "texto",
+   "placeholder": "Ex.: 1989"
+  },
+  "tipoFichamento": {
+   "rotulo": "Tipo de fichamento",
+   "tipo": "seg",
+   "opcoes": [
+    {
+     "id": "citacao",
+     "rotulo": "de citação",
+     "valor": "Faça um fichamento de citação: selecione os trechos mais importantes, transcritos literalmente, entre aspas, com o número da página, organizados por tema. Depois de cada trecho, uma linha explicando por que ele importa."
+    },
+    {
+     "id": "resumo",
+     "rotulo": "de resumo",
+     "valor": "Faça um fichamento de resumo: uma síntese fiel das ideias do autor, com suas palavras, seguindo a estrutura do texto, sem acrescentar opiniões."
+    },
+    {
+     "id": "critico",
+     "rotulo": "crítico-analítico",
+     "valor": "Faça um fichamento crítico-analítico: resumo das ideias centrais, análise da consistência dos argumentos (pontos fortes e limitações) e relação com outros autores e teorias da área."
+    }
+   ]
+  },
+  "usoLeitura": {
+   "rotulo": "Para que você vai usar (opcional)",
+   "tipo": "area",
+   "linhas": 2,
+   "placeholder": "Ex.: capítulo teórico do meu TCC sobre etnografia digital",
+   "ajuda": "Ajuda a IA a destacar o que importa para o seu trabalho."
+  },
+  "normasFich": {
+   "rotulo": "Referência no formato",
+   "tipo": "select",
+   "opcoes": [
+    "ABNT (NBR 6023)",
+    "APA (7ª edição)"
+   ]
+  },
+  "tituloArtigo": {
+   "rotulo": "Título ou tema do artigo",
+   "tipo": "texto",
+   "placeholder": "Ex.: Uso de simuladores virtuais no ensino de óptica"
+  },
+  "area": {
+   "rotulo": "Área e subárea",
+   "tipo": "texto",
+   "placeholder": "Ex.: Ensino de Ciências / Física"
+  },
+  "tipoArtigo": {
+   "rotulo": "Tipo de artigo",
+   "tipo": "select",
+   "opcoes": [
+    "artigo original (empírico)",
+    "revisão sistemática ou integrativa",
+    "estudo de caso",
+    "ensaio teórico",
+    "comunicação curta"
+   ]
+  },
+  "normasArtigo": {
+   "rotulo": "Normas",
+   "tipo": "select",
+   "opcoes": [
+    "ABNT",
+    "APA (7ª edição)",
+    "IEEE",
+    "Vancouver"
+   ]
+  },
+  "idioma": {
+   "rotulo": "Idioma",
+   "tipo": "select",
+   "opcoes": [
+    "português",
+    "inglês",
+    "espanhol"
+   ]
+  },
+  "periodico": {
+   "rotulo": "Periódico ou evento (opcional)",
+   "tipo": "texto",
+   "placeholder": "Ex.: Revista Brasileira de Ensino de Física"
+  },
+  "problema": {
+   "rotulo": "Pergunta de pesquisa",
+   "tipo": "area",
+   "linhas": 2,
+   "placeholder": "Ex.: simuladores melhoram a compreensão de refração em comparação com aulas expositivas?"
+  },
+  "justificativa": {
+   "rotulo": "Justificativa e relevância",
+   "tipo": "area",
+   "linhas": 2
+  },
+  "hipotese": {
+   "rotulo": "Hipótese ou tese central (opcional)",
+   "tipo": "area",
+   "linhas": 2
+  },
+  "objetivosArtigo": {
+   "rotulo": "Objetivo geral e específicos",
+   "tipo": "area",
+   "linhas": 3
+  },
+  "metodologia": {
+   "rotulo": "Metodologia",
+   "tipo": "area",
+   "linhas": 3,
+   "placeholder": "Abordagem, participantes ou corpus, instrumentos, análise"
+  },
+  "dados": {
+   "rotulo": "Resultados ou dados que você já tem (opcional)",
+   "tipo": "area",
+   "linhas": 3,
+   "ajuda": "A IA não deve inventar resultados. O que não estiver aqui ficará marcado para você completar."
+  },
+  "tomArtigo": {
+   "rotulo": "Estilo",
+   "tipo": "seg",
+   "opcoes": [
+    {
+     "id": "rigoroso",
+     "rotulo": "acadêmico rigoroso",
+     "valor": "- Estilo: acadêmico formal, impessoal, alinhado aos periódicos de alto impacto.\n- Terminologia precisa e encadeamento lógico rigoroso entre premissas, referencial e conclusões."
+    },
+    {
+     "id": "fluido",
+     "rotulo": "acadêmico fluido",
+     "valor": "- Estilo: acadêmico fluido, claro e direto, sem perder o rigor.\n- Termos técnicos definidos na primeira aparição; frases curtas."
+    }
+   ]
+  }
+ },
+ "modelos": [
+  {
+   "id": "didatico",
+   "titulo": "Material didático",
+   "icone": "fa-book-open",
+   "cor": "#38bdf8",
+   "resumo": "Apostilas, roteiros e guias de estudo",
+   "nivel": "intermediario",
+   "tags": [
+    "apostila",
+    "roteiro",
+    "guia",
+    "aula",
+    "professor"
+   ],
+   "descricao": "Para apostilas, roteiros de aula e guias de estudo de qualquer nível. Você define público, objetivos, tópicos e os elementos didáticos que quer em cada seção.",
+   "grupos": [
+    {
+     "titulo": "Identificação",
+     "icone": "fa-id-card",
+     "campos": [
+      "disciplina",
+      "tipoMaterial",
+      "tema",
+      "foco"
+     ]
+    },
+    {
+     "titulo": "Público",
+     "icone": "fa-users",
+     "campos": [
+      "publico",
+      "nivel",
+      "contextoAluno",
+      "andragogia"
+     ]
+    },
+    {
+     "titulo": "Conteúdo",
+     "icone": "fa-list-ul",
+     "campos": [
+      "objetivos",
+      "conteudo"
+     ]
+    },
+    {
+     "titulo": "Forma",
+     "icone": "fa-sliders",
+     "campos": [
+      "extensao",
+      "tom",
+      "normas",
+      "elementos"
+     ]
+    }
+   ],
+   "obrigatorios": [
+    "disciplina",
+    "tema",
+    "publico",
+    "nivel",
+    "objetivos",
+    "conteudo"
+   ],
+   "padroes": {
+    "tipoMaterial": "apostila",
+    "extensao": "media",
+    "tom": "academica",
+    "normas": "abnt",
+    "elementos": [
+     "obj",
+     "ex",
+     "atencao",
+     "exerc"
+    ]
+   },
+   "exemplo": {
+    "disciplina": "Bioquímica",
+    "tipoMaterial": "apostila",
+    "tema": "Unidade 3: Enzimas e cinética enzimática",
+    "foco": "interpretação de gráficos e aplicações clínicas",
+    "publico": "estudantes do 2º semestre de Enfermagem",
+    "nivel": "noções de química geral; nunca estudaram cinética",
+    "contextoAluno": "muitos já trabalham como técnicos de enfermagem",
+    "andragogia": [
+     "andra"
+    ],
+    "objetivos": "explicar como enzimas reduzem a energia de ativação\ninterpretar um gráfico de Michaelis-Menten\nrelacionar inibição enzimática ao mecanismo de medicamentos",
+    "conteudo": "O que são enzimas e como atuam\nEnergia de ativação\nFatores que afetam a atividade: temperatura e pH\nCinética de Michaelis-Menten\nInibição enzimática e fármacos",
+    "elementos": [
+     "obj",
+     "ex",
+     "vis",
+     "atencao",
+     "exerc",
+     "resumo"
+    ]
+   },
+   "blocos": [
+    {
+     "parte": "papel",
+     "titulo": "Papel",
+     "texto": "Atue como designer instrucional e professor experiente de {{disciplina}}, que escreve materiais corretos, claros e adequados ao público."
+    },
+    {
+     "parte": "tarefa",
+     "titulo": "Tarefa",
+     "texto": "Elabore {{tipoMaterial}} sobre {{tema}}{{#foco}}, com foco em {{foco}}{{/foco}}.\nExtensão: {{extensao}}."
+    },
+    {
+     "parte": "publico",
+     "titulo": "Público",
+     "texto": "- Quem vai ler: {{publico}}.\n- O que já sabe: {{nivel}}.{{#contextoAluno}}\n- Interesses e experiências: {{contextoAluno}}.{{/contextoAluno}}{{#andragogia}}\n- Princípios de andragogia:\n  - Relevância imediata: ligue cada conceito a uma situação real do público.\n  - Experiência prévia: parta do que o público já vive ou sabe.\n  - Autonomia: organize o texto para estudo autodirigido, com progressão clara.\n  - Problemas: apresente o conteúdo a partir de problemas a resolver.{{/andragogia}}"
+    },
+    {
+     "parte": "objetivos",
+     "titulo": "Objetivos de aprendizagem",
+     "texto": "Ao final, o estudante deverá ser capaz de:\n{{objetivos|lista}}"
+    },
+    {
+     "parte": "conteudo",
+     "titulo": "Conteúdo",
+     "texto": "Desenvolva, nesta ordem:\n{{conteudo|lista}}\n- Conclusão: síntese do que foi visto e sugestões do que estudar em seguida."
+    },
+    {
+     "parte": "estrutura",
+     "titulo": "Elementos didáticos",
+     "texto": "Inclua em cada seção:\n{{elementos|lista}}",
+     "se": "elementos"
+    },
+    {
+     "parte": "fontes",
+     "titulo": "Fontes e citações",
+     "texto": "{{normas}}"
+    },
+    {
+     "parte": "tom",
+     "titulo": "Linguagem e tom",
+     "texto": "{{tom}}"
+    },
+    {
+     "parte": "formato",
+     "titulo": "Formato",
+     "texto": "Markdown: # para o título, ## para as seções e ### para as subseções. Use tabelas em Markdown para comparações."
+    },
+    {
+     "parte": "restricoes",
+     "titulo": "Restrições",
+     "texto": "- Não copie trechos de obras: parafraseie e atribua a autoria.\n- Onde houver controvérsia na área, apresente as posições e quem as defende.\n- Não inclua conteúdo fora dos tópicos listados sem avisar."
+    }
+   ],
+   "formato": "secoes"
+  },
+  {
+   "id": "livro",
+   "titulo": "Capítulo de livro",
+   "icone": "fa-graduation-cap",
+   "cor": "#818cf8",
+   "resumo": "Ensino superior, com rigor acadêmico",
+   "nivel": "avancado",
+   "tags": [
+    "livro",
+    "capítulo",
+    "ensino superior",
+    "abnt",
+    "andragogia"
+   ],
+   "descricao": "Para capítulos de livro didático de nível superior, com andragogia, estratégia de fontes e citações ABNT detalhadas.",
+   "grupos": [
+    {
+     "titulo": "Identificação",
+     "icone": "fa-id-card",
+     "campos": [
+      "disciplina",
+      "tema",
+      "foco"
+     ]
+    },
+    {
+     "titulo": "Público e andragogia",
+     "icone": "fa-users",
+     "campos": [
+      "publico",
+      "nivel",
+      "relevancia",
+      "conexao",
+      "problemas"
+     ]
+    },
+    {
+     "titulo": "Conteúdo",
+     "icone": "fa-list-ul",
+     "campos": [
+      "objetivos",
+      "conteudo"
+     ]
+    },
+    {
+     "titulo": "Forma",
+     "icone": "fa-sliders",
+     "campos": [
+      "extensao",
+      "tom",
+      "elementosLivro"
+     ]
+    }
+   ],
+   "obrigatorios": [
+    "disciplina",
+    "tema",
+    "publico",
+    "nivel",
+    "objetivos",
+    "conteudo"
+   ],
+   "padroes": {
+    "extensao": "longa",
+    "tom": "academica",
+    "elementosLivro": [
+     "obj",
+     "vis",
+     "atencao",
+     "nota",
+     "saiba",
+     "caso"
+    ]
+   },
+   "exemplo": {
+    "disciplina": "Sociologia",
+    "tema": "Capítulo 4: Cultura e interpretação",
+    "foco": "o conceito de cultura na antropologia interpretativa",
+    "publico": "estudantes de graduação em Ciências Sociais e Educação",
+    "nivel": "leram os clássicos da sociologia; pouca antropologia",
+    "relevancia": "mostrar como o conceito ajuda a analisar situações de sala de aula e do trabalho de campo",
+    "conexao": "partir de rituais e práticas que os estudantes conhecem no próprio cotidiano",
+    "problemas": "cada seção abre com uma situação a interpretar",
+    "objetivos": "explicar o conceito semiótico de cultura\ncomparar cultura como sistema simbólico e como comportamento\naplicar a descrição densa a uma situação observada",
+    "conteudo": "4.1 De onde vem o conceito de cultura\n4.2 Cultura como sistema simbólico\n4.3 A descrição densa\n4.4 Críticas e debates\n4.5 Aplicação: observar e interpretar"
+   },
+   "blocos": [
+    {
+     "parte": "papel",
+     "titulo": "Papel",
+     "texto": "Atue como designer instrucional e pesquisador acadêmico sênior em {{disciplina}}. Seu objetivo é escrever um capítulo de livro didático pedagogicamente eficaz, academicamente rigoroso e aderente às normas da ABNT."
+    },
+    {
+     "parte": "tarefa",
+     "titulo": "Tarefa",
+     "texto": "Escreva o capítulo {{tema}}{{#foco}}, com foco em {{foco}}{{/foco}}.\nExtensão: {{extensao}}."
+    },
+    {
+     "parte": "publico",
+     "titulo": "Público e abordagem (andragogia)",
+     "texto": "- Quem vai ler: {{publico}}.\n- O que já sabe: {{nivel}}.\n- Relevância imediata: {{relevancia}}.\n- Conexão com experiências prévias: {{conexao}}.\n- Orientação para problemas: {{problemas}}.\n- Autonomia: organize o capítulo para estudo autodirigido, com seções bem definidas e progressão lógica."
+    },
+    {
+     "parte": "objetivos",
+     "titulo": "Objetivos de aprendizagem",
+     "texto": "Ao final do capítulo, o estudante deverá ser capaz de:\n{{objetivos|lista}}"
+    },
+    {
+     "parte": "fontes",
+     "titulo": "Fontes e estratégia de pesquisa",
+     "texto": "- Para conceitos fundamentais, teorias e definições, dê prioridade a livros, incluindo obras clássicas da área.\n- Use artigos científicos para dados recentes, estudos aplicados e debates atuais (SciELO, Periódicos CAPES, repositórios universitários).\n- Prefira fontes em português; use fontes em inglês para conceitos sem tradução consolidada.\n- Dê preferência a publicações dos últimos 10 anos, sem deixar de lado as obras canônicas."
+    },
+    {
+     "parte": "conteudo",
+     "titulo": "Estrutura do conteúdo",
+     "texto": "{{conteudo|lista}}"
+    },
+    {
+     "parte": "estrutura",
+     "titulo": "Elementos didáticos",
+     "texto": "{{elementosLivro|lista}}",
+     "se": "elementosLivro"
+    },
+    {
+     "parte": "fontes",
+     "titulo": "Normas ABNT (NBR 10520 e NBR 6023)",
+     "texto": "- Toda afirmação, conceito ou dado que não seja de conhecimento comum deve ser atribuído.\n- Cada parágrafo com informação de uma fonte termina com a citação: (SOBRENOME, ANO) para paráfrase; (SOBRENOME, ANO, p. X) para citação direta.\n- Citação direta curta (até 3 linhas): entre aspas, no parágrafo. Longa (mais de 3 linhas): parágrafo separado, com recuo de 4 cm, sem aspas.\n- Citação de citação (apud): só quando o original for inacessível: (SOBRENOME ORIGINAL apud SOBRENOME CONSULTADO, ANO, p. X).\n- Ao final, a seção \"Referências\", só com as obras citadas, em ordem alfabética, conforme a NBR 6023.\n- Antes das referências, uma tabela: | Obra | Como foi citada | Onde conferir (catálogo, base ou editora) |."
+    },
+    {
+     "parte": "tom",
+     "titulo": "Linguagem e tom",
+     "texto": "{{tom}}"
+    },
+    {
+     "parte": "formato",
+     "titulo": "Formato",
+     "texto": "Markdown, com esta hierarquia:\n# Título do capítulo\n## Seção\n### Subseção"
+    }
+   ],
+   "formato": "secoes"
+  },
+  {
+   "id": "questoes",
+   "titulo": "Questões e avaliação",
+   "icone": "fa-list-check",
+   "cor": "#34d399",
+   "resumo": "Banco de questões com Taxonomia de Bloom",
+   "nivel": "intermediario",
+   "novo": true,
+   "tags": [
+    "prova",
+    "questões",
+    "avaliação",
+    "bloom",
+    "gabarito",
+    "exercícios"
+   ],
+   "descricao": "Para listas de exercícios, provas e bancos de questões distribuídos pelos níveis da Taxonomia de Bloom, com gabarito comentado e regras de qualidade para as alternativas.",
+   "grupos": [
+    {
+     "titulo": "Identificação",
+     "icone": "fa-id-card",
+     "campos": [
+      "disciplina",
+      "tema"
+     ]
+    },
+    {
+     "titulo": "Público",
+     "icone": "fa-users",
+     "campos": [
+      "publico",
+      "nivel",
+      "objetivos"
+     ]
+    },
+    {
+     "titulo": "Questões",
+     "icone": "fa-list-check",
+     "campos": [
+      "quantidade",
+      "tiposQ",
+      "bloom",
+      "dificuldade",
+      "gabarito"
+     ]
+    }
+   ],
+   "obrigatorios": [
+    "disciplina",
+    "tema",
+    "publico",
+    "nivel",
+    "tiposQ",
+    "bloom"
+   ],
+   "padroes": {
+    "quantidade": "10",
+    "tiposQ": [
+     "me",
+     "disc"
+    ],
+    "bloom": [
+     "entender",
+     "aplicar",
+     "analisar"
+    ],
+    "dificuldade": "misto",
+    "gabarito": [
+     "coment",
+     "distr",
+     "rubrica",
+     "nivel"
+    ]
+   },
+   "exemplo": {
+    "disciplina": "Física",
+    "tema": "Refração da luz e lei de Snell",
+    "publico": "estudantes do 2º ano do ensino médio",
+    "nivel": "já estudaram reflexão e o conceito de velocidade da luz",
+    "objetivos": "explicar por que a luz muda de direção ao mudar de meio\naplicar a lei de Snell em problemas simples\nprever quando ocorre reflexão total",
+    "quantidade": "10",
+    "tiposQ": [
+     "me",
+     "disc",
+     "caso"
+    ]
+   },
+   "praticas": {
+    "revisar": false,
+    "etapas": "Antes de escrever as questões, mostre o plano: quantas questões de cada tipo e de cada nível de Bloom, e o objetivo que cada uma verifica. Aguarde a minha aprovação."
+   },
+   "blocos": [
+    {
+     "parte": "papel",
+     "titulo": "Papel",
+     "texto": "Atue como especialista em avaliação educacional e professor experiente de {{disciplina}}. Você escreve questões claras, sem ambiguidades e alinhadas aos objetivos de aprendizagem."
+    },
+    {
+     "parte": "tarefa",
+     "titulo": "Tarefa",
+     "texto": "Crie {{quantidade}} questões sobre {{tema}}."
+    },
+    {
+     "parte": "publico",
+     "titulo": "Público e objetivos",
+     "texto": "- Quem vai responder: {{publico}}.\n- O que já sabe: {{nivel}}.{{#objetivos}}\n- Objetivos que as questões devem verificar:\n{{objetivos|lista2}}{{/objetivos}}"
+    },
+    {
+     "parte": "estrutura",
+     "titulo": "Distribuição",
+     "texto": "Tipos de questão:\n{{tiposQ|lista}}\n\nDistribua as questões entre estes níveis da Taxonomia de Bloom (revisada):\n{{bloom|lista}}\n\nDificuldade: {{dificuldade}}."
+    },
+    {
+     "parte": "restricoes",
+     "titulo": "Regras de qualidade",
+     "texto": "- Enunciados claros e completos, sem pistas da resposta.\n- Contextualize com situações reais sempre que possível.\n- Nas de múltipla escolha: alternativas plausíveis, de tamanho parecido, sem \"todas as anteriores\" ou \"nenhuma das anteriores\"; os erros devem refletir equívocos comuns dos estudantes.\n- Evite enunciados negativos; se usar, destaque a palavra NÃO.\n- Não repita o mesmo conceito em duas questões."
+    },
+    {
+     "parte": "formato",
+     "titulo": "Formato",
+     "texto": "Numere as questões. Coloque o gabarito separado, depois de todas as questões, com:\n{{gabarito|lista}}"
+    },
+    {
+     "parte": "verificacao",
+     "titulo": "Revisão antes de entregar",
+     "texto": "Depois de escrever, revise cada questão: a resposta indicada é a única defensável? Alguma alternativa \"errada\" pode ser considerada correta em outra interpretação? O enunciado tem todas as informações necessárias? Corrija o que falhar antes de entregar."
+    }
+   ],
+   "formato": "secoes"
+  },
+  {
+   "id": "concurso",
+   "titulo": "Concursos públicos",
+   "icone": "fa-trophy",
+   "cor": "#fbbf24",
+   "resumo": "Apostilas focadas no edital",
+   "nivel": "intermediario",
+   "tags": [
+    "concurso",
+    "edital",
+    "banca",
+    "apostila",
+    "bizus"
+   ],
+   "descricao": "Para apostilas e materiais de preparação a partir dos tópicos do edital, com bizus, questões comentadas, quadros comparativos e cuidado com legislação e questões atribuídas a bancas.",
+   "grupos": [
+    {
+     "titulo": "Identificação",
+     "icone": "fa-id-card",
+     "campos": [
+      "disciplina",
+      "concurso",
+      "nivelCandidato"
+     ]
+    },
+    {
+     "titulo": "Conteúdo",
+     "icone": "fa-list-ul",
+     "campos": [
+      "edital",
+      "glossario"
+     ]
+    },
+    {
+     "titulo": "Estilo e recursos",
+     "icone": "fa-sliders",
+     "campos": [
+      "tomConcurso",
+      "linguagem",
+      "extensao",
+      "recursos"
+     ]
+    }
+   ],
+   "obrigatorios": [
+    "disciplina",
+    "concurso",
+    "edital"
+   ],
+   "padroes": {
+    "nivelCandidato": "intermediario",
+    "tomConcurso": "didático e explicativo",
+    "linguagem": "mista (clara, com os termos técnicos da prova)",
+    "extensao": "media",
+    "recursos": [
+     "bizu",
+     "quest",
+     "comp"
+    ]
+   },
+   "exemplo": {
+    "disciplina": "Direito Administrativo",
+    "concurso": "Técnico Judiciário, área administrativa",
+    "nivelCandidato": "intermediario",
+    "edital": "Atos administrativos: conceito, requisitos, atributos\nClassificação dos atos administrativos\nAnulação, revogação e convalidação\nPoderes administrativos",
+    "glossario": "ato vinculado, ato discricionário, autotutela, convalidação",
+    "recursos": [
+     "bizu",
+     "quest",
+     "comp",
+     "lei"
+    ]
+   },
+   "blocos": [
+    {
+     "parte": "papel",
+     "titulo": "Papel",
+     "texto": "Atue como professor de cursinho preparatório especialista em {{disciplina}}, com experiência em provas de {{concurso}}."
+    },
+    {
+     "parte": "tarefa",
+     "titulo": "Tarefa",
+     "texto": "Escreva uma apostila de {{disciplina}} para {{concurso}}, cobrindo os tópicos do edital abaixo.\nExtensão: {{extensao}}."
+    },
+    {
+     "parte": "publico",
+     "titulo": "Público",
+     "texto": "Candidato de nível {{nivelCandidato}}. O objetivo é a aprovação: priorize o que costuma ser cobrado em prova."
+    },
+    {
+     "parte": "conteudo",
+     "titulo": "Tópicos do edital",
+     "texto": "{{edital|lista}}"
+    },
+    {
+     "parte": "estrutura",
+     "titulo": "Estrutura e recursos",
+     "texto": "- Sumário no início.\n- Cada tópico: explicação, exemplos e os recursos abaixo.{{#recursos}}\n{{recursos|lista}}{{/recursos}}{{#glossario}}\n- Glossário ao final com: {{glossario}}.{{/glossario}}{{^glossario}}\n- Glossário ao final com os termos técnicos usados.{{/glossario}}"
+    },
+    {
+     "parte": "tom",
+     "titulo": "Linguagem e tom",
+     "texto": "- Tom: {{tomConcurso}}.\n- Linguagem: {{linguagem}}."
+    },
+    {
+     "parte": "fontes",
+     "titulo": "Cuidados com leis, julgados e questões",
+     "texto": "- Indique a lei e o artigo de cada regra. Se houver risco de alteração recente, marque [CONFERIR VIGÊNCIA].\n- Só atribua uma questão a uma banca e ano se tiver certeza de que ela existe; caso contrário, apresente-a como questão inédita \"no estilo da banca\".\n- Não invente números de julgados nem súmulas; se não tiver certeza, descreva o entendimento e marque [VERIFICAR]."
+    },
+    {
+     "parte": "formato",
+     "titulo": "Formato",
+     "texto": "Markdown, com # para o título, ## para os tópicos do edital e ### para as subseções. Gabarito das questões ao final de cada tópico."
+    }
+   ],
+   "formato": "secoes"
+  },
+  {
+   "id": "fichamento",
+   "titulo": "Fichamento",
+   "icone": "fa-bookmark",
+   "cor": "#f472b6",
+   "resumo": "De citação, resumo ou crítico",
+   "nivel": "intermediario",
+   "tags": [
+    "fichamento",
+    "leitura",
+    "tcc",
+    "resumo",
+    "acadêmico"
+   ],
+   "descricao": "Para fichar livros, capítulos, artigos, teses e dissertações. Funciona de verdade quando você cola o texto: sem ele, a IA não tem como citar páginas e tende a inventar.",
+   "aviso": "Sem o texto colado, o fichamento sairia inventado: a IA não tem como saber o que está em cada página.",
+   "grupos": [
+    {
+     "titulo": "Obra",
+     "icone": "fa-book",
+     "campos": [
+      "tipoObra",
+      "tituloObra",
+      "autores",
+      "fonteObra",
+      "ano"
+     ]
+    },
+    {
+     "titulo": "Fichamento",
+     "icone": "fa-bookmark",
+     "campos": [
+      "tipoFichamento",
+      "usoLeitura",
+      "normasFich"
+     ]
+    }
+   ],
+   "obrigatorios": [
+    "tituloObra",
+    "autores"
+   ],
+   "padroes": {
+    "tipoObra": "artigo científico",
+    "tipoFichamento": "critico",
+    "normasFich": "ABNT (NBR 6023)"
+   },
+   "praticas": {
+    "material": "sempre",
+    "etapas": "Antes do fichamento, confirme em até 3 linhas que recebeu o texto e qual parte ele cobre (páginas ou seções). Se o texto não veio, peça-o em vez de continuar."
+   },
+   "exemplo": {
+    "tipoObra": "capítulo de livro",
+    "tituloObra": "Uma descrição densa: por uma teoria interpretativa da cultura",
+    "autores": "Clifford Geertz",
+    "fonteObra": "LTC (em A interpretação das culturas)",
+    "ano": "1989",
+    "tipoFichamento": "critico",
+    "usoLeitura": "capítulo teórico de um TCC sobre etnografia em escolas"
+   },
+   "blocos": [
+    {
+     "parte": "papel",
+     "titulo": "Papel",
+     "texto": "Atue como pesquisador experiente em leitura e análise de textos acadêmicos."
+    },
+    {
+     "parte": "contexto",
+     "titulo": "Obra",
+     "texto": "- Tipo: {{tipoObra}}\n- Título: {{tituloObra}}\n- Autor(es): {{autores}}\n- Editora, periódico ou instituição: {{fonteObra}}\n- Ano: {{ano}}{{#usoLeitura}}\n- Uso do fichamento: {{usoLeitura}}{{/usoLeitura}}"
+    },
+    {
+     "parte": "tarefa",
+     "titulo": "Tarefa",
+     "texto": "{{tipoFichamento}}"
+    },
+    {
+     "parte": "estrutura",
+     "titulo": "Estrutura",
+     "texto": "- Referência completa conforme {{normasFich}}.\n- Tese ou ideia central em 2 ou 3 frases.\n{{#tipoFichamento=citacao}}- Citações organizadas por tema.{{/tipoFichamento=citacao}}{{^tipoFichamento=citacao}}- Desenvolvimento, seguindo as partes do texto.{{/tipoFichamento=citacao}}{{#tipoFichamento=critico}}\n- Análise crítica.\n- Diálogo com outros autores.{{/tipoFichamento=critico}}\n- Palavras-chave e conceitos, com definição curta.{{#usoLeitura}}\n- Como o texto contribui para o uso indicado acima.{{/usoLeitura}}"
+    },
+    {
+     "parte": "fontes",
+     "titulo": "Fidelidade ao texto",
+     "texto": "- Trabalhe só com o texto fornecido abaixo. Não complete com o que \"costuma\" estar em obras parecidas.\n- Citações diretas só com trechos que estão no texto, com a página indicada nele. Se o texto não tiver páginas, indique a seção.\n- Se o texto estiver incompleto ou ilegível em algum ponto, diga isso em vez de supor.{{#tipoFichamento=critico}}\n- Ao relacionar com outros autores, cite apenas obras que você conhece com segurança e marque [VERIFICAR] em qualquer dúvida.{{/tipoFichamento=critico}}"
+    },
+    {
+     "parte": "formato",
+     "titulo": "Formato",
+     "texto": "Markdown, com títulos para cada parte da estrutura."
+    }
+   ],
+   "formato": "secoes"
+  },
+  {
+   "id": "artigo",
+   "titulo": "Artigo científico",
+   "icone": "fa-flask",
+   "cor": "#a78bfa",
+   "resumo": "Estrutura e redação acadêmica",
+   "nivel": "avancado",
+   "tags": [
+    "artigo",
+    "pesquisa",
+    "periódico",
+    "metodologia",
+    "abnt",
+    "apa"
+   ],
+   "descricao": "Para estruturar e redigir uma primeira versão de artigo científico a partir do seu problema, objetivos, método e dados. A IA não deve inventar resultados: o que faltar fica marcado para você completar.",
+   "grupos": [
+    {
+     "titulo": "Identificação",
+     "icone": "fa-id-card",
+     "campos": [
+      "tituloArtigo",
+      "area",
+      "tipoArtigo",
+      "normasArtigo",
+      "idioma",
+      "periodico"
+     ]
+    },
+    {
+     "titulo": "Pesquisa",
+     "icone": "fa-magnifying-glass",
+     "campos": [
+      "problema",
+      "justificativa",
+      "hipotese",
+      "objetivosArtigo"
+     ]
+    },
+    {
+     "titulo": "Método e dados",
+     "icone": "fa-flask",
+     "campos": [
+      "metodologia",
+      "dados",
+      "tomArtigo"
+     ]
+    }
+   ],
+   "obrigatorios": [
+    "tituloArtigo",
+    "area",
+    "problema",
+    "objetivosArtigo",
+    "metodologia"
+   ],
+   "padroes": {
+    "tipoArtigo": "artigo original (empírico)",
+    "normasArtigo": "ABNT",
+    "idioma": "português",
+    "tomArtigo": "fluido"
+   },
+   "praticas": {
+    "seguras": false
+   },
+   "exemplo": {
+    "tituloArtigo": "Simuladores virtuais no ensino de refração: um estudo quase-experimental",
+    "area": "Ensino de Ciências / Física",
+    "tipoArtigo": "artigo original (empírico)",
+    "normasArtigo": "ABNT",
+    "idioma": "português",
+    "periodico": "revista nacional de ensino de física",
+    "problema": "o uso de um simulador virtual melhora a compreensão da refração em comparação com aulas expositivas?",
+    "justificativa": "escolas públicas têm pouco acesso a laboratórios de óptica; simuladores gratuitos são uma alternativa barata",
+    "hipotese": "turmas com simulador terão ganho maior entre pré e pós-teste",
+    "objetivosArtigo": "Geral: comparar o ganho de aprendizagem com e sem simulador.\nEspecíficos: medir pré e pós-teste; identificar concepções alternativas persistentes.",
+    "metodologia": "quase-experimental, duas turmas de 2º ano (n = 31 e n = 29), pré e pós-teste de 12 questões, teste t para amostras independentes",
+    "dados": "média do ganho normalizado: 0,41 (simulador) e 0,22 (expositiva); p = 0,03"
+   },
+   "blocos": [
+    {
+     "parte": "papel",
+     "titulo": "Papel",
+     "texto": "Atue como pesquisador sênior e parecerista de periódicos na área de {{area}}. Você ajuda a estruturar e redigir artigos com rigor metodológico e clareza."
+    },
+    {
+     "parte": "contexto",
+     "titulo": "Identificação",
+     "texto": "- Título ou tema: {{tituloArtigo}}\n- Tipo: {{tipoArtigo}}\n- Idioma: {{idioma}}\n- Normas: {{normasArtigo}}{{#periodico}}\n- Periódico ou evento: {{periodico}} (siga as diretrizes para autores, que eu forneço se necessário){{/periodico}}"
+    },
+    {
+     "parte": "objetivos",
+     "titulo": "Problema e objetivos",
+     "texto": "- Pergunta de pesquisa: {{problema}}\n- Justificativa: {{justificativa}}{{#hipotese}}\n- Hipótese ou tese: {{hipotese}}{{/hipotese}}\n- Objetivos:\n{{objetivosArtigo|lista2}}"
+    },
+    {
+     "parte": "contexto",
+     "titulo": "Método e dados",
+     "texto": "- Metodologia: {{metodologia}}\n- Resultados e dados disponíveis: {{#dados}}{{dados}}{{/dados}}{{^dados}}ainda não tenho; deixe os espaços marcados.{{/dados}}"
+    },
+    {
+     "parte": "tarefa",
+     "titulo": "Tarefa",
+     "texto": "Escreva uma primeira versão do artigo com: resumo e abstract estruturados (contexto, objetivo, método, resultados, conclusão) e 3 a 5 palavras-chave; introdução; referencial teórico; metodologia replicável; resultados e discussão; considerações finais com limitações e trabalhos futuros; referências conforme {{normasArtigo}}."
+    },
+    {
+     "parte": "fontes",
+     "titulo": "Integridade",
+     "texto": "- Não invente dados, resultados, participantes, estatísticas nem citações. Onde faltar informação, escreva [INSERIR: o que precisa ser apresentado].\n- Cite só obras que você conhece com segurança e marque [VERIFICAR] em qualquer dúvida sobre autor, ano, título ou página.\n- Sinalize afirmações que precisam de referência com [CITAÇÃO NECESSÁRIA].\n- Lembre-me ao final de conferir a política do periódico sobre o uso de IA e de declarar esse uso, se exigido."
+    },
+    {
+     "parte": "tom",
+     "titulo": "Linguagem e tom",
+     "texto": "{{tomArtigo}}"
+    },
+    {
+     "parte": "formato",
+     "titulo": "Formato",
+     "texto": "Markdown, com ## para as seções do artigo. Tabelas em Markdown para os resultados."
+    }
+   ],
+   "formato": "secoes"
+  }
+ ]
+}

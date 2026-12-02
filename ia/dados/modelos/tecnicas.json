@@ -1,0 +1,362 @@
+{
+ "id": "tecnicas",
+ "titulo": "Técnicas avançadas",
+ "icone": "fa-diagram-project",
+ "cor": "#a78bfa",
+ "descricao": "Exemplos que ensinam, raciocínio em etapas, autocrítica, respostas só com base no texto, JSON e prompt de sistema.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material"
+ ],
+ "modelos": [
+  {
+   "id": "few-shot",
+   "titulo": "Classificar com exemplos (few-shot)",
+   "resumo": "Ensinar o padrão com exemplos equilibrados",
+   "nivel": "intermediario",
+   "tags": [
+    "few-shot",
+    "classificar",
+    "exemplos",
+    "categorias"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "categorias",
+     "rotulo": "Categorias",
+     "tipo": "area",
+     "placeholder": "Uma por linha. Ex.:\ndúvida\nreclamação\nelogio",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "exemplos",
+     "rotulo": "Exemplos (texto → categoria)",
+     "tipo": "area",
+     "placeholder": "Um por linha. Ex.:\nComo faço para trocar o tamanho? → dúvida\nVeio quebrado e ninguém responde → reclamação",
+     "ajuda": "Use exemplos equilibrados entre as categorias e inclua casos difíceis.",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "textos",
+     "rotulo": "Textos para classificar",
+     "tipo": "area",
+     "placeholder": "Um por linha",
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Classifique cada texto em uma destas categorias:\n{{categorias|lista}}"
+    },
+    {
+     "parte": "exemplos",
+     "texto": "Exemplos:\n{{exemplos|lista}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Responda uma linha por texto: texto → categoria → motivo em até 8 palavras. Se nenhum rótulo servir, use \"incerto\"."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Textos:\n{{textos|lista}}",
+     "se": "textos"
+    }
+   ],
+   "exemplo": {
+    "categorias": "dúvida\nreclamação\nelogio",
+    "exemplos": "Como faço para trocar o tamanho? → dúvida\nVeio quebrado e ninguém responde → reclamação\nAmei o atendimento da Carla! → elogio\nComprei ontem; já dá para rastrear? → dúvida",
+    "textos": "Faz 10 dias e nada do pedido\nVocês entregam em Contagem?\nProduto lindo, mas a caixa veio amassada"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/few-shot",
+    "titulo": "Exemplos que ensinam"
+   }
+  },
+  {
+   "id": "passo-a-passo",
+   "titulo": "Raciocínio em etapas com verificação",
+   "resumo": "Para contas e lógica",
+   "nivel": "intermediario",
+   "tags": [
+    "raciocínio",
+    "cadeia de pensamento",
+    "contas",
+    "lógica"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "problema",
+     "rotulo": "Problema",
+     "tipo": "area",
+     "placeholder": "Ex.: rateio de uma conta de R$ 480 entre 4 pessoas, em que uma só ficou 2 dos 4 dias",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Resolva: {{problema}}"
+    },
+    {
+     "parte": "processo",
+     "texto": "Resolva em etapas numeradas, mostrando cada conta. Depois verifique o resultado por outro caminho (por exemplo, somando as partes) e só então escreva: RESPOSTA: ..."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Se as duas formas não baterem, aponte onde está a diferença e corrija antes de responder."
+    }
+   ],
+   "exemplo": {
+    "problema": "uma conta de R$ 480 de uma casa alugada por 4 dias vai ser dividida entre 4 pessoas; uma delas só ficou 2 dias. Quanto cada uma paga, proporcional aos dias?"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/passo-a-passo",
+    "titulo": "Raciocínio passo a passo"
+   },
+   "dica": "Mesmo com verificação, confira as contas numa calculadora ou planilha."
+  },
+  {
+   "id": "autocritica",
+   "titulo": "Rascunho, crítica e versão final",
+   "resumo": "Revisão com critérios antes de entregar",
+   "nivel": "avancado",
+   "tags": [
+    "autocrítica",
+    "revisão",
+    "critérios",
+    "rubrica"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tarefa",
+     "rotulo": "Tarefa",
+     "tipo": "area",
+     "placeholder": "Ex.: texto de 150 palavras explicando a nova política de trocas para clientes",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "criterios",
+     "rotulo": "Critérios de qualidade",
+     "tipo": "area",
+     "placeholder": "Um por linha. Ex.:\naté 150 palavras\ncita o prazo de 7 dias\nsem termos jurídicos",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "{{tarefa}}"
+    },
+    {
+     "parte": "processo",
+     "texto": "Faça em três etapas: (1) escreva um rascunho; (2) confira o rascunho contra cada critério abaixo, dizendo passou ou não passou e por quê; (3) escreva a versão final corrigindo o que falhou."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Critérios:\n{{criterios|lista}}"
+    }
+   ],
+   "exemplo": {
+    "tarefa": "texto de 150 palavras explicando a nova política de trocas para os clientes",
+    "criterios": "até 150 palavras\ncita o prazo de 7 dias\ndiz que a etiqueta precisa estar no produto\nsem termos jurídicos\ntermina com o canal de atendimento"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/autocritica",
+    "titulo": "Autocrítica com critérios"
+   }
+  },
+  {
+   "id": "so-no-texto",
+   "titulo": "Responder só com base num texto",
+   "resumo": "Com citação e \"não consta\"",
+   "nivel": "intermediario",
+   "tags": [
+    "rag",
+    "documento",
+    "citação",
+    "busca"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "perguntas",
+     "rotulo": "Perguntas",
+     "tipo": "area",
+     "placeholder": "Uma por linha",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "doc",
+     "rotulo": "Que documento é",
+     "tipo": "texto",
+     "placeholder": "Ex.: regulamento do condomínio"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Responda às perguntas abaixo usando apenas o documento colado{{#doc}} ({{doc}}){{/doc}}:\n{{perguntas|lista}}"
+    },
+    {
+     "parte": "fontes",
+     "texto": "Depois de cada resposta, cite entre colchetes o trecho ou item do documento que a sustenta. Se o documento não responder, escreva \"não consta no documento\" em vez de supor."
+    }
+   ],
+   "exemplo": {
+    "perguntas": "Posso fazer mudança no sábado à tarde?\nQual o horário de silêncio?\nPosso ter cachorro?",
+    "doc": "regulamento do condomínio"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/busca-documentos",
+    "titulo": "Busca em documentos"
+   },
+   "praticas": {
+    "material": "sempre",
+    "seguras": false
+   }
+  },
+  {
+   "id": "json",
+   "titulo": "Extrair dados em JSON",
+   "resumo": "Campos, tipos e regra para dado ausente",
+   "nivel": "avancado",
+   "tags": [
+    "json",
+    "extração",
+    "dados",
+    "estruturado"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "campos",
+     "rotulo": "Campos",
+     "tipo": "area",
+     "placeholder": "Um por linha, com tipo. Ex.:\ncliente (texto)\nvalor (número, em reais)\nvencimento (data AAAA-MM-DD ou null)",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "origem",
+     "rotulo": "De onde vêm os dados",
+     "tipo": "texto",
+     "placeholder": "Ex.: e-mails de cobrança"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Extraia dados {{#origem}}de {{origem}} {{/origem}}do texto colado e responda só com um JSON válido, sem texto antes ou depois."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Campos:\n{{campos|lista}}"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se um dado não estiver no texto, use null. Não invente valores. Números com ponto decimal (1250.5), sem símbolo de moeda."
+    }
+   ],
+   "exemplo": {
+    "campos": "cliente (texto)\nvalor (número, em reais)\nvencimento (data AAAA-MM-DD ou null)\nurgente (verdadeiro ou falso)",
+    "origem": "e-mails de cobrança"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/saidas-json",
+    "titulo": "Saídas em JSON com esquema"
+   },
+   "dica": "Valide o JSON antes de usar: formato certo não garante dado certo.",
+   "praticas": {
+    "material": "sempre",
+    "seguras": false
+   }
+  },
+  {
+   "id": "sistema",
+   "titulo": "Prompt de sistema de um assistente",
+   "resumo": "Papel, contexto, regras, formato e saída de emergência",
+   "nivel": "avancado",
+   "tags": [
+    "prompt de sistema",
+    "assistente",
+    "chatbot",
+    "api"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assistente",
+     "rotulo": "Que assistente",
+     "tipo": "texto",
+     "placeholder": "Ex.: atendimento da Loja Exemplo, que vende livros",
+     "obrigatorio": true
+    },
+    {
+     "id": "politicas",
+     "rotulo": "Políticas e fatos que ele precisa saber",
+     "tipo": "area",
+     "placeholder": "Ex.: trocas em até 7 dias; entrega em 3 tentativas",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "proibido",
+     "rotulo": "O que ele não pode fazer",
+     "tipo": "area",
+     "placeholder": "Ex.: prometer reembolso; pedir senha",
+     "linhas": 2
+    },
+    {
+     "id": "formato",
+     "rotulo": "Formato das respostas",
+     "tipo": "texto",
+     "placeholder": "Ex.: até 3 frases, texto simples"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "# Papel\nVocê é o assistente de {{assistente}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "# Contexto\n{{politicas|lista}}"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "# Regras\n- Use só as informações acima. Se a pergunta não for coberta, diga que vai transferir para um atendente.{{#proibido}}\n- Não faça: {{proibido}}.{{/proibido}}\n- Não peça senhas nem dados de cartão, em nenhuma hipótese."
+    },
+    {
+     "parte": "formato",
+     "texto": "# Formato\n{{formato}}",
+     "se": "formato"
+    }
+   ],
+   "exemplo": {
+    "assistente": "atendimento da Loja Exemplo, que vende livros pela internet",
+    "politicas": "trocas em até 7 dias após o recebimento, com o livro sem marcas\nentrega: 3 tentativas em dias úteis; depois, 7 dias na agência\natendimento humano de segunda a sexta, das 9h às 18h",
+    "proibido": "prometer prazos, descontos ou reembolsos",
+    "formato": "até 3 frases, texto simples, tom cordial"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/system-prompt",
+    "titulo": "O prompt de sistema"
+   },
+   "praticas": {
+    "seguras": false,
+    "perguntar": false
+   }
+  }
+ ]
+}

@@ -18,23 +18,23 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../../shared/engine/engine.css">
-    <link rel="stylesheet" href="gerador.css">
+    <link rel="stylesheet" href="../oficina/oficina.css">
 </head>
 <body class="gp-page">
     <header class="topbar">
-        <a class="hub-link" href="../" title="Voltar a IA e Prompts"><i class="fa-solid fa-arrow-left"></i><span>IA e Prompts</span></a>
+        <a class="hub-link" href="../oficina/" title="Voltar à Oficina de Prompts"><i class="fa-solid fa-arrow-left"></i><span>Oficina</span></a>
         <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Gerador de Prompts</strong><span>Material didático com IA</span></div></a>
-        <nav class="main-nav" aria-label="Seções">
-            <a href="#montar"><i class="fa-solid fa-pen-ruler"></i><span>Montar</span></a>
-            <a href="#por-que"><i class="fa-solid fa-lightbulb"></i><span>Por que funciona</span></a>
-            <a href="../glossario/"><i class="fa-solid fa-spell-check"></i><span>Glossário</span></a>
+        <nav class="main-nav" aria-label="Ferramentas">
+            <a href="../construtor/"><i class="fa-solid fa-shoe-prints"></i><span>Passo a passo</span></a>
+            <a href="../biblioteca/"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
+            <a href="./" class="on"><i class="fa-solid fa-chalkboard-user"></i><span>Didáticos</span></a>
         </nav>
     </header>
 
     <main>
         <section class="view">
             <div class="page-head gp-head">
-                <span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> Ferramenta do ecossistema de IA</span>
+                <span class="eyebrow"><i class="fa-solid fa-chalkboard-user"></i> Oficina de Prompts</span>
                 <h1>Gerador de prompts didáticos</h1>
                 <p>Escolha o tipo de material, preencha o formulário e copie um prompt completo para usar em qualquer assistente de IA. O prompt aparece <strong>anotado</strong>: cada parte diz o que faz e onde estudar a técnica nos livros do ecossistema.</p>
             </div>
@@ -86,11 +86,12 @@
     </main>
 
     <footer class="foot">
-        <span>Gerador de Prompts Didáticos · <a href="../">IA e Engenharia de Prompt</a> · <a href="../../">Learning Fly</a></span>
+        <span>Gerador de Prompts Didáticos · <a href="../oficina/">Oficina de Prompts</a> · <a href="../">IA e Engenharia de Prompt</a> · <a href="../../">Learning Fly</a></span>
         <span>Idealizado e desenvolvido por <a href="https://www.linkedin.com/in/vitorkrewer" target="_blank" rel="noopener">Vitor Krewer</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></span>
     </footer>
 
     <div class="gp-toast" id="gpToast" role="status" hidden></div>
+    <script src="../oficina/kit.js"></script>
     <script src="gerador.js"></script>
 </body>
 </html>

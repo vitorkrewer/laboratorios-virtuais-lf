@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficina de Prompts | Learning Fly</title>
+    <meta name="description" content="Ferramentas gratuitas para montar prompts para inteligência artificial: construtor passo a passo para quem está começando, biblioteca de modelos prontos para o dia a dia, os estudos, o trabalho e a programação, e gerador de prompts didáticos. Copie e use em qualquer assistente.">
+    <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/engine/engine.css">
+    <link rel="stylesheet" href="oficina.css">
+</head>
+<body class="gp-page">
+    <header class="topbar">
+        <a class="hub-link" href="../" title="Voltar a IA e Prompts"><i class="fa-solid fa-arrow-left"></i><span>IA e Prompts</span></a>
+        <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Oficina de Prompts</strong><span>Monte, copie e use</span></div></a>
+        <nav class="main-nav" aria-label="Ferramentas">
+            <a href="../construtor/"><i class="fa-solid fa-shoe-prints"></i><span>Passo a passo</span></a>
+            <a href="../biblioteca/"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
+            <a href="../gerador/"><i class="fa-solid fa-chalkboard-user"></i><span>Didáticos</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div class="page-head gp-head">
+                <span class="eyebrow"><i class="fa-solid fa-toolbox"></i> Ecossistema de IA e Engenharia de Prompt</span>
+                <h1>Oficina de Prompts</h1>
+                <p>Ferramentas para montar bons pedidos para a inteligência artificial, sem precisar saber nada antes. Você responde, a ferramenta monta, você copia e cola no assistente que já usa. E cada prompt vem <strong>anotado</strong>: você aprende enquanto usa.</p>
+                <div class="of-stats" id="ofStats" aria-live="polite"></div>
+            </div>
+
+            <section class="block">
+                <div class="block-head"><span class="kicker">As ferramentas</span><h2>Escolha por onde começar</h2></div>
+                <div class="of-tools">
+                    <a class="of-tool" href="../construtor/" style="--c:#34d399">
+                        <span class="of-lv">Nunca usou IA? Comece aqui</span>
+                        <i class="fa-solid fa-shoe-prints"></i>
+                        <b>Construtor passo a passo</b>
+                        <span>Seis perguntas simples: o que você quer, os detalhes, para quem é, como quer a resposta. O prompt vai sendo montado ao lado.</span>
+                        <small><span id="ofObjs">11</span> tipos de pedido · do zero</small>
+                    </a>
+                    <a class="of-tool" href="../biblioteca/" style="--c:#818cf8">
+                        <span class="of-lv">Para todos os níveis</span>
+                        <i class="fa-solid fa-book-open-reader"></i>
+                        <b>Biblioteca de modelos</b>
+                        <span>Modelos prontos para casa, estudos, escrita, trabalho, decisões, saúde, criatividade, programação e técnicas avançadas. Busque, preencha e copie.</span>
+                        <small><span id="ofModels">58</span> modelos · iniciante, intermediário e avançado</small>
+                    </a>
+                    <a class="of-tool" href="../gerador/" style="--c:#38bdf8">
+                        <span class="of-lv">Para professores e estudantes</span>
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <b>Gerador de prompts didáticos</b>
+                        <span>Apostilas, capítulos de livro, questões com Taxonomia de Bloom, concursos, fichamentos e artigos científicos, com cuidado contra referências inventadas.</span>
+                        <small>6 modelos acadêmicos</small>
+                    </a>
+                </div>
+            </section>
+
+            <section class="block">
+                <div class="block-head"><span class="kicker">Do zero ao avançado</span><h2>Um caminho possível</h2></div>
+                <ol class="of-path">
+                    <li><b>Primeiro pedido.</b> Use o <a href="../construtor/">construtor</a> para algo do seu dia: uma mensagem, uma explicação, um plano. Repare nas partes do prompt anotado.</li>
+                    <li><b>Modelos do dia a dia.</b> Na <a href="../biblioteca/">biblioteca</a>, filtre por "Iniciante" e experimente três modelos diferentes. Compare com o que você escreveria sozinho.</li>
+                    <li><b>Entenda por que funciona.</b> O livro <a href="../dia-a-dia/">IA no dia a dia</a> explica cada parte, com simuladores.</li>
+                    <li><b>Estrutura e critérios.</b> Modelos intermediários (trabalho, estudos, decisões) e o livro <a href="../trabalho/">Prompts para o trabalho</a>.</li>
+                    <li><b>Técnicas avançadas.</b> Exemplos que ensinam, etapas, autocrítica e JSON, na coleção <a href="../biblioteca/#c=tecnicas">Técnicas avançadas</a> e no livro <a href="../avancado/">Técnicas avançadas de prompt</a>.</li>
+                    <li><b>Programação.</b> A coleção <a href="../biblioteca/#c=codigo">Programação e vibe coding</a> e o livro <a href="../programadores/">Prompts para programadores</a>.</li>
+                </ol>
+            </section>
+
+            <section class="block">
+                <div class="block-head"><span class="kicker">O que há dentro de um bom prompt</span><h2>As partes, uma a uma</h2>
+                    <p class="muted-p">As ferramentas marcam cada parte do prompt com uma destas cores. Clique para estudar a técnica.</p></div>
+                <div class="gp-anat" id="ofAnat"></div>
+            </section>
+
+            <section class="block">
+                <div class="lab-note"><strong>Modelos abertos em JSON.</strong> Os modelos da Oficina ficam em arquivos JSON (<code>ia/dados/modelos/</code>), com campos, texto do prompt e exemplo. Uma nova coleção ou um novo modelo entra sem mudar o código: basta seguir o formato descrito no README da área de IA.</div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>Oficina de Prompts · <a href="../">IA e Engenharia de Prompt</a> · <a href="../../">Learning Fly</a></span>
+        <span>Nada do que você digita nas ferramentas sai do seu navegador.</span>
+    </footer>
+
+    <script src="kit.js"></script>
+    <script>
+    (function () {
+        var K = window.PromptKit, D = '../dados/modelos/';
+        Promise.all([K.loadJSON(D + 'partes.json'), K.loadJSON(D + 'praticas.json'), K.loadJSON(D + 'indice.json'), K.loadJSON(D + 'construtor.json')]).then(function (r) {
+            K.setMeta(r[0], r[1]);
+            K.$('#ofAnat').innerHTML = K.partesGrid(Object.keys(r[0].partes)).replace(/href="\.\.\//g, 'href="../');
+            K.$('#ofObjs').textContent = r[3].objetivos.length;
+            return Promise.all(r[2].colecoes.map(function (c) { return K.loadJSON(D + c.arquivo); })).then(function (cols) {
+                var n = cols.reduce(function (a, c) { return a + c.modelos.length; }, 0);
+                K.$('#ofModels').textContent = n;
+                K.$('#ofStats').innerHTML = '<span><b>' + n + '</b> modelos</span><span><b>' + cols.length + '</b> coleções</span><span><b>' + r[3].objetivos.length + '</b> tipos de pedido no passo a passo</span><span><b>3</b> níveis</span>';
+            });
+        }).catch(function (e) { K.loadError(K.$('#ofAnat'), e); });
+    })();
+    </script>
+</body>
+</html>

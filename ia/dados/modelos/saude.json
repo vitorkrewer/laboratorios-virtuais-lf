@@ -1,0 +1,196 @@
+{
+ "id": "saude",
+ "titulo": "Saúde e cuidado (informativo)",
+ "icone": "fa-heart-pulse",
+ "cor": "#fb7185",
+ "descricao": "Para se preparar e entender melhor. Não substitui consulta: diagnóstico e tratamento são com profissionais de saúde.",
+ "praticas": [
+  "perguntar",
+  "seguras"
+ ],
+ "modelos": [
+  {
+   "id": "consulta",
+   "titulo": "Preparar uma consulta médica",
+   "resumo": "Organizar sintomas e perguntas",
+   "nivel": "iniciante",
+   "tags": [
+    "saúde",
+    "médico",
+    "consulta",
+    "sintomas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "especialidade",
+     "rotulo": "Consulta com",
+     "tipo": "texto",
+     "placeholder": "Ex.: clínico geral",
+     "obrigatorio": true
+    },
+    {
+     "id": "sintomas",
+     "rotulo": "O que você está sentindo",
+     "tipo": "area",
+     "placeholder": "Ex.: dor de cabeça forte 3 vezes por semana, há 2 meses, pior à tarde",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "remedios",
+     "rotulo": "Remédios que usa (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: losartana 50 mg"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Vou a uma consulta com {{especialidade}}. Me ajude a me preparar."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que estou sentindo: {{sintomas}}{{#remedios}}\nRemédios que uso: {{remedios}}{{/remedios}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Organize: (1) um resumo dos sintomas para eu levar, com quando começou, frequência e o que melhora ou piora; (2) 8 perguntas para fazer ao médico; (3) o que levar (exames, lista de remédios)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não dê diagnóstico nem indique remédios. Se algum sintoma descrito for sinal de urgência, diga claramente para procurar atendimento imediato."
+    }
+   ],
+   "exemplo": {
+    "especialidade": "clínico geral",
+    "sintomas": "dor de cabeça forte 3 vezes por semana, há 2 meses, pior no fim da tarde; às vezes enjoo",
+    "remedios": "losartana 50 mg"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   },
+   "dica": "Leve o resumo para a consulta. A IA ajuda a organizar; quem avalia é o profissional."
+  },
+  {
+   "id": "entender-exame",
+   "titulo": "Entender um exame ou uma bula",
+   "resumo": "Linguagem simples, sem diagnóstico",
+   "nivel": "iniciante",
+   "tags": [
+    "exame",
+    "bula",
+    "saúde",
+    "explicar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tipo",
+     "rotulo": "O que é",
+     "tipo": "select",
+     "opcoes": [
+      "resultado de exame de sangue",
+      "laudo de exame de imagem",
+      "bula de remédio",
+      "orientação recebida depois da consulta"
+     ]
+    },
+    {
+     "id": "duvida",
+     "rotulo": "Sua dúvida (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: o que significa o colesterol LDL estar alto?"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique em linguagem simples este documento ({{tipo}}).{{#duvida}} Minha dúvida: {{duvida}}{{/duvida}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Explique o que cada item significa, o que costuma indicar quando está fora da referência e que perguntas eu devo levar ao médico."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnóstico e não sugira mudar remédio ou dose. Lembre que só o profissional que acompanha o caso pode interpretar o resultado."
+    }
+   ],
+   "exemplo": {
+    "tipo": "resultado de exame de sangue",
+    "duvida": "o que significa o colesterol LDL estar alto?"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/privacidade",
+    "titulo": "Privacidade"
+   },
+   "dica": "Tire nome, CPF e número do prontuário antes de colar.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "habitos",
+   "titulo": "Começar um hábito saudável",
+   "resumo": "Plano leve e gradual",
+   "nivel": "iniciante",
+   "tags": [
+    "hábito",
+    "exercício",
+    "bem-estar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "habito",
+     "rotulo": "Que hábito",
+     "tipo": "texto",
+     "placeholder": "Ex.: caminhar",
+     "obrigatorio": true
+    },
+    {
+     "id": "ponto",
+     "rotulo": "Onde você está hoje",
+     "tipo": "texto",
+     "placeholder": "Ex.: sedentário, trabalho sentado o dia todo",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 20 minutos por dia"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de 4 semanas para eu começar a {{habito}}, de forma gradual."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Hoje: {{ponto}}. Tempo disponível: {{tempo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Semana a semana, com metas pequenas, uma dica para não desistir e como saber se estou exagerando."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Plano leve e geral. Recomende conversar com um profissional de saúde antes de começar, principalmente se houver doença, dor ou uso de remédios."
+    }
+   ],
+   "exemplo": {
+    "habito": "caminhar",
+    "ponto": "sedentário, trabalho sentado o dia todo",
+    "tempo": "20 minutos por dia"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/casa",
+    "titulo": "IA em casa"
+   }
+  }
+ ]
+}

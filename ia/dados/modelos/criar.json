@@ -1,0 +1,296 @@
+{
+ "id": "criar",
+ "praticasPadrao": {
+  "seguras": false
+ },
+ "titulo": "Criar e se divertir",
+ "icone": "fa-palette",
+ "cor": "#c084fc",
+ "descricao": "Histórias, ideias, roteiros curtos, nomes e brincadeiras, com método para fugir do óbvio.",
+ "praticas": [
+  "perguntar"
+ ],
+ "modelos": [
+  {
+   "id": "historia",
+   "titulo": "História personalizada para crianças",
+   "resumo": "Com o nome, os gostos e uma lição",
+   "nivel": "iniciante",
+   "tags": [
+    "história",
+    "criança",
+    "dormir"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "crianca",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: Lia, 5 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "gosta",
+     "rotulo": "Do que gosta",
+     "tipo": "texto",
+     "placeholder": "Ex.: dinossauros e bolhas de sabão",
+     "obrigatorio": true
+    },
+    {
+     "id": "licao",
+     "rotulo": "Mensagem da história (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: tudo bem ter medo do escuro"
+    },
+    {
+     "id": "tamanho",
+     "rotulo": "Duração da leitura",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "curta",
+       "rotulo": "3 minutos",
+       "valor": "cerca de 3 minutos de leitura em voz alta"
+      },
+      {
+       "id": "media",
+       "rotulo": "5 minutos",
+       "valor": "cerca de 5 minutos de leitura em voz alta"
+      }
+     ],
+     "padrao": "curta"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma história para {{crianca}}, que gosta de {{gosta}}{{#licao}}, com a mensagem: {{licao}}{{/licao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tamanho: {{tamanho}}. Frases curtas, repetições divertidas e um final tranquilo, bom para a hora de dormir."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem sustos, violência ou personagens de filmes e desenhos conhecidos: invente personagens novos."
+    }
+   ],
+   "exemplo": {
+    "crianca": "Lia, 5 anos",
+    "gosta": "dinossauros e bolhas de sabão",
+    "licao": "tudo bem ter medo do escuro",
+    "tamanho": "curta"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   }
+  },
+  {
+   "id": "ideias",
+   "titulo": "Ideias que fogem do óbvio",
+   "resumo": "Muitas opções, com restrições que forçam originalidade",
+   "nivel": "intermediario",
+   "tags": [
+    "ideias",
+    "brainstorm",
+    "nomes",
+    "criatividade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "desafio",
+     "rotulo": "Para o quê",
+     "tipo": "area",
+     "placeholder": "Ex.: nomes para uma padaria de bairro em Belo Horizonte",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "evitar",
+     "rotulo": "Palavras ou ideias proibidas",
+     "tipo": "texto",
+     "placeholder": "Ex.: pão, trigo, forno, delícia"
+    },
+    {
+     "id": "categorias",
+     "rotulo": "Categorias (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5 com algo de Minas, 5 com um horário do dia, 5 com um sentimento"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantas",
+     "tipo": "select",
+     "opcoes": [
+      "10",
+      "15",
+      "20",
+      "30"
+     ],
+     "padrao": "15"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Gere {{qtd}} ideias para: {{desafio}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não use: {{evitar}}.",
+     "se": "evitar"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Divida assim: {{categorias}}.",
+     "se": "categorias"
+    },
+    {
+     "parte": "formato",
+     "texto": "Ao lado de cada ideia, o conceito por trás em até 6 palavras. Nada de ideias repetidas com outras palavras."
+    }
+   ],
+   "exemplo": {
+    "desafio": "nomes para uma padaria de bairro em Belo Horizonte",
+    "evitar": "pão, trigo, forno, delícia, sabor",
+    "categorias": "5 com algo de Minas, 5 com um horário do dia, 5 com um sentimento",
+    "qtd": "15"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   },
+   "dica": "Antes de usar um nome comercial, confira se já está registrado (no Brasil, no INPI)."
+  },
+  {
+   "id": "roteiro-video",
+   "titulo": "Roteiro de vídeo curto",
+   "resumo": "Gancho, conteúdo e chamada em 60 segundos",
+   "nivel": "iniciante",
+   "tags": [
+    "vídeo",
+    "roteiro",
+    "redes sociais"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3 erros ao regar plantas",
+     "obrigatorio": true
+    },
+    {
+     "id": "plataforma",
+     "rotulo": "Onde vai postar",
+     "tipo": "select",
+     "opcoes": [
+      "Reels",
+      "TikTok",
+      "YouTube Shorts",
+      "Status do WhatsApp"
+     ]
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: quem mora em apartamento"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o roteiro de um vídeo de até 60 segundos para {{plataforma}} sobre: {{tema}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "formato",
+     "texto": "Divida em: gancho (3 segundos), conteúdo em 3 partes e chamada para ação. Para cada parte: o que falar e o que mostrar na tela. Sugira 3 opções de gancho."
+    }
+   ],
+   "exemplo": {
+    "tema": "3 erros ao regar plantas",
+    "plataforma": "Reels",
+    "publico": "quem mora em apartamento"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   }
+  },
+  {
+   "id": "brincadeira",
+   "titulo": "Brincadeiras e jogos para um grupo",
+   "resumo": "Atividades para festa, aula ou família",
+   "nivel": "iniciante",
+   "tags": [
+    "festa",
+    "jogos",
+    "crianças",
+    "dinâmica"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "grupo",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: 15 crianças de 7 a 9 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "lugar",
+     "rotulo": "Onde",
+     "tipo": "texto",
+     "placeholder": "Ex.: salão de festas pequeno"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1 hora"
+    },
+    {
+     "id": "material",
+     "rotulo": "Material disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: papel, canetas, bexigas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira 6 brincadeiras para {{grupo}}{{#lugar}}, em {{lugar}}{{/lugar}}{{#tempo}}, para preencher {{tempo}}{{/tempo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Material disponível: {{material}}.",
+     "se": "material"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada uma: como funciona em 3 passos, quanto tempo dura e uma variação. Inclua opções calmas e agitadas, e nenhuma que deixe alguém excluído."
+    }
+   ],
+   "exemplo": {
+    "grupo": "15 crianças de 7 a 9 anos",
+    "lugar": "salão de festas pequeno",
+    "tempo": "1 hora",
+    "material": "papel, canetas, bexigas, fita crepe"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   }
+  }
+ ]
+}

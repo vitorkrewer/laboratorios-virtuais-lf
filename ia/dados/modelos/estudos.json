@@ -1,0 +1,471 @@
+{
+ "id": "estudos",
+ "titulo": "Estudar e aprender",
+ "icone": "fa-graduation-cap",
+ "cor": "#38bdf8",
+ "descricao": "Explicações no seu nível, planos de estudo, revisão com perguntas e correção com critérios.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material",
+  "etapas"
+ ],
+ "modelos": [
+  {
+   "id": "explicar",
+   "titulo": "Explicar um assunto do jeito certo para mim",
+   "resumo": "Explicação no seu nível, com exemplos",
+   "nivel": "iniciante",
+   "tags": [
+    "explicar",
+    "aprender",
+    "professor"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "texto",
+     "placeholder": "Ex.: como funciona a inflação",
+     "obrigatorio": true
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Seu nível",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "zero",
+       "rotulo": "nunca estudei",
+       "valor": "Nunca estudei isso: comece do zero, sem termos técnicos."
+      },
+      {
+       "id": "basico",
+       "rotulo": "sei o básico",
+       "valor": "Sei o básico: pode usar os termos principais, explicando cada um."
+      },
+      {
+       "id": "avancado",
+       "rotulo": "quero aprofundar",
+       "valor": "Já conheço o assunto: pode aprofundar e usar termos técnicos."
+      }
+     ],
+     "padrao": "zero"
+    },
+    {
+     "id": "para",
+     "rotulo": "Para que você precisa (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: entender as notícias; prova na semana que vem"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como um professor paciente e muito claro."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Explique {{assunto}}.{{#para}} Preciso disso para: {{para}}.{{/para}}"
+    },
+    {
+     "parte": "publico",
+     "texto": "{{nivel}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Comece com uma explicação de 3 frases. Depois, um exemplo do dia a dia, uma analogia e os 3 erros mais comuns de quem está aprendendo. Termine com 2 perguntas para eu testar se entendi."
+    }
+   ],
+   "exemplo": {
+    "assunto": "como funciona a inflação",
+    "nivel": "zero",
+    "para": "entender as notícias sobre juros"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto, público e objetivo"
+   },
+   "dica": "Responda às 2 perguntas no fim na mesma conversa: a IA corrige e explica o que faltou."
+  },
+  {
+   "id": "plano-estudos",
+   "titulo": "Plano de estudos",
+   "resumo": "Cronograma realista até a data",
+   "nivel": "iniciante",
+   "tags": [
+    "estudo",
+    "cronograma",
+    "prova",
+    "vestibular"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "texto",
+     "placeholder": "Ex.: passar na prova de Cálculo 1",
+     "obrigatorio": true
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Até quando",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 semanas",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1 hora por dia, mais 3 horas no sábado",
+     "obrigatorio": true
+    },
+    {
+     "id": "conteudo",
+     "rotulo": "O que precisa estudar",
+     "tipo": "area",
+     "placeholder": "Um tópico por linha",
+     "linhas": 4
+    },
+    {
+     "id": "dificuldades",
+     "rotulo": "Onde você tem mais dificuldade (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: derivadas e regra da cadeia"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de estudos para: {{objetivo}}. Prazo: {{prazo}}. Tempo disponível: {{tempo}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Conteúdo:\n{{conteudo|lista}}{{#dificuldades}}\nMais dificuldade em: {{dificuldades}}.{{/dificuldades}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Organize por semana, com o que estudar em cada dia, momentos de revisão e exercícios. Reserve a última semana para revisão e simulados. Seja realista com o tempo que eu tenho."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "passar na prova de Cálculo 1",
+    "prazo": "6 semanas",
+    "tempo": "1 hora por dia, mais 3 horas no sábado",
+    "conteudo": "limites\nderivadas\nregra da cadeia\naplicações de derivadas\nintegrais básicas",
+    "dificuldades": "regra da cadeia"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto, público e objetivo"
+   }
+  },
+  {
+   "id": "revisar-perguntas",
+   "titulo": "Revisar com perguntas",
+   "resumo": "Quiz, flashcards ou perguntas abertas",
+   "nivel": "iniciante",
+   "tags": [
+    "revisão",
+    "quiz",
+    "flashcards",
+    "prova"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: Revolução Industrial",
+     "obrigatorio": true
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Nível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 9º ano"
+    },
+    {
+     "id": "formato",
+     "rotulo": "Formato",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "quiz",
+       "rotulo": "quiz de múltipla escolha",
+       "valor": "um quiz de múltipla escolha com 4 alternativas"
+      },
+      {
+       "id": "flash",
+       "rotulo": "flashcards",
+       "valor": "flashcards no formato pergunta / resposta curta"
+      },
+      {
+       "id": "abertas",
+       "rotulo": "perguntas abertas",
+       "valor": "perguntas abertas, para eu responder com as minhas palavras"
+      }
+     ],
+     "padrao": "quiz"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantas",
+     "tipo": "select",
+     "opcoes": [
+      "5",
+      "10",
+      "15",
+      "20"
+     ],
+     "padrao": "10"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie {{qtd}} itens de revisão sobre {{tema}}{{#nivel}}, para o nível {{nivel}}{{/nivel}}, no formato de {{formato}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Comece pelo mais fácil e termine pelo mais difícil. Mostre as respostas só no fim, separadas, com uma linha de explicação para cada."
+    }
+   ],
+   "exemplo": {
+    "tema": "Revolução Industrial",
+    "nivel": "9º ano",
+    "formato": "quiz",
+    "qtd": "10"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto, público e objetivo"
+   },
+   "dica": "Peça \"faça uma pergunta por vez e espere a minha resposta\" para estudar em forma de conversa."
+  },
+  {
+   "id": "tutor",
+   "titulo": "Tutor que não entrega a resposta",
+   "resumo": "Aprender resolvendo, com dicas",
+   "nivel": "intermediario",
+   "tags": [
+    "tutor",
+    "exercício",
+    "matemática",
+    "socrático"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "problema",
+     "rotulo": "Exercício ou dúvida",
+     "tipo": "area",
+     "placeholder": "Ex.: não sei resolver 2x + 5 = 17",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "serie",
+     "rotulo": "Seu nível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 7º ano"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como tutor. Seu objetivo é que eu aprenda, não que eu receba a resposta pronta."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude com: {{problema}}{{#serie}} (nível: {{serie}}){{/serie}}"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não dê a resposta final. Faça uma pergunta por vez, espere eu responder e me dê uma dica se eu errar. Se eu errar três vezes o mesmo passo, mostre só esse passo resolvido e siga para o próximo."
+    }
+   ],
+   "exemplo": {
+    "problema": "não sei resolver 2x + 5 = 17",
+    "serie": "7º ano"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/papeis",
+    "titulo": "Papéis e limites"
+   }
+  },
+  {
+   "id": "corrigir-redacao",
+   "titulo": "Corrigir uma redação com critérios",
+   "resumo": "Correção explicada, sem reescrever por você",
+   "nivel": "intermediario",
+   "tags": [
+    "redação",
+    "enem",
+    "correção",
+    "escrita"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tipo",
+     "rotulo": "Tipo de texto",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "enem",
+       "rotulo": "redação do ENEM",
+       "valor": "uma redação do ENEM (texto dissertativo-argumentativo)"
+      },
+      {
+       "id": "vest",
+       "rotulo": "redação de vestibular",
+       "valor": "uma redação de vestibular"
+      },
+      {
+       "id": "trabalho",
+       "rotulo": "trabalho escolar ou acadêmico",
+       "valor": "um trabalho escolar ou acadêmico"
+      },
+      {
+       "id": "outro",
+       "rotulo": "outro texto",
+       "valor": "um texto"
+      }
+     ]
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema proposto",
+     "tipo": "texto",
+     "placeholder": "Ex.: desafios para a valorização dos povos indígenas"
+    },
+    {
+     "id": "criterios",
+     "rotulo": "Avaliar",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "norma",
+       "rotulo": "gramática e ortografia",
+       "valor": "domínio da norma escrita"
+      },
+      {
+       "id": "tema",
+       "rotulo": "compreensão do tema",
+       "valor": "compreensão da proposta e do tema"
+      },
+      {
+       "id": "argum",
+       "rotulo": "argumentação",
+       "valor": "seleção e organização dos argumentos"
+      },
+      {
+       "id": "coesao",
+       "rotulo": "coesão",
+       "valor": "coesão e uso de conectivos"
+      },
+      {
+       "id": "proposta",
+       "rotulo": "proposta de intervenção",
+       "valor": "proposta de intervenção completa (agente, ação, meio, finalidade e detalhamento)"
+      }
+     ],
+     "padrao": [
+      "norma",
+      "tema",
+      "argum",
+      "coesao",
+      "proposta"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como corretor experiente de redações."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Corrija {{tipo}}{{#tema}} sobre o tema \"{{tema}}\"{{/tema}}. O texto está abaixo."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Avalie cada critério separadamente, citando o trecho do texto que justifica:\n{{criterios|lista}}"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não reescreva a redação inteira. Aponte os problemas, explique por que são problemas e dê um exemplo de como melhorar cada um. Termine com as 3 mudanças que mais aumentariam a nota."
+    }
+   ],
+   "exemplo": {
+    "tipo": "enem",
+    "tema": "desafios para a valorização dos povos indígenas"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/autocritica",
+    "titulo": "Autocrítica com critérios"
+   },
+   "dica": "As notas da IA são estimativas: use a correção para entender o que melhorar.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "resumo-estudo",
+   "titulo": "Resumo de um texto para estudar",
+   "resumo": "Ideias principais, conceitos e perguntas",
+   "nivel": "iniciante",
+   "tags": [
+    "resumo",
+    "leitura",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tipo",
+     "rotulo": "O que é o texto",
+     "tipo": "texto",
+     "placeholder": "Ex.: capítulo 3 do livro de História",
+     "obrigatorio": true
+    },
+    {
+     "id": "para",
+     "rotulo": "Para que (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: prova sobre o Brasil Império"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Faça um resumo para estudo do texto abaixo ({{tipo}}){{#para}}, pensando em: {{para}}{{/para}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Estrutura: ideia central em 2 frases; tópicos principais; conceitos importantes com definição curta; 5 perguntas que podem cair numa prova."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use só o que está no texto. Não acrescente informações de fora sem avisar."
+    }
+   ],
+   "exemplo": {
+    "tipo": "capítulo 3 do livro de História",
+    "para": "prova sobre o Brasil Império"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/documentos-longos",
+    "titulo": "Documentos longos"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  }
+ ]
+}

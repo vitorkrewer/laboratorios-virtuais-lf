@@ -18,6 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../shared/engine/engine.css">
+    <link rel="stylesheet" href="oficina/oficina.css">
     <style>
         .hub-hero.ia-hero { grid-template-columns: 1.1fr .9fr; max-width: none; }
         .ia-hero .hero-art { position: relative; height: 420px; }
@@ -33,7 +34,7 @@
             <a href="#comecar"><i class="fa-solid fa-signs-post"></i><span>Por onde começar</span></a>
             <a href="#livros"><i class="fa-solid fa-book"></i><span>Livros</span></a>
             <a href="#mapa"><i class="fa-solid fa-diagram-project"></i><span>Mapa</span></a>
-            <a href="gerador/"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Gerador</span></a>
+            <a href="oficina/"><i class="fa-solid fa-toolbox"></i><span>Oficina</span></a>
             <a href="glossario/"><i class="fa-solid fa-spell-check"></i><span>Glossário</span></a>
         </nav>
     </header>
@@ -73,13 +74,15 @@
                 <div class="book-grid" id="books"></div>
             </section>
 
-            <section class="block" id="gerador">
-                <a class="gloss-banner" href="gerador/" style="background:linear-gradient(120deg, rgba(52,211,153,.12), rgba(56,189,248,.08));">
-                    <div class="gb-syms" aria-hidden="true"><span>Aa</span><span>?</span><span>✓</span><span>“”</span><span>§</span><span>#</span></div>
-                    <div class="gb-text"><span class="kicker">Ferramenta do ecossistema</span><h2>Gerador de prompts didáticos</h2>
-                        <p>Monte prompts completos para <strong>apostilas, capítulos de livro, questões com Taxonomia de Bloom, concursos, fichamentos e artigos</strong>. O prompt sai anotado, parte por parte, com o motivo de cada uma e o capítulo onde a técnica é ensinada.</p></div>
-                    <span class="btn primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Abrir o gerador</span>
-                </a>
+            <section class="block" id="oficina">
+                <div class="block-head"><span class="kicker">Oficina de Prompts</span><h2>Ferramentas para montar, copiar e usar</h2>
+                    <p class="muted-p">Do primeiro pedido ao prompt avançado: cada ferramenta mostra o prompt anotado, parte por parte, e tem botão de copiar.</p></div>
+                <div class="of-tools">
+                    <a class="of-tool" href="construtor/" style="--c:#34d399"><span class="of-lv">Nunca usou IA? Comece aqui</span><i class="fa-solid fa-shoe-prints"></i><b>Construtor passo a passo</b><span>Perguntas simples que montam o seu pedido: o que você quer, os detalhes, para quem é e como quer a resposta.</span></a>
+                    <a class="of-tool" href="biblioteca/" style="--c:#818cf8"><span class="of-lv">Para todos os níveis</span><i class="fa-solid fa-book-open-reader"></i><b>Biblioteca de modelos</b><span>Modelos prontos para casa, estudos, escrita, trabalho, decisões, saúde, criatividade, programação e técnicas avançadas.</span></a>
+                    <a class="of-tool" href="gerador/" style="--c:#38bdf8"><span class="of-lv">Para professores e estudantes</span><i class="fa-solid fa-chalkboard-user"></i><b>Gerador de prompts didáticos</b><span>Apostilas, capítulos, questões com Taxonomia de Bloom, concursos, fichamentos e artigos.</span></a>
+                </div>
+                <p style="margin-top:12px"><a class="btn small" href="oficina/"><i class="fa-solid fa-toolbox"></i> Conhecer a Oficina de Prompts</a></p>
             </section>
 
             <section class="block" id="mapa">

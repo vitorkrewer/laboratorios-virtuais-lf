@@ -1,0 +1,293 @@
+{
+ "id": "decisoes",
+ "titulo": "Pensar e decidir",
+ "icone": "fa-scale-balanced",
+ "cor": "#fbbf24",
+ "descricao": "Comparar opções, ver vários lados, prever problemas, checar informações e organizar o orçamento.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "revisar"
+ ],
+ "modelos": [
+  {
+   "id": "comparar",
+   "titulo": "Comparar opções com critérios",
+   "resumo": "Matriz de decisão com pesos",
+   "nivel": "intermediario",
+   "tags": [
+    "decisão",
+    "comparar",
+    "compra",
+    "matriz"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "opcoes",
+     "rotulo": "Opções",
+     "tipo": "area",
+     "placeholder": "Uma por linha. Ex.:\nnotebook A, R$ 3.200\nnotebook B, R$ 3.900",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "criterios",
+     "rotulo": "O que importa para você",
+     "tipo": "area",
+     "placeholder": "Um por linha, do mais para o menos importante. Ex.:\npreço\nbateria\npeso",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "uso",
+     "rotulo": "Para que é (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: faculdade e trabalho remoto"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a decidir entre estas opções{{#uso}} (uso: {{uso}}){{/uso}}:\n{{opcoes|lista}}"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Critérios, do mais para o menos importante:\n{{criterios|lista}}\n\nMonte uma tabela: dê nota de 1 a 5 em cada critério, com uma linha de justificativa, use peso maior para os primeiros critérios e mostre a conta do total."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Se faltar informação para dar uma nota, escreva [FALTA DADO] em vez de chutar. No fim, diga se a decisão muda quando eu troco a ordem dos dois primeiros critérios."
+    }
+   ],
+   "exemplo": {
+    "opcoes": "notebook A, R$ 3.200, 1,8 kg, bateria de 8 h\nnotebook B, R$ 3.900, 1,3 kg, bateria de 12 h",
+    "criterios": "preço\nbateria\npeso",
+    "uso": "faculdade e trabalho remoto"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas e matriz de decisão"
+   },
+   "dica": "Confira a conta do total: a IA pode errar somas."
+  },
+  {
+   "id": "lados",
+   "titulo": "Ver os vários lados de uma questão",
+   "resumo": "Perspectivas e o melhor argumento contrário",
+   "nivel": "intermediario",
+   "tags": [
+    "perspectivas",
+    "decisão",
+    "família",
+    "debate"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "questao",
+     "rotulo": "Questão ou proposta",
+     "tipo": "area",
+     "placeholder": "Ex.: mudar minha filha para uma escola em tempo integral",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "envolvidos",
+     "rotulo": "Quem é afetado",
+     "tipo": "area",
+     "placeholder": "Ex.: minha filha (10 anos), eu, meu marido, a avó que cuida dela à tarde",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise esta questão: {{questao}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Para cada pessoa afetada ({{envolvidos}}), diga o principal ganho, o principal medo e a pergunta que ela faria. Depois, apresente o argumento mais forte contra a ideia, como alguém inteligente e bem-intencionado faria, sem rebater. No fim, os pontos de acordo e de conflito."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não decida por mim. Ajude a enxergar o que preciso conversar e descobrir."
+    }
+   ],
+   "exemplo": {
+    "questao": "mudar minha filha para uma escola em tempo integral",
+    "envolvidos": "minha filha (10 anos), eu, meu marido, a avó que cuida dela à tarde"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas e matriz de decisão"
+   }
+  },
+  {
+   "id": "pre-mortem",
+   "titulo": "Prever o que pode dar errado",
+   "resumo": "Pre-mortem de um plano",
+   "nivel": "avancado",
+   "tags": [
+    "riscos",
+    "planejamento",
+    "negócio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "plano",
+     "rotulo": "Seu plano",
+     "tipo": "area",
+     "placeholder": "Ex.: abrir um food truck de comida mexicana em março",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Em quanto tempo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 meses"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Faça um pre-mortem deste plano: {{plano}}{{#prazo}} ({{prazo}}){{/prazo}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Imagine que já se passou o prazo e o plano fracassou. Liste os 8 motivos mais prováveis, do mais ao menos provável. Para cada um: sinal de alerta que aparece antes, como prevenir e quanto custa prevenir."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Seja concreto e realista, sem catastrofismo. Não repita o mesmo motivo com outras palavras."
+    }
+   ],
+   "exemplo": {
+    "plano": "abrir um food truck de comida mexicana em março, no centro da cidade",
+    "prazo": "6 meses"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas e matriz de decisão"
+   }
+  },
+  {
+   "id": "checar",
+   "titulo": "Checar uma informação ou notícia",
+   "resumo": "Como verificar antes de compartilhar",
+   "nivel": "iniciante",
+   "tags": [
+    "notícias",
+    "fake news",
+    "verificação",
+    "checagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "afirmacao",
+     "rotulo": "O que você recebeu",
+     "tipo": "area",
+     "placeholder": "Ex.: mensagem dizendo que o governo vai cobrar taxa sobre o Pix",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "onde",
+     "rotulo": "Onde viu (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: grupo de WhatsApp da família"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Recebi esta informação{{#onde}} ({{onde}}){{/onde}}: \"{{afirmacao}}\". Me ajude a verificar se é verdadeira."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Diga: (1) o que exatamente está sendo afirmado; (2) que sinais de alerta o texto tem; (3) onde eu devo procurar para confirmar (fontes oficiais e agências de checagem); (4) que perguntas fazer antes de compartilhar."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Se você não tiver informação atualizada sobre isso, diga claramente; não afirme que é verdade ou mentira sem base. Não invente links."
+    }
+   ],
+   "exemplo": {
+    "afirmacao": "o governo vai cobrar uma taxa sobre cada Pix a partir do mês que vem",
+    "onde": "grupo de WhatsApp da família"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   },
+   "dica": "A IA não sabe as notícias de hoje: use a resposta para saber onde conferir, não como veredito."
+  },
+  {
+   "id": "orcamento",
+   "titulo": "Organizar o orçamento do mês",
+   "resumo": "Para onde vai o dinheiro e onde ajustar",
+   "nivel": "iniciante",
+   "tags": [
+    "dinheiro",
+    "orçamento",
+    "finanças",
+    "economia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "renda",
+     "rotulo": "Renda do mês",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 4.200",
+     "obrigatorio": true
+    },
+    {
+     "id": "gastos",
+     "rotulo": "Gastos",
+     "tipo": "area",
+     "placeholder": "Um por linha. Ex.:\naluguel 1.300\nmercado 900\ntransporte 350",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "meta",
+     "rotulo": "Objetivo (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: guardar R$ 300 por mês"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a organizar o orçamento do mês. Renda: {{renda}}.{{#meta}} Objetivo: {{meta}}.{{/meta}}"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Gastos:\n{{gastos|lista}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Monte uma tabela com os gastos agrupados (moradia, alimentação, transporte, outros), o total e a porcentagem de cada grupo. Mostre as contas. Depois, sugira 3 ajustes realistas, com quanto cada um economiza."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "É uma ajuda para organizar, não uma recomendação de investimento."
+    }
+   ],
+   "exemplo": {
+    "renda": "R$ 4.200",
+    "gastos": "aluguel 1.300\nmercado 900\ntransporte 350\nluz e água 220\ninternet e celular 150\nlanches e delivery 480\nassinaturas 95",
+    "meta": "guardar R$ 300 por mês"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "dica": "Confira as somas: a IA pode errar contas. Uma planilha faz isso com segurança."
+  }
+ ]
+}

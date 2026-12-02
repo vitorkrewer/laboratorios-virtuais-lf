@@ -81,7 +81,7 @@ Um lugar compartilhado (documento, wiki, pasta) com os modelos aprovados, cada u
 
 Alguns assistentes corporativos permitem salvar modelos e instruções como "assistentes personalizados" compartilhados com a equipe; o princípio é o mesmo.
 
-> [!DICA] O [Gerador de prompts didáticos](../gerador/) é um modelo de equipe levado ao extremo: um formulário com variáveis que monta prompts para apostilas, capítulos, questões, fichamentos e artigos, mostrando o papel de cada parte. Use-o como exemplo de como empacotar um bom prompt para quem não o escreveu.
+> [!DICA] A [Oficina de Prompts](../oficina/) é a ideia deste capítulo levada ao extremo: modelos com variáveis, guardados em arquivos JSON, que viram formulários com o prompt anotado e botão de copiar. Veja a [Biblioteca de modelos](../biblioteca/#c=trabalho) (coleção "Trabalho e produtividade") e o [Gerador de prompts didáticos](../gerador/) como exemplos de como empacotar um bom prompt para quem não o escreveu.
 
 ## Teste rápido
 

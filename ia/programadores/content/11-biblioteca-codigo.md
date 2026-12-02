@@ -21,6 +21,8 @@ Resposta do "Pense antes de ler": **não**. Cada momento pede partes diferentes:
 
 > [!DICA] No simulador [Pedido de código](#/lab/pedido), use o modo "analisar o meu" para conferir se o seu pedido adaptado ficou com todas as partes.
 
+> [!DICA] Os prompts deste capítulo também estão na [Biblioteca de modelos](../biblioteca/#c=codigo), coleção "Programação e vibe coding", como formulários: você preenche os campos, vê o prompt anotado e copia.
+
 ## 2. Começar
 
 **Especificação e plano de um projeto novo**

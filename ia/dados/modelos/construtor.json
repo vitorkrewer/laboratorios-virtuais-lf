@@ -1,0 +1,853 @@
+{
+ "sobre": "Conteúdo do Construtor passo a passo da Oficina de Prompts. Cada objetivo vira um modelo: os campos e blocos do objetivo somados aos campos e blocos comuns.",
+ "passos": [
+  {
+   "id": "objetivo",
+   "titulo": "O que você quer que a IA faça?",
+   "texto": "Escolha o que mais se parece com o seu pedido. Não precisa ser exato."
+  },
+  {
+   "id": "detalhes",
+   "titulo": "Conte os detalhes",
+   "texto": "Quanto mais específico, melhor a resposta. Os campos com * fazem mais diferença."
+  },
+  {
+   "id": "contexto",
+   "titulo": "Para quem e em que situação?",
+   "texto": "A IA não sabe nada sobre você. Uma frase sobre quem pergunta e para quem é a resposta já muda muito o resultado."
+  },
+  {
+   "id": "formato",
+   "titulo": "Como você quer a resposta?",
+   "texto": "Tamanho, jeito de mostrar e tom. Se não souber, deixe como está."
+  },
+  {
+   "id": "toques",
+   "titulo": "Toques de quem já sabe",
+   "texto": "Opcionais. Cada um resolve um problema comum: a IA adivinhar, inventar ou fazer tudo de uma vez."
+  },
+  {
+   "id": "pronto",
+   "titulo": "Seu prompt está pronto",
+   "texto": "Copie e cole numa conversa nova com o assistente de IA que você usa."
+  }
+ ],
+ "objetivos": [
+  {
+   "id": "explicar",
+   "rotulo": "Entender um assunto",
+   "icone": "fa-lightbulb",
+   "cor": "#fbbf24",
+   "descricao": "A IA explica no seu nível, com exemplos.",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "O que você quer entender",
+     "tipo": "texto",
+     "placeholder": "Ex.: como funciona o Pix; o que é inflação; por que o céu é azul",
+     "ajuda": "Escreva como você falaria para um amigo.",
+     "obrigatorio": true
+    },
+    {
+     "id": "saber",
+     "rotulo": "Quanto você já sabe",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "zero",
+       "rotulo": "nada",
+       "valor": "Nunca estudei isso: comece do zero, sem palavras difíceis."
+      },
+      {
+       "id": "pouco",
+       "rotulo": "um pouco",
+       "valor": "Sei um pouco: pode usar os termos principais, explicando cada um."
+      },
+      {
+       "id": "bem",
+       "rotulo": "bastante",
+       "valor": "Já conheço bem: pode aprofundar."
+      }
+     ],
+     "padrao": "zero"
+    },
+    {
+     "id": "duvida",
+     "rotulo": "Tem uma dúvida específica? (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: é seguro deixar dinheiro parado no Pix?"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique {{assunto}}.{{#duvida}} Minha dúvida principal é: {{duvida}}{{/duvida}}"
+    },
+    {
+     "parte": "publico",
+     "texto": "{{saber}}"
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Use um exemplo do dia a dia e uma comparação com algo conhecido. No fim, faça 2 perguntas para eu ver se entendi."
+    }
+   ],
+   "exemplo": {
+    "assunto": "como funciona o Pix",
+    "saber": "zero",
+    "duvida": "é seguro usar Pix com QR code de desconhecidos?"
+   },
+   "relacionado": "estudos/explicar"
+  },
+  {
+   "id": "escrever",
+   "rotulo": "Escrever um texto ou mensagem",
+   "icone": "fa-pen-nib",
+   "cor": "#f472b6",
+   "descricao": "E-mail, mensagem, post, carta, convite.",
+   "campos": [
+    {
+     "id": "tipo",
+     "rotulo": "O que você quer escrever",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "email",
+       "rotulo": "e-mail",
+       "valor": "um e-mail"
+      },
+      {
+       "id": "msg",
+       "rotulo": "mensagem de WhatsApp",
+       "valor": "uma mensagem de WhatsApp"
+      },
+      {
+       "id": "post",
+       "rotulo": "post para rede social",
+       "valor": "um post para rede social"
+      },
+      {
+       "id": "carta",
+       "rotulo": "carta",
+       "valor": "uma carta"
+      },
+      {
+       "id": "convite",
+       "rotulo": "convite",
+       "valor": "um convite"
+      },
+      {
+       "id": "aviso",
+       "rotulo": "aviso ou comunicado",
+       "valor": "um aviso"
+      }
+     ],
+     "padrao": "msg"
+    },
+    {
+     "id": "sobre",
+     "rotulo": "Sobre o quê",
+     "tipo": "area",
+     "placeholder": "Ex.: avisar os pais da turma que a reunião mudou para quinta, às 19h",
+     "ajuda": "Inclua os detalhes que não podem faltar: datas, valores, nomes.",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "O que a pessoa deve fazer depois de ler (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: confirmar presença até terça"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva {{tipo}} sobre: {{sobre}}."
+    },
+    {
+     "parte": "objetivos",
+     "texto": "Depois de ler, a pessoa deve: {{objetivo}}.",
+     "se": "objetivo"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente informações que eu não dei (datas, valores, nomes). Se faltar algo importante, deixe entre colchetes para eu completar."
+    }
+   ],
+   "exemplo": {
+    "tipo": "msg",
+    "sobre": "avisar os pais da turma do 3º ano que a reunião mudou de quarta para quinta, às 19h, na sala 5",
+    "objetivo": "confirmar presença até terça"
+   },
+   "padroes": {
+    "tamanho": "curta"
+   },
+   "relacionado": "escrita/email",
+   "praticasPadrao": {
+    "seguras": false
+   }
+  },
+  {
+   "id": "resumir",
+   "rotulo": "Resumir um texto",
+   "icone": "fa-compress",
+   "cor": "#38bdf8",
+   "descricao": "Você cola o texto e recebe o essencial.",
+   "campos": [
+    {
+     "id": "oque",
+     "rotulo": "Que texto é",
+     "tipo": "texto",
+     "placeholder": "Ex.: e-mail longo do condomínio; capítulo de um livro; contrato",
+     "obrigatorio": true
+    },
+    {
+     "id": "foco",
+     "rotulo": "O que mais te interessa nele (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: o que muda para mim e até quando"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Resuma o texto que vou colar abaixo ({{oque}}).{{#foco}} Dê destaque a: {{foco}}.{{/foco}}"
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use só o que está no texto. Se algo não estiver claro, diga em vez de supor."
+    }
+   ],
+   "exemplo": {
+    "oque": "e-mail longo do condomínio",
+    "foco": "o que muda para mim e até quando"
+   },
+   "relacionado": "trabalho/relatorio",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "revisar",
+   "rotulo": "Melhorar um texto meu",
+   "icone": "fa-spell-check",
+   "cor": "#34d399",
+   "descricao": "Correções explicadas, mantendo o seu jeito.",
+   "campos": [
+    {
+     "id": "melhorar",
+     "rotulo": "O que melhorar",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "erros",
+       "rotulo": "erros de português",
+       "valor": "erros de ortografia, gramática e pontuação"
+      },
+      {
+       "id": "clareza",
+       "rotulo": "clareza",
+       "valor": "frases confusas ou longas demais"
+      },
+      {
+       "id": "curto",
+       "rotulo": "deixar mais curto",
+       "valor": "tamanho (reduzir sem perder informação)"
+      },
+      {
+       "id": "tom",
+       "rotulo": "tom",
+       "valor": "tom (mais educado e profissional)"
+      }
+     ],
+     "padrao": [
+      "erros",
+      "clareza"
+     ],
+     "obrigatorio": true
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Que texto é (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: mensagem para o meu chefe"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise o texto que vou colar abaixo{{#tipo}} ({{tipo}}){{/tipo}}. Melhore: {{melhorar|virgula}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Mantenha o meu estilo e as minhas palavras sempre que possível. Não acrescente ideias novas."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mostre o texto revisado e, depois, as principais mudanças com o motivo de cada uma."
+    }
+   ],
+   "exemplo": {
+    "melhorar": [
+     "erros",
+     "clareza",
+     "tom"
+    ],
+    "tipo": "mensagem para o meu chefe"
+   },
+   "relacionado": "escrita/revisar-texto",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "planejar",
+   "rotulo": "Planejar algo",
+   "icone": "fa-calendar-check",
+   "cor": "#818cf8",
+   "descricao": "Viagem, festa, rotina, mudança, projeto.",
+   "campos": [
+    {
+     "id": "oque",
+     "rotulo": "O que você quer planejar",
+     "tipo": "area",
+     "placeholder": "Ex.: o aniversário de 7 anos do meu filho, em casa, para 20 crianças",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "quando",
+     "rotulo": "Para quando",
+     "tipo": "texto",
+     "placeholder": "Ex.: daqui a 3 semanas"
+    },
+    {
+     "id": "limites",
+     "rotulo": "Limites (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: até R$ 600; tenho só os fins de semana"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a planejar: {{oque}}.{{#quando}} Prazo: {{quando}}.{{/quando}}"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Limites: {{limites}}.",
+     "se": "limites"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Organize em etapas, do que fazer primeiro ao último, com uma lista de tarefas e o que pode dar errado em cada etapa."
+    }
+   ],
+   "exemplo": {
+    "oque": "o aniversário de 7 anos do meu filho, em casa, para 20 crianças",
+    "quando": "daqui a 3 semanas",
+    "limites": "até R$ 600; tenho só os fins de semana para preparar"
+   },
+   "padroes": {
+    "formatoResp": "lista"
+   },
+   "relacionado": "trabalho/plano-projeto"
+  },
+  {
+   "id": "decidir",
+   "rotulo": "Comparar opções e decidir",
+   "icone": "fa-scale-balanced",
+   "cor": "#fb923c",
+   "descricao": "A IA organiza prós, contras e critérios.",
+   "campos": [
+    {
+     "id": "opcoes",
+     "rotulo": "Quais são as opções",
+     "tipo": "area",
+     "placeholder": "Uma por linha. Ex.:\nalugar perto do trabalho\ncomprar mais longe",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "importa",
+     "rotulo": "O que importa para você (opcional)",
+     "tipo": "area",
+     "placeholder": "Ex.: tempo de deslocamento, custo mensal, segurança",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a decidir entre:\n{{opcoes|lista}}"
+    },
+    {
+     "parte": "conteudo",
+     "texto": "O que importa para mim: {{importa}}.",
+     "se": "importa"
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Para cada opção: prós, contras e o que eu precisaria descobrir antes de decidir. Depois, uma tabela comparando as opções nos pontos que importam para mim."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não decida por mim: ajude a enxergar a decisão."
+    }
+   ],
+   "exemplo": {
+    "opcoes": "alugar um apartamento perto do trabalho\ncomprar uma casa mais longe, com financiamento",
+    "importa": "tempo de deslocamento, custo mensal, segurança, espaço para as crianças"
+   },
+   "relacionado": "decisoes/comparar"
+  },
+  {
+   "id": "ideias",
+   "rotulo": "Ter ideias",
+   "icone": "fa-wand-magic-sparkles",
+   "cor": "#c084fc",
+   "descricao": "Nomes, presentes, temas, atividades.",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Ideias para quê",
+     "tipo": "area",
+     "placeholder": "Ex.: nome para o meu brechó online",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantas",
+     "tipo": "select",
+     "opcoes": [
+      "5",
+      "10",
+      "15",
+      "20"
+     ],
+     "padrao": "10"
+    },
+    {
+     "id": "evitar",
+     "rotulo": "O que evitar (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: nada com \"moda\" ou \"look\""
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me dê {{qtd}} ideias para: {{para}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Evite: {{evitar}}.",
+     "se": "evitar"
+    },
+    {
+     "parte": "formato",
+     "texto": "Faça ideias bem diferentes entre si, fugindo do óbvio. Ao lado de cada uma, uma frase dizendo a ideia por trás."
+    }
+   ],
+   "exemplo": {
+    "para": "nome para o meu brechó online de roupas infantis",
+    "qtd": "10",
+    "evitar": "nada com \"moda\", \"look\" ou \"kids\""
+   },
+   "padroes": {
+    "formatoResp": "lista"
+   },
+   "relacionado": "criar/ideias",
+   "praticasPadrao": {
+    "seguras": false
+   }
+  },
+  {
+   "id": "aprender",
+   "rotulo": "Estudar e praticar",
+   "icone": "fa-graduation-cap",
+   "cor": "#2dd4bf",
+   "descricao": "Perguntas, quiz ou plano de estudos.",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "O que você está estudando",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações; verbos em inglês; história do Brasil Império",
+     "obrigatorio": true
+    },
+    {
+     "id": "como",
+     "rotulo": "Como quer praticar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "conversa",
+       "rotulo": "uma pergunta por vez",
+       "valor": "Faça uma pergunta por vez, espere a minha resposta e me corrija explicando o erro."
+      },
+      {
+       "id": "quiz",
+       "rotulo": "quiz com respostas",
+       "valor": "Faça um quiz de 10 perguntas de múltipla escolha, com as respostas e explicações no fim."
+      },
+      {
+       "id": "plano",
+       "rotulo": "plano de estudos",
+       "valor": "Monte um plano de estudos de 2 semanas, com 30 minutos por dia."
+      }
+     ],
+     "padrao": "conversa"
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Seu nível ou série (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como um professor paciente."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Quero estudar: {{tema}}{{#nivel}} (nível: {{nivel}}){{/nivel}}. {{como}}"
+    }
+   ],
+   "exemplo": {
+    "tema": "frações",
+    "como": "conversa",
+    "nivel": "6º ano"
+   },
+   "relacionado": "estudos/revisar-perguntas"
+  },
+  {
+   "id": "resolver",
+   "rotulo": "Resolver um problema",
+   "icone": "fa-screwdriver-wrench",
+   "cor": "#f87171",
+   "descricao": "Passo a passo para consertar ou destravar algo.",
+   "campos": [
+    {
+     "id": "problema",
+     "rotulo": "Qual é o problema",
+     "tipo": "area",
+     "placeholder": "Ex.: meu celular está sem espaço e não consigo atualizar o WhatsApp",
+     "ajuda": "Diga o que acontece, desde quando e, se tiver, a mensagem de erro.",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "tentei",
+     "rotulo": "O que você já tentou (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: apaguei fotos repetidas"
+    },
+    {
+     "id": "aparelho",
+     "rotulo": "Aparelho ou programa (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: Android, Samsung A14"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a resolver: {{problema}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#aparelho}}Aparelho ou programa: {{aparelho}}. {{/aparelho}}{{#tentei}}Já tentei: {{tentei}}.{{/tentei}}",
+     "se": "problema"
+    },
+    {
+     "parte": "formato",
+     "texto": "Me dê um passo a passo numerado, do mais simples ao mais complicado. Antes de passos que apagam dados ou não têm volta, avise."
+    }
+   ],
+   "exemplo": {
+    "problema": "meu celular está sem espaço e não consigo atualizar o WhatsApp",
+    "tentei": "apaguei fotos repetidas",
+    "aparelho": "Android, Samsung A14"
+   },
+   "padroes": {
+    "formatoResp": "passos"
+   }
+  },
+  {
+   "id": "adaptar",
+   "rotulo": "Traduzir ou simplificar",
+   "icone": "fa-language",
+   "cor": "#a3e635",
+   "descricao": "Outro idioma ou linguagem mais simples.",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "simples",
+       "rotulo": "linguagem simples (português)",
+       "valor": "linguagem simples, em português, para quem não é da área"
+      },
+      {
+       "id": "ingles",
+       "rotulo": "inglês",
+       "valor": "inglês"
+      },
+      {
+       "id": "espanhol",
+       "rotulo": "espanhol",
+       "valor": "espanhol"
+      },
+      {
+       "id": "crianca",
+       "rotulo": "uma criança entender",
+       "valor": "uma linguagem que uma criança de 8 anos entenda"
+      }
+     ],
+     "padrao": "simples"
+    },
+    {
+     "id": "uso",
+     "rotulo": "Onde vai usar (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: e-mail para um cliente nos Estados Unidos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Passe o texto que vou colar abaixo para {{para}}.{{#uso}} Vai ser usado em: {{uso}}.{{/uso}}"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não mude o sentido e não tire informações importantes (datas, valores, avisos). Se alguma expressão não tiver equivalente direto, explique a escolha no fim."
+    }
+   ],
+   "exemplo": {
+    "para": "ingles",
+    "uso": "e-mail para um cliente nos Estados Unidos"
+   },
+   "relacionado": "escrita/adaptar-publico",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "codigo",
+   "rotulo": "Criar ou consertar um programa",
+   "icone": "fa-code",
+   "cor": "#2dd4bf",
+   "descricao": "Para quem faz apps e sites com IA (vibe coding).",
+   "campos": [
+    {
+     "id": "acao",
+     "rotulo": "O que você quer",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "criar",
+       "rotulo": "criar algo novo",
+       "valor": "criar"
+      },
+      {
+       "id": "mudar",
+       "rotulo": "mudar algo que existe",
+       "valor": "alterar"
+      },
+      {
+       "id": "consertar",
+       "rotulo": "consertar um erro",
+       "valor": "consertar"
+      }
+     ],
+     "padrao": "criar"
+    },
+    {
+     "id": "descricao",
+     "rotulo": "Descreva",
+     "tipo": "area",
+     "placeholder": "Ex.: uma página com formulário de inscrição para a feira de ciências da escola",
+     "ajuda": "Diga o que deve acontecer e, se for erro, a mensagem que aparece.",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "tec",
+     "rotulo": "Tecnologia (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: HTML e JavaScript; Python; Google Planilhas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Quero {{acao}}: {{descricao}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Tecnologia: {{tec}}.",
+     "se": "tec"
+    },
+    {
+     "parte": "processo",
+     "texto": "Antes de escrever código, me mostre o plano em passos pequenos e espere meu ok. Depois, faça um passo por vez e me diga como testar cada um.{{#acao=consertar}} Primeiro me diga as causas prováveis do erro; não reescreva tudo.{{/acao=consertar}}"
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Nada de senhas ou chaves no código; se o programa guardar dados de outras pessoas, me avise o que preciso proteger."
+    }
+   ],
+   "exemplo": {
+    "acao": "criar",
+    "descricao": "uma página com formulário de inscrição para a feira de ciências da escola, que mostra a lista de inscritos",
+    "tec": "HTML e JavaScript"
+   },
+   "relacionado": "codigo/especificacao",
+   "praticas": {
+    "etapas": false
+   }
+  }
+ ],
+ "comuns": {
+  "campos": [
+   {
+    "id": "quem",
+    "rotulo": "Quem é você (opcional)",
+    "tipo": "texto",
+    "placeholder": "Ex.: sou professora de ciências; tenho uma loja pequena; sou aposentado",
+    "ajuda": "Uma frase basta. Ajuda a IA a acertar o nível e os exemplos."
+   },
+   {
+    "id": "publico",
+    "rotulo": "Para quem é a resposta (opcional)",
+    "tipo": "texto",
+    "placeholder": "Ex.: para mim; para o meu filho de 10 anos; para o meu chefe"
+   },
+   {
+    "id": "tamanho",
+    "rotulo": "Tamanho",
+    "tipo": "seg",
+    "opcoes": [
+     {
+      "id": "curta",
+      "rotulo": "curta",
+      "valor": "Resposta curta: no máximo 150 palavras."
+     },
+     {
+      "id": "media",
+      "rotulo": "média",
+      "valor": "Resposta de tamanho médio: até 400 palavras."
+     },
+     {
+      "id": "longa",
+      "rotulo": "completa",
+      "valor": "Resposta completa e detalhada."
+     }
+    ],
+    "padrao": "media"
+   },
+   {
+    "id": "formatoResp",
+    "rotulo": "Jeito de mostrar",
+    "tipo": "seg",
+    "opcoes": [
+     {
+      "id": "paragrafos",
+      "rotulo": "parágrafos",
+      "valor": "Escreva em parágrafos curtos."
+     },
+     {
+      "id": "lista",
+      "rotulo": "lista",
+      "valor": "Organize em uma lista de tópicos."
+     },
+     {
+      "id": "passos",
+      "rotulo": "passo a passo",
+      "valor": "Organize em passos numerados."
+     },
+     {
+      "id": "tabela",
+      "rotulo": "tabela",
+      "valor": "Use uma tabela quando fizer sentido."
+     }
+    ],
+    "padrao": "paragrafos"
+   },
+   {
+    "id": "tom",
+    "rotulo": "Tom",
+    "tipo": "seg",
+    "opcoes": [
+     {
+      "id": "simples",
+      "rotulo": "simples",
+      "valor": "Use palavras simples, como numa conversa com alguém que não é especialista."
+     },
+     {
+      "id": "profissional",
+      "rotulo": "profissional",
+      "valor": "Use tom profissional, claro e direto."
+     },
+     {
+      "id": "amigavel",
+      "rotulo": "amigável",
+      "valor": "Use tom amigável e acolhedor."
+     },
+     {
+      "id": "formal",
+      "rotulo": "formal",
+      "valor": "Use tom formal."
+     }
+    ],
+    "padrao": "simples"
+   }
+  ],
+  "blocosAntes": [
+   {
+    "parte": "contexto",
+    "texto": "Sobre mim: {{quem}}.",
+    "titulo": "Sobre mim",
+    "se": "quem"
+   },
+   {
+    "parte": "publico",
+    "texto": "A resposta é para: {{publico}}.",
+    "titulo": "Para quem",
+    "se": "publico"
+   }
+  ],
+  "blocosDepois": [
+   {
+    "parte": "formato",
+    "texto": "{{tamanho}} {{formatoResp}}",
+    "titulo": "Formato"
+   },
+   {
+    "parte": "tom",
+    "texto": "{{tom}}",
+    "titulo": "Tom"
+   }
+  ]
+ },
+ "dicas": [
+  "Cole o prompt numa conversa nova do assistente de IA que você usa.",
+  "Se a resposta não ficou boa, continue na mesma conversa e diga o que mudar: \"mais curto\", \"com um exemplo\", \"mais formal\".",
+  "Confira fatos, datas, valores e nomes antes de usar: a IA pode errar com muita confiança.",
+  "Não cole senhas, documentos ou dados de outras pessoas sem necessidade."
+ ],
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "etapas",
+  "revisar",
+  "material"
+ ]
+}

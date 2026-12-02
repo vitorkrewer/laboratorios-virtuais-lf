@@ -54,6 +54,8 @@ Sugira três receitas de frango para o jantar. Tenho 30 minutos, só uma panela 
 
 > [!DICA] No simulador [Monte um prompt](#/lab/anatomia), escolha "Festa infantil" e deixe só a tarefa. Depois ligue "Contexto" e, em seguida, "Formato". Repare que a resposta muda de genérica para específica e de texto corrido para tabela.
 
+> [!DICA] Para montar um pedido seu agora, use o [Construtor passo a passo](../construtor/): ele faz as perguntas deste capítulo, monta o prompt com tarefa, contexto e formato e tem botão de copiar. Modelos prontos para o dia a dia estão na [Biblioteca de modelos](../biblioteca/).
+
 ## 4. Mais longo não é automaticamente melhor
 
 Resposta do "Pense antes de ler": **não**. O que melhora a resposta é **informação útil**, não quantidade de palavras. Encher o pedido de elogios ("você é o melhor assistente do mundo"), repetições ou detalhes que não mudam nada só dá mais texto para a IA processar. Um pedido de uma linha pode ser excelente se tiver o essencial:

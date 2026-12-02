@@ -1,0 +1,62 @@
+{
+ "sobre": "Índice da Biblioteca de modelos da Oficina de Prompts. Para acrescentar uma coleção, crie o arquivo JSON nesta pasta e inclua uma linha aqui.",
+ "niveis": [
+  {
+   "id": "iniciante",
+   "rotulo": "Iniciante",
+   "descricao": "Nunca usou ou usa pouco. Modelos curtos, com poucos campos."
+  },
+  {
+   "id": "intermediario",
+   "rotulo": "Intermediário",
+   "descricao": "Já usa no dia a dia. Modelos com estrutura, critérios e formatos."
+  },
+  {
+   "id": "avancado",
+   "rotulo": "Avançado",
+   "descricao": "Técnicas como exemplos, etapas, autocrítica e saídas estruturadas."
+  }
+ ],
+ "colecoes": [
+  {
+   "id": "casa",
+   "arquivo": "casa.json"
+  },
+  {
+   "id": "estudos",
+   "arquivo": "estudos.json"
+  },
+  {
+   "id": "escrita",
+   "arquivo": "escrita.json"
+  },
+  {
+   "id": "trabalho",
+   "arquivo": "trabalho.json"
+  },
+  {
+   "id": "decisoes",
+   "arquivo": "decisoes.json"
+  },
+  {
+   "id": "saude",
+   "arquivo": "saude.json"
+  },
+  {
+   "id": "criar",
+   "arquivo": "criar.json"
+  },
+  {
+   "id": "codigo",
+   "arquivo": "codigo.json"
+  },
+  {
+   "id": "tecnicas",
+   "arquivo": "tecnicas.json"
+  },
+  {
+   "id": "didaticos",
+   "arquivo": "didaticos.json"
+  }
+ ]
+}

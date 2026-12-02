@@ -1,0 +1,667 @@
+{
+ "id": "codigo",
+ "titulo": "Programação e vibe coding",
+ "icone": "fa-code",
+ "cor": "#2dd4bf",
+ "descricao": "Pedidos de código com contexto, escopo, testes e segurança: do projeto novo à revisão antes de publicar.",
+ "praticas": [
+  "perguntar",
+  "etapas"
+ ],
+ "modelos": [
+  {
+   "id": "especificacao",
+   "titulo": "Começar um projeto do zero",
+   "resumo": "Especificação e plano antes do código",
+   "nivel": "iniciante",
+   "tags": [
+    "vibe coding",
+    "projeto",
+    "especificação",
+    "app"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "app",
+     "rotulo": "O que é o app e para quem",
+     "tipo": "area",
+     "placeholder": "Ex.: app web de agendamento para um salão com 3 profissionais",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "faz",
+     "rotulo": "A primeira versão faz só",
+     "tipo": "area",
+     "placeholder": "Uma função por linha",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "depois",
+     "rotulo": "Fica para depois",
+     "tipo": "texto",
+     "placeholder": "Ex.: pagamento online, notificações"
+    },
+    {
+     "id": "tec",
+     "rotulo": "Tecnologia",
+     "tipo": "texto",
+     "placeholder": "Ex.: JavaScript (Node + Express) e PostgreSQL; ou \"sugira a mais simples para publicar em (hospedagem)\""
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Seu nível",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "ini",
+       "rotulo": "iniciante",
+       "valor": "Sou iniciante em programação: explique como rodar e testar cada passo."
+      },
+      {
+       "id": "exp",
+       "rotulo": "tenho experiência",
+       "valor": "Tenho experiência: seja direto."
+      }
+     ],
+     "padrao": "ini"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Quero construir: {{app}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "A primeira versão faz só:\n{{faz|lista}}{{#depois}}\nFica para depois: {{depois}}.{{/depois}}"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Tecnologia: {{tec}}. {{nivel}}"
+    },
+    {
+     "parte": "processo",
+     "texto": "Antes de qualquer código, entregue: (1) especificação de uma página com as regras de negócio; (2) estrutura de pastas; (3) passos de construção, pequenos e testáveis. Liste dúvidas que eu precise responder. Espere meu ok. Depois, faça um passo por vez e diga como testar cada um."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Senhas e chaves em variáveis de ambiente (.env fora do repositório), dados dos formulários validados no servidor e áreas restritas protegidas por login."
+    }
+   ],
+   "exemplo": {
+    "app": "app web de agendamento para um salão com 3 profissionais",
+    "faz": "lista de serviços\nescolha de horário livre\ncadastro com nome e telefone\npainel da dona do salão",
+    "depois": "pagamento online, lembretes por WhatsApp",
+    "tec": "JavaScript (Node + Express) e PostgreSQL",
+    "nivel": "ini"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/vibe-coding",
+    "titulo": "Vibe coding com método"
+   },
+   "dica": "Salve um commit a cada passo que funcionar.",
+   "praticas": {
+    "etapas": false
+   }
+  },
+  {
+   "id": "regras-projeto",
+   "titulo": "Arquivo de regras do projeto (AGENTS.md)",
+   "resumo": "O \"prompt de sistema\" do repositório",
+   "nivel": "intermediario",
+   "tags": [
+    "agents.md",
+    "regras",
+    "repositório"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "stack",
+     "rotulo": "Tecnologia do projeto",
+     "tipo": "texto",
+     "placeholder": "Ex.: Node 20 + Express, PostgreSQL",
+     "ajuda": "Linguagem, framework, banco e versões."
+    },
+    {
+     "id": "convencoes",
+     "rotulo": "Convenções que você já sabe (opcional)",
+     "tipo": "area",
+     "placeholder": "Ex.: dinheiro em centavos; mensagens em português",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Leia o projeto e escreva um AGENTS.md curto com: tecnologia e versões, comandos para instalar, rodar e testar, convenções de pastas e nomes que você observou e limites (o que não alterar sem perguntar)."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Tecnologia: {{stack}}.{{#convencoes}} Convenções que já existem: {{convencoes}}.{{/convencoes}}"
+    },
+    {
+     "parte": "fontes",
+     "texto": "Não invente comandos: se não encontrar, escreva [CONFIRMAR]."
+    }
+   ],
+   "exemplo": {
+    "stack": "Python 3.12 com FastAPI e PostgreSQL",
+    "convencoes": "dinheiro em centavos (int); mensagens de erro em português"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/ia-para-programar",
+    "titulo": "IA para programar"
+   }
+  },
+  {
+   "id": "funcionalidade",
+   "titulo": "Nova funcionalidade",
+   "resumo": "Escopo, regras, restrições e testes",
+   "nivel": "intermediario",
+   "tags": [
+    "funcionalidade",
+    "feature",
+    "código"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "o_que",
+     "rotulo": "O que adicionar",
+     "tipo": "area",
+     "placeholder": "Ex.: o cliente pode cancelar o próprio horário",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "onde",
+     "rotulo": "Onde mexer",
+     "tipo": "texto",
+     "placeholder": "Ex.: src/rotas/agendamentos.js e src/servicos/agenda.js",
+     "obrigatorio": true
+    },
+    {
+     "id": "regras",
+     "rotulo": "Regras e exemplos",
+     "tipo": "area",
+     "placeholder": "Ex.: só o dono cancela; até 2 horas antes; depois disso mostrar \"cancelamento só pelo telefone\"",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "nao",
+     "rotulo": "O que não pode mudar",
+     "tipo": "texto",
+     "placeholder": "Ex.: sem novas dependências; não mexer no pagamento"
+    },
+    {
+     "id": "casos",
+     "rotulo": "Casos de teste",
+     "tipo": "area",
+     "placeholder": "Um por linha",
+     "linhas": 3
+    },
+    {
+     "id": "stack",
+     "rotulo": "Tecnologia do projeto",
+     "tipo": "texto",
+     "placeholder": "Ex.: Node 20 + Express, PostgreSQL",
+     "ajuda": "Linguagem, framework, banco e versões."
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Adicione: {{o_que}}. Mexa em: {{onde}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Projeto em {{stack}}.",
+     "se": "stack"
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Regras: {{regras}}"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Restrições: {{nao}}.",
+     "se": "nao"
+    },
+    {
+     "parte": "processo",
+     "texto": "Primeiro mostre o plano em até 6 passos e espere meu ok. Depois implemente e escreva testes{{#casos}} para:\n{{casos|lista}}{{/casos}}{{^casos}} para o caminho normal e os casos de borda{{/casos}}\nPronto quando os testes passarem. No fim, liste os arquivos alterados e explique a mudança em um parágrafo."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Confira permissões no servidor (não confie no que vem do navegador) e não exponha dados de outros usuários."
+    }
+   ],
+   "exemplo": {
+    "o_que": "o cliente pode cancelar o próprio horário",
+    "onde": "src/rotas/agendamentos.js, src/servicos/agenda.js e public/meus-horarios.html",
+    "regras": "só o dono do agendamento cancela; até 2 horas antes; depois disso, mostrar \"Cancelamento só pelo telefone\"; o horário volta a ficar livre",
+    "nao": "sem novas dependências; não mexer no fluxo de pagamento",
+    "casos": "cancelar com antecedência\ncancelar em cima da hora\ntentar cancelar o horário de outro cliente",
+    "stack": "Node 20 + Express, PostgreSQL"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/biblioteca-codigo",
+    "titulo": "Biblioteca de prompts para código"
+   },
+   "praticas": {
+    "etapas": false
+   }
+  },
+  {
+   "id": "bug",
+   "titulo": "Corrigir um bug",
+   "resumo": "Com evidência e teste que reproduz",
+   "nivel": "intermediario",
+   "tags": [
+    "bug",
+    "erro",
+    "depurar",
+    "correção"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "bug",
+     "rotulo": "O que acontece e quando",
+     "tipo": "area",
+     "placeholder": "Ex.: às vezes dois clientes marcam o mesmo horário",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "esperado",
+     "rotulo": "O que deveria acontecer",
+     "tipo": "texto",
+     "placeholder": "Ex.: o segundo recebe \"Horário indisponível\"",
+     "obrigatorio": true
+    },
+    {
+     "id": "reproduzir",
+     "rotulo": "Como reproduzir",
+     "tipo": "area",
+     "placeholder": "Passos e frequência",
+     "linhas": 2
+    },
+    {
+     "id": "erro",
+     "rotulo": "Erro completo (sem senhas nem dados de clientes)",
+     "tipo": "area",
+     "placeholder": "Cole a mensagem e o stack trace",
+     "linhas": 3
+    },
+    {
+     "id": "onde",
+     "rotulo": "Código relevante",
+     "tipo": "texto",
+     "placeholder": "Ex.: src/servicos/agenda.js, função criarAgendamento"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Bug: {{bug}}. Esperado: {{esperado}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Como reproduzir: {{reproduzir}}",
+     "se": "reproduzir"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Erro completo:\n{{erro}}",
+     "se": "erro"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Código relevante: {{onde}}.",
+     "se": "onde"
+    },
+    {
+     "parte": "processo",
+     "texto": "Primeiro escreva um teste que reproduza o problema e falhe. Depois faça a menor correção que o resolve e rode a suíte inteira. Não reescreva outras partes."
+    }
+   ],
+   "exemplo": {
+    "bug": "às vezes dois clientes conseguem marcar o mesmo horário",
+    "esperado": "o segundo cliente recebe \"Horário indisponível\" e nada é gravado",
+    "reproduzir": "dois navegadores, mesmo horário, clicar em Confirmar quase juntos; acontece 2 vezes por semana",
+    "erro": "no log, dois INSERT para o mesmo horario_id com 40 ms de diferença",
+    "onde": "src/servicos/agenda.js, função criarAgendamento"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/revisar-testar",
+    "titulo": "Revisar, testar e depurar"
+   },
+   "praticas": {
+    "etapas": false
+   }
+  },
+  {
+   "id": "laco",
+   "titulo": "A IA travou em laço de correções",
+   "resumo": "Parar, voltar e pedir diagnóstico",
+   "nivel": "iniciante",
+   "tags": [
+    "laço",
+    "erro",
+    "vibe coding",
+    "diagnóstico"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "problema",
+     "rotulo": "Qual problema",
+     "tipo": "area",
+     "placeholder": "Ex.: o botão Confirmar dá erro 500 desde a tela de cancelamento",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "tentativas",
+     "rotulo": "Quantas tentativas já foram",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4"
+    },
+    {
+     "id": "versao",
+     "rotulo": "Última versão que funcionava",
+     "tipo": "texto",
+     "placeholder": "Ex.: commit \"agenda funcionando\""
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "contexto",
+     "texto": "Já tentamos corrigir isto {{tentativas}} vezes sem sucesso: {{problema}}.{{#versao}} Voltei para a versão em que funcionava ({{versao}}).{{/versao}}"
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Não altere código agora. Liste as 3 causas mais prováveis, com a evidência que apoia cada uma e um experimento rápido para confirmar ou descartar. Diga também que informação está faltando para decidir."
+    }
+   ],
+   "exemplo": {
+    "problema": "o botão Confirmar dá erro 500 desde que pedi a tela de cancelamento",
+    "tentativas": "4",
+    "versao": "commit \"agenda funcionando\""
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/vibe-coding",
+    "titulo": "Vibe coding com método"
+   },
+   "dica": "Se a conversa já está longa, use este pedido numa conversa nova, com o resumo do estado.",
+   "praticas": {
+    "etapas": false
+   }
+  },
+  {
+   "id": "testes",
+   "titulo": "Escrever testes que testam de verdade",
+   "resumo": "Casos de borda e prova de que falham",
+   "nivel": "intermediario",
+   "tags": [
+    "testes",
+    "qualidade",
+    "jest",
+    "pytest"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "alvo",
+     "rotulo": "Função ou rota",
+     "tipo": "texto",
+     "placeholder": "Ex.: calcularFrete em src/frete.js",
+     "obrigatorio": true
+    },
+    {
+     "id": "framework",
+     "rotulo": "Framework de testes",
+     "tipo": "texto",
+     "placeholder": "Ex.: Jest"
+    },
+    {
+     "id": "regra",
+     "rotulo": "Regra principal",
+     "tipo": "texto",
+     "placeholder": "Ex.: frete grátis acima de R$ 200",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva testes para {{alvo}}{{#framework}}, usando {{framework}}{{/framework}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Antes, liste os casos que vai cobrir: o caminho normal, entradas vazias ou inválidas, limites (zero, máximo, datas e fusos) e erros esperados. Espere meu ok."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Os testes devem falhar se a regra \"{{regra}}\" for quebrada: depois de escrever, mostre que um deles falha quando você altera essa regra de propósito, e desfaça a alteração."
+    }
+   ],
+   "exemplo": {
+    "alvo": "calcularFrete em src/frete.js",
+    "framework": "Jest",
+    "regra": "frete grátis para compras a partir de R$ 200"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/revisar-testar",
+    "titulo": "Revisar, testar e depurar"
+   },
+   "praticas": {
+    "etapas": false
+   }
+  },
+  {
+   "id": "refatorar",
+   "titulo": "Organizar o código sem mudar o comportamento",
+   "resumo": "Testes antes, passos pequenos",
+   "nivel": "avancado",
+   "tags": [
+    "refatorar",
+    "organizar",
+    "código limpo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "alvo",
+     "rotulo": "Arquivo ou módulo",
+     "tipo": "texto",
+     "placeholder": "Ex.: src/agenda.js (900 linhas)",
+     "obrigatorio": true
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "texto",
+     "placeholder": "Ex.: separar rotas, serviços e acesso ao banco",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Reorganize {{alvo}} para {{objetivo}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "O comportamento não pode mudar: mesmas rotas, mesmas respostas, mesmas mensagens. Sem novas dependências."
+    },
+    {
+     "parte": "processo",
+     "texto": "Passo 1: escreva testes que cubram o comportamento atual e confirme que passam. Passo 2: refatore em passos pequenos, rodando os testes a cada passo, um commit por passo. Mostre o plano antes."
+    }
+   ],
+   "exemplo": {
+    "alvo": "src/agenda.js (900 linhas)",
+    "objetivo": "separar rotas, serviços e acesso ao banco"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/biblioteca-codigo",
+    "titulo": "Biblioteca de prompts para código"
+   },
+   "praticas": {
+    "etapas": false
+   }
+  },
+  {
+   "id": "explicar-codigo",
+   "titulo": "Explicar um código que você não escreveu",
+   "resumo": "Fluxo, efeitos e riscos",
+   "nivel": "iniciante",
+   "tags": [
+    "explicar",
+    "entender",
+    "código legado"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "alvo",
+     "rotulo": "Arquivo ou função",
+     "tipo": "texto",
+     "placeholder": "Ex.: src/pagamentos.js",
+     "obrigatorio": true
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Seu nível",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "ini",
+       "rotulo": "iniciante",
+       "valor": "alguém que está começando a programar"
+      },
+      {
+       "id": "med",
+       "rotulo": "intermediário",
+       "valor": "alguém que programa, mas não conhece este projeto"
+      }
+     ],
+     "padrao": "ini"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique {{alvo}} para {{nivel}}."
+    },
+    {
+     "parte": "estrutura",
+     "texto": "Inclua: o que faz, o fluxo passo a passo, de onde vêm e para onde vão os dados, efeitos colaterais (banco, arquivos, rede) e o que acontece com entrada vazia ou inválida."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Aponte trechos que parecem arriscados ou confusos, sem alterá-los."
+    }
+   ],
+   "exemplo": {
+    "alvo": "src/pagamentos.js",
+    "nivel": "ini"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/ia-para-programar",
+    "titulo": "IA para programar"
+   }
+  },
+  {
+   "id": "seguranca-publicar",
+   "titulo": "Revisão de segurança antes de publicar",
+   "resumo": "Lista por gravidade, sem alterar nada",
+   "nivel": "intermediario",
+   "tags": [
+    "segurança",
+    "deploy",
+    "publicar",
+    "revisão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "stack",
+     "rotulo": "Tecnologia do projeto",
+     "tipo": "texto",
+     "placeholder": "Ex.: Node 20 + Express, PostgreSQL",
+     "ajuda": "Linguagem, framework, banco e versões."
+    },
+    {
+     "id": "dados",
+     "rotulo": "Que dados o app guarda",
+     "tipo": "texto",
+     "placeholder": "Ex.: nome, telefone e horários de clientes"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise o projeto antes da publicação. Não altere nada; entregue uma lista."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Projeto em {{stack}}.{{#dados}} Dados guardados: {{dados}}.{{/dados}}"
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Verifique, nesta ordem: (1) segredos no código, em arquivos de configuração ou no histórico do repositório; (2) login e permissões checados no servidor (ou regras de acesso no banco, se ele é acessado pelo navegador); (3) validação de entradas; (4) SQL, comandos ou HTML montados com texto do usuário; (5) dados pessoais expostos em respostas ou registros; (6) dependências desconhecidas ou desatualizadas; (7) limites de uso e tratamento de erros."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada problema: arquivo e linha, gravidade (bloqueia, importante ou sugestão) e a correção. No fim, um checklist do que eu devo testar à mão."
+    }
+   ],
+   "exemplo": {
+    "stack": "Node 20 + Express, PostgreSQL",
+    "dados": "nome, telefone e horários de clientes"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/seguranca-app",
+    "titulo": "Segurança de aplicações com LLM"
+   },
+   "dica": "Se o app lida com dados de outras pessoas ou dinheiro, peça também a revisão de alguém que programa."
+  },
+  {
+   "id": "retomar",
+   "titulo": "Retomar numa conversa nova",
+   "resumo": "Resumo do estado para continuar",
+   "nivel": "iniciante",
+   "tags": [
+    "contexto",
+    "conversa longa",
+    "resumo"
+   ],
+   "formato": "texto",
+   "campos": [],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Resuma o estado do trabalho para eu continuar numa conversa nova: objetivo, o que já está pronto e testado, decisões tomadas e por quê, o que está pendente, problemas conhecidos e os arquivos principais. Em tópicos, até 20 linhas."
+    }
+   ],
+   "exemplo": {},
+   "estude": {
+    "href": "../programadores/#/teoria/biblioteca-codigo",
+    "titulo": "Biblioteca de prompts para código"
+   },
+   "dica": "Cole o resumo como primeira mensagem da conversa nova.",
+   "praticas": {
+    "etapas": false,
+    "perguntar": false
+   }
+  }
+ ]
+}

@@ -15,15 +15,55 @@ Os exemplos são neutros quanto ao fornecedor: as técnicas valem para ChatGPT, 
 
 O mapa de pré-requisitos do hub (`index.html`) liga os livros entre si e, pelo campo `ext` do catálogo, a ferramentas e outros laboratórios do repositório (como o Gerador de Prompts Didáticos, o `nlp-textlab` e o `graph-rag-lab`).
 
-## Gerador de Prompts Didáticos
+## Oficina de Prompts
 
-Ferramenta em `gerador/`, incorporada ao ecossistema a partir do antigo `build-prompter-writer/` (que hoje só redireciona). Idealizada e desenvolvida por Vitor Krewer, sob licença CC BY-NC 4.0.
+Ferramentas para montar prompts do zero ao avançado, todas com o prompt **anotado** (cada parte marcada, com o motivo e o capítulo onde a técnica é ensinada) e botão de copiar. Nada do que a pessoa digita sai do navegador; o formulário fica salvo no `localStorage`.
 
-- **Seis modelos:** material didático (apostila, roteiro, guia), capítulo de livro de nível superior (andragogia e ABNT detalhada), questões e avaliação (Taxonomia de Bloom revisada, regras de qualidade para alternativas, gabarito comentado), concursos públicos (tópicos do edital, bizus, cuidados com leis, julgados e questões atribuídas a bancas), fichamento (de citação, de resumo ou crítico, sempre sobre o texto colado) e artigo científico (sem inventar dados, com marcações para o autor completar).
-- **Prompt anotado:** o prompt é montado em blocos (papel, contexto, tarefa, público, objetivos, conteúdo, estrutura, tom, formato, fontes, texto de base, processo, restrições e verificação). Na aba "Anotado", cada bloco mostra para que serve e o capítulo dos livros onde a técnica é ensinada; a aba "Texto" mostra o prompt em Markdown, que é o que vai para a área de transferência.
-- **Boas práticas opcionais:** trabalhar por etapas (plano antes, uma seção por vez), não inventar referências (marcar [VERIFICAR]), texto de base entre delimitadores, perguntas antes de começar e revisão final com critérios.
-- **Apoio:** campos essenciais marcados e conferidos, espaços sem preencher destacados, contagem de palavras e estimativa de tokens (cerca de 4 caracteres por token), exemplo por modelo, cópia com alternativa para navegadores sem a API de área de transferência, download em `.md`. O formulário fica salvo no `localStorage` do navegador (`ia.gerador.v1`); campos comuns (disciplina, público, objetivos) são reaproveitados ao trocar de modelo.
-- **Correções em relação à versão anterior:** trechos fixos de outros projetos que vazavam no prompt (métodos numéricos, psicologia, prova de concurso) saíram do modelo geral; o artigo científico passou a usar os objetivos, a justificativa e a metodologia certos; o fichamento ganhou campos para tese e dissertação; as tabelas de fontes não pedem mais "link direto para o PDF", que levava o modelo a inventar endereços; os prompts não citam um fornecedor específico.
+| Ferramenta | Pasta | Para quem | O que faz |
+|---|---|---|---|
+| Página da Oficina | `oficina/` | todos | apresenta as ferramentas, um caminho do zero ao avançado e as partes de um prompt |
+| Construtor passo a passo | `construtor/` | quem nunca usou IA | 6 etapas (o que quer, detalhes, para quem, formato, boas práticas, pronto) e 11 tipos de pedido |
+| Biblioteca de modelos | `biblioteca/` | todos os níveis | busca e filtros por coleção e nível; abre cada modelo como formulário (endereço `#m=colecao/modelo`, filtro `#c=colecao`) |
+| Gerador de prompts didáticos | `gerador/` | professores e estudantes | os 6 modelos acadêmicos, com escolha por cartões; incorporado a partir do antigo `build-prompter-writer/` (que hoje só redireciona), idealizado por Vitor Krewer, CC BY-NC 4.0 |
+
+O código comum fica em `oficina/kit.js` (leitura dos modelos, formulário, composição, visão anotada, análise do que falta, cópia, download) e `oficina/oficina.css`.
+
+### Modelos em JSON (`dados/modelos/`)
+
+| Arquivo | Conteúdo |
+|---|---|
+| `indice.json` | níveis e lista de coleções da Biblioteca (a ordem aqui é a ordem na tela) |
+| `casa.json`, `estudos.json`, `escrita.json`, `trabalho.json`, `decisoes.json`, `saude.json`, `criar.json`, `codigo.json`, `tecnicas.json`, `didaticos.json` | as coleções, com 58 modelos no total |
+| `construtor.json` | etapas, 11 objetivos, campos e blocos comuns e dicas finais do Construtor |
+| `partes.json` | as partes de um prompt (rótulo, cor, ícone, para que serve, link para estudar) e os marcadores que não contam como "falta preencher" ([VERIFICAR], [INSERIR]...) |
+| `praticas.json` | boas práticas que a pessoa liga e desliga (perguntar antes, trabalhar por etapas, não inventar, texto de base, revisar) |
+
+**Para acrescentar um modelo**, inclua um objeto em `modelos` de uma coleção:
+
+```json
+{
+  "id": "convite-festa", "titulo": "Convite de festa", "resumo": "Texto curto com data, local e confirmação",
+  "nivel": "iniciante", "tags": ["festa", "convite"], "formato": "texto",
+  "campos": [
+    { "id": "evento", "rotulo": "Que festa", "tipo": "texto", "placeholder": "Ex.: aniversário de 7 anos", "obrigatorio": true },
+    { "id": "tom", "rotulo": "Tom", "tipo": "seg", "padrao": "alegre",
+      "opcoes": [{ "id": "alegre", "rotulo": "alegre", "valor": "Use tom alegre." }, { "id": "formal", "rotulo": "formal", "valor": "Use tom formal." }] }
+  ],
+  "blocos": [
+    { "parte": "tarefa", "texto": "Escreva um convite para {{evento}}." },
+    { "parte": "tom", "texto": "{{tom}}" }
+  ],
+  "exemplo": { "evento": "aniversário de 7 anos do Pedro" },
+  "estude": { "href": "../dia-a-dia/#/teoria/formato", "titulo": "Formato, tamanho e tom" },
+  "dica": "Peça versões mais curtas na mesma conversa, se precisar."
+}
+```
+
+- **Tipos de campo:** `texto`, `area` (com `linhas`), `select`, `seg` (botões) e `checks` (várias opções). Opções podem ser texto simples ou `{ id, rotulo, valor }`, em que `valor` é o texto que entra no prompt.
+- **Texto dos blocos:** `{{campo}}` insere o valor (vazio vira `[Rótulo]`, destacado como pendente); `{{campo|lista}}` ou `|lista2` transforma linhas ou opções marcadas em tópicos; `{{campo|virgula}}` junta com vírgulas e "e"; `{{campo|rotulo}}` usa o rótulo da opção. Trechos condicionais: `{{#campo}}...{{/campo}}` (só se preenchido), `{{^campo}}...{{/campo}}` (só se vazio) e `{{#campo=opcao}}...{{/campo=opcao}}`. Um bloco inteiro pode ter `"se"` ou `"senao"` com a mesma condição.
+- **Partes:** `parte` é uma das chaves de `partes.json` (papel, contexto, tarefa, publico, objetivos, conteudo, exemplos, estrutura, tom, formato, fontes, material, processo, restricoes, verificacao, seguranca). `formato` do modelo: `texto` (parágrafos) ou `secoes` (cada bloco com título `##`, como no Gerador).
+- **Opcionais:** `grupos` (seções do formulário), `padroes` (valores iniciais), `obrigatorios`, `aviso`, `descricao`, `icone`, `cor` e `praticas` (por prática: `false` esconde, `"sempre"` obriga, texto ou `{ "titulo", "texto" }` troca o bloco). Na coleção: `campos` compartilhados por id, `praticas` (quais aparecem), `praticasPadrao` e `praticasModelo`.
+- **Nova coleção:** crie o arquivo e acrescente `{ "id": "...", "arquivo": "....json" }` em `indice.json`. Os arquivos são lidos por `fetch`, então a página precisa estar num servidor (o site publicado ou um servidor local); aberta direto do disco, mostra um aviso.
 
 ## Estrutura
 
@@ -33,9 +73,13 @@ ia/
 ├── hub-art.js            # animação do hub (tokens, rede e próxima palavra)
 ├── dados/
 │   ├── catalog.js        # MATH.area (com terms: true), catálogo de livros e rotas do hub
-│   └── glossary.js       # verbetes do glossário de IA
+│   ├── glossary.js       # verbetes do glossário de IA
+│   └── modelos/          # modelos da Oficina de Prompts em JSON (coleções, construtor, partes, práticas)
 ├── glossario/index.html  # página do glossário (modo de termos: teste e folha sem símbolos)
-├── gerador/              # Gerador de Prompts Didáticos (index.html, gerador.js, gerador.css)
+├── oficina/              # Oficina de Prompts: página, kit.js e oficina.css compartilhados
+├── construtor/           # Construtor passo a passo
+├── biblioteca/           # Biblioteca de modelos
+├── gerador/              # Gerador de Prompts Didáticos (index.html, gerador.js)
 ├── dia-a-dia/
 │   ├── index.html        # casca mínima (carrega o motor e os dados)
 │   ├── book.js           # três voltas (Bloom e currículo em espiral), diagnóstico de concepções

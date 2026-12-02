@@ -1,0 +1,505 @@
+{
+ "id": "casa",
+ "praticasPadrao": {
+  "seguras": false
+ },
+ "titulo": "Casa e dia a dia",
+ "icone": "fa-house",
+ "cor": "#34d399",
+ "descricao": "Cardápio, rotina, viagem, compras, cartas e documentos difíceis de entender.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material"
+ ],
+ "modelos": [
+  {
+   "id": "cardapio",
+   "titulo": "Cardápio da semana com o que tenho",
+   "resumo": "Refeições a partir dos ingredientes da casa",
+   "nivel": "iniciante",
+   "tags": [
+    "comida",
+    "receita",
+    "cozinha",
+    "economia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ingredientes",
+     "rotulo": "O que tenho em casa",
+     "tipo": "area",
+     "placeholder": "Ex.: arroz, feijão, ovos, frango, tomate, cenoura, macarrão",
+     "ajuda": "Liste o principal; temperos básicos a IA vai supor.",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "pessoas",
+     "rotulo": "Para quantas pessoas",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2 adultos e 1 criança de 6 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "restricoes",
+     "rotulo": "Restrições e preferências (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: sem lactose; criança não come pimentão"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo para cozinhar por dia",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "pouco",
+       "rotulo": "até 30 min",
+       "valor": "até 30 minutos"
+      },
+      {
+       "id": "medio",
+       "rotulo": "até 1 hora",
+       "valor": "até 1 hora"
+      },
+      {
+       "id": "livre",
+       "rotulo": "sem pressa",
+       "valor": "sem limite de tempo"
+      }
+     ],
+     "padrao": "pouco"
+    },
+    {
+     "id": "extras",
+     "rotulo": "Incluir",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "lista",
+       "rotulo": "lista de compras do que falta",
+       "valor": "uma lista de compras só com o que falta"
+      },
+      {
+       "id": "marmita",
+       "rotulo": "dicas para marmita",
+       "valor": "dicas para aproveitar sobras em marmitas"
+      },
+      {
+       "id": "barato",
+       "rotulo": "opções baratas",
+       "valor": "preferência por opções mais baratas"
+      }
+     ],
+     "padrao": [
+      "lista"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um cardápio de almoço e jantar para 5 dias, para {{pessoas}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que tenho em casa: {{ingredientes}}.{{#restricoes}} Restrições e preferências: {{restricoes}}.{{/restricoes}} Tempo para cozinhar: {{tempo}} por dia."
+    },
+    {
+     "parte": "formato",
+     "texto": "Use principalmente o que eu já tenho. Apresente numa tabela (dia, almoço, jantar, tempo de preparo).{{#extras}} Inclua também: {{extras|virgula}}.{{/extras}}"
+    }
+   ],
+   "exemplo": {
+    "ingredientes": "arroz, feijão, ovos, frango, tomate, cenoura, batata, macarrão, queijo",
+    "pessoas": "2 adultos e 1 criança de 6 anos",
+    "restricoes": "a criança não come pimentão",
+    "tempo": "pouco",
+    "extras": [
+     "lista",
+     "marmita"
+    ]
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/casa",
+    "titulo": "IA em casa"
+   },
+   "dica": "Se uma receita não agradar, peça \"troque a quarta-feira por algo sem forno\" na mesma conversa."
+  },
+  {
+   "id": "rotina",
+   "titulo": "Organizar a rotina ou as tarefas da casa",
+   "resumo": "Divisão de tarefas que cabe na semana",
+   "nivel": "iniciante",
+   "tags": [
+    "organização",
+    "família",
+    "tarefas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tarefas",
+     "rotulo": "Tarefas que precisam ser feitas",
+     "tipo": "area",
+     "placeholder": "Ex.: lavar roupa, limpar banheiros, compras, levar as crianças na escola",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "quem",
+     "rotulo": "Quem mora na casa e pode ajudar",
+     "tipo": "texto",
+     "placeholder": "Ex.: eu, meu marido e dois filhos (12 e 15 anos)",
+     "obrigatorio": true
+    },
+    {
+     "id": "horarios",
+     "rotulo": "Horários livres e limitações (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: trabalho das 8h às 17h; sábado de manhã livre"
+    },
+    {
+     "id": "formato",
+     "rotulo": "Como você quer ver",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "tabela",
+       "rotulo": "tabela por dia",
+       "valor": "Monte uma tabela com os dias da semana e quem faz o quê."
+      },
+      {
+       "id": "lista",
+       "rotulo": "lista por pessoa",
+       "valor": "Organize uma lista de tarefas para cada pessoa."
+      }
+     ],
+     "padrao": "tabela"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Ajude a organizar as tarefas da casa numa rotina semanal justa e possível de cumprir."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Quem mora aqui: {{quem}}.{{#horarios}} Horários e limitações: {{horarios}}.{{/horarios}}\nTarefas:\n{{tarefas|lista}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "{{formato}} Distribua de forma equilibrada, considerando a idade de cada um, e diga quanto tempo cada tarefa leva em média."
+    }
+   ],
+   "exemplo": {
+    "tarefas": "lavar e estender roupa\nlimpar banheiros\nfazer compras\nlavar a louça\ntirar o lixo\nlevar o cachorro para passear",
+    "quem": "eu, meu marido e dois filhos (12 e 15 anos)",
+    "horarios": "nós dois trabalhamos das 8h às 17h; sábado de manhã livre"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/casa",
+    "titulo": "IA em casa"
+   }
+  },
+  {
+   "id": "viagem",
+   "titulo": "Planejar uma viagem",
+   "resumo": "Roteiro dia a dia com orçamento",
+   "nivel": "iniciante",
+   "tags": [
+    "viagem",
+    "turismo",
+    "roteiro",
+    "férias"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "destino",
+     "rotulo": "Destino",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ouro Preto (MG)",
+     "obrigatorio": true
+    },
+    {
+     "id": "dias",
+     "rotulo": "Quantos dias",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3 dias",
+     "obrigatorio": true
+    },
+    {
+     "id": "quem",
+     "rotulo": "Quem vai",
+     "tipo": "texto",
+     "placeholder": "Ex.: casal com uma criança de 8 anos"
+    },
+    {
+     "id": "orcamento",
+     "rotulo": "Orçamento aproximado (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 2.500 sem passagem"
+    },
+    {
+     "id": "interesses",
+     "rotulo": "Do que vocês gostam",
+     "tipo": "texto",
+     "placeholder": "Ex.: história, comida mineira, caminhadas leves"
+    },
+    {
+     "id": "epoca",
+     "rotulo": "Época da viagem (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: julho"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um roteiro de {{dias}} em {{destino}}{{#epoca}}, em {{epoca}}{{/epoca}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Quem vai: {{quem}}. Interesses: {{interesses}}.{{#orcamento}} Orçamento: {{orcamento}}.{{/orcamento}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Organize por dia (manhã, tarde e noite), com tempo de deslocamento entre os lugares e uma estimativa de gastos por dia. No fim, dê 3 dicas práticas para quem vai pela primeira vez."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Horários, preços e funcionamento mudam: marque com [CONFERIR] tudo o que eu devo confirmar no site oficial antes de ir."
+    }
+   ],
+   "exemplo": {
+    "destino": "Ouro Preto (MG)",
+    "dias": "3 dias",
+    "quem": "casal com uma criança de 8 anos",
+    "orcamento": "R$ 2.500 sem passagem",
+    "interesses": "história, comida mineira, caminhadas leves",
+    "epoca": "julho"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/casa",
+    "titulo": "IA em casa"
+   },
+   "dica": "Preços e horários mudam: confira nos sites oficiais o que estiver marcado."
+  },
+  {
+   "id": "reclamacao",
+   "titulo": "Reclamação para uma empresa",
+   "resumo": "Mensagem firme e educada, com o que você quer",
+   "nivel": "iniciante",
+   "tags": [
+    "consumidor",
+    "reclamação",
+    "carta"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "empresa",
+     "rotulo": "Empresa",
+     "tipo": "texto",
+     "placeholder": "Ex.: loja online de eletrodomésticos",
+     "obrigatorio": true
+    },
+    {
+     "id": "problema",
+     "rotulo": "O que aconteceu",
+     "tipo": "area",
+     "placeholder": "Ex.: comprei uma geladeira em 10/11, chegou amassada; reclamei no dia 12 e não tive resposta",
+     "ajuda": "Datas, números de pedido e o que você já tentou ajudam muito.",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "quero",
+     "rotulo": "O que você quer que resolvam",
+     "tipo": "texto",
+     "placeholder": "Ex.: troca do produto em até 10 dias",
+     "obrigatorio": true
+    },
+    {
+     "id": "canal",
+     "rotulo": "Onde vai enviar",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "email",
+       "rotulo": "e-mail",
+       "valor": "e-mail"
+      },
+      {
+       "id": "chat",
+       "rotulo": "chat ou WhatsApp",
+       "valor": "mensagem de chat (curta)"
+      },
+      {
+       "id": "plataforma",
+       "rotulo": "site de reclamações",
+       "valor": "texto para um site público de reclamações"
+      }
+     ],
+     "padrao": "email"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma {{canal}} de reclamação para {{empresa}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que aconteceu: {{problema}}\nO que eu quero: {{quero}}."
+    },
+    {
+     "parte": "tom",
+     "texto": "Tom firme e educado, sem ofensas. Seja objetivo: fatos com datas, o pedido claro e um prazo para resposta."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente leis nem artigos. Se for útil citar meus direitos como consumidor, fale de forma geral e marque [VERIFICAR] para eu confirmar."
+    }
+   ],
+   "exemplo": {
+    "empresa": "loja online de eletrodomésticos",
+    "problema": "comprei uma geladeira no dia 10/11 (pedido 48213); chegou amassada; abri chamado no dia 12 e não tive resposta",
+    "quero": "troca do produto em até 10 dias",
+    "canal": "email"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/primeiro-pedido",
+    "titulo": "O primeiro bom pedido"
+   }
+  },
+  {
+   "id": "documento-dificil",
+   "titulo": "Entender um documento difícil",
+   "resumo": "Conta, contrato, boleto ou carta em linguagem simples",
+   "nivel": "iniciante",
+   "tags": [
+    "contrato",
+    "conta",
+    "burocracia",
+    "explicar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tipo",
+     "rotulo": "O que é",
+     "tipo": "select",
+     "opcoes": [
+      "conta de luz ou água",
+      "contrato",
+      "carta do banco",
+      "comunicado do governo",
+      "boleto ou fatura",
+      "outro documento"
+     ]
+    },
+    {
+     "id": "duvida",
+     "rotulo": "O que você quer saber (opcional)",
+     "tipo": "area",
+     "placeholder": "Ex.: por que a conta veio mais alta este mês?",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique em linguagem simples este documento ({{tipo}}): o que ele diz, o que eu preciso fazer e até quando.{{#duvida}} Minha dúvida principal: {{duvida}}{{/duvida}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Responda em tópicos curtos. Se houver valores, prazos ou multas, destaque-os."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use só o que está no texto. Se algo não estiver claro no documento, diga isso em vez de supor."
+    }
+   ],
+   "exemplo": {
+    "tipo": "conta de luz ou água",
+    "duvida": "por que a conta veio mais alta este mês?"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto, público e objetivo"
+   },
+   "dica": "Tire nomes, CPF, endereço e números de conta antes de colar o documento.",
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "presente",
+   "titulo": "Ideias de presente",
+   "resumo": "Sugestões que combinam com a pessoa",
+   "nivel": "iniciante",
+   "tags": [
+    "presente",
+    "ideias",
+    "família"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: minha mãe, 62 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "gosta",
+     "rotulo": "Do que a pessoa gosta",
+     "tipo": "area",
+     "placeholder": "Ex.: plantas, novelas, cozinhar, caminhar no parque",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "ocasiao",
+     "rotulo": "Ocasião",
+     "tipo": "texto",
+     "placeholder": "Ex.: aniversário"
+    },
+    {
+     "id": "valor",
+     "rotulo": "Quanto quer gastar",
+     "tipo": "texto",
+     "placeholder": "Ex.: até R$ 150"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira 10 ideias de presente para {{para}}{{#ocasiao}}, para {{ocasiao}}{{/ocasiao}}{{#valor}}, {{valor}}{{/valor}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "A pessoa gosta de: {{gosta}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Divida em: 4 objetos, 3 experiências e 3 ideias feitas por mim. Para cada uma, uma frase dizendo por que combina com ela. Evite o óbvio."
+    }
+   ],
+   "exemplo": {
+    "para": "minha mãe, 62 anos",
+    "gosta": "plantas, novelas, cozinhar, caminhar no parque",
+    "ocasiao": "aniversário",
+    "valor": "até R$ 150"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   }
+  }
+ ]
+}

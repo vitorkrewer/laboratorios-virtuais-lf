@@ -1,0 +1,494 @@
+{
+ "id": "escrita",
+ "praticasPadrao": {
+  "seguras": false
+ },
+ "titulo": "Escrever e comunicar",
+ "icone": "fa-pen-nib",
+ "cor": "#f472b6",
+ "descricao": "E-mails, mensagens difíceis, revisão de textos, posts e currículos.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material"
+ ],
+ "modelos": [
+  {
+   "id": "email",
+   "titulo": "E-mail claro",
+   "resumo": "Do assunto à assinatura",
+   "nivel": "iniciante",
+   "tags": [
+    "e-mail",
+    "mensagem",
+    "formal"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: coordenadora do curso",
+     "obrigatorio": true
+    },
+    {
+     "id": "assunto",
+     "rotulo": "Sobre o quê",
+     "tipo": "area",
+     "placeholder": "Ex.: pedir a revisão da minha nota da prova 2",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "detalhes",
+     "rotulo": "Detalhes que precisam estar (opcional)",
+     "tipo": "area",
+     "placeholder": "Ex.: tirei 5,5; acho que a questão 3 foi corrigida errada",
+     "linhas": 2
+    },
+    {
+     "id": "tom",
+     "rotulo": "Tom",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "simples",
+       "rotulo": "simples",
+       "valor": "Use palavras simples, como numa conversa com alguém que não é especialista."
+      },
+      {
+       "id": "profissional",
+       "rotulo": "profissional",
+       "valor": "Use tom profissional, claro e direto."
+      },
+      {
+       "id": "amigavel",
+       "rotulo": "amigável",
+       "valor": "Use tom amigável e acolhedor."
+      },
+      {
+       "id": "formal",
+       "rotulo": "formal",
+       "valor": "Use tom formal."
+      }
+     ],
+     "padrao": "profissional"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um e-mail para {{para}} sobre: {{assunto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Detalhes que precisam estar: {{detalhes}}",
+     "se": "detalhes"
+    },
+    {
+     "parte": "tom",
+     "texto": "{{tom}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Inclua um assunto curto. No corpo: no máximo 3 parágrafos curtos, com o pedido claro logo no início e o próximo passo no fim."
+    }
+   ],
+   "exemplo": {
+    "para": "coordenadora do curso",
+    "assunto": "pedir a revisão da minha nota da prova 2",
+    "detalhes": "tirei 5,5; acho que a questão 3 foi corrigida errada; posso mostrar meu raciocínio",
+    "tom": "profissional"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails"
+   }
+  },
+  {
+   "id": "mensagem-dificil",
+   "titulo": "Mensagem difícil",
+   "resumo": "Recusar, cobrar, dar uma má notícia ou pedir desculpas",
+   "nivel": "intermediario",
+   "tags": [
+    "mensagem",
+    "conversa difícil",
+    "relacionamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Situação",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "recusar",
+       "rotulo": "recusar um pedido",
+       "valor": "recusar um pedido"
+      },
+      {
+       "id": "cobrar",
+       "rotulo": "cobrar algo",
+       "valor": "cobrar algo que está atrasado"
+      },
+      {
+       "id": "noticia",
+       "rotulo": "dar uma má notícia",
+       "valor": "dar uma má notícia"
+      },
+      {
+       "id": "desculpas",
+       "rotulo": "pedir desculpas",
+       "valor": "pedir desculpas"
+      }
+     ],
+     "padrao": "recusar"
+    },
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: um amigo próximo",
+     "obrigatorio": true
+    },
+    {
+     "id": "contexto",
+     "rotulo": "O que aconteceu",
+     "tipo": "area",
+     "placeholder": "Ex.: ele me pediu R$ 2.000 emprestado e eu não posso",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "relacao",
+     "rotulo": "O que você quer preservar",
+     "tipo": "texto",
+     "placeholder": "Ex.: a amizade"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a {{situacao}}. A mensagem é para {{para}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que aconteceu: {{contexto}}{{#relacao}}\nQuero preservar: {{relacao}}.{{/relacao}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Escreva 2 versões: uma mais direta e uma mais suave. Para cada uma, diga em uma frase o que ela prioriza. Nada de desculpas exageradas nem justificativas longas."
+    }
+   ],
+   "exemplo": {
+    "situacao": "recusar",
+    "para": "um amigo próximo",
+    "contexto": "ele me pediu R$ 2.000 emprestado e eu não tenho como emprestar agora",
+    "relacao": "a amizade"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   }
+  },
+  {
+   "id": "revisar-texto",
+   "titulo": "Revisar um texto sem perder o seu jeito",
+   "resumo": "Correções explicadas, mantendo o estilo",
+   "nivel": "iniciante",
+   "tags": [
+    "revisão",
+    "português",
+    "texto"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "O que melhorar",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "erros",
+       "rotulo": "só erros de português",
+       "valor": "Corrija só erros de ortografia, gramática e pontuação."
+      },
+      {
+       "id": "clareza",
+       "rotulo": "clareza",
+       "valor": "Corrija erros e deixe as frases mais claras e curtas."
+      },
+      {
+       "id": "encurtar",
+       "rotulo": "encurtar",
+       "valor": "Corrija erros e reduza o texto em cerca de 30%, sem perder informação."
+      }
+     ],
+     "padrao": "clareza"
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Que texto é (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: post para o Instagram da minha loja"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise o texto abaixo{{#tipo}} ({{tipo}}){{/tipo}}. {{objetivo}}"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Mantenha o meu estilo e as minhas palavras sempre que possível. Não acrescente ideias."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mostre o texto revisado e, depois, uma lista com as principais mudanças e o motivo de cada uma."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "clareza",
+    "tipo": "post para o Instagram da minha loja"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  },
+  {
+   "id": "post",
+   "titulo": "Post para redes sociais",
+   "resumo": "Texto curto com chamada e variações",
+   "nivel": "iniciante",
+   "tags": [
+    "redes sociais",
+    "marketing",
+    "post",
+    "divulgação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "rede",
+     "rotulo": "Rede",
+     "tipo": "select",
+     "opcoes": [
+      "Instagram",
+      "LinkedIn",
+      "Facebook",
+      "WhatsApp (status ou grupo)",
+      "TikTok (roteiro curto)"
+     ]
+    },
+    {
+     "id": "sobre",
+     "rotulo": "Sobre o quê",
+     "tipo": "area",
+     "placeholder": "Ex.: lançamento do bolo de pote de maracujá da minha confeitaria",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: clientes do bairro"
+    },
+    {
+     "id": "acao",
+     "rotulo": "O que a pessoa deve fazer",
+     "tipo": "texto",
+     "placeholder": "Ex.: encomendar pelo WhatsApp até sexta"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva 3 versões de post para {{rede}} sobre: {{sobre}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "formato",
+     "texto": "Cada versão com um jeito diferente de começar (pergunta, número, história curta). Texto curto, com a chamada para ação no fim: {{acao}}. Sugira até 5 hashtags quando fizer sentido."
+    }
+   ],
+   "exemplo": {
+    "rede": "Instagram",
+    "sobre": "lançamento do bolo de pote de maracujá da minha confeitaria",
+    "publico": "clientes do bairro",
+    "acao": "encomendar pelo WhatsApp até sexta"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   }
+  },
+  {
+   "id": "curriculo",
+   "titulo": "Currículo e carta de apresentação",
+   "resumo": "Adaptar o currículo a uma vaga",
+   "nivel": "intermediario",
+   "tags": [
+    "emprego",
+    "currículo",
+    "vaga",
+    "entrevista"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "vaga",
+     "rotulo": "Descrição da vaga",
+     "tipo": "area",
+     "placeholder": "Cole os requisitos principais da vaga",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "experiencia",
+     "rotulo": "Sua experiência",
+     "tipo": "area",
+     "placeholder": "Ex.: 3 anos como auxiliar administrativo; Excel avançado; atendimento",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "quero",
+     "rotulo": "Quero",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "cv",
+       "rotulo": "currículo adaptado",
+       "valor": "uma versão do currículo adaptada à vaga"
+      },
+      {
+       "id": "carta",
+       "rotulo": "carta de apresentação",
+       "valor": "uma carta de apresentação de até 250 palavras"
+      },
+      {
+       "id": "perguntas",
+       "rotulo": "perguntas da entrevista",
+       "valor": "as 5 perguntas mais prováveis da entrevista, com dicas de resposta"
+      }
+     ],
+     "padrao": [
+      "cv",
+      "carta"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a me candidatar a esta vaga. Quero: {{quero|virgula}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Vaga:\n{{vaga}}\n\nMinha experiência:\n{{experiencia}}"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só experiências verdadeiras que eu informei. Não invente cursos, cargos nem resultados; se faltar algo que a vaga pede, me diga o que é em vez de inventar. Destaque resultados com números quando eu tiver informado."
+    }
+   ],
+   "exemplo": {
+    "vaga": "Assistente administrativo: Excel intermediário, atendimento ao cliente, organização de documentos, ensino médio completo",
+    "experiencia": "3 anos como auxiliar administrativo numa clínica; controle de agenda e cobranças no Excel; atendimento por telefone e WhatsApp; reduzi o atraso nas cobranças organizando uma planilha de vencimentos",
+    "quero": [
+     "cv",
+     "carta",
+     "perguntas"
+    ]
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto, público e objetivo"
+   },
+   "dica": "Tire telefone, endereço e documentos antes de colar o currículo."
+  },
+  {
+   "id": "adaptar-publico",
+   "titulo": "Adaptar um texto para outro público",
+   "resumo": "Mesmo conteúdo, outra linguagem",
+   "nivel": "intermediario",
+   "tags": [
+    "linguagem simples",
+    "reescrever",
+    "acessibilidade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "de",
+     "rotulo": "Para quem foi escrito",
+     "tipo": "texto",
+     "placeholder": "Ex.: médicos"
+    },
+    {
+     "id": "para",
+     "rotulo": "Para quem deve ficar",
+     "tipo": "texto",
+     "placeholder": "Ex.: pacientes idosos",
+     "obrigatorio": true
+    },
+    {
+     "id": "tamanho",
+     "rotulo": "Tamanho",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "igual",
+       "rotulo": "parecido",
+       "valor": "mantenha um tamanho parecido"
+      },
+      {
+       "id": "menor",
+       "rotulo": "mais curto",
+       "valor": "deixe o texto mais curto"
+      },
+      {
+       "id": "maior",
+       "rotulo": "mais explicado",
+       "valor": "pode ficar mais longo, com explicações"
+      }
+     ],
+     "padrao": "igual"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Reescreva o texto abaixo{{#de}}, escrito para {{de}},{{/de}} para que {{para}} entendam com facilidade; {{tamanho}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não mude o sentido nem retire informações importantes (prazos, valores, avisos). Explique termos técnicos com palavras do dia a dia."
+    }
+   ],
+   "exemplo": {
+    "de": "médicos",
+    "para": "pacientes idosos",
+    "tamanho": "maior"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto, público e objetivo"
+   },
+   "praticas": {
+    "material": "sempre"
+   }
+  }
+ ]
+}

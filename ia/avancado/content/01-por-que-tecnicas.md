@@ -46,6 +46,8 @@ Técnicas não são grátis: gastam tokens, tempo e atenção. Elas tendem a nã
 
 > [!DICA] No simulador [Exemplos](#/lab/fewshot), rode a classificação sem exemplos. Os casos simples acertam; os erros se concentram em ironia e mensagens mistas. É aí que exemplos bem escolhidos ajudam.
 
+> [!DICA] Modelos prontos com estas técnicas (exemplos, etapas com verificação, autocrítica, resposta só com base no texto, JSON e prompt de sistema) estão na [Biblioteca de modelos](../biblioteca/#c=tecnicas), coleção "Técnicas avançadas".
+
 ## 4. Modelos diferentes, respostas diferentes
 
 O mesmo prompt pode funcionar ótimo num modelo e mal em outro, ou mudar de comportamento quando o fornecedor lança uma versão nova. Por isso, prompts importantes precisam de **casos de teste** (capítulo 11): você roda de novo e vê se continuam funcionando.
