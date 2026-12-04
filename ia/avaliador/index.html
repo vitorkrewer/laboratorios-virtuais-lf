@@ -11,7 +11,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Avaliador de prompt: o que falta no seu pedido | Learning Fly</title>
-    <meta name="description" content="Cole um prompt e veja na hora o que ele tem e o que falta: tarefa, contexto, público, objetivo, formato, tom, papel, exemplos, restrições e verificação. Com nota, alertas de dados sensíveis e versão melhorada. A análise acontece no seu navegador.">
+    <meta name="description" content="Cole um prompt e veja o que ele tem e o que falta. O avaliador reconhece o tipo do pedido (texto, imagem, vídeo, estudo, ensino, pesquisa, código ou dados), aplica as regras de cada tipo, alerta sobre dados sensíveis, contradições e riscos e monta uma versão melhorada.">
     <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,13 +41,13 @@
             <div class="page-head gp-head">
                 <span class="eyebrow"><i class="fa-solid fa-gauge-high"></i> Oficina de Prompts</span>
                 <h1>Avaliador de prompt</h1>
-                <p>Cole um prompt que você escreveu e veja o que ele tem e o que falta para a IA entender bem o pedido. A análise é feita por regras simples, <strong>aqui no seu navegador</strong>: o texto não é enviado a lugar nenhum. A nota é um guia, não uma garantia de boa resposta.</p>
+                <p>Cole um prompt que você escreveu e veja o que ele tem e o que falta para a IA entender bem o pedido. Ele reconhece o tipo do pedido (texto, imagem, vídeo, estudo, ensino, pesquisa, código ou dados) e aplica as regras daquele tipo. A análise é feita por regras, <strong>aqui no seu navegador</strong>: o texto não é enviado a lugar nenhum. A nota é um guia, não uma garantia de boa resposta.</p>
             </div>
             <div class="av-wrap">
                 <div class="av-left">
                     <div class="gp-card">
                         <div class="av-lh"><h3><i class="fa-solid fa-pen"></i>Seu prompt</h3>
-                            <div class="av-ex" role="group" aria-label="Exemplos para testar"><span>Testar com:</span><button type="button" class="btn small ghost" data-ex="0">fraco</button><button type="button" class="btn small ghost" data-ex="1">médio</button><button type="button" class="btn small ghost" data-ex="2">bom</button></div></div>
+                            <div class="av-ex" role="group" aria-label="Exemplos para testar"><span>Testar com:</span><button type="button" class="btn small ghost" data-ex="0">fraco</button><button type="button" class="btn small ghost" data-ex="1">médio</button><button type="button" class="btn small ghost" data-ex="2">bom</button><button type="button" class="btn small ghost" data-ex="3">imagem</button><button type="button" class="btn small ghost" data-ex="4">aula</button></div></div>
                         <label for="avTxt" class="av-sr">Prompt para avaliar</label>
                         <textarea id="avTxt" rows="14" placeholder="Cole aqui o seu prompt. Ex.: Escreva um e-mail para o meu cliente pedindo o pagamento atrasado..."></textarea>
                         <div class="av-cnt" id="avCnt" aria-live="polite"></div>
@@ -64,9 +64,10 @@
                     </details>
                 </div>
                 <div class="av-right" aria-live="polite">
+                    <div class="gp-card av-tipo"><div class="av-tipos" id="avTipos" role="group" aria-label="Tipo de prompt"></div><p class="av-why" id="avTipoWhy"></p></div>
                     <div class="gp-card av-score" id="avScore"></div>
                     <div class="gp-card" id="avAlerts" hidden></div>
-                    <div class="gp-card"><h3><i class="fa-solid fa-list-check"></i>As 10 partes de um bom pedido</h3><div class="av-list" id="avList"></div></div>
+                    <div class="gp-card"><h3><i class="fa-solid fa-list-check"></i><span id="avListH">As partes de um bom pedido</span></h3><div class="av-list" id="avList"></div></div>
                 </div>
             </div>
         </section>

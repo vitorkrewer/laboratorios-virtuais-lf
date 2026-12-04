@@ -21,6 +21,7 @@
     const trechos = p => { const out = []; (p.match(/\[[^\]]+\]/g) || []).forEach(m => { const k = m.slice(1, -1); if (!marcador(k) && !out.includes(k)) out.push(k); }); return out; };
     /* perfil (ia/oficina/meus-dados.js): preenche trechos como [negócio], [público], [cidade] */
     const MD = window.MeusDados || null;
+    if (MD && CFG.perfil && MD.usarAreas) MD.usarAreas(CFG.perfil);
     const doPerfil = k => { if (!MD) return ''; const pf = MD.perfil(), id = MD.perfilDoTrecho(k); return pf.auto && id ? String(pf.campos[id] || '').trim() : ''; };
     const marca = t => esc(t).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>');
 
@@ -104,7 +105,9 @@
     }
     function start() {
         S = ST.get({ fav: [], vals: {} }); S.fav = (S.fav || []).filter(id => BYID[id]); S.vals = S.vals || {};
+        const etP = MD && MD.etapaPerfil ? MD.etapaPerfil() : '';
         if (S.etapa && ETAPAS.some(e => e.id === S.etapa)) F.e = S.etapa;
+        else if (etP && ETAPAS.some(e => e.id === etP)) F.e = etP;
         const be = $('#mpEtapa'); if (be) be.addEventListener('change', e => { F.e = e.target.value; S.etapa = F.e; save(); shown = PER; renderList(); });
         $('#mpStats').innerHTML = '<span><b>' + P.length + '</b> prompts</span><span><b>' + SEC.length + '</b> seções</span><span><b>' + P.filter(p => trechos(p.p).length).length + '</b> com campos para preencher</span>';
         $('#mpQ').addEventListener('input', e => { F.q = e.target.value; shown = PER; renderList(); });

@@ -122,33 +122,59 @@
     }
     function apagarTudo() { Object.keys(CHAVES).forEach(k => gravar(k, null)); gravar(META, null); }
 
-    /* ---------- perfil ---------- */
-    /* bib: ids de campo da Biblioteca (texto ou área), com filtro opcional pelo rótulo; t1001: trechos [entre colchetes] */
-    const PERFIL = [
-        { id: 'negocio', rotulo: 'Seu negócio ou empresa', ph: 'Ex.: clínica de fisioterapia com 3 profissionais', bib: ['negocio', 'empresa'], t1001: ['negocio', 'empresa', 'meu negocio', 'negocio local', 'tipo de negocio'] },
-        { id: 'marca', rotulo: 'Nome da marca', ph: 'Ex.: Movimento Fisio', bib: [['marca', /^(?!.*cor)/i]], t1001: ['marca', 'nome da marca'] },
-        { id: 'produto', rotulo: 'Produto ou serviço principal', ph: 'Ex.: pilates clínico e reabilitação de joelho', bib: [['produto', /^(?!.*compr)/i], 'servico'], t1001: ['produto', 'servico', 'produto ou servico'] },
-        { id: 'publico', rotulo: 'Público ou cliente ideal', ph: 'Ex.: adultos de 35 a 60 anos com dor crônica', bib: [['publico', /p[úu]blico|para quem|cliente/i]], t1001: ['publico', 'publico-alvo', 'cliente', 'cliente ideal'] },
-        { id: 'diferenciais', rotulo: 'Diferenciais e provas reais', ph: 'Ex.: atendimento individual; 4,9 de nota em 300 avaliações', bib: ['diferenciais', 'provas'], t1001: ['diferencial', 'diferenciais'] },
-        { id: 'tom', rotulo: 'Tom de voz', ph: 'Ex.: acolhedor e direto, sem termos técnicos', bib: ['tom'], t1001: ['tom', 'tom de voz'] },
-        { id: 'cidade', rotulo: 'Cidade e estado', ph: 'Ex.: Londrina, PR', bib: ['cidade', ['onde', /cidade/i]], t1001: ['cidade', 'cidade e estado'] },
-        { id: 'area', rotulo: 'Sua área ou profissão', ph: 'Ex.: fisioterapeuta', bib: [['area', /sua [áa]rea/i]], t1001: ['area', 'profissao', 'area de atuacao', 'minha area'] },
-        { id: 'cargo', rotulo: 'Cargo atual ou desejado', ph: 'Ex.: coordenadora de marketing', bib: [], t1001: ['cargo', 'cargo desejado'] },
-        { id: 'idioma', rotulo: 'Idioma que você estuda', ph: 'Ex.: inglês', bib: ['idioma'], t1001: ['idioma'] }
+    /* ---------- perfil por área ---------- */
+    /* Cada área reúne os campos que fazem sentido para um tipo de trabalho. Tudo fica na mesma chave (ia.perfil.v1),
+       num objeto plano de campos, então backups antigos continuam valendo.
+       bib: ids de campo da Biblioteca (texto ou área), com filtro opcional pelo rótulo; t1001: trechos [entre colchetes].
+       local: o campo só preenche nas páginas cuja área principal é a dele (ex.: duração da aula só no Laboratório do Professor). */
+    const AREAS = [
+        { id: 'geral', titulo: 'Sobre você', icone: 'fa-user', desc: 'Vale para todas as áreas.' },
+        { id: 'negocio', titulo: 'Negócio e marketing', icone: 'fa-store', desc: 'Para posts, anúncios, e-mails a clientes e planos de negócio.' },
+        { id: 'professor', titulo: 'Professor', icone: 'fa-chalkboard-user', desc: 'Para a Biblioteca, os 1001 prompts e os fluxos do Laboratório do Professor. Descreva a turma sem nomes de alunos.' },
+        { id: 'estudos', titulo: 'Estudos', icone: 'fa-graduation-cap', desc: 'Para planos de estudo, revisões, idiomas e concursos.' },
+        { id: 'saude', titulo: 'Saúde e psicologia', icone: 'fa-stethoscope', desc: 'Para materiais de orientação e rotinas do serviço. Nunca coloque dados de pacientes.' }
     ];
+    const ETAPAS = [['fund1', 'Fundamental I (1º ao 5º)'], ['fund2', 'Fundamental II (6º ao 9º)'], ['medio', 'Ensino Médio'], ['superior', 'Ensino Superior']];
+    const PERFIL = [
+        { id: 'cidade', area: 'geral', rotulo: 'Cidade e estado', ph: 'Ex.: Londrina, PR', bib: ['cidade', ['onde', /cidade/i]], t1001: ['cidade', 'cidade e estado', 'cidade ou regiao'] },
+        { id: 'area', area: 'geral', rotulo: 'Sua área ou profissão', ph: 'Ex.: fisioterapeuta', bib: [['area', /sua [áa]rea/i]], t1001: ['area', 'profissao', 'area de atuacao', 'minha area'] },
+        { id: 'cargo', area: 'geral', rotulo: 'Cargo atual ou desejado', ph: 'Ex.: coordenadora de marketing', bib: [], t1001: ['cargo', 'cargo desejado'] },
+        { id: 'negocio', area: 'negocio', rotulo: 'Seu negócio ou empresa', ph: 'Ex.: clínica de fisioterapia com 3 profissionais', bib: ['negocio', 'empresa'], t1001: ['negocio', 'empresa', 'meu negocio', 'negocio local', 'tipo de negocio'] },
+        { id: 'marca', area: 'negocio', rotulo: 'Nome da marca', ph: 'Ex.: Movimento Fisio', bib: [['marca', /^(?!.*cor)/i]], t1001: ['marca', 'nome da marca'] },
+        { id: 'produto', area: 'negocio', rotulo: 'Produto ou serviço principal', ph: 'Ex.: pilates clínico e reabilitação de joelho', bib: [['produto', /^(?!.*compr)/i], 'servico'], t1001: ['produto', 'servico', 'produto ou servico'] },
+        { id: 'publico', area: 'negocio', rotulo: 'Público ou cliente ideal', ph: 'Ex.: adultos de 35 a 60 anos com dor crônica', bib: [['publico', /p[úu]blico|para quem|cliente/i]], t1001: ['publico', 'publico-alvo', 'cliente', 'cliente ideal'] },
+        { id: 'diferenciais', area: 'negocio', rotulo: 'Diferenciais e provas reais', ph: 'Ex.: atendimento individual; 4,9 de nota em 300 avaliações', bib: ['diferenciais', 'provas'], t1001: ['diferencial', 'diferenciais'] },
+        { id: 'tom', area: 'negocio', rotulo: 'Tom de voz da marca', ph: 'Ex.: acolhedor e direto, sem termos técnicos', bib: ['tom'], t1001: ['tom', 'tom de voz'] },
+        { id: 'prof_componente', area: 'professor', rotulo: 'Componente ou disciplina que você leciona', ph: 'Ex.: Ciências', bib: [['disciplina', /componente|disciplina/i]], t1001: ['componente', 'disciplina', 'componente curricular'] },
+        { id: 'prof_etapa', area: 'professor', rotulo: 'Etapa em que você mais dá aula', tipo: 'select', opcoes: ETAPAS, bib: [], t1001: [], ajuda: 'Abre a Biblioteca e os 1001 prompts do professor já filtrados por esta etapa.' },
+        { id: 'prof_turma', area: 'professor', rotulo: 'Turma mais comum (sem nomes)', ph: 'Ex.: 7º ano, 32 alunos, leitura heterogênea', bib: ['turma'], t1001: ['turma'] },
+        { id: 'prof_curso', area: 'professor', rotulo: 'Curso, se dá aula no ensino superior', ph: 'Ex.: Enfermagem, 3º período', bib: [['curso', /curso/i]], t1001: ['curso'] },
+        { id: 'prof_tempo', area: 'professor', local: true, rotulo: 'Duração da aula', ph: 'Ex.: 1 aula de 50 minutos', bib: [['tempo', /tempo dispon/i], ['duracao', /aula/i]], t1001: ['tempo', 'duracao'] },
+        { id: 'prof_recursos', area: 'professor', local: true, rotulo: 'Recursos da sua escola', ph: 'Ex.: quadro, projetor, sem internet na sala', bib: ['recursos', ['materiais', /dispon/i]], t1001: ['recursos', 'recursos disponiveis', 'materiais disponiveis'] },
+        { id: 'est_curso', area: 'estudos', rotulo: 'O que você estuda', ph: 'Ex.: Administração, 2º semestre', bib: [], t1001: ['curso', 'curso ou faculdade'] },
+        { id: 'est_objetivo', area: 'estudos', rotulo: 'Prova, concurso ou objetivo', ph: 'Ex.: ENEM 2027; concurso do INSS', bib: ['concurso'], t1001: ['prova ou objetivo', 'concurso', 'vestibular', 'exame'] },
+        { id: 'est_nivel', area: 'estudos', rotulo: 'Seu nível', ph: 'Ex.: Ensino Médio completo, base fraca em matemática', bib: [['serie', /n[íi]vel/i], ['nivel', /n[íi]vel/i]], t1001: ['nivel', 'meu nivel', 'seu nivel'] },
+        { id: 'idioma', area: 'estudos', rotulo: 'Idioma que você estuda', ph: 'Ex.: inglês', bib: ['idioma'], t1001: ['idioma'] },
+        { id: 'sau_setor', area: 'saude', rotulo: 'Setor ou serviço em que trabalha', ph: 'Ex.: UBS, equipe de saúde da família', bib: [['setor', /setor/i]], t1001: ['setor', 'servico de saude'] },
+        { id: 'sau_base', area: 'saude', rotulo: 'Normas e protocolos que você segue', ph: 'Ex.: protocolos do Ministério da Saúde e do município', bib: [['base', /norma|refer/i]], t1001: [] }
+    ];
+    /* áreas ativas na página, em ordem de prioridade (a página do professor chama usarAreas(['professor', 'geral'])) */
+    let ATIVAS = ['geral', 'negocio', 'estudos', 'saude', 'professor'];
+    function usarAreas(lista) { const v = (lista || []).filter(a => AREAS.some(x => x.id === a)); if (v.length) ATIVAS = v; }
+    const ativos = () => { const out = []; ATIVAS.forEach((a, i) => PERFIL.forEach(c => { if (c.area === a && (!c.local || i === 0)) out.push(c); })); return out; };
     const perfil = () => { const p = ler('ia.perfil.v1') || {}; return { campos: isObj(p.campos) ? p.campos : {}, auto: p.auto !== false }; };
     function salvarPerfil(p) { gravar('ia.perfil.v1', { campos: p.campos, auto: p.auto, atualizado: hoje() }); }
     const valorPerfil = id => { const v = perfil().campos[id]; return typeof v === 'string' ? v.trim() : ''; };
+    /* entre os campos do perfil que servem, prefere o primeiro que tem valor */
+    function escolher(cands) { if (!cands.length) return null; const c = perfil().campos; const cheio = cands.find(x => String(c[x.id] || '').trim()); return (cheio || cands[0]).id; }
     /* para um campo da Biblioteca (já preparado pelo kit), devolve o id do perfil que o preenche, ou null */
     function perfilDoCampo(f) {
         if (!f || (f.tipo !== 'texto' && f.tipo !== 'area')) return null;
-        for (const p of PERFIL) for (const b of p.bib) {
-            const [id, re] = Array.isArray(b) ? b : [b, null];
-            if (id === f.id && (!re || re.test(f.rotulo || ''))) return p.id;
-        }
-        return null;
+        return escolher(ativos().filter(p => p.tipo !== 'select' && p.bib.some(b => { const [id, re] = Array.isArray(b) ? b : [b, null]; return id === f.id && (!re || re.test(f.rotulo || '')); })));
     }
-    function perfilDoTrecho(t) { const n = norm(t); const p = PERFIL.find(x => x.t1001.includes(n)); return p ? p.id : null; }
+    function perfilDoTrecho(t) { const n = norm(t); return escolher(ativos().filter(x => x.t1001.includes(n))); }
+    /* etapa de ensino do perfil do professor (fund1, fund2, medio, superior) ou '' */
+    const etapaPerfil = () => { const pf = perfil(); const v = pf.campos.prof_etapa; return pf.auto && ETAPAS.some(e => e[0] === v) ? v : ''; };
     /* preenche os campos vazios de um modelo; devolve a lista de ids preenchidos */
     function preencherModelo(model, vals) {
         const pf = perfil(); if (!pf.auto) return [];
@@ -186,7 +212,7 @@
         const main = document.querySelector('main'); if (main) main.prepend(el);
     }
 
-    window.MeusDados = { CHAVES, PERFIL, ler, gravar, atuais, resumo, temDados, exportar, lerArquivo, validar, importar, apagarTudo, juntar,
+    window.MeusDados = { CHAVES, PERFIL, AREAS, ETAPAS, usarAreas, etapaPerfil, ler, gravar, atuais, resumo, temDados, exportar, lerArquivo, validar, importar, apagarTudo, juntar,
         perfil, salvarPerfil, valorPerfil, perfilDoCampo, perfilDoTrecho, preencherModelo, meus, salvarMeus, guardarPrompt, novoId, lembrete, esc, norm,
         ultimoBackup: () => (ler(META) || {}).ultimo || '' };
 })();

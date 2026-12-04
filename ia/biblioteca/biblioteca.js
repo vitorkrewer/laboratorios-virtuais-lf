@@ -22,6 +22,9 @@
     const save = () => ST.set(S);
     /* perfil e "Meus prompts" (ia/oficina/meus-dados.js); páginas que reaproveitam a biblioteca sem esse arquivo seguem funcionando */
     const MD = window.MeusDados || null;
+    /* áreas do perfil usadas nesta página (ex.: ['professor', 'geral']); sem configuração, valem todas */
+    if (MD && CFG.perfil && MD.usarAreas) MD.usarAreas(CFG.perfil);
+    const PF_ANC = '#perfil' + (CFG.perfil && CFG.perfil[0] ? '-' + CFG.perfil[0] : '');
     const AREA = (CFG.metaRoot || '../') + 'minha-area/';
 
     /* ---------- lista ---------- */
@@ -110,9 +113,9 @@
         const aplic = (S.pf[k] || []).filter(id => String(st.vals[id] || '').trim());
         const nomes = l => l.map(id => '<b>' + esc(cur.F[id].rotulo.replace(/ \(opcional\)$/, '')) + '</b>').join(', ');
         box.hidden = false;
-        if (aplic.length) box.innerHTML = '<i class="fa-solid fa-id-card"></i><span>Preenchido com o seu perfil: ' + nomes(aplic) + '.</span><button type="button" class="btn small ghost" data-pf="undo">Desfazer</button><a class="btn small ghost" href="' + AREA + '#perfil">Editar perfil</a>';
+        if (aplic.length) box.innerHTML = '<i class="fa-solid fa-id-card"></i><span>Preenchido com o seu perfil: ' + nomes(aplic) + '.</span><button type="button" class="btn small ghost" data-pf="undo">Desfazer</button><a class="btn small ghost" href="' + AREA + PF_ANC + '">Editar perfil</a>';
         else if (comValor.length) box.innerHTML = '<i class="fa-solid fa-id-card"></i><span>Seu perfil pode preencher: ' + nomes(comValor) + '.</span><button type="button" class="btn small" data-pf="apply">Usar meu perfil</button>';
-        else box.innerHTML = '<i class="fa-solid fa-id-card"></i><span>Crie seu perfil para preencher ' + nomes(ids) + ' automaticamente.</span><a class="btn small ghost" href="' + AREA + '#perfil">Criar perfil</a>';
+        else box.innerHTML = '<i class="fa-solid fa-id-card"></i><span>Crie seu perfil para preencher ' + nomes(ids) + ' automaticamente.</span><a class="btn small ghost" href="' + AREA + PF_ANC + '">Criar perfil</a>';
     }
     function aplicarPerfil(forcar) {
         const k = keyOf(cur), st = stateOf(cur);
@@ -166,7 +169,9 @@
     }
     function start() {
         S = ST.get({ vals: {}, opts: {}, view: 'ann' }); S.pf = S.pf || {};
+        const etP = MD && MD.etapaPerfil ? MD.etapaPerfil() : '';
         if (S.etapa && (IDX.etapas || []).some(e => e.id === S.etapa)) F.etapa = S.etapa;
+        else if (etP && (IDX.etapas || []).some(e => e.id === etP)) F.etapa = etP;
         const be = $('#blEtapa'); if (be) be.addEventListener('change', e => { F.etapa = e.target.value; S.etapa = F.etapa; save(); renderList(); });
         $('#blQ').addEventListener('input', e => { F.q = e.target.value; renderList(); });
         $('#blLevel').addEventListener('change', e => { F.nivel = e.target.value; renderList(); });

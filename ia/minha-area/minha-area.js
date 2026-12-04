@@ -16,15 +16,28 @@
 
     /* ---------- perfil ---------- */
     function renderPerfil() {
-        const p = D.perfil();
+        const p = D.perfil(), alvo = (location.hash.match(/^#perfil-([\w-]+)$/) || [])[1];
         $('#maAuto').checked = p.auto;
-        $('#maPerfil').innerHTML = D.PERFIL.map(c => '<div class="gp-field"><label for="pf-' + c.id + '">' + esc(c.rotulo) + '</label><input type="text" id="pf-' + c.id + '" data-p="' + c.id + '" value="' + esc(p.campos[c.id] || '') + '" placeholder="' + esc(c.ph) + '" autocomplete="off"></div>').join('');
+        const campo = c => {
+            const v = p.campos[c.id] || '', ajuda = c.ajuda ? '<span class="help">' + esc(c.ajuda) + '</span>' : '';
+            const ctl = c.tipo === 'select' ? '<select id="pf-' + c.id + '" data-p="' + c.id + '"><option value="">Não definir</option>' + c.opcoes.map(o => '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>' :
+                '<input type="text" id="pf-' + c.id + '" data-p="' + c.id + '" value="' + esc(v) + '" placeholder="' + esc(c.ph || '') + '" autocomplete="off">';
+            return '<div class="gp-field"><label for="pf-' + c.id + '">' + esc(c.rotulo) + '</label>' + ctl + ajuda + '</div>';
+        };
+        $('#maPerfil').innerHTML = (D.AREAS || [{ id: '', titulo: 'Perfil' }]).map(a => {
+            const cs = D.PERFIL.filter(c => !a.id || c.area === a.id), n = cs.filter(c => String(p.campos[c.id] || '').trim()).length;
+            const aberto = alvo ? alvo === a.id : (n > 0 || a.id === 'geral');
+            return '<details class="ma-area" id="perfil-' + a.id + '"' + (aberto ? ' open' : '') + '><summary><i class="fa-solid ' + (a.icone || 'fa-id-card') + '"></i><b>' + esc(a.titulo) + '</b><small>' + (n ? n + ' de ' + cs.length + ' preenchidos' : 'vazio') + '</small></summary>' +
+                (a.desc ? '<p class="muted-p">' + esc(a.desc) + '</p>' : '') + '<div class="ma-perfil">' + cs.map(campo).join('') + '</div></details>';
+        }).join('');
+        if (alvo) { const el = document.getElementById('perfil-' + alvo); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 60); }
     }
     let tSave;
     function salvarPerfil() {
         const campos = {};
         $$('#maPerfil [data-p]').forEach(i => { const v = i.value.trim(); if (v) campos[i.dataset.p] = v; });
         D.salvarPerfil({ campos, auto: $('#maAuto').checked });
+        $$('#maPerfil .ma-area').forEach(d => { const fs = $$('[data-p]', d), n = fs.filter(i => i.value.trim()).length; d.querySelector('summary small').textContent = n ? n + ' de ' + fs.length + ' preenchidos' : 'vazio'; });
         clearTimeout(tSave); $('#maPSaved').textContent = 'Perfil salvo neste navegador.';
         tSave = setTimeout(() => { $('#maPSaved').textContent = ''; }, 2500);
         stats(); renderResumo();
@@ -115,6 +128,7 @@
     function start() {
         renderPerfil(); renderMeus(); stats(); renderResumo();
         $('#maPerfil').addEventListener('input', salvarPerfil);
+        $('#maPerfil').addEventListener('change', e => { if (e.target.tagName === 'SELECT') salvarPerfil(); });
         $('#maAuto').addEventListener('change', salvarPerfil);
         $('#maQ').addEventListener('input', e => { F.q = e.target.value; renderMeus(); });
         $('#maPasta').addEventListener('change', e => { F.pasta = e.target.value; renderMeus(); });
