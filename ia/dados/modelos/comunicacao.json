@@ -1,0 +1,837 @@
+{
+ "id": "comunicacao",
+ "titulo": "Comunicação e mensagens",
+ "icone": "fa-comments",
+ "cor": "#818cf8",
+ "descricao": "Mensagens de WhatsApp, e-mails, avisos, pedidos, recusas e conversas difíceis, no tom certo.",
+ "praticas": [
+  "perguntar",
+  "revisar"
+ ],
+ "modelos": [
+  {
+   "id": "cm-pedir",
+   "titulo": "Pedir algo sem parecer cobrança",
+   "resumo": "Favor, prazo ou informação, com gentileza e clareza",
+   "nivel": "iniciante",
+   "tags": [
+    "mensagem",
+    "pedido",
+    "whatsapp",
+    "vizinho"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: vizinho do andar de cima",
+     "obrigatorio": true
+    },
+    {
+     "id": "pedido",
+     "rotulo": "O que você quer pedir",
+     "tipo": "area",
+     "placeholder": "Ex.: evitar barulho depois das 22h",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "canal",
+     "rotulo": "Canal",
+     "tipo": "select",
+     "opcoes": [
+      "WhatsApp",
+      "e-mail",
+      "bilhete",
+      "conversa pessoal"
+     ],
+     "padrao": "WhatsApp"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma mensagem para {{para}} pedindo: {{pedido}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para {{canal}}: curta, com cumprimento, o pedido claro, o motivo em uma frase e um agradecimento. Faça duas versões: uma mais leve e uma mais direta."
+    }
+   ],
+   "exemplo": {
+    "para": "vizinho do andar de cima",
+    "pedido": "evitar barulho depois das 22h",
+    "canal": "WhatsApp"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   },
+   "guia": {
+    "quando": "Quando você precisa pedir algo e tem receio de parecer grosseiro ou insistente.",
+    "adaptar": [
+     "Leia em voz alta antes de enviar.",
+     "Se a relação for importante, escolha a versão mais leve primeiro."
+    ],
+    "erros": [
+     "Mandar a mensagem irritado: espere esfriar.",
+     "Pedido vago: diga exatamente o que você quer."
+    ]
+   }
+  },
+  {
+   "id": "cm-recusar",
+   "titulo": "Dizer não com educação",
+   "resumo": "Recusar convite, pedido ou trabalho",
+   "nivel": "iniciante",
+   "tags": [
+    "recusar",
+    "dizer não",
+    "limites",
+    "mensagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pedido",
+     "rotulo": "O que pediram",
+     "tipo": "area",
+     "placeholder": "Ex.: um amigo pediu dinheiro emprestado",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "motivo",
+     "rotulo": "Motivo (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: estou com o orçamento apertado"
+    },
+    {
+     "id": "alternativa",
+     "rotulo": "Oferecer alternativa?",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "sim",
+       "rotulo": "sim",
+       "valor": "sim"
+      },
+      {
+       "id": "nao",
+       "rotulo": "não",
+       "valor": "não"
+      }
+     ],
+     "padrao": "nao"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma resposta recusando: {{pedido}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Motivo: {{motivo}}.",
+     "se": "motivo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Curta, gentil e firme, sem justificativas longas nem promessas que eu não vou cumprir. Duas versões."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Inclua uma alternativa possível, se fizer sentido.",
+     "se": "alternativa=sim"
+    }
+   ],
+   "exemplo": {
+    "pedido": "um amigo pediu dinheiro emprestado",
+    "motivo": "estou com o orçamento apertado",
+    "alternativa": "nao"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   },
+   "dica": "Um 'não' claro agora evita um problema maior depois.",
+   "guia": {
+    "quando": "Quando você quer recusar sem estragar a relação.",
+    "adaptar": [
+     "Escolha o nível de explicação: às vezes basta 'não vou conseguir'.",
+     "Responda rápido; adiar piora."
+    ],
+    "erros": [
+     "Justificar demais: abre negociação.",
+     "Prometer 'quem sabe depois' sem intenção."
+    ]
+   }
+  },
+  {
+   "id": "cm-desculpa",
+   "titulo": "Pedir desculpas de verdade",
+   "resumo": "Reconhecer, reparar e seguir",
+   "nivel": "iniciante",
+   "tags": [
+    "desculpas",
+    "relacionamento",
+    "mensagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "erro",
+     "rotulo": "O que aconteceu",
+     "tipo": "area",
+     "placeholder": "Ex.: esqueci o aniversário da minha irmã",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: minha irmã"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a escrever um pedido de desculpas{{#para}} para {{para}}{{/para}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que aconteceu: {{erro}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mensagem que reconhece o erro sem desculpas esfarrapadas, mostra que entendi o impacto, diz o que vou fazer para reparar e não exige perdão. Até 6 linhas."
+    }
+   ],
+   "exemplo": {
+    "erro": "esqueci o aniversário da minha irmã e só lembrei dois dias depois",
+    "para": "minha irmã"
+   },
+   "guia": {
+    "quando": "Quando você errou com alguém e quer reparar.",
+    "adaptar": [
+     "Ajuste para a sua forma de falar: desculpa com cara de texto pronto soa falsa.",
+     "Se puder, peça desculpas pessoalmente e use o texto como roteiro."
+    ],
+    "erros": [
+     "Usar 'se você se sentiu ofendido': transfere a culpa.",
+     "Pedir desculpas e justificar logo em seguida."
+    ]
+   }
+  },
+  {
+   "id": "cm-aviso-grupo",
+   "titulo": "Aviso para um grupo",
+   "resumo": "Condomínio, turma, família ou equipe",
+   "nivel": "iniciante",
+   "tags": [
+    "aviso",
+    "grupo",
+    "whatsapp",
+    "condomínio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "grupo",
+     "rotulo": "Grupo",
+     "tipo": "texto",
+     "placeholder": "Ex.: moradores do condomínio",
+     "obrigatorio": true
+    },
+    {
+     "id": "aviso",
+     "rotulo": "O que avisar",
+     "tipo": "area",
+     "placeholder": "Ex.: falta de água na quinta das 8h às 14h por manutenção",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um aviso para {{grupo}} sobre: {{aviso}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Título curto, o que vai acontecer, quando, o que cada pessoa precisa fazer e a quem procurar. Use no máximo 8 linhas e um emoji só, se combinar com o grupo."
+    }
+   ],
+   "exemplo": {
+    "grupo": "moradores do condomínio",
+    "aviso": "falta de água na quinta das 8h às 14h por manutenção da caixa"
+   },
+   "guia": {
+    "quando": "Quando precisa comunicar algo a muitas pessoas e quer evitar dúvidas no grupo.",
+    "adaptar": [
+     "Coloque data e horário no começo.",
+     "Fixe a mensagem no grupo."
+    ],
+    "erros": [
+     "Aviso longo que ninguém lê até o fim.",
+     "Esquecer de dizer o que as pessoas precisam fazer."
+    ]
+   }
+  },
+  {
+   "id": "cm-cobrar",
+   "titulo": "Cobrar com firmeza e educação",
+   "resumo": "Pagamento, entrega ou resposta atrasada",
+   "nivel": "iniciante",
+   "tags": [
+    "cobrança",
+    "pagamento",
+    "cliente",
+    "mensagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: cliente que não pagou a fatura",
+     "obrigatorio": true
+    },
+    {
+     "id": "situacao",
+     "rotulo": "O que está atrasado",
+     "tipo": "area",
+     "placeholder": "Ex.: fatura de 1.200 reais vencida há 15 dias",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "vez",
+     "rotulo": "É a primeira cobrança?",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "1",
+       "rotulo": "primeira",
+       "valor": "primeira cobrança"
+      },
+      {
+       "id": "2",
+       "rotulo": "segunda",
+       "valor": "segunda cobrança, a primeira não teve resposta"
+      },
+      {
+       "id": "3",
+       "rotulo": "última antes de medida",
+       "valor": "última cobrança antes de tomar outra medida"
+      }
+     ],
+     "padrao": "1"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma cobrança para {{para}}: {{situacao}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação: {{vez}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tom respeitoso e objetivo, com o valor ou item, a data original, um novo prazo e como resolver. Sem ameaças."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não mencione medidas legais que eu não informei."
+    }
+   ],
+   "exemplo": {
+    "para": "cliente que não pagou a fatura",
+    "situacao": "fatura de 1.200 reais vencida há 15 dias",
+    "vez": "1"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/atendimento",
+    "titulo": "Atendimento e comunicação com clientes"
+   },
+   "guia": {
+    "quando": "Quando alguém deve algo e você quer receber sem desgastar a relação.",
+    "adaptar": [
+     "Guarde as mensagens enviadas como registro.",
+     "Ofereça uma forma fácil de pagar (link, PIX)."
+    ],
+    "erros": [
+     "Cobrar em grupo ou em público: constrange e pode gerar problema legal.",
+     "Ameaçar o que você não vai cumprir."
+    ]
+   }
+  },
+  {
+   "id": "cm-agradecer",
+   "titulo": "Agradecimento que marca",
+   "resumo": "Para professor, colega, cliente ou família",
+   "nivel": "iniciante",
+   "tags": [
+    "agradecimento",
+    "mensagem",
+    "cartão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: professora de matemática do meu filho",
+     "obrigatorio": true
+    },
+    {
+     "id": "motivo",
+     "rotulo": "Pelo quê",
+     "tipo": "area",
+     "placeholder": "Ex.: paciência e aulas extras antes da prova",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um agradecimento para {{para}} por: {{motivo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Específico (cite o que a pessoa fez e o efeito), sincero e curto: até 5 linhas. Uma versão para mensagem e uma para cartão escrito à mão."
+    }
+   ],
+   "exemplo": {
+    "para": "professora de matemática do meu filho",
+    "motivo": "paciência e aulas extras antes da prova"
+   },
+   "guia": {
+    "quando": "Quando alguém fez diferença e você quer dizer isso bem.",
+    "adaptar": [
+     "Acrescente um detalhe que só você sabe.",
+     "Escreva à mão, se puder: tem outro peso."
+    ],
+    "erros": [
+     "Agradecimento genérico que serviria para qualquer pessoa.",
+     "Exagerar nos elogios."
+    ]
+   }
+  },
+  {
+   "id": "cm-whatsapp-profissional",
+   "titulo": "Primeira mensagem profissional no WhatsApp",
+   "resumo": "Apresentação curta para cliente ou contato",
+   "nivel": "iniciante",
+   "tags": [
+    "whatsapp",
+    "profissional",
+    "cliente",
+    "primeiro contato"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem_sou",
+     "rotulo": "Quem é você",
+     "tipo": "texto",
+     "placeholder": "Ex.: eletricista autônomo",
+     "obrigatorio": true
+    },
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: síndica que pediu orçamento"
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "area",
+     "placeholder": "Ex.: marcar visita técnica",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva a primeira mensagem de WhatsApp de um {{quem_sou}}{{#para}} para {{para}}{{/para}}, com o objetivo de: {{objetivo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 5 linhas: cumprimento, quem sou, por que estou escrevendo, a proposta concreta (por exemplo, dois horários) e encerramento. Sem áudio, sem excesso de emojis."
+    }
+   ],
+   "exemplo": {
+    "quem_sou": "eletricista autônomo",
+    "para": "síndica que pediu orçamento",
+    "objetivo": "marcar visita técnica"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/atendimento",
+    "titulo": "Atendimento e comunicação com clientes"
+   },
+   "guia": {
+    "quando": "Quando você vai falar pela primeira vez com um cliente ou contato de trabalho.",
+    "adaptar": [
+     "Ofereça opções de horário: facilita a resposta.",
+     "Salve como resposta rápida no WhatsApp Business."
+    ],
+    "erros": [
+     "Mandar só 'oi, tudo bem?' e esperar.",
+     "Mensagem longa demais no primeiro contato."
+    ]
+   }
+  },
+  {
+   "id": "cm-reclamar-servico",
+   "titulo": "Reclamar de um serviço com resultado",
+   "resumo": "Problema, prova e o que você quer",
+   "nivel": "iniciante",
+   "tags": [
+    "reclamação",
+    "consumidor",
+    "procon",
+    "sac"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "empresa",
+     "rotulo": "Empresa",
+     "tipo": "texto",
+     "placeholder": "Ex.: operadora de internet",
+     "obrigatorio": true
+    },
+    {
+     "id": "problema",
+     "rotulo": "O que aconteceu",
+     "tipo": "area",
+     "placeholder": "Ex.: internet cai todo dia à noite há duas semanas; já abri 2 protocolos",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "quero",
+     "rotulo": "O que você quer",
+     "tipo": "texto",
+     "placeholder": "Ex.: conserto e desconto proporcional",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma reclamação para {{empresa}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Problema: {{problema}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "O que eu quero: {{quero}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mensagem objetiva com: fatos em ordem, datas e protocolos, o pedido claro e um prazo razoável para resposta. Depois, onde reclamar se não resolver (SAC, ouvidoria, consumidor.gov.br, agência reguladora, Procon)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não cite artigos de lei que você não tiver certeza; se citar, marque [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "empresa": "operadora de internet",
+    "problema": "internet cai todo dia à noite há duas semanas; já abri 2 protocolos",
+    "quero": "conserto e desconto proporcional"
+   },
+   "dica": "Anote sempre o número de protocolo de cada contato.",
+   "guia": {
+    "quando": "Quando uma empresa não resolveu um problema e você quer ser levado a sério.",
+    "adaptar": [
+     "Anexe prints e protocolos.",
+     "Use o consumidor.gov.br quando a empresa estiver cadastrada."
+    ],
+    "erros": [
+     "Mensagem só com indignação e sem fatos.",
+     "Não dizer o que você quer como solução."
+    ]
+   }
+  },
+  {
+   "id": "cm-condolencias",
+   "titulo": "Mensagem de condolências",
+   "resumo": "Para quem perdeu alguém",
+   "nivel": "iniciante",
+   "tags": [
+    "condolências",
+    "luto",
+    "mensagem",
+    "apoio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: colega de trabalho que perdeu o pai",
+     "obrigatorio": true
+    },
+    {
+     "id": "relacao",
+     "rotulo": "Sua relação com a pessoa",
+     "tipo": "texto",
+     "placeholder": "Ex.: próximos, trabalhamos juntos há 5 anos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma mensagem de condolências para {{para}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Nossa relação: {{relacao}}.",
+     "se": "relacao"
+    },
+    {
+     "parte": "formato",
+     "texto": "Curta, respeitosa e calorosa, sem frases feitas sobre o motivo da perda, sem religião a menos que eu peça. Inclua uma oferta concreta de ajuda. Duas versões."
+    }
+   ],
+   "exemplo": {
+    "para": "colega de trabalho que perdeu o pai",
+    "relacao": "próximos, trabalhamos juntos há 5 anos"
+   },
+   "dica": "Se você conheceu quem faleceu, uma lembrança curta vale mais que qualquer frase pronta.",
+   "guia": {
+    "quando": "Quando você quer acolher alguém em luto e não sabe o que dizer.",
+    "adaptar": [
+     "Troque palavras para soarem como você.",
+     "Ofereça ajuda específica (levar comida, cobrir um turno)."
+    ],
+    "erros": [
+     "Frases como 'tudo acontece por um motivo'.",
+     "Mensagem longa sobre a sua própria experiência."
+    ]
+   }
+  },
+  {
+   "id": "cm-feedback-servico",
+   "titulo": "Avaliação ou elogio de um serviço",
+   "resumo": "Útil para a empresa e para outros clientes",
+   "nivel": "iniciante",
+   "tags": [
+    "avaliação",
+    "review",
+    "elogio",
+    "consumidor"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "servico",
+     "rotulo": "Serviço ou lugar",
+     "tipo": "texto",
+     "placeholder": "Ex.: restaurante do bairro",
+     "obrigatorio": true
+    },
+    {
+     "id": "experiencia",
+     "rotulo": "Como foi",
+     "tipo": "area",
+     "placeholder": "Ex.: comida ótima, atendimento demorado no sábado",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "nota",
+     "rotulo": "Sua nota",
+     "tipo": "select",
+     "opcoes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "padrao": "4"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma avaliação de {{servico}}, nota {{nota}} de 5."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Minha experiência: {{experiencia}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 6 linhas, com o que foi bom, o que pode melhorar e para quem eu recomendo. Justa, específica e sem ofensas."
+    }
+   ],
+   "exemplo": {
+    "servico": "restaurante do bairro",
+    "experiencia": "comida ótima, atendimento demorado no sábado à noite",
+    "nota": "4"
+   },
+   "guia": {
+    "quando": "Depois de uma experiência boa ou ruim que vale registrar.",
+    "adaptar": [
+     "Conte só o que você viveu.",
+     "Inclua a data ou dia da semana: ajuda outros clientes."
+    ],
+    "erros": [
+     "Publicar avaliação escrita pela IA sem ter vivido a experiência.",
+     "Expor nome de funcionário em crítica."
+    ]
+   }
+  },
+  {
+   "id": "cm-convite",
+   "titulo": "Convite para evento",
+   "resumo": "Aniversário, reunião, chá, encontro de turma",
+   "nivel": "iniciante",
+   "tags": [
+    "convite",
+    "festa",
+    "evento",
+    "aniversário"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "evento",
+     "rotulo": "Evento",
+     "tipo": "texto",
+     "placeholder": "Ex.: aniversário de 40 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "quando_onde",
+     "rotulo": "Quando e onde",
+     "tipo": "texto",
+     "placeholder": "Ex.: sábado 14/3, 19h, salão do prédio",
+     "obrigatorio": true
+    },
+    {
+     "id": "detalhes",
+     "rotulo": "Detalhes (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: cada um leva uma bebida; confirmar até quarta"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um convite para: {{evento}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Quando e onde: {{quando_onde}}.{{#detalhes}} Detalhes: {{detalhes}}.{{/detalhes}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Três versões: divertida, carinhosa e simples. Todas com data, hora, local e como confirmar presença."
+    }
+   ],
+   "exemplo": {
+    "evento": "aniversário de 40 anos",
+    "quando_onde": "sábado 14/3, 19h, salão do prédio",
+    "detalhes": "cada um leva uma bebida; confirmar até quarta"
+   },
+   "guia": {
+    "quando": "Quando você vai chamar pessoas para um encontro.",
+    "adaptar": [
+     "Coloque o endereço com link de mapa.",
+     "Peça confirmação com data limite."
+    ],
+    "erros": [
+     "Esquecer o horário de término quando importa.",
+     "Convite bonito sem a informação prática."
+    ]
+   }
+  },
+  {
+   "id": "cm-resposta-dificil",
+   "titulo": "Responder a uma mensagem agressiva",
+   "resumo": "Sem entrar na briga e sem engolir tudo",
+   "nivel": "intermediario",
+   "tags": [
+    "conflito",
+    "mensagem difícil",
+    "resposta",
+    "trabalho"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "mensagem",
+     "rotulo": "A mensagem que você recebeu",
+     "tipo": "area",
+     "placeholder": "Cole aqui",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "O que você quer com a resposta",
+     "tipo": "texto",
+     "placeholder": "Ex.: encerrar a discussão e manter a relação de trabalho"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a responder esta mensagem: {{mensagem}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Meu objetivo: {{objetivo}}.",
+     "se": "objetivo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Primeiro, separe em 3 linhas o que é fato, o que é crítica legítima e o que é ataque. Depois, duas respostas: uma curta e firme e uma que propõe conversar pessoalmente. Sem ironia."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não responda aos ataques pessoais; foque no assunto."
+    }
+   ],
+   "exemplo": {
+    "mensagem": "Mais uma vez você atrasou a entrega. Sinceramente, não dá para contar com você para nada.",
+    "objetivo": "reconhecer o atraso, mostrar o plano e manter a relação de trabalho"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   },
+   "dica": "Espere pelo menos uma hora antes de enviar.",
+   "guia": {
+    "quando": "Quando recebeu uma mensagem que deu vontade de responder na hora.",
+    "adaptar": [
+     "Leia a resposta no dia seguinte, se puder esperar.",
+     "Prefira conversar pessoalmente quando o tom subiu."
+    ],
+    "erros": [
+     "Responder no calor do momento.",
+     "Rebater cada ponto: a discussão cresce."
+    ]
+   }
+  }
+ ]
+}

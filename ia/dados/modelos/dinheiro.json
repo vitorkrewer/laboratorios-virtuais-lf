@@ -277,6 +277,251 @@
     "titulo": "Privacidade e segurança"
    },
    "dica": "Na dúvida, não clique, não pague e confirme pelo canal oficial que você mesmo procurou."
+  },
+  {
+   "id": "dn-reserva",
+   "titulo": "Reserva de emergência",
+   "resumo": "Quanto guardar e onde deixar",
+   "nivel": "iniciante",
+   "tags": [
+    "reserva de emergência",
+    "poupança",
+    "finanças pessoais"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "gastos",
+     "rotulo": "Gastos mensais essenciais",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3.500 reais",
+     "obrigatorio": true
+    },
+    {
+     "id": "renda",
+     "rotulo": "Tipo de renda",
+     "tipo": "texto",
+     "placeholder": "Ex.: autônomo, renda variável"
+    },
+    {
+     "id": "guardar",
+     "rotulo": "Quanto consegue guardar por mês",
+     "tipo": "texto",
+     "placeholder": "Ex.: 300 reais"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a montar uma reserva de emergência."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Gastos essenciais: {{gastos}}.{{#renda}} Renda: {{renda}}.{{/renda}}{{#guardar}} Consigo guardar {{guardar}} por mês.{{/guardar}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Valor-alvo e por quê, prazo para chegar lá, tipos de aplicação com liquidez e baixo risco (explicados de forma geral) e regras para usar a reserva."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não recomende produtos ou instituições específicas; explique os critérios."
+    }
+   ],
+   "exemplo": {
+    "gastos": "3.500 reais",
+    "renda": "autônomo, renda variável",
+    "guardar": "300 reais"
+   },
+   "guia": {
+    "quando": "Antes de investir ou quando qualquer imprevisto vira dívida.",
+    "adaptar": [
+     "Separe a reserva numa conta só para isso.",
+     "Recomponha depois de usar."
+    ],
+    "erros": [
+     "Investir a reserva em algo que não dá para sacar rápido.",
+     "Usar para desejos."
+    ]
+   }
+  },
+  {
+   "id": "dn-imposto-renda",
+   "titulo": "Organizar a declaração do imposto de renda",
+   "resumo": "Documentos e checklist",
+   "nivel": "iniciante",
+   "tags": [
+    "imposto de renda",
+    "declaração",
+    "receita federal",
+    "documentos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Sua situação",
+     "tipo": "area",
+     "placeholder": "Ex.: CLT, aluguel de imóvel, plano de saúde, filho dependente",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um checklist de documentos para a declaração do imposto de renda de alguém nesta situação: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Lista por categoria (rendimentos, dependentes, despesas dedutíveis, bens, dívidas), onde obter cada documento e dicas de organização."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Regras e prazos mudam a cada ano: marque [VERIFICAR] e indique o site da Receita Federal."
+    }
+   ],
+   "exemplo": {
+    "situacao": "CLT, recebe aluguel de um imóvel, plano de saúde, filho dependente"
+   },
+   "dica": "Dúvidas sobre o que declarar: Receita Federal ou contador.",
+   "guia": {
+    "quando": "Nos meses antes do prazo da declaração.",
+    "adaptar": [
+     "Guarde comprovantes numa pasta ao longo do ano.",
+     "Use a declaração pré-preenchida, se disponível."
+    ],
+    "erros": [
+     "Declarar com base só na IA.",
+     "Perder o prazo."
+    ]
+   }
+  },
+  {
+   "id": "dn-financiamento",
+   "titulo": "Comparar financiamentos",
+   "resumo": "Prazo, juros, CET e parcela",
+   "nivel": "intermediario",
+   "tags": [
+    "financiamento",
+    "juros",
+    "cet",
+    "comparar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ofertas",
+     "rotulo": "Ofertas",
+     "tipo": "area",
+     "placeholder": "Ex.: banco A: 60x de 980, CET 1,9% a.m.; banco B: 48x de 1.150, CET 1,6% a.m.",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "valor",
+     "rotulo": "Valor financiado",
+     "tipo": "texto",
+     "placeholder": "Ex.: 40 mil"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Compare estas ofertas de financiamento: {{ofertas}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Valor financiado: {{valor}}.",
+     "se": "valor"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com total pago, juros pagos, parcela e prazo, mostrando as contas. Explique o CET e o que perguntar ao banco."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Mostre as contas para eu conferir; não arredonde no meio."
+    }
+   ],
+   "exemplo": {
+    "ofertas": "banco A: 60x de 980, CET 1,9% ao mês; banco B: 48x de 1.150, CET 1,6% ao mês",
+    "valor": "40 mil"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/passo-a-passo",
+    "titulo": "Raciocínio passo a passo"
+   },
+   "guia": {
+    "quando": "Antes de assinar um financiamento ou empréstimo.",
+    "adaptar": [
+     "Peça o CET por escrito.",
+     "Simule amortizar antes."
+    ],
+    "erros": [
+     "Olhar só a parcela.",
+     "Ignorar seguros embutidos."
+    ]
+   }
+  },
+  {
+   "id": "dn-conversa-dinheiro",
+   "titulo": "Conversar sobre dinheiro em casa",
+   "resumo": "Com parceiro, filhos ou pais",
+   "nivel": "iniciante",
+   "tags": [
+    "finanças do casal",
+    "conversa",
+    "família",
+    "dinheiro"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "com_quem",
+     "rotulo": "Com quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: meu marido",
+     "obrigatorio": true
+    },
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "area",
+     "placeholder": "Ex.: dividir as contas e planejar uma viagem",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a preparar uma conversa sobre dinheiro com {{com_quem}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Assunto: {{assunto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Como começar, o que levar (números), perguntas para ouvir o outro lado, 3 formas de dividir ou decidir e como registrar o combinado."
+    }
+   ],
+   "exemplo": {
+    "com_quem": "meu marido",
+    "assunto": "dividir as contas e planejar uma viagem"
+   },
+   "guia": {
+    "quando": "Quando dinheiro vira assunto evitado ou briga.",
+    "adaptar": [
+     "Escolha um momento calmo.",
+     "Leve números, não acusações."
+    ],
+    "erros": [
+     "Conversar no meio de uma briga.",
+     "Decidir sozinho por todos."
+    ]
+   }
   }
  ]
 }

@@ -1,0 +1,634 @@
+{
+ "id": "aprender",
+ "titulo": "Aprender qualquer coisa",
+ "icone": "fa-graduation-cap",
+ "cor": "#c084fc",
+ "descricao": "Mapas de estudo, explicações por analogia, prática deliberada, autoavaliação e projetos para aprender sozinho.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "etapas"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "ap-mapa",
+   "titulo": "Mapa de um assunto novo",
+   "resumo": "O que aprender, em que ordem e quanto tempo",
+   "nivel": "iniciante",
+   "tags": [
+    "aprender",
+    "estudo",
+    "trilha",
+    "autodidata"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "texto",
+     "placeholder": "Ex.: fotografia com celular",
+     "obrigatorio": true
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Para quê",
+     "tipo": "texto",
+     "placeholder": "Ex.: fotografar os produtos da minha loja"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo por semana",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3 horas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um mapa para aprender {{assunto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#objetivo}}Objetivo: {{objetivo}}. {{/objetivo}}{{#tempo}}Tempo: {{tempo}} por semana.{{/tempo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Os 20% de conceitos que trazem 80% do resultado, a ordem de estudo em etapas com duração, um exercício prático por etapa e como saber que posso passar para a próxima. Sugira tipos de fonte (não invente títulos)."
+    }
+   ],
+   "exemplo": {
+    "assunto": "fotografia com celular",
+    "objetivo": "fotografar os produtos da minha loja",
+    "tempo": "3 horas"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/casa",
+    "titulo": "Em casa: cozinha, viagens, estudos e contas"
+   },
+   "guia": {
+    "quando": "No começo de qualquer aprendizado novo.",
+    "adaptar": [
+     "Comece pela prática da etapa 1 no mesmo dia.",
+     "Ajuste o mapa depois de duas semanas."
+    ],
+    "erros": [
+     "Planejar meses sem praticar.",
+     "Buscar livros que a IA citou sem conferir se existem."
+    ]
+   }
+  },
+  {
+   "id": "ap-analogia",
+   "titulo": "Explicar por analogia",
+   "resumo": "Um conceito difícil comparado a algo do seu dia a dia",
+   "nivel": "iniciante",
+   "tags": [
+    "analogia",
+    "explicação",
+    "entender",
+    "aprender"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conceito",
+     "rotulo": "Conceito",
+     "tipo": "texto",
+     "placeholder": "Ex.: juros compostos",
+     "obrigatorio": true
+    },
+    {
+     "id": "mundo",
+     "rotulo": "Algo que você conhece bem",
+     "tipo": "texto",
+     "placeholder": "Ex.: futebol"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique {{conceito}} usando uma analogia{{#mundo}} com {{mundo}}{{/mundo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "A analogia, onde ela funciona, onde ela falha (os limites da comparação) e um exemplo real com números simples. Termine com uma pergunta para eu testar se entendi."
+    }
+   ],
+   "exemplo": {
+    "conceito": "juros compostos",
+    "mundo": "futebol"
+   },
+   "guia": {
+    "quando": "Quando a explicação técnica não entra.",
+    "adaptar": [
+     "Peça outra analogia se a primeira não servir.",
+     "Explique de volta com suas palavras."
+    ],
+    "erros": [
+     "Ficar só com a analogia e ignorar os limites.",
+     "Usar analogia como definição em prova."
+    ]
+   }
+  },
+  {
+   "id": "ap-feynman",
+   "titulo": "Explique para mim e eu explico de volta",
+   "resumo": "A IA avalia a sua explicação",
+   "nivel": "intermediario",
+   "tags": [
+    "técnica feynman",
+    "aprender",
+    "autoavaliação",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "texto",
+     "placeholder": "Ex.: fotossíntese",
+     "obrigatorio": true
+    },
+    {
+     "id": "explicacao",
+     "rotulo": "Sua explicação",
+     "tipo": "area",
+     "placeholder": "Escreva como explicaria para alguém de 12 anos",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Avalie a minha explicação sobre {{assunto}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Minha explicação: {{explicacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "O que está certo, o que está errado ou impreciso, o que ficou faltando e 2 perguntas que revelam se entendi de verdade. Não reescreva a explicação toda por mim."
+    }
+   ],
+   "exemplo": {
+    "assunto": "fotossíntese",
+    "explicacao": "A planta pega a luz do sol e transforma em comida. Ela respira gás carbônico e solta oxigênio. Acontece nas folhas por causa da clorofila."
+   },
+   "dica": "Explicar com as próprias palavras é um dos jeitos mais eficientes de descobrir o que você não entendeu.",
+   "guia": {
+    "quando": "Depois de estudar algo, para checar se entendeu de verdade.",
+    "adaptar": [
+     "Escreva sem consultar o material.",
+     "Refaça a explicação depois do feedback."
+    ],
+    "erros": [
+     "Colar trechos do livro como se fosse sua explicação.",
+     "Pedir que a IA reescreva tudo."
+    ]
+   }
+  },
+  {
+   "id": "ap-pratica",
+   "titulo": "Exercícios graduados para praticar",
+   "resumo": "Do básico ao desafio, com correção",
+   "nivel": "iniciante",
+   "tags": [
+    "exercícios",
+    "prática",
+    "treino",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações",
+     "obrigatorio": true
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Seu nível",
+     "tipo": "texto",
+     "placeholder": "Ex.: sei somar, erro na divisão"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantos",
+     "tipo": "select",
+     "opcoes": [
+      "5",
+      "10",
+      "15"
+     ],
+     "padrao": "10"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie {{qtd}} exercícios de {{assunto}} em ordem crescente de dificuldade."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Meu nível: {{nivel}}.",
+     "se": "nivel"
+    },
+    {
+     "parte": "processo",
+     "texto": "Mostre um por vez, espere a minha resposta, corrija explicando o erro e só então passe ao próximo. Se eu errar dois seguidos, volte um nível."
+    }
+   ],
+   "exemplo": {
+    "assunto": "frações",
+    "nivel": "sei somar, erro na divisão",
+    "qtd": "10"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/conversa",
+    "titulo": "Conversar em rodadas"
+   },
+   "guia": {
+    "quando": "Para treinar uma habilidade com correção na hora.",
+    "adaptar": [
+     "Responda sem olhar a resposta.",
+     "Peça mais exercícios do tipo que errou."
+    ],
+    "erros": [
+     "Pedir todos com gabarito de uma vez e só ler.",
+     "Pular os fáceis por pressa."
+    ]
+   }
+  },
+  {
+   "id": "ap-hobby",
+   "titulo": "Começar um hobby",
+   "resumo": "Material mínimo, primeiros projetos e comunidade",
+   "nivel": "iniciante",
+   "tags": [
+    "hobby",
+    "lazer",
+    "aprender",
+    "iniciante"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "hobby",
+     "rotulo": "Hobby",
+     "tipo": "texto",
+     "placeholder": "Ex.: crochê",
+     "obrigatorio": true
+    },
+    {
+     "id": "orcamento",
+     "rotulo": "Quanto pode gastar",
+     "tipo": "texto",
+     "placeholder": "Ex.: até 150 reais"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a começar a praticar {{hobby}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Orçamento: {{orcamento}}.",
+     "se": "orcamento"
+    },
+    {
+     "parte": "formato",
+     "texto": "Material mínimo (e o que não comprar ainda), 5 primeiros projetos do mais fácil ao mais difícil, erros comuns de iniciante e como achar comunidades e aulas gratuitas."
+    }
+   ],
+   "exemplo": {
+    "hobby": "crochê",
+    "orcamento": "até 150 reais"
+   },
+   "guia": {
+    "quando": "Quando quer começar algo novo sem gastar muito.",
+    "adaptar": [
+     "Compre o básico e veja se gosta.",
+     "Mostre seus projetos numa comunidade."
+    ],
+    "erros": [
+     "Comprar equipamento caro antes de saber se gosta.",
+     "Começar por projetos difíceis."
+    ]
+   }
+  },
+  {
+   "id": "ap-livro",
+   "titulo": "Ler e aproveitar um livro",
+   "resumo": "Antes, durante e depois da leitura",
+   "nivel": "intermediario",
+   "tags": [
+    "leitura",
+    "livro",
+    "anotações",
+    "aprender"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "livro",
+     "rotulo": "Livro",
+     "tipo": "texto",
+     "placeholder": "Ex.: um livro de finanças pessoais que estou lendo",
+     "obrigatorio": true
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Para quê",
+     "tipo": "texto",
+     "placeholder": "Ex.: aplicar na minha vida"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a ler e aproveitar: {{livro}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Objetivo: {{objetivo}}.",
+     "se": "objetivo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Perguntas para responder antes de começar, como anotar durante, e um roteiro de revisão depois de cada capítulo (3 ideias, 1 ação, 1 dúvida)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não resuma o livro de memória; trabalhe com o que eu colar das minhas anotações."
+    }
+   ],
+   "exemplo": {
+    "livro": "um livro de finanças pessoais que estou lendo",
+    "objetivo": "aplicar na minha vida"
+   },
+   "guia": {
+    "quando": "Quando você lê e esquece pouco tempo depois.",
+    "adaptar": [
+     "Cole suas anotações de cada capítulo e converse sobre elas.",
+     "Escolha uma ação por capítulo."
+    ],
+    "erros": [
+     "Pedir resumo do livro em vez de ler.",
+     "Acreditar em resumo de memória da IA, que pode inventar."
+    ]
+   }
+  },
+  {
+   "id": "ap-curso-online",
+   "titulo": "Escolher um curso",
+   "resumo": "Critérios para não pagar errado",
+   "nivel": "iniciante",
+   "tags": [
+    "curso",
+    "educação",
+    "escolher",
+    "certificado"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: design gráfico",
+     "obrigatorio": true
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "texto",
+     "placeholder": "Ex.: trabalhar como freelancer em 1 ano"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a escolher um curso de {{tema}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Objetivo: {{objetivo}}.",
+     "se": "objetivo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Critérios para avaliar (programa, prática, professores, certificação, avaliações, suporte), perguntas para fazer antes de pagar, sinais de alerta e alternativas gratuitas ou mais baratas para começar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não recomende cursos específicos sem fonte atual."
+    }
+   ],
+   "exemplo": {
+    "tema": "design gráfico",
+    "objetivo": "trabalhar como freelancer em 1 ano"
+   },
+   "guia": {
+    "quando": "Antes de pagar por um curso.",
+    "adaptar": [
+     "Assista aulas gratuitas do professor antes.",
+     "Veja se o curso tem projetos práticos."
+    ],
+    "erros": [
+     "Comprar pelo marketing ('fique rico').",
+     "Ignorar se o certificado é reconhecido onde você precisa."
+    ]
+   }
+  },
+  {
+   "id": "ap-revisao-espacada",
+   "titulo": "Plano de revisão para não esquecer",
+   "resumo": "Datas de revisão e perguntas",
+   "nivel": "iniciante",
+   "tags": [
+    "revisão espaçada",
+    "memória",
+    "flashcards",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "O que estudou",
+     "tipo": "texto",
+     "placeholder": "Ex.: verbos irregulares em inglês",
+     "obrigatorio": true
+    },
+    {
+     "id": "data",
+     "rotulo": "Quando estudou",
+     "tipo": "texto",
+     "placeholder": "Ex.: hoje"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de revisão espaçada para: {{assunto}}{{#data}}, estudado {{data}}{{/data}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Datas de revisão (1, 3, 7, 14 e 30 dias depois), o que fazer em cada revisão (5 a 10 minutos) e 10 perguntas para usar como cartões."
+    }
+   ],
+   "exemplo": {
+    "assunto": "verbos irregulares em inglês",
+    "data": "hoje"
+   },
+   "guia": {
+    "quando": "Logo depois de estudar algo que precisa lembrar por meses.",
+    "adaptar": [
+     "Ponha as revisões na agenda.",
+     "Use um app de cartões (Anki ou similar)."
+    ],
+    "erros": [
+     "Reler o resumo em vez de se testar.",
+     "Pular revisões e recomeçar do zero."
+    ]
+   }
+  },
+  {
+   "id": "ap-projeto",
+   "titulo": "Aprender fazendo um projeto",
+   "resumo": "Um projeto real que ensina o que você quer",
+   "nivel": "intermediario",
+   "tags": [
+    "projeto",
+    "aprender fazendo",
+    "portfólio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "habilidade",
+     "rotulo": "Habilidade",
+     "tipo": "texto",
+     "placeholder": "Ex.: programação em Python",
+     "obrigatorio": true
+    },
+    {
+     "id": "interesse",
+     "rotulo": "Algo que te interessa",
+     "tipo": "texto",
+     "placeholder": "Ex.: futebol"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4 semanas, 5 horas por semana"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha 3 projetos para eu aprender {{habilidade}}{{#interesse}} ligados a {{interesse}}{{/interesse}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Tempo: {{tempo}}.",
+     "se": "tempo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada um: o que vou construir, o que vou aprender, etapas semanais e como saber que terminei. Recomende por qual começar."
+    }
+   ],
+   "exemplo": {
+    "habilidade": "programação em Python",
+    "interesse": "futebol",
+    "tempo": "4 semanas, 5 horas por semana"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "Quando estudar só teoria não está funcionando.",
+    "adaptar": [
+     "Escolha um projeto pequeno o bastante para terminar.",
+     "Publique o resultado."
+    ],
+    "erros": [
+     "Projeto grande demais.",
+     "Pedir que a IA faça o projeto por você."
+    ]
+   }
+  },
+  {
+   "id": "ap-duvida-aula",
+   "titulo": "Tirar dúvidas de uma aula",
+   "resumo": "A partir das suas anotações",
+   "nivel": "iniciante",
+   "tags": [
+    "dúvidas",
+    "aula",
+    "anotações",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "materia",
+     "rotulo": "Matéria",
+     "tipo": "texto",
+     "placeholder": "Ex.: química, ligações químicas",
+     "obrigatorio": true
+    },
+    {
+     "id": "anotacoes",
+     "rotulo": "Suas anotações e dúvidas",
+     "tipo": "area",
+     "placeholder": "Cole as anotações e escreva o que não entendeu",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude com as dúvidas da aula de {{materia}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Anotações e dúvidas: {{anotacoes}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Responda cada dúvida com uma explicação curta e um exemplo, aponte erros nas anotações e sugira 3 perguntas para levar ao professor."
+    }
+   ],
+   "exemplo": {
+    "materia": "química, ligações químicas",
+    "anotacoes": "iônica: metal + não metal\ncovalente: compartilha\nDúvida: por que o HCl é covalente se o cloro é muito eletronegativo?"
+   },
+   "guia": {
+    "quando": "Depois de uma aula em que ficaram pontos confusos.",
+    "adaptar": [
+     "Leve as perguntas ao professor.",
+     "Corrija as anotações no mesmo dia."
+    ],
+    "erros": [
+     "Confiar na IA para conteúdo cobrado em prova sem conferir no material da disciplina.",
+     "Não anotar as dúvidas durante a aula."
+    ]
+   }
+  }
+ ]
+}

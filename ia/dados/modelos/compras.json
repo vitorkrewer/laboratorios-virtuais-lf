@@ -1,0 +1,476 @@
+{
+ "id": "compras",
+ "titulo": "Compras e consumo",
+ "icone": "fa-cart-shopping",
+ "cor": "#facc15",
+ "descricao": "Comparar produtos, entender garantias, evitar golpes, trocar e devolver, consumir melhor.",
+ "praticas": [
+  "perguntar",
+  "seguras"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "co-comparar-produtos",
+   "titulo": "Comparar dois ou três produtos",
+   "resumo": "Tabela com o que importa para o seu uso",
+   "nivel": "iniciante",
+   "tags": [
+    "comparar",
+    "produto",
+    "compras",
+    "tecnologia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produtos",
+     "rotulo": "Produtos e especificações",
+     "tipo": "area",
+     "placeholder": "Cole os nomes e as especificações de cada um",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "uso",
+     "rotulo": "Seu uso",
+     "tipo": "texto",
+     "placeholder": "Ex.: notebook para faculdade e videochamadas",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Compare estes produtos para o meu uso: {{uso}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Produtos: {{produtos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com os critérios que importam para esse uso, quem ganha em cada um e uma conclusão do tipo 'se você prioriza X, escolha A'."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só as especificações coladas; diga o que falta para comparar."
+    }
+   ],
+   "exemplo": {
+    "produtos": "A: 8 GB RAM, SSD 256 GB, tela 14\", 1,4 kg\nB: 16 GB RAM, SSD 512 GB, tela 15,6\", 1,9 kg",
+    "uso": "notebook para faculdade e videochamadas"
+   },
+   "guia": {
+    "quando": "Quando você está entre poucas opções e não sabe qual escolher.",
+    "adaptar": [
+     "Cole especificações do site oficial.",
+     "Diga quanto quer gastar."
+    ],
+    "erros": [
+     "Comparar pelo nome, sem colar especificações.",
+     "Ignorar garantia e assistência."
+    ]
+   }
+  },
+  {
+   "id": "co-golpe-compra",
+   "titulo": "Essa loja ou oferta é confiável?",
+   "resumo": "Sinais de golpe antes de pagar",
+   "nivel": "iniciante",
+   "tags": [
+    "golpe",
+    "compra online",
+    "segurança",
+    "fraude"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "oferta",
+     "rotulo": "A oferta ou a loja",
+     "tipo": "area",
+     "placeholder": "Cole o link, o anúncio ou a mensagem",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise se esta oferta pode ser golpe: {{oferta}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Sinais de alerta encontrados, o que verificar (CNPJ, Reclame Aqui, endereço, idade do site, formas de pagamento) e como pagar com mais segurança. Conclusão com o grau de risco."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não afirme que é seguro sem as verificações."
+    }
+   ],
+   "exemplo": {
+    "oferta": "iPhone novo por R$ 1.900 em site que só aceita PIX e tem contagem regressiva"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/privacidade",
+    "titulo": "Privacidade e segurança"
+   },
+   "dica": "Preço muito abaixo do mercado e pagamento só por PIX são os sinais mais fortes.",
+   "guia": {
+    "quando": "Antes de comprar em loja desconhecida ou oferta boa demais.",
+    "adaptar": [
+     "Pesquise o CNPJ na Receita Federal.",
+     "Prefira cartão de crédito ou intermediador."
+    ],
+    "erros": [
+     "Pagar por PIX para pessoa física em loja 'oficial'.",
+     "Confiar em selo de site seguro que é só imagem."
+    ]
+   }
+  },
+  {
+   "id": "co-troca",
+   "titulo": "Trocar ou devolver uma compra",
+   "resumo": "Mensagem e o que pedir",
+   "nivel": "iniciante",
+   "tags": [
+    "troca",
+    "devolução",
+    "consumidor",
+    "defeito"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "O que aconteceu",
+     "tipo": "area",
+     "placeholder": "Ex.: comprei um tênis online, chegou com defeito na costura há 5 dias",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "quero",
+     "rotulo": "O que você quer",
+     "tipo": "texto",
+     "placeholder": "Ex.: troca pelo mesmo modelo",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a pedir troca ou devolução."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação: {{situacao}}. Quero: {{quero}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mensagem para a loja com os fatos, data da compra, número do pedido [INSERIR] e o pedido claro. Depois, explique de forma geral os prazos de arrependimento e de defeito no Código de Defesa do Consumidor e onde confirmar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Marque [VERIFICAR] nos prazos e artigos citados."
+    }
+   ],
+   "exemplo": {
+    "situacao": "comprei um tênis online, chegou com defeito na costura há 5 dias",
+    "quero": "troca pelo mesmo modelo"
+   },
+   "guia": {
+    "quando": "Quando um produto chegou com defeito ou você se arrependeu de uma compra online.",
+    "adaptar": [
+     "Tire fotos do defeito e da embalagem.",
+     "Peça por escrito e guarde o protocolo."
+    ],
+    "erros": [
+     "Perder o prazo esperando a loja responder.",
+     "Usar o produto antes de pedir a troca por arrependimento."
+    ]
+   }
+  },
+  {
+   "id": "co-garantia",
+   "titulo": "Entender a garantia",
+   "resumo": "Legal, contratual e estendida",
+   "nivel": "iniciante",
+   "tags": [
+    "garantia",
+    "assistência técnica",
+    "consumidor"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: máquina de lavar comprada há 8 meses",
+     "obrigatorio": true
+    },
+    {
+     "id": "problema",
+     "rotulo": "Problema",
+     "tipo": "texto",
+     "placeholder": "Ex.: parou de centrifugar"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique a garantia de {{produto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Problema: {{problema}}.",
+     "se": "problema"
+    },
+    {
+     "parte": "formato",
+     "texto": "Em linguagem simples: diferença entre garantia legal, do fabricante e estendida, o que fazer agora passo a passo e o que levar à assistência."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Marque [VERIFICAR] em prazos e indique onde confirmar."
+    }
+   ],
+   "exemplo": {
+    "produto": "máquina de lavar comprada há 8 meses",
+    "problema": "parou de centrifugar"
+   },
+   "guia": {
+    "quando": "Quando algo quebrou e você não sabe se ainda está na garantia.",
+    "adaptar": [
+     "Guarde nota fiscal e certificado de garantia.",
+     "Peça ordem de serviço por escrito."
+    ],
+    "erros": [
+     "Levar a uma assistência não autorizada e perder a garantia.",
+     "Comprar garantia estendida sem saber o que cobre."
+    ]
+   }
+  },
+  {
+   "id": "co-assinaturas",
+   "titulo": "Revisar assinaturas e gastos recorrentes",
+   "resumo": "O que cancelar e quanto economiza",
+   "nivel": "iniciante",
+   "tags": [
+    "assinaturas",
+    "economia",
+    "gastos fixos",
+    "orçamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "lista",
+     "rotulo": "Assinaturas e gastos fixos",
+     "tipo": "area",
+     "placeholder": "Ex.: streaming A 40; streaming B 30; academia 120; app de música 22",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise as minhas assinaturas e gastos recorrentes: {{lista}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com o gasto mensal e anual de cada um, perguntas para eu decidir se uso de verdade, sugestões de corte ou troca (plano anual, plano família, rodízio de streaming) e a economia possível por ano."
+    }
+   ],
+   "exemplo": {
+    "lista": "streaming A 40; streaming B 30; academia 120 (vou 2x por mês); app de música 22; nuvem 10"
+   },
+   "guia": {
+    "quando": "Uma vez por semestre, para descobrir dinheiro esquecido.",
+    "adaptar": [
+     "Olhe a fatura do cartão dos últimos 3 meses.",
+     "Cancele e assine de novo quando precisar."
+    ],
+    "erros": [
+     "Esquecer assinaturas anuais.",
+     "Manter algo 'porque um dia vou usar'."
+    ]
+   }
+  },
+  {
+   "id": "co-sustentavel",
+   "titulo": "Comprar e consumir melhor",
+   "resumo": "Durabilidade, reparo e alternativas",
+   "nivel": "iniciante",
+   "tags": [
+    "consumo consciente",
+    "sustentabilidade",
+    "economia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "O que está pensando em comprar",
+     "tipo": "texto",
+     "placeholder": "Ex.: roupas para o trabalho",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a comprar {{produto}} de forma mais consciente."
+    },
+    {
+     "parte": "formato",
+     "texto": "Perguntas antes de comprar, como avaliar durabilidade, alternativas (usado, aluguel, conserto, troca) e como cuidar para durar mais. Sem moralismo e com foco no que cabe no meu bolso."
+    }
+   ],
+   "exemplo": {
+    "produto": "roupas para o trabalho"
+   },
+   "guia": {
+    "quando": "Quando quer gastar menos e comprar coisas que duram.",
+    "adaptar": [
+     "Comece pelos itens que você mais substitui.",
+     "Veja brechós e grupos de troca da cidade."
+    ],
+    "erros": [
+     "Trocar tudo de uma vez 'para ser sustentável'.",
+     "Comprar barato que quebra rápido."
+    ]
+   }
+  },
+  {
+   "id": "co-negociar",
+   "titulo": "Negociar preço ou desconto",
+   "resumo": "Com loja, prestador de serviço ou plano",
+   "nivel": "iniciante",
+   "tags": [
+    "negociação",
+    "desconto",
+    "economia",
+    "consumidor"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "o_que",
+     "rotulo": "O que quer negociar",
+     "tipo": "texto",
+     "placeholder": "Ex.: valor do plano de internet",
+     "obrigatorio": true
+    },
+    {
+     "id": "argumentos",
+     "rotulo": "Seus argumentos",
+     "tipo": "area",
+     "placeholder": "Ex.: cliente há 4 anos; concorrente oferece 30% menos",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a negociar: {{o_que}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Argumentos: {{argumentos}}.",
+     "se": "argumentos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Roteiro curto: como abrir, o que pedir, o que responder às 3 objeções mais prováveis, quando aceitar e quando pedir para falar com o setor de retenção."
+    }
+   ],
+   "exemplo": {
+    "o_que": "valor do plano de internet",
+    "argumentos": "cliente há 4 anos; concorrente oferece 30% menos pela mesma velocidade"
+   },
+   "guia": {
+    "quando": "Antes de ligar ou ir à loja pedir um preço melhor.",
+    "adaptar": [
+     "Tenha a oferta da concorrência por escrito.",
+     "Seja educado e firme."
+    ],
+    "erros": [
+     "Ameaçar cancelar sem estar disposto.",
+     "Aceitar sem perguntar o que muda no contrato."
+    ]
+   }
+  },
+  {
+   "id": "co-eletro-consumo",
+   "titulo": "Gasto de energia de um aparelho",
+   "resumo": "Quanto custa por mês e como reduzir",
+   "nivel": "intermediario",
+   "tags": [
+    "energia",
+    "conta de luz",
+    "economia",
+    "cálculo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "aparelho",
+     "rotulo": "Aparelho e potência",
+     "tipo": "texto",
+     "placeholder": "Ex.: chuveiro de 5.500 W",
+     "obrigatorio": true
+    },
+    {
+     "id": "uso",
+     "rotulo": "Uso por dia",
+     "tipo": "texto",
+     "placeholder": "Ex.: 40 minutos",
+     "obrigatorio": true
+    },
+    {
+     "id": "tarifa",
+     "rotulo": "Tarifa por kWh",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 0,90"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Calcule quanto custa por mês usar {{aparelho}} por {{uso}} ao dia."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Tarifa: {{tarifa}}.",
+     "se": "tarifa"
+    },
+    {
+     "parte": "formato",
+     "texto": "Mostre a conta passo a passo (potência × horas × dias ÷ 1000 × tarifa), o resultado e 4 formas de reduzir. Se eu não dei a tarifa, use um valor de exemplo e diga onde achar a minha na conta de luz."
+    }
+   ],
+   "exemplo": {
+    "aparelho": "chuveiro de 5.500 W",
+    "uso": "40 minutos",
+    "tarifa": "R$ 0,90"
+   },
+   "guia": {
+    "quando": "Quando a conta de luz subiu e você quer saber o que pesa.",
+    "adaptar": [
+     "Veja a potência na etiqueta do aparelho.",
+     "Use a tarifa com impostos da sua conta."
+    ],
+    "erros": [
+     "Confundir watts com kWh.",
+     "Esquecer bandeiras tarifárias."
+    ]
+   }
+  }
+ ]
+}

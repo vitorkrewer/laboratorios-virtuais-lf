@@ -27,7 +27,11 @@
     "dinheiro",
     "saude",
     "cidadania",
-    "primeiros"
+    "primeiros",
+    "viagens",
+    "compras",
+    "cozinha",
+    "bem-estar"
    ]
   },
   {
@@ -40,7 +44,8 @@
     "aulas",
     "professores",
     "pesquisa",
-    "didaticos"
+    "didaticos",
+    "aprender"
    ]
   },
   {
@@ -54,7 +59,30 @@
     "carreira",
     "decisoes",
     "criar",
-    "dados"
+    "dados",
+    "marketing",
+    "empreender"
+   ]
+  },
+  {
+   "id": "produtividade",
+   "titulo": "Produtividade e pesquisa",
+   "colecoes": [
+    "produtividade",
+    "comunicacao",
+    "reunioes",
+    "planilhas",
+    "pesquisa-web",
+    "automacao"
+   ]
+  },
+  {
+   "id": "criacao",
+   "titulo": "Imagens e conteúdo",
+   "colecoes": [
+    "imagens",
+    "redes",
+    "video-audio"
    ]
   },
   {
@@ -246,6 +274,86 @@
    "arquivo": "antigravity.json",
    "grupo": "ferramentas",
    "guia": "../ferramentas/#antigravity"
+  },
+  {
+   "id": "viagens",
+   "arquivo": "viagens.json",
+   "grupo": "pessoal"
+  },
+  {
+   "id": "compras",
+   "arquivo": "compras.json",
+   "grupo": "pessoal"
+  },
+  {
+   "id": "cozinha",
+   "arquivo": "cozinha.json",
+   "grupo": "pessoal"
+  },
+  {
+   "id": "bem-estar",
+   "arquivo": "bem-estar.json",
+   "grupo": "pessoal"
+  },
+  {
+   "id": "aprender",
+   "arquivo": "aprender.json",
+   "grupo": "estudo"
+  },
+  {
+   "id": "marketing",
+   "arquivo": "marketing.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "empreender",
+   "arquivo": "empreender.json",
+   "grupo": "trabalho"
+  },
+  {
+   "id": "produtividade",
+   "arquivo": "produtividade.json",
+   "grupo": "produtividade"
+  },
+  {
+   "id": "comunicacao",
+   "arquivo": "comunicacao.json",
+   "grupo": "produtividade"
+  },
+  {
+   "id": "reunioes",
+   "arquivo": "reunioes.json",
+   "grupo": "produtividade"
+  },
+  {
+   "id": "planilhas",
+   "arquivo": "planilhas.json",
+   "grupo": "produtividade"
+  },
+  {
+   "id": "pesquisa-web",
+   "arquivo": "pesquisa-web.json",
+   "grupo": "produtividade"
+  },
+  {
+   "id": "automacao",
+   "arquivo": "automacao.json",
+   "grupo": "produtividade"
+  },
+  {
+   "id": "imagens",
+   "arquivo": "imagens.json",
+   "grupo": "criacao"
+  },
+  {
+   "id": "redes",
+   "arquivo": "redes.json",
+   "grupo": "criacao"
+  },
+  {
+   "id": "video-audio",
+   "arquivo": "video-audio.json",
+   "grupo": "criacao"
   }
  ]
 }

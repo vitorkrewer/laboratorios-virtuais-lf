@@ -4,11 +4,12 @@
     'use strict';
     const K = window.PromptKit, $ = K.$, $$ = K.$$, esc = K.esc;
     /* outra página pode reaproveitar esta biblioteca com seus próprios dados (ex.: juridico/pecas/):
-       window.BL_CONFIG = { data, meta, metaRoot, store, emptyHtml, title } */
+       window.BL_CONFIG = { data, meta, metaRoot, store, emptyHtml, title, guias, comoUsar } */
     const CFG = window.BL_CONFIG || {};
     const DATA = CFG.data || '../dados/modelos/', META = CFG.meta || DATA;
     const ST = K.store(CFG.store || 'ia.biblioteca.v1');
-    let IDX, COLS = [], ALL = [], S, cur = null, jump = () => {};
+    let IDX, COLS = [], ALL = [], S, cur = null, jump = () => {}, GUIAS = {};
+    const COMO = CFG.comoUsar || (CFG.metaRoot ? CFG.metaRoot + 'como-usar/' : '../como-usar/');
     const F = { q: '', nivel: 'todos', col: 'todas', grupo: 'todos', page: 1 };
     const PER = 24;
     let lastSig = '';
@@ -75,7 +76,18 @@
             '<div class="bl-mmeta"><span class="bl-lv ' + m.nivel + '">' + esc(nivelLabel(m.nivel)) + '</span>' +
             (m.estude ? '<a href="' + m.estude.href + '"><i class="fa-solid fa-book"></i> Estude: ' + esc(m.estude.titulo) + '</a>' : '') + '</div>' +
             (c.aviso ? '<div class="lab-note bl-dica bl-aviso-m"><i class="fa-solid fa-triangle-exclamation"></i> ' + esc(c.aviso) + '</div>' : '') +
-            (m.dica ? '<div class="lab-note bl-dica"><i class="fa-solid fa-lightbulb"></i> ' + esc(m.dica) + '</div>' : '');
+            (m.dica ? '<div class="lab-note bl-dica"><i class="fa-solid fa-lightbulb"></i> ' + esc(m.dica) + '</div>' : '') +
+            guiaHtml(m.guia || GUIAS[keyOf(m)]);
+    }
+    /* guia didático do modelo: inline (m.guia) ou em dados/modelos/guias.json, chave "colecao/id" */
+    function guiaHtml(g) {
+        if (!g) return '';
+        const li = a => (a || []).map(x => '<li>' + esc(x) + '</li>').join('');
+        return '<details class="bl-guia"><summary><i class="fa-solid fa-compass"></i> Guia deste modelo <span>quando usar, como adaptar e erros comuns</span></summary><div class="bl-guia-b">' +
+            (g.quando ? '<div><h3><i class="fa-solid fa-clock"></i> Quando usar</h3><p>' + esc(g.quando) + '</p></div>' : '') +
+            (g.adaptar && g.adaptar.length ? '<div><h3><i class="fa-solid fa-sliders"></i> Como adaptar</h3><ul>' + li(g.adaptar) + '</ul></div>' : '') +
+            (g.erros && g.erros.length ? '<div><h3><i class="fa-solid fa-circle-exclamation"></i> Erros comuns</h3><ul>' + li(g.erros) + '</ul></div>' : '') +
+            '<p class="bl-guia-f">Na dúvida, toque em <strong>Exemplo</strong> para ver o modelo preenchido. Depois de enviar, confira a resposta: <a href="' + COMO + '">como usar prompts, passo a passo</a>.</p></div></details>';
     }
     function stateOf(m) { const k = keyOf(m); S.vals[k] = S.vals[k] || {}; S.opts[k] = S.opts[k] || {}; return { vals: S.vals[k], opts: S.opts[k] }; }
     function renderForm() { const st = stateOf(cur); $('#gpForm').innerHTML = K.formHtml(cur, K.effective(cur, st.vals)); $('#gpOpts').innerHTML = K.praticasHtml(cur, st.opts); $('#gpOpts').hidden = !$('#gpOpts').innerHTML; }
@@ -145,7 +157,10 @@
     Promise.all([K.loadJSON(DATA + 'indice.json'), K.loadJSON(META + 'partes.json'), K.loadJSON(META + 'praticas.json')]).then(([idx, partes, praticas]) => {
         if (CFG.metaRoot) Object.values(partes.partes || {}).forEach(p => { if (p.estude && /^\.\.\//.test(p.estude.href)) p.estude.href = CFG.metaRoot + p.estude.href.slice(3); });
         IDX = idx; K.setMeta(partes, praticas);
-        return Promise.all(idx.colecoes.map(c => K.loadJSON(DATA + c.arquivo)));
+        /* guias.json é opcional: a biblioteca principal o lê; outra página só se indicar BL_CONFIG.guias */
+        const gURL = CFG.guias !== undefined ? CFG.guias : (CFG.data ? null : DATA + 'guias.json');
+        const guias = gURL ? K.loadJSON(gURL).then(g => { GUIAS = g || {}; }).catch(() => {}) : Promise.resolve();
+        return Promise.all(idx.colecoes.map(c => K.loadJSON(DATA + c.arquivo)).concat([guias])).then(r => r.slice(0, idx.colecoes.length));
     }).then(cols => {
         COLS = cols;
         cols.forEach((c, i) => { c._grupo = IDX.colecoes[i].grupo; c._guia = IDX.colecoes[i].guia || ''; });

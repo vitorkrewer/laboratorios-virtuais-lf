@@ -1,0 +1,702 @@
+{
+ "id": "planilhas",
+ "titulo": "Planilhas e documentos",
+ "icone": "fa-table",
+ "cor": "#22c55e",
+ "descricao": "Fórmulas explicadas, tabelas, gráficos, modelos de planilha, documentos e formatação.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras"
+ ],
+ "praticasPadrao": {
+  "seguras": false
+ },
+ "modelos": [
+  {
+   "id": "pl-formula",
+   "titulo": "Fórmula explicada",
+   "resumo": "Do que você quer fazer à fórmula pronta",
+   "nivel": "iniciante",
+   "tags": [
+    "planilha",
+    "fórmula",
+    "excel",
+    "google sheets"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "programa",
+     "rotulo": "Programa",
+     "tipo": "select",
+     "opcoes": [
+      "Excel",
+      "Google Planilhas",
+      "LibreOffice Calc"
+     ],
+     "padrao": "Excel"
+    },
+    {
+     "id": "colunas",
+     "rotulo": "Como estão os dados",
+     "tipo": "area",
+     "placeholder": "Ex.: A: data, B: cliente, C: valor, D: status (pago ou aberto)",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "quero",
+     "rotulo": "O que quer calcular",
+     "tipo": "area",
+     "placeholder": "Ex.: total em aberto por cliente",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva a fórmula para {{programa}} que faz isto: {{quero}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Meus dados: {{colunas}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "A fórmula, onde colar, explicação de cada parte em linguagem simples, um exemplo com 3 linhas mostrando o resultado e o erro mais comum ao usar."
+    }
+   ],
+   "exemplo": {
+    "programa": "Excel",
+    "colunas": "A: data, B: cliente, C: valor, D: status (pago ou aberto)",
+    "quero": "total em aberto por cliente"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "dica": "Teste a fórmula numa cópia da planilha e confira com 2 ou 3 linhas feitas à mão.",
+   "guia": {
+    "quando": "Quando você sabe o que quer calcular, mas não a fórmula.",
+    "adaptar": [
+     "Diga se a planilha usa vírgula ou ponto e vírgula entre argumentos (depende do idioma).",
+     "Cole o erro que apareceu, se houver."
+    ],
+    "erros": [
+     "Não dizer o programa: as funções mudam.",
+     "Usar sem conferir o resultado."
+    ]
+   }
+  },
+  {
+   "id": "pl-modelo",
+   "titulo": "Criar uma planilha do zero",
+   "resumo": "Colunas, fórmulas e formatação",
+   "nivel": "iniciante",
+   "tags": [
+    "planilha",
+    "modelo",
+    "controle",
+    "organização"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quê",
+     "tipo": "texto",
+     "placeholder": "Ex.: controlar as vendas de uma loja pequena",
+     "obrigatorio": true
+    },
+    {
+     "id": "programa",
+     "rotulo": "Programa",
+     "tipo": "select",
+     "opcoes": [
+      "Excel",
+      "Google Planilhas",
+      "LibreOffice Calc"
+     ],
+     "padrao": "Google Planilhas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Desenhe uma planilha no {{programa}} para: {{para}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Abas sugeridas, colunas de cada aba com o tipo de dado, fórmulas dos totais e resumos, validação de dados (listas suspensas) e formatação condicional útil. Passo a passo para montar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Simples para quem sabe o básico."
+    }
+   ],
+   "exemplo": {
+    "para": "controlar as vendas de uma loja pequena",
+    "programa": "Google Planilhas"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Quando você controla algo no papel ou em anotações soltas.",
+    "adaptar": [
+     "Comece com poucas colunas e aumente depois.",
+     "Use uma aba só para dados e outra para resumos."
+    ],
+    "erros": [
+     "Misturar dados e cálculos na mesma área.",
+     "Datas digitadas como texto."
+    ]
+   }
+  },
+  {
+   "id": "pl-grafico",
+   "titulo": "Escolher e montar um gráfico",
+   "resumo": "O gráfico certo para a mensagem",
+   "nivel": "iniciante",
+   "tags": [
+    "gráfico",
+    "planilha",
+    "visualização",
+    "dados"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "dados",
+     "rotulo": "Que dados você tem",
+     "tipo": "area",
+     "placeholder": "Ex.: vendas mensais de 3 produtos em 2025",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "mensagem",
+     "rotulo": "O que quer mostrar",
+     "tipo": "texto",
+     "placeholder": "Ex.: o produto B cresceu e o A caiu",
+     "obrigatorio": true
+    },
+    {
+     "id": "programa",
+     "rotulo": "Programa",
+     "tipo": "select",
+     "opcoes": [
+      "Excel",
+      "Google Planilhas",
+      "LibreOffice Calc"
+     ],
+     "padrao": "Excel"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a fazer um gráfico no {{programa}} que mostre: {{mensagem}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Dados: {{dados}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tipo de gráfico recomendado e por quê, alternativa, como montar passo a passo, título que diga a conclusão e 3 ajustes de formatação que deixam mais claro."
+    }
+   ],
+   "exemplo": {
+    "dados": "vendas mensais de 3 produtos em 2025",
+    "mensagem": "o produto B cresceu e o A caiu",
+    "programa": "Excel"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   },
+   "guia": {
+    "quando": "Antes de colocar números num relatório ou apresentação.",
+    "adaptar": [
+     "Use o título para dizer a conclusão.",
+     "Destaque com cor só o que importa."
+    ],
+    "erros": [
+     "Pizza com muitas fatias.",
+     "Eixo que não começa em zero sem avisar."
+    ]
+   }
+  },
+  {
+   "id": "pl-erro",
+   "titulo": "Consertar uma fórmula com erro",
+   "resumo": "#N/D, #VALOR!, #REF! e resultados estranhos",
+   "nivel": "iniciante",
+   "tags": [
+    "erro",
+    "fórmula",
+    "procv",
+    "excel"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "formula",
+     "rotulo": "A fórmula",
+     "tipo": "area",
+     "placeholder": "Ex.: =PROCV(A2;Clientes!A:C;3;0)",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "erro",
+     "rotulo": "O erro ou o resultado errado",
+     "tipo": "texto",
+     "placeholder": "Ex.: #N/D em algumas linhas",
+     "obrigatorio": true
+    },
+    {
+     "id": "dados",
+     "rotulo": "Como estão os dados (opcional)",
+     "tipo": "area",
+     "placeholder": "Ex.: códigos com espaço no fim em algumas linhas",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Esta fórmula dá {{erro}}: {{formula}}. Me ajude a encontrar o problema."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Sobre os dados: {{dados}}.",
+     "se": "dados"
+    },
+    {
+     "parte": "formato",
+     "texto": "Causas mais prováveis em ordem, como testar cada uma e a fórmula corrigida. Se fizer sentido, uma alternativa mais robusta (por exemplo, PROCX ou SEERRO)."
+    }
+   ],
+   "exemplo": {
+    "formula": "=PROCV(A2;Clientes!A:C;3;0)",
+    "erro": "#N/D em algumas linhas",
+    "dados": "códigos com espaço no fim em algumas linhas"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Quando a fórmula dá erro e você não sabe por quê.",
+    "adaptar": [
+     "Cole exemplos das células que dão erro.",
+     "Teste numa linha antes de arrastar."
+    ],
+    "erros": [
+     "Esconder o erro com SEERRO sem entender a causa.",
+     "Não dizer o programa e o idioma."
+    ]
+   }
+  },
+  {
+   "id": "pl-limpar",
+   "titulo": "Padronizar dados bagunçados",
+   "resumo": "Nomes, datas, CPFs e duplicados",
+   "nivel": "intermediario",
+   "tags": [
+    "limpeza de dados",
+    "planilha",
+    "duplicados",
+    "padronizar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "problemas",
+     "rotulo": "Problemas nos dados",
+     "tipo": "area",
+     "placeholder": "Ex.: nomes em maiúsculas e minúsculas, datas em formatos diferentes, linhas repetidas",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "programa",
+     "rotulo": "Programa",
+     "tipo": "select",
+     "opcoes": [
+      "Excel",
+      "Google Planilhas",
+      "LibreOffice Calc"
+     ],
+     "padrao": "Excel"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me dê um passo a passo para limpar estes dados no {{programa}}: {{problemas}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada problema: a fórmula ou ferramenta (localizar e substituir, remover duplicatas, texto para colunas), onde aplicar e como conferir. Comece por 'faça uma cópia'."
+    }
+   ],
+   "exemplo": {
+    "problemas": "nomes em maiúsculas e minúsculas, datas em formatos diferentes, linhas repetidas, espaços extras",
+    "programa": "Excel"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Antes de analisar dados que vieram de várias fontes.",
+    "adaptar": [
+     "Trabalhe numa cópia.",
+     "Anote os passos para repetir no mês seguinte."
+    ],
+    "erros": [
+     "Apagar duplicados sem conferir se eram mesmo iguais.",
+     "Colar dados pessoais de clientes num assistente sem necessidade."
+    ]
+   }
+  },
+  {
+   "id": "pl-tabela-dinamica",
+   "titulo": "Resumo com tabela dinâmica",
+   "resumo": "Totais por categoria, mês ou responsável",
+   "nivel": "intermediario",
+   "tags": [
+    "tabela dinâmica",
+    "pivot",
+    "resumo",
+    "excel"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "colunas",
+     "rotulo": "Colunas da sua tabela",
+     "tipo": "area",
+     "placeholder": "Ex.: data, vendedor, produto, região, valor",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "pergunta",
+     "rotulo": "Pergunta que quer responder",
+     "tipo": "texto",
+     "placeholder": "Ex.: quanto cada vendedor vendeu por mês",
+     "obrigatorio": true
+    },
+    {
+     "id": "programa",
+     "rotulo": "Programa",
+     "tipo": "select",
+     "opcoes": [
+      "Excel",
+      "Google Planilhas",
+      "LibreOffice Calc"
+     ],
+     "padrao": "Excel"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique como montar uma tabela dinâmica no {{programa}} para responder: {{pergunta}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Colunas: {{colunas}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Passo a passo: o que vai em linhas, colunas, valores e filtros; como agrupar datas por mês; como atualizar quando entrar dado novo. Mostre como fica o resultado num exemplo pequeno."
+    }
+   ],
+   "exemplo": {
+    "colunas": "data, vendedor, produto, região, valor",
+    "pergunta": "quanto cada vendedor vendeu por mês",
+    "programa": "Excel"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Quando você precisa de totais por categoria sem escrever fórmulas.",
+    "adaptar": [
+     "Transforme os dados em tabela antes.",
+     "Atualize a dinâmica depois de incluir dados."
+    ],
+    "erros": [
+     "Dados com linhas em branco e títulos repetidos no meio.",
+     "Esquecer de atualizar."
+    ]
+   }
+  },
+  {
+   "id": "pl-documento",
+   "titulo": "Estrutura de documento",
+   "resumo": "Relatório, manual ou proposta com seções e modelo",
+   "nivel": "iniciante",
+   "tags": [
+    "documento",
+    "estrutura",
+    "manual",
+    "relatório"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tipo",
+     "rotulo": "Tipo de documento",
+     "tipo": "texto",
+     "placeholder": "Ex.: manual de procedimentos da recepção",
+     "obrigatorio": true
+    },
+    {
+     "id": "leitor",
+     "rotulo": "Quem vai ler",
+     "tipo": "texto",
+     "placeholder": "Ex.: recepcionistas novas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha a estrutura de um {{tipo}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Leitores: {{leitor}}.",
+     "se": "leitor"
+    },
+    {
+     "parte": "formato",
+     "texto": "Sumário com seções e subseções, o que vai em cada uma em uma frase, elementos úteis (tabelas, listas de verificação, exemplos) e um modelo de página para preencher."
+    }
+   ],
+   "exemplo": {
+    "tipo": "manual de procedimentos da recepção",
+    "leitor": "recepcionistas novas"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   },
+   "guia": {
+    "quando": "Antes de escrever um documento longo.",
+    "adaptar": [
+     "Aprove a estrutura antes de escrever.",
+     "Escreva uma seção por vez com a IA."
+    ],
+    "erros": [
+     "Pedir o documento inteiro de uma vez.",
+     "Esquecer quem vai ler."
+    ]
+   }
+  },
+  {
+   "id": "pl-formatar-texto",
+   "titulo": "Formatar e padronizar um texto",
+   "resumo": "Títulos, listas e estilo consistente",
+   "nivel": "iniciante",
+   "tags": [
+    "formatação",
+    "texto",
+    "documento",
+    "padronizar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "saida",
+     "rotulo": "Para onde vai",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "word",
+       "rotulo": "Word ou Docs",
+       "valor": "editor de textos (Word ou Google Docs), com títulos e listas"
+      },
+      {
+       "id": "md",
+       "rotulo": "Markdown",
+       "valor": "Markdown"
+      },
+      {
+       "id": "email",
+       "rotulo": "e-mail",
+       "valor": "e-mail"
+      }
+     ],
+     "padrao": "word"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Formate o texto que vou colar para {{saida}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Títulos claros, parágrafos curtos, listas onde houver enumeração, negrito só nos termos-chave e padronização de datas, números e maiúsculas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não mude o conteúdo nem corte informações; só a forma."
+    }
+   ],
+   "exemplo": {
+    "saida": "word"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   },
+   "praticasPadrao": {
+    "material": true
+   },
+   "guia": {
+    "quando": "Quando você tem um texto certo, mas bagunçado.",
+    "adaptar": [
+     "Use os estilos de título do editor, não só negrito.",
+     "Compare com o original para garantir que nada sumiu."
+    ],
+    "erros": [
+     "Deixar a IA 'melhorar' o conteúdo sem pedir.",
+     "Formatação pesada demais."
+    ]
+   }
+  },
+  {
+   "id": "pl-macro",
+   "titulo": "Automatizar uma tarefa repetitiva na planilha",
+   "resumo": "Macro, script ou fórmula que evita trabalho manual",
+   "nivel": "avancado",
+   "tags": [
+    "macro",
+    "vba",
+    "apps script",
+    "automação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "programa",
+     "rotulo": "Programa",
+     "tipo": "select",
+     "opcoes": [
+      "Excel (VBA)",
+      "Google Planilhas (Apps Script)"
+     ],
+     "padrao": "Google Planilhas (Apps Script)"
+    },
+    {
+     "id": "tarefa_rep",
+     "rotulo": "O que você faz toda vez",
+     "tipo": "area",
+     "placeholder": "Ex.: copiar as linhas com status 'pago' para outra aba e apagar da original",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um script para {{programa}} que automatize: {{tarefa_rep}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "O código comentado em português, como instalar e rodar passo a passo, o que ele altera e como desfazer."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Antes de apagar ou mover dados, o script deve criar uma cópia de segurança da aba. Explique os riscos."
+    }
+   ],
+   "exemplo": {
+    "programa": "Google Planilhas (Apps Script)",
+    "tarefa_rep": "copiar as linhas com status 'pago' para a aba Arquivo e apagar da aba Abertos"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/ia-para-programar",
+    "titulo": "IA para programar"
+   },
+   "dica": "Teste o script numa cópia do arquivo antes de usar na planilha real.",
+   "guia": {
+    "quando": "Quando você repete os mesmos cliques toda semana.",
+    "adaptar": [
+     "Descreva a tarefa como se ensinasse uma pessoa.",
+     "Peça para o script registrar o que fez."
+    ],
+    "erros": [
+     "Rodar código que você não entende na planilha original.",
+     "Script sem cópia de segurança."
+    ]
+   }
+  },
+  {
+   "id": "pl-ler-planilha",
+   "titulo": "Entender uma planilha que alguém fez",
+   "resumo": "O que cada aba e fórmula faz",
+   "nivel": "intermediario",
+   "tags": [
+    "planilha",
+    "entender",
+    "herdar",
+    "fórmulas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conteudo",
+     "rotulo": "Estrutura e fórmulas",
+     "tipo": "area",
+     "placeholder": "Cole os nomes das abas, os cabeçalhos e as fórmulas principais",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique como funciona esta planilha."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Estrutura: {{conteudo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para que serve cada aba, de onde vêm os dados, o que cada fórmula principal calcula, onde é seguro mexer e onde não. Aponte riscos (valores fixos no meio de fórmulas, referências quebradas)."
+    }
+   ],
+   "exemplo": {
+    "conteudo": "Abas: Lançamentos, Resumo, Parâmetros\nResumo!B2: =SOMASES(Lançamentos!D:D;Lançamentos!B:B;A2;Lançamentos!E:E;\"pago\")\nResumo!C2: =B2*Parâmetros!B1"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Quando você herdou uma planilha de outra pessoa.",
+    "adaptar": [
+     "Mostre as fórmulas (no Excel, Ctrl + ` exibe todas).",
+     "Documente o que descobrir numa aba 'Leia-me'."
+    ],
+    "erros": [
+     "Alterar sem entender e quebrar os cálculos.",
+     "Colar dados sensíveis em vez da estrutura."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,610 @@
+{
+ "id": "cozinha",
+ "titulo": "Cozinha e alimentação",
+ "icone": "fa-utensils",
+ "cor": "#f59e0b",
+ "descricao": "Receitas com o que tem em casa, marmitas, aproveitamento, festas, adaptações e lista de compras.",
+ "praticas": [
+  "perguntar"
+ ],
+ "modelos": [
+  {
+   "id": "cz-com-o-que-tem",
+   "titulo": "Receita com o que tem na geladeira",
+   "resumo": "Sem ir ao mercado",
+   "nivel": "iniciante",
+   "tags": [
+    "receita",
+    "geladeira",
+    "aproveitamento",
+    "cozinha"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ingredientes",
+     "rotulo": "O que você tem",
+     "tipo": "area",
+     "placeholder": "Ex.: 3 ovos, meio repolho, arroz de ontem, cenoura, queijo",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 30 minutos"
+    },
+    {
+     "id": "restricoes",
+     "rotulo": "Restrições",
+     "tipo": "texto",
+     "placeholder": "Ex.: sem glúten"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira 3 receitas usando principalmente: {{ingredientes}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#tempo}}Tempo: {{tempo}}. {{/tempo}}{{#restricoes}}Restrições: {{restricoes}}.{{/restricoes}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada uma: nome, o que mais precisa (só itens básicos de despensa), passo a passo numerado e rendimento. Marque a mais rápida."
+    }
+   ],
+   "exemplo": {
+    "ingredientes": "3 ovos, meio repolho, arroz de ontem, cenoura, queijo",
+    "tempo": "30 minutos",
+    "restricoes": "sem glúten"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/casa",
+    "titulo": "Em casa: cozinha, viagens, estudos e contas"
+   },
+   "guia": {
+    "quando": "Quando você abre a geladeira e não sabe o que fazer.",
+    "adaptar": [
+     "Diga quais utensílios tem (forno, airfryer).",
+     "Peça uma versão para criança, se for o caso."
+    ],
+    "erros": [
+     "Esquecer de dizer alergias.",
+     "Seguir tempos de cozimento sem olhar o ponto."
+    ]
+   }
+  },
+  {
+   "id": "cz-marmitas",
+   "titulo": "Marmitas da semana",
+   "resumo": "Cardápio, compras e ordem de preparo",
+   "nivel": "intermediario",
+   "tags": [
+    "marmita",
+    "meal prep",
+    "congelar",
+    "cozinha"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "refeicoes",
+     "rotulo": "Quantas marmitas",
+     "tipo": "texto",
+     "placeholder": "Ex.: 10 almoços para 2 pessoas",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo para cozinhar",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3 horas no domingo",
+     "obrigatorio": true
+    },
+    {
+     "id": "preferencias",
+     "rotulo": "Preferências",
+     "tipo": "texto",
+     "placeholder": "Ex.: frango e legumes, pouca fritura"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje {{refeicoes}} cozinhando em {{tempo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Preferências: {{preferencias}}.",
+     "se": "preferencias"
+    },
+    {
+     "parte": "formato",
+     "texto": "Cardápio com 3 combinações para não enjoar, lista de compras por seção, ordem de preparo para aproveitar o forno e o fogão ao mesmo tempo, como congelar e por quanto tempo cada item dura na geladeira e no freezer."
+    }
+   ],
+   "exemplo": {
+    "refeicoes": "10 almoços para 2 pessoas",
+    "tempo": "3 horas no domingo",
+    "preferencias": "frango e legumes, pouca fritura"
+   },
+   "dica": "Siga as orientações de conservação dos alimentos e descongele na geladeira.",
+   "guia": {
+    "quando": "Para quem quer comer comida de casa a semana toda cozinhando uma vez.",
+    "adaptar": [
+     "Etiquete com data.",
+     "Varie molhos e temperos."
+    ],
+    "erros": [
+     "Congelar alimentos que perdem textura (batata cozida, folhas).",
+     "Deixar esfriando fora da geladeira por horas."
+    ]
+   }
+  },
+  {
+   "id": "cz-adaptar",
+   "titulo": "Adaptar uma receita",
+   "resumo": "Sem lactose, sem glúten, mais leve ou para mais pessoas",
+   "nivel": "iniciante",
+   "tags": [
+    "adaptar receita",
+    "sem lactose",
+    "sem glúten",
+    "porções"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "receita",
+     "rotulo": "A receita",
+     "tipo": "area",
+     "placeholder": "Cole os ingredientes e o modo de preparo",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "adaptacao",
+     "rotulo": "Adaptação",
+     "tipo": "texto",
+     "placeholder": "Ex.: sem lactose e para 12 pessoas",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Adapte esta receita: {{adaptacao}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Receita: {{receita}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Lista de ingredientes nova com as quantidades, o que muda no preparo e no resultado (textura, sabor, tempo) e cuidados com contaminação cruzada, quando for o caso."
+    }
+   ],
+   "exemplo": {
+    "receita": "Bolo: 3 ovos, 2 xícaras de farinha, 1 xícara de leite, 1/2 xícara de manteiga, 1,5 xícara de açúcar, 1 colher de fermento",
+    "adaptacao": "sem lactose e para 12 pessoas"
+   },
+   "guia": {
+    "quando": "Quando a receita é ótima, mas não serve para quem vai comer.",
+    "adaptar": [
+     "Teste a versão adaptada antes da festa.",
+     "Confira rótulos dos substitutos."
+    ],
+    "erros": [
+     "Multiplicar fermento e sal na mesma proporção sem ajustar.",
+     "Para alergia grave, confiar só na adaptação sem cuidado na cozinha."
+    ]
+   }
+  },
+  {
+   "id": "cz-festa",
+   "titulo": "Comida para festa ou reunião",
+   "resumo": "Quantidades por pessoa e cronograma",
+   "nivel": "intermediario",
+   "tags": [
+    "festa",
+    "quantidades",
+    "buffet",
+    "churrasco"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "evento",
+     "rotulo": "Evento",
+     "tipo": "texto",
+     "placeholder": "Ex.: aniversário com 30 adultos e 10 crianças, à noite",
+     "obrigatorio": true
+    },
+    {
+     "id": "cardapio",
+     "rotulo": "Cardápio pensado",
+     "tipo": "texto",
+     "placeholder": "Ex.: salgados, cachorro-quente, bolo"
+    },
+    {
+     "id": "orcamento",
+     "rotulo": "Orçamento",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 800"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Calcule as quantidades de comida e bebida para: {{evento}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#cardapio}}Cardápio: {{cardapio}}. {{/cardapio}}{{#orcamento}}Orçamento: {{orcamento}}.{{/orcamento}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com item, quantidade por pessoa, total e uma estimativa de custo marcada [VERIFICAR]. Cronograma de preparo de 2 dias antes até a hora da festa."
+    }
+   ],
+   "exemplo": {
+    "evento": "aniversário com 30 adultos e 10 crianças, à noite",
+    "cardapio": "salgados, cachorro-quente, bolo",
+    "orcamento": "R$ 800"
+   },
+   "guia": {
+    "quando": "Antes de comprar comida para muita gente.",
+    "adaptar": [
+     "Pergunte sobre restrições dos convidados.",
+     "Compre 10% a mais de bebida não alcoólica."
+    ],
+    "erros": [
+     "Calcular só pela fome dos adultos.",
+     "Deixar tudo para fazer no dia."
+    ]
+   }
+  },
+  {
+   "id": "cz-aproveitamento",
+   "titulo": "Aproveitar sobras e cascas",
+   "resumo": "Menos desperdício na cozinha",
+   "nivel": "iniciante",
+   "tags": [
+    "aproveitamento",
+    "desperdício",
+    "sobras",
+    "economia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "sobras",
+     "rotulo": "Sobras e partes que costuma jogar fora",
+     "tipo": "area",
+     "placeholder": "Ex.: talos de brócolis, casca de abóbora, pão amanhecido, arroz",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira formas de aproveitar: {{sobras}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada item: 2 ideias de preparo simples, como armazenar e por quanto tempo. Inclua os cuidados de higiene."
+    }
+   ],
+   "exemplo": {
+    "sobras": "talos de brócolis, casca de abóbora, pão amanhecido, arroz de ontem"
+   },
+   "guia": {
+    "quando": "Quando sobra comida e você quer jogar menos fora.",
+    "adaptar": [
+     "Lave bem cascas e talos.",
+     "Use sobras em até 2 a 3 dias, guardadas na geladeira."
+    ],
+    "erros": [
+     "Reaproveitar comida que ficou fora da geladeira por horas.",
+     "Esquecer a sobra no fundo da geladeira."
+    ]
+   }
+  },
+  {
+   "id": "cz-cardapio-crianca",
+   "titulo": "Comida que a criança come",
+   "resumo": "Apresentar alimentos novos sem briga",
+   "nivel": "iniciante",
+   "tags": [
+    "crianças",
+    "seletividade",
+    "alimentação infantil"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idade",
+     "rotulo": "Idade",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "situacao",
+     "rotulo": "Situação",
+     "tipo": "area",
+     "placeholder": "Ex.: só come arroz, macarrão e frango; recusa legumes",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude com a alimentação de uma criança de {{idade}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Estratégias para apresentar alimentos novos, 5 receitas que misturam o que ela já come com algo novo, como envolver a criança no preparo e sinais de que vale procurar pediatra ou nutricionista."
+    }
+   ],
+   "exemplo": {
+    "idade": "4 anos",
+    "situacao": "só come arroz, macarrão e frango; recusa legumes"
+   },
+   "guia": {
+    "quando": "Quando a criança come poucas coisas e as refeições viram disputa.",
+    "adaptar": [
+     "Ofereça o novo várias vezes, sem pressão.",
+     "Coma junto o mesmo prato."
+    ],
+    "erros": [
+     "Forçar ou premiar com doce.",
+     "Ignorar perda de peso ou recusa extrema: procure o pediatra."
+    ]
+   }
+  },
+  {
+   "id": "cz-tecnica",
+   "titulo": "Explicar uma técnica de cozinha",
+   "resumo": "Ponto da carne, arroz soltinho, massa de pão",
+   "nivel": "iniciante",
+   "tags": [
+    "técnica",
+    "culinária",
+    "aprender a cozinhar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tecnica",
+     "rotulo": "O que quer aprender",
+     "tipo": "texto",
+     "placeholder": "Ex.: deixar o arroz soltinho",
+     "obrigatorio": true
+    },
+    {
+     "id": "equipamento",
+     "rotulo": "Equipamento",
+     "tipo": "texto",
+     "placeholder": "Ex.: panela comum e fogão a gás"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ensine a {{tecnica}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Tenho: {{equipamento}}.",
+     "se": "equipamento"
+    },
+    {
+     "parte": "formato",
+     "texto": "Passo a passo com o porquê de cada passo, sinais de que está dando certo, 3 erros comuns e como consertar se der errado."
+    }
+   ],
+   "exemplo": {
+    "tecnica": "deixar o arroz soltinho",
+    "equipamento": "panela comum e fogão a gás"
+   },
+   "guia": {
+    "quando": "Quando uma preparação básica nunca dá certo.",
+    "adaptar": [
+     "Pergunte o porquê: ajuda a acertar sem receita.",
+     "Faça duas vezes seguidas para fixar."
+    ],
+    "erros": [
+     "Mudar muitas coisas ao mesmo tempo.",
+     "Ignorar a diferença do seu fogão ou panela."
+    ]
+   }
+  },
+  {
+   "id": "cz-lanche-escola",
+   "titulo": "Lanches para a escola",
+   "resumo": "Práticos, variados e que não estragam",
+   "nivel": "iniciante",
+   "tags": [
+    "lanche",
+    "escola",
+    "crianças",
+    "lancheira"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idade",
+     "rotulo": "Idade",
+     "tipo": "texto",
+     "placeholder": "Ex.: 7 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "regras",
+     "rotulo": "Regras da escola ou restrições",
+     "tipo": "texto",
+     "placeholder": "Ex.: escola proíbe doces e amendoim"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira lanches para a escola de uma criança de {{idade}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Regras: {{regras}}.",
+     "se": "regras"
+    },
+    {
+     "parte": "formato",
+     "texto": "Cardápio de 2 semanas sem repetir, o que preparar na véspera, como manter fresco até o horário do lanche e uma lista de compras."
+    }
+   ],
+   "exemplo": {
+    "idade": "7 anos",
+    "regras": "escola proíbe doces e amendoim"
+   },
+   "guia": {
+    "quando": "Para fugir do mesmo lanche todo dia.",
+    "adaptar": [
+     "Deixe a criança escolher entre duas opções.",
+     "Use lancheira térmica para itens que precisam de frio."
+    ],
+    "erros": [
+     "Itens que estragam fora da geladeira.",
+     "Ignorar alergias da turma."
+    ]
+   }
+  },
+  {
+   "id": "cz-churrasco",
+   "titulo": "Churrasco ou almoço de família",
+   "resumo": "Quantidades, acompanhamentos e divisão de custos",
+   "nivel": "iniciante",
+   "tags": [
+    "churrasco",
+    "almoço",
+    "família",
+    "quantidades"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pessoas",
+     "rotulo": "Quantas pessoas",
+     "tipo": "texto",
+     "placeholder": "Ex.: 15 adultos e 5 crianças",
+     "obrigatorio": true
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Tipo",
+     "tipo": "texto",
+     "placeholder": "Ex.: churrasco no sábado ao meio-dia"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um almoço ou churrasco para {{pessoas}}{{#tipo}} ({{tipo}}){{/tipo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Quantidades de carne, acompanhamentos e bebidas, opção vegetariana, lista de compras, divisão de custos por adulto e o que cada um pode levar."
+    }
+   ],
+   "exemplo": {
+    "pessoas": "15 adultos e 5 crianças",
+    "tipo": "churrasco no sábado ao meio-dia"
+   },
+   "guia": {
+    "quando": "Antes de organizar um encontro com comida.",
+    "adaptar": [
+     "Confirme o número de pessoas na véspera.",
+     "Peça a divisão por PIX antes da compra."
+    ],
+    "erros": [
+     "Esquecer quem não come carne.",
+     "Comprar sem lista e gastar o dobro."
+    ]
+   }
+  },
+  {
+   "id": "cz-cardapio-economico",
+   "titulo": "Cardápio econômico do mês",
+   "resumo": "Comer bem gastando pouco",
+   "nivel": "intermediario",
+   "tags": [
+    "economia",
+    "cardápio",
+    "mercado",
+    "orçamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pessoas",
+     "rotulo": "Pessoas",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4 pessoas",
+     "obrigatorio": true
+    },
+    {
+     "id": "valor",
+     "rotulo": "Valor para o mês",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 900",
+     "obrigatorio": true
+    },
+    {
+     "id": "regiao",
+     "rotulo": "Região",
+     "tipo": "texto",
+     "placeholder": "Ex.: interior de Minas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um cardápio mensal econômico para {{pessoas}} com {{valor}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Região: {{regiao}}.",
+     "se": "regiao"
+    },
+    {
+     "parte": "formato",
+     "texto": "Base de compras do mês, cardápio de uma semana-modelo que se repete com variações, aproveitamento de sobras e as 5 trocas que mais economizam. Marque preços como [ESTIMATIVA]."
+    }
+   ],
+   "exemplo": {
+    "pessoas": "4 pessoas",
+    "valor": "R$ 900",
+    "regiao": "interior de Minas"
+   },
+   "guia": {
+    "quando": "Quando o dinheiro da comida está apertado.",
+    "adaptar": [
+     "Compre da época e em feiras.",
+     "Planeje com o que a família gosta."
+    ],
+    "erros": [
+     "Cortar proteína e frutas primeiro.",
+     "Confiar em preços estimados sem conferir."
+    ]
+   }
+  }
+ ]
+}

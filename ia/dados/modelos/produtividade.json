@@ -1,0 +1,923 @@
+{
+ "id": "produtividade",
+ "titulo": "Produtividade e organização",
+ "icone": "fa-list-check",
+ "cor": "#34d399",
+ "descricao": "Planejar o dia e a semana, priorizar, organizar tarefas, criar listas e rotinas que cabem na vida real.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "revisar"
+ ],
+ "modelos": [
+  {
+   "id": "pd-dia",
+   "titulo": "Planejar o meu dia",
+   "resumo": "Agenda realista com prioridades e pausas",
+   "nivel": "iniciante",
+   "tags": [
+    "produtividade",
+    "agenda",
+    "planejamento",
+    "dia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tarefas",
+     "rotulo": "O que precisa fazer hoje",
+     "tipo": "area",
+     "placeholder": "Ex.: relatório, ligar para o banco, mercado, academia, responder e-mails",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "horario",
+     "rotulo": "Horário disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: das 8h às 18h, almoço às 12h",
+     "obrigatorio": true
+    },
+    {
+     "id": "energia",
+     "rotulo": "Quando você rende mais (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: de manhã"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize o meu dia com estas tarefas: {{tarefas}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Tenho este horário: {{horario}}.{{#energia}} Rendo mais {{energia}}.{{/energia}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com horário, tarefa e tempo estimado. Coloque o mais importante e difícil no horário em que rendo mais, agrupe tarefas parecidas, inclua pausas curtas e deixe 20% de folga para imprevistos. No fim, diga o que cortar se o dia apertar."
+    }
+   ],
+   "exemplo": {
+    "tarefas": "relatório mensal, ligar para o banco, mercado, academia, responder e-mails",
+    "horario": "das 8h às 18h, almoço às 12h",
+    "energia": "de manhã"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   },
+   "dica": "Planejar o dia com 100% ocupado garante atraso: a folga é parte do plano.",
+   "guia": {
+    "quando": "No começo do dia, quando há muitas coisas e você não sabe por onde começar.",
+    "adaptar": [
+     "Diga quanto tempo cada tarefa costuma levar: a estimativa da IA é genérica.",
+     "Marque o que tem horário fixo (reunião, médico)."
+    ],
+    "erros": [
+     "Encher o dia sem folga.",
+     "Não dizer o que é prioridade: a IA ordena pelo palpite dela."
+    ]
+   }
+  },
+  {
+   "id": "pd-semana",
+   "titulo": "Planejar a semana",
+   "resumo": "Metas, blocos de tempo e revisão no fim",
+   "nivel": "iniciante",
+   "tags": [
+    "produtividade",
+    "semana",
+    "planejamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "metas",
+     "rotulo": "O que quer concluir na semana",
+     "tipo": "area",
+     "placeholder": "Ex.: entregar a proposta, estudar 5 horas, organizar a casa",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "fixos",
+     "rotulo": "Compromissos fixos",
+     "tipo": "area",
+     "placeholder": "Ex.: aula terça e quinta 19h; reunião segunda 9h",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o planejamento da minha semana para concluir: {{metas}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Compromissos fixos: {{fixos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Uma tabela de segunda a domingo com blocos de tempo para cada meta, sem encostar nos compromissos. Indique as 3 prioridades da semana, um bloco de revisão na sexta e um dia mais leve."
+    }
+   ],
+   "exemplo": {
+    "metas": "entregar a proposta, estudar 5 horas, organizar a casa",
+    "fixos": "aula terça e quinta 19h; reunião segunda 9h"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   },
+   "guia": {
+    "quando": "No domingo ou na segunda de manhã, para não viver a semana apagando incêndio.",
+    "adaptar": [
+     "Divida metas grandes em pedaços de 1 a 2 horas.",
+     "Na sexta, cole o que foi feito e peça uma revisão."
+    ],
+    "erros": [
+     "Colocar metas sem tempo reservado: elas viram desejo.",
+     "Esquecer descanso e deslocamentos."
+    ]
+   }
+  },
+  {
+   "id": "pd-priorizar",
+   "titulo": "Priorizar uma lista de tarefas",
+   "resumo": "Urgente, importante e o que pode sair",
+   "nivel": "iniciante",
+   "tags": [
+    "produtividade",
+    "prioridades",
+    "eisenhower",
+    "tarefas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "lista",
+     "rotulo": "Lista de tarefas",
+     "tipo": "area",
+     "placeholder": "Cole a lista, uma por linha",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo principal deste período",
+     "tipo": "texto",
+     "placeholder": "Ex.: fechar o trimestre sem atrasos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Priorize esta lista de tarefas: {{lista}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Meu objetivo principal agora é: {{objetivo}}.",
+     "se": "objetivo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Classifique numa matriz de 4 quadros: urgente e importante (fazer já), importante e não urgente (agendar), urgente e não importante (delegar ou fazer rápido), nem um nem outro (eliminar). Depois, as 3 primeiras ações de hoje e uma pergunta para eu confirmar o que você não soube classificar."
+    }
+   ],
+   "exemplo": {
+    "lista": "responder fornecedor\natualizar planilha de custos\npreparar apresentação de sexta\nlimpar caixa de e-mail\nmarcar dentista",
+    "objetivo": "fechar o trimestre sem atrasos"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "dica": "Você conhece prazos e consequências que a IA não conhece: corrija a classificação.",
+   "guia": {
+    "quando": "Quando a lista ficou grande e tudo parece urgente.",
+    "adaptar": [
+     "Acrescente prazos e consequências ao lado de cada tarefa.",
+     "Peça para eliminar no mínimo 2 itens."
+    ],
+    "erros": [
+     "Aceitar a classificação sem conferir prazos reais.",
+     "Deixar tarefas vagas ('projeto X'): escreva a próxima ação concreta."
+    ]
+   }
+  },
+  {
+   "id": "pd-dividir",
+   "titulo": "Dividir uma tarefa grande em passos",
+   "resumo": "Da tarefa que trava à primeira ação de 15 minutos",
+   "nivel": "iniciante",
+   "tags": [
+    "produtividade",
+    "procrastinação",
+    "passos",
+    "tarefas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tarefa_grande",
+     "rotulo": "A tarefa que está travando",
+     "tipo": "area",
+     "placeholder": "Ex.: organizar a documentação para o imposto de renda",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Prazo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 15 dias"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Divida esta tarefa em passos pequenos: {{tarefa_grande}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Prazo: {{prazo}}.",
+     "se": "prazo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Lista numerada de passos que levam no máximo 30 minutos cada, na ordem certa, com o que preciso ter em mãos. Destaque a primeira ação de até 15 minutos para eu fazer hoje."
+    }
+   ],
+   "exemplo": {
+    "tarefa_grande": "organizar a documentação para o imposto de renda",
+    "prazo": "15 dias"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "dica": "Faça só o primeiro passo hoje: começar é a parte mais difícil.",
+   "guia": {
+    "quando": "Quando você adia algo porque parece grande ou confuso demais.",
+    "adaptar": [
+     "Diga o que já foi feito para a IA não repetir.",
+     "Peça um calendário distribuindo os passos até o prazo."
+    ],
+    "erros": [
+     "Passos grandes demais ('fazer o relatório'): não destravam.",
+     "Planejar tudo e não fazer o primeiro passo."
+    ]
+   }
+  },
+  {
+   "id": "pd-rotina-manha",
+   "titulo": "Rotina da manhã ou da noite",
+   "resumo": "Hábitos curtos que cabem no tempo que você tem",
+   "nivel": "iniciante",
+   "tags": [
+    "rotina",
+    "hábitos",
+    "manhã",
+    "noite"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "periodo",
+     "rotulo": "Período",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "manha",
+       "rotulo": "manhã",
+       "valor": "manhã"
+      },
+      {
+       "id": "noite",
+       "rotulo": "noite",
+       "valor": "noite"
+      }
+     ],
+     "padrao": "manha"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 40 minutos",
+     "obrigatorio": true
+    },
+    {
+     "id": "quero",
+     "rotulo": "O que quer incluir",
+     "tipo": "area",
+     "placeholder": "Ex.: alongar, ler, organizar o dia, menos celular",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma rotina da {{periodo}} de {{tempo}} com: {{quero}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Passo a passo com minutos de cada etapa, em ordem lógica, e uma versão curta de 10 minutos para os dias corridos. Sugira como começar com só um hábito na primeira semana."
+    }
+   ],
+   "exemplo": {
+    "periodo": "manha",
+    "tempo": "40 minutos",
+    "quero": "alongar, ler, organizar o dia, menos celular"
+   },
+   "guia": {
+    "quando": "Quando você quer começar o dia com calma ou dormir melhor, sem uma rotina impossível.",
+    "adaptar": [
+     "Comece com um hábito e acrescente outro depois de duas semanas.",
+     "Tenha sempre a versão curta para os dias ruins."
+    ],
+    "erros": [
+     "Montar rotina de influenciador que não cabe no seu tempo.",
+     "Desistir no primeiro dia falho: use a versão curta."
+    ]
+   }
+  },
+  {
+   "id": "pd-checklist",
+   "titulo": "Checklist para não esquecer nada",
+   "resumo": "Viagem, mudança, evento, abertura de loja",
+   "nivel": "iniciante",
+   "tags": [
+    "checklist",
+    "lista",
+    "organização",
+    "viagem",
+    "mudança"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Para quê",
+     "tipo": "texto",
+     "placeholder": "Ex.: viagem de 5 dias com bebê de 1 ano",
+     "obrigatorio": true
+    },
+    {
+     "id": "detalhes",
+     "rotulo": "Detalhes (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: vamos de carro, praia, hotel com cozinha"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um checklist completo para: {{situacao}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Detalhes: {{detalhes}}.",
+     "se": "detalhes"
+    },
+    {
+     "parte": "formato",
+     "texto": "Itens agrupados por categoria e por momento (uma semana antes, na véspera, no dia), com caixas de marcar (☐) para marcar. Destaque os 5 itens que mais costumam ser esquecidos."
+    }
+   ],
+   "exemplo": {
+    "situacao": "viagem de 5 dias com bebê de 1 ano",
+    "detalhes": "vamos de carro, praia, hotel com cozinha"
+   },
+   "dica": "Salve o checklist num app de notas: na próxima vez é só ajustar.",
+   "guia": {
+    "quando": "Antes de qualquer evento com muitos detalhes: viagem, mudança, festa, prova, cirurgia.",
+    "adaptar": [
+     "Dê detalhes do seu caso: o checklist genérico esquece o que é só seu.",
+     "Peça a versão para imprimir."
+    ],
+    "erros": [
+     "Confiar só no checklist sem revisar o que é específico da sua situação.",
+     "Lista longa demais: peça para separar essencial de opcional."
+    ]
+   }
+  },
+  {
+   "id": "pd-email-caixa",
+   "titulo": "Organizar a caixa de e-mails",
+   "resumo": "Pastas, regras e respostas rápidas",
+   "nivel": "intermediario",
+   "tags": [
+    "e-mail",
+    "inbox",
+    "organização",
+    "produtividade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tipos",
+     "rotulo": "Que e-mails você recebe",
+     "tipo": "area",
+     "placeholder": "Ex.: clientes, cobranças, newsletters, equipe, notificações de sistemas",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "volume",
+     "rotulo": "Quantos por dia",
+     "tipo": "texto",
+     "placeholder": "Ex.: 80"
+    },
+    {
+     "id": "programa",
+     "rotulo": "Programa de e-mail",
+     "tipo": "texto",
+     "placeholder": "Ex.: Gmail, Outlook"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a organizar a minha caixa de e-mails."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Recebo estes tipos de e-mail: {{tipos}}.{{#volume}} Cerca de {{volume}} por dia.{{/volume}}{{#programa}} Uso {{programa}}.{{/programa}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Proponha: até 6 pastas ou marcadores, regras automáticas (filtros) para cada tipo com o passo a passo no meu programa, uma rotina de 2 horários por dia para ler e 5 respostas-padrão curtas que eu possa reaproveitar."
+    }
+   ],
+   "exemplo": {
+    "tipos": "clientes, cobranças, newsletters, equipe, notificações de sistemas",
+    "volume": "80",
+    "programa": "Gmail"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   },
+   "dica": "Os menus dos programas mudam: se o passo a passo não bater, procure o nome da função na ajuda do programa.",
+   "guia": {
+    "quando": "Quando a caixa de entrada virou um depósito e coisas importantes se perdem.",
+    "adaptar": [
+     "Comece pelos filtros das newsletters: é o que mais limpa.",
+     "Revise as regras depois de uma semana."
+    ],
+    "erros": [
+     "Criar pastas demais: você deixa de usar.",
+     "Filtro que arquiva e-mails de clientes por engano: teste antes."
+    ]
+   }
+  },
+  {
+   "id": "pd-metas",
+   "titulo": "Transformar um objetivo em metas",
+   "resumo": "Metas claras, prazo e acompanhamento",
+   "nivel": "intermediario",
+   "tags": [
+    "metas",
+    "objetivos",
+    "planejamento",
+    "smart"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "area",
+     "placeholder": "Ex.: ficar em forma; ganhar mais; aprender inglês",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Prazo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 meses",
+     "obrigatorio": true
+    },
+    {
+     "id": "ponto",
+     "rotulo": "Onde está hoje",
+     "tipo": "texto",
+     "placeholder": "Ex.: caminho às vezes, sedentário no trabalho"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme este objetivo em metas acompanháveis: {{objetivo}}, em {{prazo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação atual: {{ponto}}.",
+     "se": "ponto"
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 3 metas específicas e mensuráveis, com um indicador para cada, marcos mensais, a ação desta semana e o que fazer se eu atrasar. Mostre também uma meta que você evitaria por ser irreal."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "ficar em forma",
+    "prazo": "6 meses",
+    "ponto": "caminho às vezes, sedentário no trabalho"
+   },
+   "guia": {
+    "quando": "Quando você tem um objetivo vago e quer saber o que fazer na segunda-feira.",
+    "adaptar": [
+     "Escolha indicadores que você consegue medir sozinho.",
+     "Revise as metas todo mês com a IA, colando o que aconteceu."
+    ],
+    "erros": [
+     "Muitas metas ao mesmo tempo.",
+     "Meta que depende só de sorte ou de outros."
+    ]
+   }
+  },
+  {
+   "id": "pd-revisao-semana",
+   "titulo": "Revisão da semana",
+   "resumo": "O que funcionou, o que travou e o que muda",
+   "nivel": "iniciante",
+   "tags": [
+    "revisão",
+    "semana",
+    "produtividade",
+    "reflexão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "feito",
+     "rotulo": "O que você fez",
+     "tipo": "area",
+     "placeholder": "Cole a lista do que foi feito e do que ficou",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "sentimento",
+     "rotulo": "Como foi a semana (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: corrida, muitas interrupções"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Faça a revisão da minha semana."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "O que aconteceu: {{feito}}.{{#sentimento}} Como me senti: {{sentimento}}.{{/sentimento}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Em 4 partes curtas: vitórias, o que travou e por quê, 1 ajuste para a próxima semana e as 3 prioridades dela. Seja honesto e prático, sem frases motivacionais."
+    }
+   ],
+   "exemplo": {
+    "feito": "feito: proposta entregue, 3 treinos\nficou: organizar arquivos, estudar inglês",
+    "sentimento": "corrida, muitas interrupções"
+   },
+   "guia": {
+    "quando": "Na sexta ou no domingo, para aprender com a semana em vez de só começar outra.",
+    "adaptar": [
+     "Guarde as revisões num documento e peça padrões a cada mês.",
+     "Seja específico sobre o que travou."
+    ],
+    "erros": [
+     "Transformar a revisão em autocrítica: o objetivo é ajustar, não se culpar.",
+     "Mudar tudo de uma vez: um ajuste por semana."
+    ]
+   }
+  },
+  {
+   "id": "pd-decidir-rapido",
+   "titulo": "Decidir rápido entre duas opções",
+   "resumo": "Prós, contras e uma recomendação condicional",
+   "nivel": "iniciante",
+   "tags": [
+    "decisão",
+    "escolha",
+    "prós e contras"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "opcao_a",
+     "rotulo": "Opção A",
+     "tipo": "texto",
+     "placeholder": "Ex.: aceitar o freela",
+     "obrigatorio": true
+    },
+    {
+     "id": "opcao_b",
+     "rotulo": "Opção B",
+     "tipo": "texto",
+     "placeholder": "Ex.: recusar e descansar no fim de semana",
+     "obrigatorio": true
+    },
+    {
+     "id": "importa",
+     "rotulo": "O que mais importa para você",
+     "tipo": "texto",
+     "placeholder": "Ex.: saúde e dinheiro para a viagem"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a decidir entre: A) {{opcao_a}} e B) {{opcao_b}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "O que mais importa para mim: {{importa}}.",
+     "se": "importa"
+    },
+    {
+     "parte": "formato",
+     "texto": "Prós e contras de cada uma em até 4 itens, o custo de errar em cada caso e uma recomendação do tipo \"se X é mais importante, escolha A\". Termine com uma pergunta que me ajude a decidir."
+    }
+   ],
+   "exemplo": {
+    "opcao_a": "aceitar o freela",
+    "opcao_b": "recusar e descansar no fim de semana",
+    "importa": "saúde e dinheiro para a viagem"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas, debate e pensamento crítico"
+   },
+   "dica": "A IA organiza o raciocínio; a decisão continua sendo sua.",
+   "guia": {
+    "quando": "Para decisões do dia a dia em que você fica indo e voltando.",
+    "adaptar": [
+     "Diga o que mais importa: muda a recomendação.",
+     "Para decisões grandes, use o modelo de matriz de decisão."
+    ],
+    "erros": [
+     "Pedir que a IA decida por você sem dar critérios.",
+     "Usar para decisões de saúde ou jurídicas sem um profissional."
+    ]
+   }
+  },
+  {
+   "id": "pd-reuniao-comigo",
+   "titulo": "Bloco de foco sem interrupções",
+   "resumo": "Plano para 90 minutos de trabalho concentrado",
+   "nivel": "iniciante",
+   "tags": [
+    "foco",
+    "pomodoro",
+    "concentração",
+    "produtividade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tarefa_foco",
+     "rotulo": "No que vai focar",
+     "tipo": "texto",
+     "placeholder": "Ex.: escrever o capítulo 2 do TCC",
+     "obrigatorio": true
+    },
+    {
+     "id": "distracoes",
+     "rotulo": "O que costuma interromper",
+     "tipo": "texto",
+     "placeholder": "Ex.: WhatsApp, e-mail, colegas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano para um bloco de 90 minutos de foco em: {{tarefa_foco}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que mais me interrompe: {{distracoes}}.",
+     "se": "distracoes"
+    },
+    {
+     "parte": "formato",
+     "texto": "Antes (5 minutos de preparação), durante (3 ciclos de 25 minutos com pausas de 5) e depois (como registrar onde parei). Inclua uma mensagem curta para avisar que estarei indisponível."
+    }
+   ],
+   "exemplo": {
+    "tarefa_foco": "escrever o capítulo 2 do TCC",
+    "distracoes": "WhatsApp, e-mail, colegas"
+   },
+   "guia": {
+    "quando": "Quando você precisa produzir algo que exige concentração e não consegue.",
+    "adaptar": [
+     "Defina no começo qual é o resultado do bloco.",
+     "Deixe o celular em outro cômodo."
+    ],
+    "erros": [
+     "Bloco sem objetivo concreto.",
+     "Checar 'só uma mensagem' na pausa: a pausa vira uma hora."
+    ]
+   }
+  },
+  {
+   "id": "pd-delegar",
+   "titulo": "Delegar uma tarefa",
+   "resumo": "Instruções claras para outra pessoa fazer bem",
+   "nivel": "intermediario",
+   "tags": [
+    "delegar",
+    "equipe",
+    "gestão",
+    "instruções"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tarefa_del",
+     "rotulo": "Tarefa",
+     "tipo": "texto",
+     "placeholder": "Ex.: organizar o estoque da loja por categoria",
+     "obrigatorio": true
+    },
+    {
+     "id": "pessoa",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: estagiário no primeiro mês"
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Prazo",
+     "tipo": "texto",
+     "placeholder": "Ex.: até quinta às 17h"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva as instruções para delegar esta tarefa: {{tarefa_del}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Quem vai fazer: {{pessoa}}.",
+     "se": "pessoa"
+    },
+    {
+     "parte": "formato",
+     "texto": "Mensagem com: objetivo e por que importa, como saber que está pronto, passos principais, o que a pessoa pode decidir sozinha, quando me procurar e o prazo{{#prazo}} ({{prazo}}){{/prazo}}. Tom respeitoso e direto."
+    }
+   ],
+   "exemplo": {
+    "tarefa_del": "organizar o estoque da loja por categoria",
+    "pessoa": "estagiário no primeiro mês",
+    "prazo": "até quinta às 17h"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   },
+   "dica": "O 'como saber que está pronto' evita a maior parte do retrabalho.",
+   "guia": {
+    "quando": "Quando você passa uma tarefa para alguém e ela costuma voltar diferente do esperado.",
+    "adaptar": [
+     "Peça para a pessoa repetir com as palavras dela o que vai fazer.",
+     "Combine um ponto de checagem no meio do prazo."
+    ],
+    "erros": [
+     "Delegar sem dizer o resultado esperado.",
+     "Delegar e refazer: ensine na primeira vez."
+    ]
+   }
+  },
+  {
+   "id": "pd-lista-compras",
+   "titulo": "Lista de compras organizada",
+   "resumo": "Por seção do mercado e com quantidades",
+   "nivel": "iniciante",
+   "tags": [
+    "compras",
+    "mercado",
+    "lista",
+    "casa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "itens",
+     "rotulo": "O que comprar",
+     "tipo": "area",
+     "placeholder": "Ex.: arroz, frango, banana, detergente, leite, tomate, pão",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "pessoas",
+     "rotulo": "Para quantas pessoas e dias",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3 pessoas, 1 semana"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize esta lista de compras por seção do mercado: {{itens}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Para: {{pessoas}}.",
+     "se": "pessoas"
+    },
+    {
+     "parte": "formato",
+     "texto": "Seções na ordem de um mercado comum (hortifrúti, açougue, frios, mercearia, limpeza, padaria), com quantidade sugerida e caixas de marcar (☐). Sugira 3 itens que costumam faltar e eu não listei."
+    }
+   ],
+   "exemplo": {
+    "itens": "arroz, frango, banana, detergente, leite, tomate, pão, café, sabão em pó",
+    "pessoas": "3 pessoas, 1 semana"
+   },
+   "guia": {
+    "quando": "Antes do mercado, para comprar mais rápido e esquecer menos.",
+    "adaptar": [
+     "Junte com o cardápio da semana (coleção Casa).",
+     "Diga o que já tem em casa."
+    ],
+    "erros": [
+     "Comprar as sugestões sem precisar.",
+     "Esquecer de ajustar as quantidades ao seu consumo real."
+    ]
+   }
+  },
+  {
+   "id": "pd-sistema-notas",
+   "titulo": "Montar um sistema de notas e documentos",
+   "resumo": "Pastas e nomes que você vai achar depois",
+   "nivel": "intermediario",
+   "tags": [
+    "organização",
+    "arquivos",
+    "pastas",
+    "notas",
+    "documentos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "guarda",
+     "rotulo": "O que você precisa guardar",
+     "tipo": "area",
+     "placeholder": "Ex.: contratos, notas fiscais, materiais de curso, fotos de documentos, ideias",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "ferramenta",
+     "rotulo": "Onde guarda hoje",
+     "tipo": "texto",
+     "placeholder": "Ex.: Google Drive e notas do celular"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha um sistema simples de pastas e nomes de arquivos para guardar: {{guarda}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Uso hoje: {{ferramenta}}.",
+     "se": "ferramenta"
+    },
+    {
+     "parte": "formato",
+     "texto": "Estrutura de pastas em até 2 níveis, padrão de nome com exemplo (data no formato ANO-MÊS-DIA, assunto, versão), regra de onde vai cada tipo de arquivo e uma rotina mensal de 15 minutos para manter tudo em ordem."
+    }
+   ],
+   "exemplo": {
+    "guarda": "contratos, notas fiscais, materiais de curso, fotos de documentos, ideias",
+    "ferramenta": "Google Drive e notas do celular"
+   },
+   "dica": "Nomes com data no formato 2026-12-04 deixam os arquivos em ordem automaticamente.",
+   "guia": {
+    "quando": "Quando você perde tempo procurando arquivos ou tem tudo numa pasta 'Downloads'.",
+    "adaptar": [
+     "Comece só com os arquivos novos; o arquivo morto pode esperar.",
+     "Use o modelo do Claude Desktop para renomear em lote, se tiver."
+    ],
+    "erros": [
+     "Criar estrutura profunda demais.",
+     "Guardar documentos sensíveis sem senha ou backup."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,718 @@
+{
+ "id": "video-audio",
+ "titulo": "Vídeo, áudio e apresentações",
+ "icone": "fa-video",
+ "cor": "#f87171",
+ "descricao": "Roteiros de vídeo e podcast, apresentações, discursos, legendas e prompts para geradores de vídeo e voz.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "revisar"
+ ],
+ "aviso": "Não crie áudio ou vídeo imitando a voz ou o rosto de pessoas reais sem autorização.",
+ "modelos": [
+  {
+   "id": "va-youtube",
+   "titulo": "Roteiro de vídeo para YouTube",
+   "resumo": "Abertura, blocos e chamada, de 8 a 15 minutos",
+   "nivel": "intermediario",
+   "tags": [
+    "youtube",
+    "roteiro",
+    "vídeo",
+    "conteúdo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: como escolher o primeiro violão",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: iniciantes adultos"
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "select",
+     "opcoes": [
+      "5 minutos",
+      "10 minutos",
+      "15 minutos"
+     ],
+     "padrao": "10 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o roteiro de um vídeo de {{duracao}} sobre: {{tema}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "formato",
+     "texto": "Gancho de 15 segundos, promessa do vídeo, blocos com tempo, falas em tom de conversa, momentos para cortes e imagens de apoio, resumo e chamada no fim. Sugira 5 títulos e a ideia da miniatura."
+    }
+   ],
+   "exemplo": {
+    "tema": "como escolher o primeiro violão",
+    "publico": "iniciantes adultos",
+    "duracao": "10 minutos"
+   },
+   "guia": {
+    "quando": "Antes de gravar um vídeo mais longo.",
+    "adaptar": [
+     "Leia em voz alta e corte o que soa escrito.",
+     "Grave em blocos."
+    ],
+    "erros": [
+     "Introdução longa.",
+     "Prometer no título o que o vídeo não entrega."
+    ]
+   }
+  },
+  {
+   "id": "va-podcast",
+   "titulo": "Roteiro de episódio de podcast",
+   "resumo": "Pauta, perguntas e transições",
+   "nivel": "intermediario",
+   "tags": [
+    "podcast",
+    "roteiro",
+    "entrevista",
+    "áudio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: primeiros anos de carreira na enfermagem",
+     "obrigatorio": true
+    },
+    {
+     "id": "convidado",
+     "rotulo": "Convidado (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: enfermeira com 10 anos de UTI"
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 40 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o roteiro de um episódio de podcast sobre {{tema}}{{#duracao}} com {{duracao}}{{/duracao}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Convidado: {{convidado}}.",
+     "se": "convidado"
+    },
+    {
+     "parte": "formato",
+     "texto": "Abertura, apresentação, 3 blocos com perguntas principais e de aprofundamento, transições, encerramento e 3 trechos que podem virar cortes para as redes."
+    }
+   ],
+   "exemplo": {
+    "tema": "primeiros anos de carreira na enfermagem",
+    "convidado": "enfermeira com 10 anos de UTI",
+    "duracao": "40 minutos"
+   },
+   "guia": {
+    "quando": "Antes de gravar um episódio, com ou sem convidado.",
+    "adaptar": [
+     "Mande as perguntas principais ao convidado antes.",
+     "Deixe espaço para a conversa fugir do roteiro."
+    ],
+    "erros": [
+     "Perguntas fechadas de sim ou não.",
+     "Roteiro rígido demais."
+    ]
+   }
+  },
+  {
+   "id": "va-apresentacao",
+   "titulo": "Apresentação de slides do zero",
+   "resumo": "Mensagem, sequência e o que falar",
+   "nivel": "iniciante",
+   "tags": [
+    "apresentação",
+    "slides",
+    "powerpoint",
+    "fala"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: resultados do projeto de reciclagem da escola",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: pais e direção",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 10 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma apresentação sobre {{tema}} para {{publico}}{{#tempo}}, em {{tempo}}{{/tempo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mensagem principal em uma frase. Depois, slide a slide: título que afirma algo, até 3 tópicos ou uma imagem sugerida, e o que falar. Termine com o slide de fechamento e 3 perguntas que a plateia pode fazer."
+    }
+   ],
+   "exemplo": {
+    "tema": "resultados do projeto de reciclagem da escola",
+    "publico": "pais e direção",
+    "tempo": "10 minutos"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   },
+   "dica": "Um slide por minuto é uma boa regra.",
+   "guia": {
+    "quando": "Quando precisa apresentar e não sabe como começar.",
+    "adaptar": [
+     "Escreva a mensagem principal antes dos slides.",
+     "Ensaie cronometrando."
+    ],
+    "erros": [
+     "Slide com parágrafo para ler.",
+     "Começar pelos slides em vez da mensagem."
+    ]
+   }
+  },
+  {
+   "id": "va-discurso",
+   "titulo": "Discurso ou fala curta",
+   "resumo": "Formatura, casamento, homenagem, abertura de evento",
+   "nivel": "iniciante",
+   "tags": [
+    "discurso",
+    "brinde",
+    "homenagem",
+    "fala em público"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ocasiao",
+     "rotulo": "Ocasião",
+     "tipo": "texto",
+     "placeholder": "Ex.: brinde no casamento da minha irmã",
+     "obrigatorio": true
+    },
+    {
+     "id": "historias",
+     "rotulo": "Histórias e detalhes",
+     "tipo": "area",
+     "placeholder": "Ex.: crescemos dividindo o quarto; ela sempre me defendeu na escola",
+     "linhas": 3
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "select",
+     "opcoes": [
+      "1 minuto",
+      "2 minutos",
+      "3 minutos",
+      "5 minutos"
+     ],
+     "padrao": "2 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um discurso de {{duracao}} para: {{ocasiao}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Use estes detalhes: {{historias}}.",
+     "se": "historias"
+    },
+    {
+     "parte": "formato",
+     "texto": "Abertura que prende, uma história central, um momento de emoção ou humor leve e um fechamento claro. Frases curtas, fáceis de falar em voz alta."
+    }
+   ],
+   "exemplo": {
+    "ocasiao": "brinde no casamento da minha irmã",
+    "historias": "crescemos dividindo o quarto; ela sempre me defendeu na escola; conheceu o noivo numa fila de banco",
+    "duracao": "2 minutos"
+   },
+   "guia": {
+    "quando": "Quando você vai falar em público numa ocasião especial.",
+    "adaptar": [
+     "Troque palavras para o seu jeito de falar.",
+     "Ensaie em voz alta três vezes."
+    ],
+    "erros": [
+     "Discurso longo demais.",
+     "Piadas internas que só duas pessoas entendem."
+    ]
+   }
+  },
+  {
+   "id": "va-legendas",
+   "titulo": "Legendas e transcrição",
+   "resumo": "Revisar e dividir legendas de um vídeo",
+   "nivel": "intermediario",
+   "tags": [
+    "legenda",
+    "transcrição",
+    "acessibilidade",
+    "vídeo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "uso",
+     "rotulo": "Para quê",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "legenda",
+       "rotulo": "legendas",
+       "valor": "legendas com no máximo 42 caracteres por linha e 2 linhas por bloco"
+      },
+      {
+       "id": "texto",
+       "rotulo": "texto corrido",
+       "valor": "texto corrido com parágrafos e pontuação"
+      }
+     ],
+     "padrao": "legenda"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise a transcrição automática que vou colar e transforme em {{uso}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Corrija pontuação e palavras claramente erradas pelo contexto, mas não mude o sentido. Marque com [CONFERIR] trechos que não deu para entender."
+    }
+   ],
+   "exemplo": {
+    "uso": "legenda"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/resumir",
+    "titulo": "Resumir reuniões, documentos e conversas"
+   },
+   "praticasPadrao": {
+    "material": true
+   },
+   "guia": {
+    "quando": "Depois de gerar a transcrição automática de um vídeo ou áudio.",
+    "adaptar": [
+     "Confira nomes próprios e números.",
+     "Mantenha a fala original, sem 'melhorar'."
+    ],
+    "erros": [
+     "Publicar sem revisar os trechos [CONFERIR].",
+     "Linhas longas demais na legenda."
+    ]
+   }
+  },
+  {
+   "id": "va-gerador-video",
+   "titulo": "Prompt para gerador de vídeo",
+   "resumo": "Cena, câmera, movimento e duração",
+   "nivel": "intermediario",
+   "tags": [
+    "vídeo",
+    "gerador de vídeo",
+    "sora",
+    "veo",
+    "runway"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "cena",
+     "rotulo": "Cena",
+     "tipo": "area",
+     "placeholder": "Ex.: xícara de café sendo servida numa mesa de madeira, vapor subindo",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "camera",
+     "rotulo": "Câmera",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "fixa",
+       "rotulo": "fixa",
+       "valor": "câmera fixa"
+      },
+      {
+       "id": "aprox",
+       "rotulo": "aproximando devagar",
+       "valor": "câmera se aproximando devagar"
+      },
+      {
+       "id": "lateral",
+       "rotulo": "movimento lateral",
+       "valor": "câmera em movimento lateral suave"
+      }
+     ],
+     "padrao": "aprox"
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "select",
+     "opcoes": [
+      "4 segundos",
+      "8 segundos",
+      "10 segundos"
+     ],
+     "padrao": "8 segundos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um vídeo de {{duracao}}: {{cena}}."
+    },
+    {
+     "parte": "estilo",
+     "texto": "{{camera}}, luz natural, movimento suave e realista, sem cortes."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem texto na tela, sem pessoas reais identificáveis e sem marcas."
+    }
+   ],
+   "exemplo": {
+    "cena": "xícara de café sendo servida numa mesa de madeira, vapor subindo, manhã",
+    "camera": "aprox",
+    "duracao": "8 segundos"
+   },
+   "dica": "Vídeos curtos e simples dão melhor resultado; cenas complexas costumam deformar.",
+   "guia": {
+    "quando": "Quando você quer gerar um trecho curto de vídeo com IA.",
+    "adaptar": [
+     "Descreva um único movimento.",
+     "Gere várias vezes e escolha."
+    ],
+    "erros": [
+     "Cenas com muitas pessoas e ações.",
+     "Usar para imitar pessoas reais ou fatos."
+    ]
+   }
+  },
+  {
+   "id": "va-locucao",
+   "titulo": "Texto para locução ou narração",
+   "resumo": "Para gravar ou gerar voz",
+   "nivel": "iniciante",
+   "tags": [
+    "locução",
+    "narração",
+    "voz",
+    "roteiro"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "uso",
+     "rotulo": "Uso",
+     "tipo": "texto",
+     "placeholder": "Ex.: vídeo institucional da escola",
+     "obrigatorio": true
+    },
+    {
+     "id": "conteudo",
+     "rotulo": "O que precisa dizer",
+     "tipo": "area",
+     "placeholder": "Ex.: história da escola, valores, convite para conhecer",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "select",
+     "opcoes": [
+      "30 segundos",
+      "60 segundos",
+      "2 minutos"
+     ],
+     "padrao": "60 segundos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um texto de locução de {{duracao}} para {{uso}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Conteúdo: {{conteudo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Frases curtas, ritmo de fala, pausas marcadas com '/', palavras fáceis de pronunciar e indicação de tom (calmo, animado) por trecho. Conte cerca de 150 palavras por minuto."
+    }
+   ],
+   "exemplo": {
+    "uso": "vídeo institucional da escola",
+    "conteudo": "fundada em 1985, ensino com projetos, valores de respeito e curiosidade, convite para visitar",
+    "duracao": "60 segundos"
+   },
+   "guia": {
+    "quando": "Para vídeos institucionais, tutoriais ou anúncios narrados.",
+    "adaptar": [
+     "Leia em voz alta cronometrando.",
+     "Marque palavras difíceis com a pronúncia."
+    ],
+    "erros": [
+     "Texto escrito para ler, não para ouvir.",
+     "Gerar voz imitando uma pessoa real."
+    ]
+   }
+  },
+  {
+   "id": "va-ensaio",
+   "titulo": "Ensaiar uma apresentação com a IA",
+   "resumo": "Perguntas difíceis e feedback",
+   "nivel": "intermediario",
+   "tags": [
+    "ensaio",
+    "apresentação",
+    "perguntas",
+    "treino"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "roteiro",
+     "rotulo": "Seu roteiro ou resumo",
+     "tipo": "area",
+     "placeholder": "Cole o roteiro ou os tópicos",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "plateia",
+     "rotulo": "Plateia",
+     "tipo": "texto",
+     "placeholder": "Ex.: banca de TCC; investidores; diretoria"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Vamos ensaiar a minha apresentação."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Roteiro: {{roteiro}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Plateia: {{plateia}}.",
+     "se": "plateia"
+    },
+    {
+     "parte": "processo",
+     "texto": "Faça o papel da plateia: uma pergunta difícil por vez, espere a minha resposta e dê um feedback curto (o que foi bom, o que melhorar) antes da próxima. Faça 6 perguntas e termine com um resumo dos pontos fracos."
+    }
+   ],
+   "exemplo": {
+    "roteiro": "Tema: app de caronas para a universidade. Problema, solução, como funciona, resultados do piloto com 80 alunos, próximos passos.",
+    "plateia": "banca de professores"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/conversa",
+    "titulo": "Conversar em rodadas"
+   },
+   "guia": {
+    "quando": "Dias antes de uma banca, entrevista ou reunião importante.",
+    "adaptar": [
+     "Responda falando, se o assistente tiver voz.",
+     "Peça perguntas mais difíceis na segunda rodada."
+    ],
+    "erros": [
+     "Só ensaiar perguntas fáceis.",
+     "Decorar respostas palavra por palavra."
+    ]
+   }
+  },
+  {
+   "id": "va-webinar",
+   "titulo": "Planejar uma aula ao vivo ou webinar",
+   "resumo": "Roteiro, interação e divulgação",
+   "nivel": "intermediario",
+   "tags": [
+    "webinar",
+    "live",
+    "aula online",
+    "evento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: introdução ao Excel para pequenos negócios",
+     "obrigatorio": true
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "select",
+     "opcoes": [
+      "30 minutos",
+      "60 minutos",
+      "90 minutos"
+     ],
+     "padrao": "60 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um webinar de {{duracao}} sobre {{tema}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Roteiro com tempo por bloco, momentos de interação (enquete, perguntas no chat), materiais de apoio, texto de convite e lembretes (1 dia e 1 hora antes) e mensagem de agradecimento com a gravação."
+    }
+   ],
+   "exemplo": {
+    "tema": "introdução ao Excel para pequenos negócios",
+    "duracao": "60 minutos"
+   },
+   "guia": {
+    "quando": "Para aulas e eventos online.",
+    "adaptar": [
+     "Teste áudio e compartilhamento de tela antes.",
+     "Tenha alguém para moderar o chat."
+    ],
+    "erros": [
+     "Uma hora de fala sem interação.",
+     "Esquecer de gravar."
+    ]
+   }
+  },
+  {
+   "id": "va-musica",
+   "titulo": "Letra de música ou jingle original",
+   "resumo": "Tema, ritmo e estrutura",
+   "nivel": "iniciante",
+   "tags": [
+    "música",
+    "letra",
+    "jingle",
+    "criatividade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: jingle para a feira de ciências da escola",
+     "obrigatorio": true
+    },
+    {
+     "id": "estilo",
+     "rotulo": "Estilo",
+     "tipo": "select",
+     "opcoes": [
+      "samba",
+      "forró",
+      "pop",
+      "rap",
+      "sertanejo",
+      "infantil"
+     ],
+     "padrao": "pop"
+    },
+    {
+     "id": "palavras",
+     "rotulo": "Palavras que devem aparecer",
+     "tipo": "texto",
+     "placeholder": "Ex.: ciência, curiosidade, descobrir"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma letra original no estilo {{estilo}} sobre: {{tema}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Use as palavras: {{palavras}}.",
+     "se": "palavras"
+    },
+    {
+     "parte": "formato",
+     "texto": "Estrutura com estrofes e refrão marcados, rimas simples e métrica fácil de cantar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Letra original: não copie nem parafraseie músicas existentes."
+    }
+   ],
+   "exemplo": {
+    "tema": "jingle para a feira de ciências da escola",
+    "estilo": "pop",
+    "palavras": "ciência, curiosidade, descobrir"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   },
+   "guia": {
+    "quando": "Para eventos, aulas, campanhas e brincadeiras.",
+    "adaptar": [
+     "Cante em voz alta para ajustar sílabas.",
+     "Peça variações só do refrão."
+    ],
+    "erros": [
+     "Pedir 'uma música igual à de tal artista'.",
+     "Usar em comercial sem checar originalidade."
+    ]
+   }
+  }
+ ]
+}

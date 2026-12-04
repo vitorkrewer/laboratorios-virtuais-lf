@@ -1,0 +1,587 @@
+{
+ "id": "bem-estar",
+ "titulo": "Bem-estar e hábitos",
+ "icone": "fa-spa",
+ "cor": "#2dd4bf",
+ "descricao": "Sono, movimento, pausas, organização emocional do dia a dia e hábitos possíveis. Não substitui profissionais de saúde.",
+ "praticas": [
+  "perguntar"
+ ],
+ "aviso": "Estes modelos são para organizar hábitos do dia a dia. Sintomas, dor, sofrimento intenso ou uso de remédios pedem um profissional de saúde.",
+ "modelos": [
+  {
+   "id": "be-sono",
+   "titulo": "Rotina para dormir melhor",
+   "resumo": "Hábitos da noite, ambiente e horários",
+   "nivel": "iniciante",
+   "tags": [
+    "sono",
+    "insônia",
+    "rotina",
+    "bem-estar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "horario",
+     "rotulo": "Horários atuais",
+     "tipo": "texto",
+     "placeholder": "Ex.: deito 0h30, acordo 6h30",
+     "obrigatorio": true
+    },
+    {
+     "id": "dificuldade",
+     "rotulo": "O que atrapalha",
+     "tipo": "area",
+     "placeholder": "Ex.: celular na cama, café à tarde, pensamentos acelerados",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a montar uma rotina para dormir melhor."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Hoje: {{horario}}. O que atrapalha: {{dificuldade}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mudanças em ordem de facilidade, uma rotina de 30 minutos antes de deitar, ajustes no quarto e como mudar o horário aos poucos. Diga quando vale procurar um profissional."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não sugira remédios nem suplementos."
+    }
+   ],
+   "exemplo": {
+    "horario": "deito 0h30, acordo 6h30",
+    "dificuldade": "celular na cama, café às 17h, pensamentos acelerados"
+   },
+   "guia": {
+    "quando": "Quando você dorme mal por hábito, e não por um problema de saúde já conhecido.",
+    "adaptar": [
+     "Mude uma coisa por semana.",
+     "Anote o sono por 2 semanas para ver o efeito."
+    ],
+    "erros": [
+     "Tentar mudar tudo numa noite.",
+     "Usar a IA no lugar do médico quando há ronco forte, apneia ou insônia persistente."
+    ]
+   }
+  },
+  {
+   "id": "be-movimento",
+   "titulo": "Começar a se mexer",
+   "resumo": "Plano leve para quem está parado",
+   "nivel": "iniciante",
+   "tags": [
+    "exercício",
+    "caminhada",
+    "sedentarismo",
+    "saúde"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ponto",
+     "rotulo": "Como está hoje",
+     "tipo": "texto",
+     "placeholder": "Ex.: sedentário, trabalho sentado 8 horas",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 20 minutos por dia",
+     "obrigatorio": true
+    },
+    {
+     "id": "limitacoes",
+     "rotulo": "Limitações (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: dor no joelho"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de 4 semanas para eu começar a me movimentar."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação: {{ponto}}. Tempo: {{tempo}}.{{#limitacoes}} Limitações: {{limitacoes}}.{{/limitacoes}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Semana a semana, com atividades simples (caminhada, alongamento, subir escadas), duração e como saber se está pesado demais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Recomende avaliação médica antes de começar se houver limitação ou doença, e não prescreva treino para condições de saúde."
+    }
+   ],
+   "exemplo": {
+    "ponto": "sedentário, trabalho sentado 8 horas",
+    "tempo": "20 minutos por dia",
+    "limitacoes": "dor no joelho direito"
+   },
+   "guia": {
+    "quando": "Quando quer sair do sedentarismo sem se machucar.",
+    "adaptar": [
+     "Comece mais leve do que acha que consegue.",
+     "Associe a um hábito que você já tem."
+    ],
+    "erros": [
+     "Ignorar dor durante o exercício.",
+     "Seguir plano genérico com doença diagnosticada sem orientação."
+    ]
+   }
+  },
+  {
+   "id": "be-pausas",
+   "titulo": "Pausas no trabalho",
+   "resumo": "Para corpo, olhos e cabeça",
+   "nivel": "iniciante",
+   "tags": [
+    "pausas",
+    "ergonomia",
+    "trabalho",
+    "bem-estar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "trabalho",
+     "rotulo": "Seu trabalho",
+     "tipo": "texto",
+     "placeholder": "Ex.: home office no computador",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira pausas ao longo do dia para quem trabalha assim: {{trabalho}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Pausas de 1, 5 e 15 minutos, com o que fazer em cada (alongar, descansar os olhos, beber água, andar), em quais horários e como lembrar delas."
+    }
+   ],
+   "exemplo": {
+    "trabalho": "home office no computador, 9 horas por dia"
+   },
+   "guia": {
+    "quando": "Para quem passa o dia sentado ou na mesma tarefa.",
+    "adaptar": [
+     "Use um alarme discreto.",
+     "Faça pausa antes de cansar."
+    ],
+    "erros": [
+     "Pausa que vira rolar o celular.",
+     "Pular pausas nos dias corridos."
+    ]
+   }
+  },
+  {
+   "id": "be-ansiedade-dia",
+   "titulo": "Organizar a cabeça num dia pesado",
+   "resumo": "Do caos para a próxima ação",
+   "nivel": "iniciante",
+   "tags": [
+    "ansiedade",
+    "organização",
+    "estresse",
+    "bem-estar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "cabeca",
+     "rotulo": "O que está na sua cabeça",
+     "tipo": "area",
+     "placeholder": "Escreva tudo, do jeito que vier",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a organizar o que está na minha cabeça: {{cabeca}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Separe em: o que é para hoje, o que pode esperar, o que não depende de mim. Sugira uma única próxima ação pequena e um exercício simples de respiração de 2 minutos. Tom calmo."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Se o texto indicar sofrimento intenso ou risco, recomende procurar ajuda (CVV, telefone 188, ou um serviço de saúde) com gentileza."
+    }
+   ],
+   "exemplo": {
+    "cabeca": "prazo do relatório amanhã, briga com meu irmão, conta atrasada, não dormi direito, academia"
+   },
+   "dica": "Escrever tudo já alivia; a IA só ajuda a ordenar.",
+   "guia": {
+    "quando": "Quando você sente que tem coisa demais e não consegue pensar.",
+    "adaptar": [
+     "Escreva sem filtrar e depois leia a organização.",
+     "Faça a próxima ação logo."
+    ],
+    "erros": [
+     "Usar a IA como terapia contínua.",
+     "Ignorar sinais de que precisa de ajuda profissional."
+    ]
+   }
+  },
+  {
+   "id": "be-habito",
+   "titulo": "Criar um hábito que dure",
+   "resumo": "Gatilho, ação pequena e recompensa",
+   "nivel": "iniciante",
+   "tags": [
+    "hábitos",
+    "disciplina",
+    "rotina"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "habito",
+     "rotulo": "Hábito que quer criar",
+     "tipo": "texto",
+     "placeholder": "Ex.: ler 10 páginas por dia",
+     "obrigatorio": true
+    },
+    {
+     "id": "rotina",
+     "rotulo": "Como é seu dia",
+     "tipo": "texto",
+     "placeholder": "Ex.: acordo 7h, trabalho até 18h, academia 19h"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a criar o hábito: {{habito}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Meu dia: {{rotina}}.",
+     "se": "rotina"
+    },
+    {
+     "parte": "formato",
+     "texto": "Versão mínima do hábito (2 minutos), gatilho ligado a algo que já faço, como facilitar o ambiente, como acompanhar e o que fazer quando falhar um dia."
+    }
+   ],
+   "exemplo": {
+    "habito": "ler 10 páginas por dia",
+    "rotina": "acordo 7h, trabalho até 18h, academia 19h, janto às 20h"
+   },
+   "guia": {
+    "quando": "Quando quer começar algo e sempre para depois de poucos dias.",
+    "adaptar": [
+     "Comece ridiculamente pequeno.",
+     "Nunca falhe dois dias seguidos."
+    ],
+    "erros": [
+     "Meta grande no começo.",
+     "Desistir depois de um dia ruim."
+    ]
+   }
+  },
+  {
+   "id": "be-digital",
+   "titulo": "Usar menos o celular",
+   "resumo": "Limites, apps e substituições",
+   "nivel": "iniciante",
+   "tags": [
+    "celular",
+    "tempo de tela",
+    "redes sociais",
+    "foco"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tempo",
+     "rotulo": "Tempo de tela atual",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 horas por dia, mais em redes sociais",
+     "obrigatorio": true
+    },
+    {
+     "id": "quero",
+     "rotulo": "Meta",
+     "tipo": "texto",
+     "placeholder": "Ex.: menos de 3 horas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a usar menos o celular."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Hoje: {{tempo}}.{{#quero}} Meta: {{quero}}.{{/quero}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Ajustes no aparelho (notificações, tela inicial, limites de app, modo foco), regras simples (sem celular na mesa e na cama) e o que fazer no lugar, em 3 etapas ao longo de 3 semanas."
+    }
+   ],
+   "exemplo": {
+    "tempo": "6 horas por dia, mais em redes sociais",
+    "quero": "menos de 3 horas"
+   },
+   "guia": {
+    "quando": "Quando sente que o celular toma tempo demais.",
+    "adaptar": [
+     "Desligue notificações de quase tudo.",
+     "Tire os apps mais viciantes da tela inicial."
+    ],
+    "erros": [
+     "Proibição total que dura dois dias.",
+     "Trocar uma rede por outra."
+    ]
+   }
+  },
+  {
+   "id": "be-agua-alimentacao",
+   "titulo": "Organizar refeições e lanches da semana",
+   "resumo": "Comer melhor sem dieta",
+   "nivel": "iniciante",
+   "tags": [
+    "alimentação",
+    "lanches",
+    "rotina",
+    "saúde"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "rotina",
+     "rotulo": "Rotina",
+     "tipo": "texto",
+     "placeholder": "Ex.: trabalho fora das 8h às 17h, almoço na empresa",
+     "obrigatorio": true
+    },
+    {
+     "id": "dificuldade",
+     "rotulo": "Dificuldade",
+     "tipo": "texto",
+     "placeholder": "Ex.: belisco doces à tarde"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a organizar as refeições e lanches da semana."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Rotina: {{rotina}}.{{#dificuldade}} Dificuldade: {{dificuldade}}.{{/dificuldade}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Ideias de café da manhã, lanches práticos para levar, como lembrar de beber água e uma lista de compras. Sem contagem de calorias."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não prescreva dieta; para objetivos de saúde ou peso, recomende nutricionista."
+    }
+   ],
+   "exemplo": {
+    "rotina": "trabalho fora das 8h às 17h, almoço na empresa",
+    "dificuldade": "belisco doces à tarde"
+   },
+   "guia": {
+    "quando": "Quando quer melhorar a alimentação do dia a dia sem fazer dieta.",
+    "adaptar": [
+     "Prepare os lanches no domingo.",
+     "Deixe frutas visíveis."
+    ],
+    "erros": [
+     "Usar a IA para dieta restritiva.",
+     "Seguir sugestões ignorando alergias."
+    ]
+   }
+  },
+  {
+   "id": "be-diario",
+   "titulo": "Diário de gratidão e reflexão",
+   "resumo": "Perguntas curtas para o fim do dia",
+   "nivel": "iniciante",
+   "tags": [
+    "diário",
+    "gratidão",
+    "reflexão",
+    "bem-estar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tempo",
+     "rotulo": "Tempo",
+     "tipo": "select",
+     "opcoes": [
+      "2 minutos",
+      "5 minutos",
+      "10 minutos"
+     ],
+     "padrao": "5 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um diário de reflexão de {{tempo}} para o fim do dia."
+    },
+    {
+     "parte": "formato",
+     "texto": "7 conjuntos de 3 perguntas, um por dia da semana, sobre o que foi bom, o que aprendi e o que quero amanhã. Perguntas simples e sem pressão."
+    }
+   ],
+   "exemplo": {
+    "tempo": "5 minutos"
+   },
+   "guia": {
+    "quando": "Para encerrar o dia com mais clareza.",
+    "adaptar": [
+     "Escreva à mão, se puder.",
+     "Releia no fim do mês."
+    ],
+    "erros": [
+     "Transformar em obrigação pesada.",
+     "Usar só nos dias ruins."
+    ]
+   }
+  },
+  {
+   "id": "be-respirar",
+   "titulo": "Pausa de respiração guiada",
+   "resumo": "Roteiro curto para ler ou gravar",
+   "nivel": "iniciante",
+   "tags": [
+    "respiração",
+    "calma",
+    "ansiedade",
+    "relaxamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "select",
+     "opcoes": [
+      "1 minuto",
+      "3 minutos",
+      "5 minutos"
+     ],
+     "padrao": "3 minutos"
+    },
+    {
+     "id": "momento",
+     "rotulo": "Momento",
+     "tipo": "texto",
+     "placeholder": "Ex.: antes de uma apresentação"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um roteiro de respiração guiada de {{duracao}}{{#momento}} para usar {{momento}}{{/momento}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Frases curtas com pausas marcadas, contagem simples e linguagem calma, para eu ler ou gravar no celular."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Inclua que, se a pessoa sentir tontura, deve voltar a respirar normalmente."
+    }
+   ],
+   "exemplo": {
+    "duracao": "3 minutos",
+    "momento": "antes de uma apresentação"
+   },
+   "guia": {
+    "quando": "Antes de momentos de tensão ou para desacelerar.",
+    "adaptar": [
+     "Grave com a sua voz e ouça.",
+     "Pratique em dias calmos para funcionar nos difíceis."
+    ],
+    "erros": [
+     "Esperar que resolva crises fortes de ansiedade: procure ajuda.",
+     "Respirar rápido demais."
+    ]
+   }
+  },
+  {
+   "id": "be-equilibrio",
+   "titulo": "Equilibrar trabalho e vida pessoal",
+   "resumo": "Onde o tempo vai e o que proteger",
+   "nivel": "intermediario",
+   "tags": [
+    "equilíbrio",
+    "trabalho",
+    "família",
+    "limites"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "semana",
+     "rotulo": "Como é a sua semana",
+     "tipo": "area",
+     "placeholder": "Ex.: trabalho 50h, faculdade à noite, vejo pouco a família",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "importa",
+     "rotulo": "O que mais importa proteger",
+     "tipo": "texto",
+     "placeholder": "Ex.: jantar com a família e dormir 7 horas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a equilibrar melhor a minha semana."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Semana: {{semana}}.{{#importa}} O que quero proteger: {{importa}}.{{/importa}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Onde o tempo está indo, 3 limites possíveis (com frases para comunicar), o que reduzir ou delegar e um compromisso pequeno para começar esta semana."
+    }
+   ],
+   "exemplo": {
+    "semana": "trabalho 50 horas, faculdade à noite, vejo pouco a família",
+    "importa": "jantar com a família 3 vezes por semana e dormir 7 horas"
+   },
+   "guia": {
+    "quando": "Quando a semana não cabe na vida.",
+    "adaptar": [
+     "Marque na agenda o que quer proteger.",
+     "Converse com quem será afetado pelos limites."
+    ],
+    "erros": [
+     "Mudar tudo sem combinar com ninguém.",
+     "Cortar descanso primeiro."
+    ]
+   }
+  }
+ ]
+}

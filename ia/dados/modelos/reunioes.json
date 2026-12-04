@@ -1,0 +1,643 @@
+{
+ "id": "reunioes",
+ "titulo": "Reuniões e projetos",
+ "icone": "fa-people-group",
+ "cor": "#a78bfa",
+ "descricao": "Pauta, condução, ata, acompanhamento de projeto, relatórios de status e retrospectivas.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "material",
+  "revisar"
+ ],
+ "modelos": [
+  {
+   "id": "re-pauta",
+   "titulo": "Pauta de reunião",
+   "resumo": "Objetivo, tópicos com tempo e decisões esperadas",
+   "nivel": "iniciante",
+   "tags": [
+    "reunião",
+    "pauta",
+    "gestão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "texto",
+     "placeholder": "Ex.: lançamento do novo cardápio",
+     "obrigatorio": true
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 45 minutos",
+     "obrigatorio": true
+    },
+    {
+     "id": "participantes",
+     "rotulo": "Participantes",
+     "tipo": "texto",
+     "placeholder": "Ex.: cozinha, salão e gerente"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte a pauta de uma reunião de {{duracao}} sobre {{assunto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Participantes: {{participantes}}.",
+     "se": "participantes"
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivo em uma frase, tópicos com tempo e responsável, a decisão esperada em cada tópico, o que cada pessoa deve trazer e 5 minutos finais para próximos passos."
+    }
+   ],
+   "exemplo": {
+    "assunto": "lançamento do novo cardápio",
+    "duracao": "45 minutos",
+    "participantes": "cozinha, salão e gerente"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   },
+   "dica": "Mande a pauta antes: reunião sem pauta vira conversa.",
+   "guia": {
+    "quando": "Antes de qualquer reunião com mais de duas pessoas.",
+    "adaptar": [
+     "Se não há decisão a tomar, talvez baste um e-mail.",
+     "Envie com um dia de antecedência."
+    ],
+    "erros": [
+     "Pauta com dez tópicos para 30 minutos.",
+     "Tópicos sem dono."
+    ]
+   }
+  },
+  {
+   "id": "re-ata",
+   "titulo": "Ata a partir da transcrição",
+   "resumo": "Decisões, responsáveis e prazos",
+   "nivel": "iniciante",
+   "tags": [
+    "ata",
+    "reunião",
+    "transcrição",
+    "resumo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "reuniao",
+     "rotulo": "Reunião",
+     "tipo": "texto",
+     "placeholder": "Ex.: alinhamento semanal do time de vendas",
+     "obrigatorio": true
+    },
+    {
+     "id": "data",
+     "rotulo": "Data",
+     "tipo": "texto",
+     "placeholder": "Ex.: 03/12"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme a transcrição ou as anotações abaixo na ata de: {{reuniao}}{{#data}} ({{data}}){{/data}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Vou colar a transcrição ou as anotações."
+    },
+    {
+     "parte": "formato",
+     "texto": "Seções: decisões tomadas, tarefas (o quê, quem, até quando) em tabela, pontos em aberto e próximos passos. Até uma página."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente decisões; se algo ficou ambíguo, liste em 'a confirmar'."
+    }
+   ],
+   "exemplo": {
+    "reuniao": "alinhamento semanal do time de vendas",
+    "data": "03/12"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/resumir",
+    "titulo": "Resumir reuniões, documentos e conversas"
+   },
+   "dica": "Peça autorização de todos antes de gravar ou transcrever uma reunião.",
+   "praticasPadrao": {
+    "material": true
+   },
+   "guia": {
+    "quando": "Logo depois da reunião, para todos saírem com o mesmo entendimento.",
+    "adaptar": [
+     "Envie a ata no mesmo dia.",
+     "Peça para alguém da reunião conferir as decisões."
+    ],
+    "erros": [
+     "Ata que é transcrição resumida, sem decisões.",
+     "Gravar sem avisar os participantes."
+    ]
+   }
+  },
+  {
+   "id": "re-conduzir",
+   "titulo": "Conduzir uma reunião difícil",
+   "resumo": "Roteiro para manter foco e chegar a decisão",
+   "nivel": "intermediario",
+   "tags": [
+    "reunião",
+    "conflito",
+    "facilitação",
+    "liderança"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Situação",
+     "tipo": "area",
+     "placeholder": "Ex.: dois setores discordam sobre prazos do projeto",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Resultado esperado",
+     "tipo": "texto",
+     "placeholder": "Ex.: um cronograma aceito pelos dois",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a conduzir uma reunião sobre: {{situacao}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Resultado que preciso: {{objetivo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Roteiro com abertura, regras combinadas, ordem das falas, perguntas para destravar, como lidar se alguém dominar ou atacar, e como fechar com decisão e responsáveis."
+    }
+   ],
+   "exemplo": {
+    "situacao": "dois setores discordam sobre prazos do projeto",
+    "objetivo": "um cronograma aceito pelos dois"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas, debate e pensamento crítico"
+   },
+   "guia": {
+    "quando": "Quando a reunião tem conflito ou muitas opiniões.",
+    "adaptar": [
+     "Converse antes com os principais envolvidos.",
+     "Registre as decisões na hora, na tela."
+    ],
+    "erros": [
+     "Deixar a reunião terminar sem decisão.",
+     "Tomar partido como facilitador."
+    ]
+   }
+  },
+  {
+   "id": "re-status",
+   "titulo": "Relatório de status do projeto",
+   "resumo": "Situação, riscos e pedidos de ajuda",
+   "nivel": "iniciante",
+   "tags": [
+    "status",
+    "projeto",
+    "relatório",
+    "gestão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "projeto",
+     "rotulo": "Projeto",
+     "tipo": "texto",
+     "placeholder": "Ex.: implantação do novo sistema de estoque",
+     "obrigatorio": true
+    },
+    {
+     "id": "situacao",
+     "rotulo": "O que aconteceu na semana",
+     "tipo": "area",
+     "placeholder": "Ex.: integração atrasou 3 dias; treinamento concluído",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "para",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: diretoria"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o relatório de status do projeto {{projeto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que aconteceu: {{situacao}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Para: {{para}}.",
+     "se": "para"
+    },
+    {
+     "parte": "formato",
+     "texto": "Situação geral em uma linha (no prazo, em risco ou atrasado), entregas da semana, próximos passos, riscos com o que está sendo feito e o que preciso de quem decide. Até meia página."
+    }
+   ],
+   "exemplo": {
+    "projeto": "implantação do novo sistema de estoque",
+    "situacao": "integração com o caixa atrasou 3 dias; treinamento da equipe concluído; fornecedor pediu mais acesso",
+    "para": "diretoria"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   },
+   "guia": {
+    "quando": "Toda semana em projetos com mais de um envolvido.",
+    "adaptar": [
+     "Diga o problema cedo, com proposta.",
+     "Use sempre o mesmo formato."
+    ],
+    "erros": [
+     "Esconder atrasos até ficar tarde.",
+     "Relatório longo que ninguém lê."
+    ]
+   }
+  },
+  {
+   "id": "re-cronograma",
+   "titulo": "Cronograma de projeto",
+   "resumo": "Etapas, dependências e marcos",
+   "nivel": "intermediario",
+   "tags": [
+    "cronograma",
+    "projeto",
+    "gantt",
+    "planejamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo do projeto",
+     "tipo": "area",
+     "placeholder": "Ex.: abrir uma loja online em 2 meses",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Prazo final",
+     "tipo": "texto",
+     "placeholder": "Ex.: 15 de fevereiro",
+     "obrigatorio": true
+    },
+    {
+     "id": "equipe",
+     "rotulo": "Equipe",
+     "tipo": "texto",
+     "placeholder": "Ex.: eu e um designer freelancer"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o cronograma do projeto: {{objetivo}}, até {{prazo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Equipe: {{equipe}}.",
+     "se": "equipe"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com etapa, tarefas, responsável, início, fim e o que precisa estar pronto antes. Marque o caminho crítico e deixe folga antes do prazo. No fim, os 3 maiores riscos."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "abrir uma loja online em 2 meses",
+    "prazo": "15 de fevereiro",
+    "equipe": "eu e um designer freelancer"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "No início de um projeto com prazo.",
+    "adaptar": [
+     "Confirme as durações com quem vai fazer.",
+     "Revise o cronograma toda semana."
+    ],
+    "erros": [
+     "Cronograma sem folga.",
+     "Ignorar dependências entre tarefas."
+    ]
+   }
+  },
+  {
+   "id": "re-retrospectiva",
+   "titulo": "Retrospectiva de projeto ou sprint",
+   "resumo": "O que manter, melhorar e testar",
+   "nivel": "intermediario",
+   "tags": [
+    "retrospectiva",
+    "ágil",
+    "melhoria",
+    "equipe"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "notas",
+     "rotulo": "O que a equipe disse",
+     "tipo": "area",
+     "placeholder": "Cole as anotações ou post-its",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize esta retrospectiva."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Anotações: {{notas}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Agrupe por tema em: o que funcionou, o que atrapalhou, ideias. Depois, no máximo 3 ações com responsável e como saber se funcionaram."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não atribua culpa a pessoas; foque em processos."
+    }
+   ],
+   "exemplo": {
+    "notas": "deploy de sexta deu problema\nreuniões diárias longas\nboa ajuda entre o time\nrequisitos mudaram no meio"
+   },
+   "guia": {
+    "quando": "No fim de um projeto ou ciclo de trabalho.",
+    "adaptar": [
+     "Comece a próxima retrospectiva conferindo as ações da anterior.",
+     "Poucas ações e concretas."
+    ],
+    "erros": [
+     "Transformar em sessão de culpa.",
+     "Listar 10 ações e não fazer nenhuma."
+    ]
+   }
+  },
+  {
+   "id": "re-riscos",
+   "titulo": "Mapa de riscos do projeto",
+   "resumo": "Probabilidade, impacto e o que fazer",
+   "nivel": "avancado",
+   "tags": [
+    "riscos",
+    "projeto",
+    "planejamento",
+    "gestão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "projeto",
+     "rotulo": "Projeto",
+     "tipo": "area",
+     "placeholder": "Ex.: evento para 300 pessoas ao ar livre em março",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o mapa de riscos de: {{projeto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com risco, probabilidade (baixa, média, alta), impacto, sinal de alerta, como prevenir e plano B. Ordene pelos mais graves e termine com os 3 que merecem ação já."
+    }
+   ],
+   "exemplo": {
+    "projeto": "evento para 300 pessoas ao ar livre em março"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/autocritica",
+    "titulo": "Autocrítica, revisão e votação"
+   },
+   "guia": {
+    "quando": "Antes de começar projetos com prazo, dinheiro ou pessoas em jogo.",
+    "adaptar": [
+     "Complete com riscos que só você conhece.",
+     "Revise na metade do projeto."
+    ],
+    "erros": [
+     "Lista enorme sem prioridade.",
+     "Risco sem ação nenhuma."
+    ]
+   }
+  },
+  {
+   "id": "re-kickoff",
+   "titulo": "Apresentação de início de projeto",
+   "resumo": "Objetivo, escopo, papéis e combinados",
+   "nivel": "intermediario",
+   "tags": [
+    "kickoff",
+    "projeto",
+    "apresentação",
+    "escopo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "projeto",
+     "rotulo": "Projeto",
+     "tipo": "texto",
+     "placeholder": "Ex.: novo site da clínica",
+     "obrigatorio": true
+    },
+    {
+     "id": "info",
+     "rotulo": "O que já está definido",
+     "tipo": "area",
+     "placeholder": "Ex.: prazo, orçamento, o que está fora do escopo",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o roteiro da reunião de início do projeto {{projeto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Já definido: {{info}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Slides sugeridos: objetivo e por que importa, escopo (dentro e fora), entregas e datas, papéis e quem decide o quê, como vamos nos comunicar, riscos conhecidos e próximos passos. Uma frase do que falar em cada."
+    }
+   ],
+   "exemplo": {
+    "projeto": "novo site da clínica",
+    "info": "prazo 60 dias; orçamento fechado; fora do escopo: agendamento online e loja"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   },
+   "guia": {
+    "quando": "No começo de projetos com cliente ou com várias áreas.",
+    "adaptar": [
+     "Deixe o 'fora do escopo' bem claro.",
+     "Registre quem aprova cada entrega."
+    ],
+    "erros": [
+     "Começar sem combinar quem decide.",
+     "Escopo vago."
+    ]
+   }
+  },
+  {
+   "id": "re-acompanhamento",
+   "titulo": "Mensagem de acompanhamento de tarefas",
+   "resumo": "Lembrar responsáveis sem ser chato",
+   "nivel": "iniciante",
+   "tags": [
+    "acompanhamento",
+    "follow-up",
+    "equipe",
+    "tarefas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tarefas",
+     "rotulo": "Tarefas e responsáveis",
+     "tipo": "area",
+     "placeholder": "Ex.: Ana: orçamento até sexta; Bruno: fotos até quarta",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma mensagem de acompanhamento destas tarefas: {{tarefas}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mensagem curta para o grupo: lista com quem, o quê e quando, pedido de atualização e oferta de ajuda para quem estiver travado. Tom leve."
+    }
+   ],
+   "exemplo": {
+    "tarefas": "Ana: orçamento até sexta; Bruno: fotos até quarta; Carla: lista de convidados até segunda"
+   },
+   "guia": {
+    "quando": "No meio do prazo, para nada ficar esquecido.",
+    "adaptar": [
+     "Mande no mesmo dia da semana.",
+     "Agradeça quem entregou."
+    ],
+    "erros": [
+     "Cobrar em público quem está atrasado de forma constrangedora.",
+     "Mensagem sem datas."
+    ]
+   }
+  },
+  {
+   "id": "re-escopo",
+   "titulo": "Fechar o escopo com um cliente",
+   "resumo": "O que está dentro, fora e como mudar",
+   "nivel": "avancado",
+   "tags": [
+    "escopo",
+    "cliente",
+    "freelancer",
+    "contrato"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "servico",
+     "rotulo": "Serviço",
+     "tipo": "texto",
+     "placeholder": "Ex.: identidade visual para cafeteria",
+     "obrigatorio": true
+    },
+    {
+     "id": "combinado",
+     "rotulo": "O que foi conversado",
+     "tipo": "area",
+     "placeholder": "Ex.: logo, cartão, cardápio; 2 rodadas de ajuste",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o documento de escopo de {{servico}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que foi combinado: {{combinado}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Seções: entregas, o que não está incluído, rodadas de revisão, prazos, o que o cliente precisa fornecer e quando, como funcionam pedidos extras (com valor ou prazo a combinar) e aceite."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente valores; use [INSERIR] onde faltar."
+    }
+   ],
+   "exemplo": {
+    "servico": "identidade visual para cafeteria",
+    "combinado": "logo, cartão de visita e cardápio; 2 rodadas de ajuste; entrega em 30 dias"
+   },
+   "dica": "Escopo não substitui contrato; ajuda a escrever um.",
+   "guia": {
+    "quando": "Antes de começar um trabalho para cliente.",
+    "adaptar": [
+     "Peça aceite por escrito (e-mail serve).",
+     "Revise junto com o cliente."
+    ],
+    "erros": [
+     "Começar sem escopo e aceitar ajustes infinitos.",
+     "Deixar o 'fora do escopo' implícito."
+    ]
+   }
+  }
+ ]
+}

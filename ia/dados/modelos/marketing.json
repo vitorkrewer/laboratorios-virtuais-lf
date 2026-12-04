@@ -1,0 +1,819 @@
+{
+ "id": "marketing",
+ "titulo": "Marketing e vendas",
+ "icone": "fa-bullhorn",
+ "cor": "#fb7185",
+ "descricao": "Público, proposta de valor, anúncios, e-mails de venda, página de produto, roteiro de vendas e promoções.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "etapas",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": false
+ },
+ "modelos": [
+  {
+   "id": "mk-persona",
+   "titulo": "Descrever o cliente ideal",
+   "resumo": "Quem compra, por que e o que trava",
+   "nivel": "iniciante",
+   "tags": [
+    "persona",
+    "público-alvo",
+    "cliente",
+    "marketing"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "Negócio",
+     "tipo": "texto",
+     "placeholder": "Ex.: estúdio de pilates no bairro",
+     "obrigatorio": true
+    },
+    {
+     "id": "clientes",
+     "rotulo": "O que você sabe dos clientes atuais",
+     "tipo": "area",
+     "placeholder": "Ex.: maioria mulheres 35 a 60, muitas com dor nas costas",
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Descreva o cliente ideal de {{negocio}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que sei dos clientes: {{clientes}}.",
+     "se": "clientes"
+    },
+    {
+     "parte": "formato",
+     "texto": "Perfil com: situação, problema que quer resolver, o que já tentou, medos e objeções, onde se informa, palavras que usa e o que faz decidir. Depois, 5 perguntas para eu validar com clientes reais."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Deixe claro o que é suposição e precisa ser confirmado."
+    }
+   ],
+   "exemplo": {
+    "negocio": "estúdio de pilates no bairro",
+    "clientes": "maioria mulheres de 35 a 60, muitas com dor nas costas, indicadas por amigas"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/contexto",
+    "titulo": "Contexto: quem, para quem e para quê"
+   },
+   "dica": "Persona é hipótese: converse com 5 clientes antes de acreditar nela.",
+   "guia": {
+    "quando": "Antes de criar anúncios, posts ou páginas de venda.",
+    "adaptar": [
+     "Use frases reais que clientes já disseram.",
+     "Faça uma persona por tipo de cliente bem diferente."
+    ],
+    "erros": [
+     "Persona inventada e nunca checada.",
+     "Descrever 'todo mundo' como público."
+    ]
+   }
+  },
+  {
+   "id": "mk-proposta-valor",
+   "titulo": "Proposta de valor em uma frase",
+   "resumo": "O que você resolve, para quem e por que você",
+   "nivel": "intermediario",
+   "tags": [
+    "proposta de valor",
+    "posicionamento",
+    "slogan",
+    "marketing"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "oferta",
+     "rotulo": "O que você oferece",
+     "tipo": "texto",
+     "placeholder": "Ex.: aulas de violão online para adultos iniciantes",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: adultos que acham que já passaram da idade"
+    },
+    {
+     "id": "diferencial",
+     "rotulo": "Diferencial",
+     "tipo": "texto",
+     "placeholder": "Ex.: músicas que eles conhecem desde a primeira aula"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva 8 versões de proposta de valor para: {{oferta}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#publico}}Público: {{publico}}. {{/publico}}{{#diferencial}}Diferencial: {{diferencial}}.{{/diferencial}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Cada uma com até 20 palavras, dizendo o resultado para o cliente. Marque as 2 mais claras e explique por quê. Evite clichês como 'qualidade' e 'excelência'."
+    }
+   ],
+   "exemplo": {
+    "oferta": "aulas de violão online para adultos iniciantes",
+    "publico": "adultos que acham que já passaram da idade",
+    "diferencial": "músicas que eles conhecem desde a primeira aula"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   },
+   "guia": {
+    "quando": "Para a bio, o topo do site, o anúncio ou a apresentação do negócio.",
+    "adaptar": [
+     "Teste as 2 melhores com clientes.",
+     "Use a mesma frase em todos os canais."
+    ],
+    "erros": [
+     "Falar do produto em vez do resultado.",
+     "Prometer o que não entrega."
+    ]
+   }
+  },
+  {
+   "id": "mk-anuncio",
+   "titulo": "Texto de anúncio",
+   "resumo": "Versões para testar no Instagram, Facebook ou Google",
+   "nivel": "intermediario",
+   "tags": [
+    "anúncio",
+    "ads",
+    "tráfego pago",
+    "copy"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto ou serviço",
+     "tipo": "texto",
+     "placeholder": "Ex.: limpeza de sofá a domicílio",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: famílias com pets em Curitiba"
+    },
+    {
+     "id": "oferta",
+     "rotulo": "Oferta",
+     "tipo": "texto",
+     "placeholder": "Ex.: 15% na primeira limpeza"
+    },
+    {
+     "id": "plataforma",
+     "rotulo": "Onde",
+     "tipo": "select",
+     "opcoes": [
+      "Instagram/Facebook",
+      "Google Pesquisa",
+      "YouTube"
+     ],
+     "padrao": "Instagram/Facebook"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie textos de anúncio para {{plataforma}}: {{produto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#publico}}Público: {{publico}}. {{/publico}}{{#oferta}}Oferta: {{oferta}}.{{/oferta}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "5 variações com ângulos diferentes (problema, resultado, prova, oferta, curiosidade), respeitando os limites de caracteres da plataforma. Para cada, uma sugestão de imagem."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem promessas que não posso provar, sem urgência falsa e sem afirmações de saúde."
+    }
+   ],
+   "exemplo": {
+    "produto": "limpeza de sofá a domicílio",
+    "publico": "famílias com pets em Curitiba",
+    "oferta": "15% na primeira limpeza",
+    "plataforma": "Instagram/Facebook"
+   },
+   "dica": "Teste 2 ou 3 variações com pouco dinheiro antes de investir mais.",
+   "guia": {
+    "quando": "Quando vai investir em anúncio e quer testar mensagens.",
+    "adaptar": [
+     "Mude um ângulo por teste.",
+     "Confira as regras de anúncio da plataforma para o seu setor."
+    ],
+    "erros": [
+     "Promessas absolutas ('resultado garantido').",
+     "Anúncio sem oferta ou próximo passo claro."
+    ]
+   }
+  },
+  {
+   "id": "mk-email-venda",
+   "titulo": "Sequência de e-mails de venda",
+   "resumo": "Do primeiro contato à oferta",
+   "nivel": "avancado",
+   "tags": [
+    "e-mail marketing",
+    "vendas",
+    "funil",
+    "sequência"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: curso online de Excel para administração",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: assistentes administrativos"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantos e-mails",
+     "tipo": "select",
+     "opcoes": [
+      "3",
+      "5",
+      "7"
+     ],
+     "padrao": "5"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma sequência de {{qtd}} e-mails para vender {{produto}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada e-mail: dia do envio, assunto (2 opções), objetivo e texto de até 200 palavras. Ordem: valor primeiro (dica útil), depois história, prova, oferta e lembrete final."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Inclua sempre como descadastrar e não use urgência falsa."
+    }
+   ],
+   "exemplo": {
+    "produto": "curso online de Excel para administração",
+    "publico": "assistentes administrativos",
+    "qtd": "5"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   },
+   "dica": "Só envie para quem autorizou receber (LGPD).",
+   "guia": {
+    "quando": "Quando você tem uma lista de contatos que autorizou e quer vender sem ser chato.",
+    "adaptar": [
+     "Comece entregando valor nos 2 primeiros e-mails.",
+     "Meça abertura e cliques e ajuste os assuntos."
+    ],
+    "erros": [
+     "Mandar para lista comprada.",
+     "Todos os e-mails falando só de comprar."
+    ]
+   }
+  },
+  {
+   "id": "mk-pagina-venda",
+   "titulo": "Página de venda (landing page)",
+   "resumo": "Seções, títulos e textos",
+   "nivel": "avancado",
+   "tags": [
+    "landing page",
+    "página de vendas",
+    "site",
+    "copy"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto ou serviço",
+     "tipo": "texto",
+     "placeholder": "Ex.: consultoria de organização de armários",
+     "obrigatorio": true
+    },
+    {
+     "id": "info",
+     "rotulo": "O que você tem de informação",
+     "tipo": "area",
+     "placeholder": "Ex.: preço, o que inclui, depoimentos, garantia",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva a estrutura e os textos de uma página de venda para {{produto}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Informações disponíveis: {{info}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Seções na ordem: título e subtítulo, problema, solução, como funciona em 3 passos, o que está incluído, prova (só com o que forneci), oferta, perguntas frequentes e chamada final. Marque [INSERIR] onde faltar algo meu."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente depoimentos, números ou garantias."
+    }
+   ],
+   "exemplo": {
+    "produto": "consultoria de organização de armários",
+    "info": "preço R$ 600 por cômodo; inclui visita, organização e lista de compras; 3 depoimentos de clientes; garantia de retorno em 30 dias"
+   },
+   "guia": {
+    "quando": "Ao montar uma página para vender um serviço ou produto online.",
+    "adaptar": [
+     "Use depoimentos reais com autorização.",
+     "Teste a página no celular."
+    ],
+    "erros": [
+     "Depoimentos inventados: é enganoso e pode ser ilegal.",
+     "Página longa sem preço ou sem botão."
+    ]
+   }
+  },
+  {
+   "id": "mk-promocao",
+   "titulo": "Planejar uma promoção",
+   "resumo": "Mecânica, regras e divulgação",
+   "nivel": "intermediario",
+   "tags": [
+    "promoção",
+    "desconto",
+    "vendas",
+    "varejo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "Negócio",
+     "tipo": "texto",
+     "placeholder": "Ex.: pizzaria delivery",
+     "obrigatorio": true
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "texto",
+     "placeholder": "Ex.: aumentar pedidos de segunda e terça",
+     "obrigatorio": true
+    },
+    {
+     "id": "limite",
+     "rotulo": "Quanto pode dar de desconto",
+     "tipo": "texto",
+     "placeholder": "Ex.: até 20%"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira 4 ideias de promoção para {{negocio}} com o objetivo de {{objetivo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Limite: {{limite}}.",
+     "se": "limite"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada uma: mecânica, regras claras (prazo, limite, quem participa), custo estimado, risco e como divulgar. Marque a mais simples de executar."
+    }
+   ],
+   "exemplo": {
+    "negocio": "pizzaria delivery",
+    "objetivo": "aumentar pedidos de segunda e terça",
+    "limite": "até 20%"
+   },
+   "dica": "Sorteios e concursos podem ter regras legais específicas; consulte antes.",
+   "guia": {
+    "quando": "Quando quer movimentar vendas num período fraco.",
+    "adaptar": [
+     "Calcule a margem antes de dar desconto.",
+     "Deixe as regras visíveis na divulgação."
+    ],
+    "erros": [
+     "Promoção que dá prejuízo a cada venda.",
+     "Regras confusas que geram reclamação."
+    ]
+   }
+  },
+  {
+   "id": "mk-roteiro-vendas",
+   "titulo": "Roteiro de conversa de venda",
+   "resumo": "Perguntas, apresentação e objeções",
+   "nivel": "intermediario",
+   "tags": [
+    "vendas",
+    "roteiro",
+    "objeções",
+    "atendimento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "O que você vende",
+     "tipo": "texto",
+     "placeholder": "Ex.: plano de internet empresarial",
+     "obrigatorio": true
+    },
+    {
+     "id": "cliente",
+     "rotulo": "Cliente típico",
+     "tipo": "texto",
+     "placeholder": "Ex.: pequenos escritórios"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um roteiro de conversa de venda para {{produto}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Cliente típico: {{cliente}}.",
+     "se": "cliente"
+    },
+    {
+     "parte": "formato",
+     "texto": "Abertura, 6 perguntas para entender a necessidade, como apresentar ligando à necessidade, as 5 objeções mais comuns com respostas honestas e como fechar ou marcar o próximo passo."
+    }
+   ],
+   "exemplo": {
+    "produto": "plano de internet empresarial",
+    "cliente": "pequenos escritórios"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/atendimento",
+    "titulo": "Atendimento e comunicação com clientes"
+   },
+   "guia": {
+    "quando": "Antes de ligações ou reuniões de venda.",
+    "adaptar": [
+     "Treine com a IA fazendo o papel do cliente difícil.",
+     "Anote as objeções reais e atualize o roteiro."
+    ],
+    "erros": [
+     "Falar mais do que ouvir.",
+     "Responder objeção com pressão."
+    ]
+   }
+  },
+  {
+   "id": "mk-objecoes",
+   "titulo": "Responder objeções de clientes",
+   "resumo": "'Está caro', 'vou pensar', 'não confio'",
+   "nivel": "iniciante",
+   "tags": [
+    "objeções",
+    "vendas",
+    "negociação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: aulas particulares de redação",
+     "obrigatorio": true
+    },
+    {
+     "id": "objecoes",
+     "rotulo": "Objeções que você ouve",
+     "tipo": "area",
+     "placeholder": "Ex.: está caro; meu filho não vai ter tempo; vou ver com meu marido",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a responder estas objeções sobre {{produto}}: {{objecoes}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada objeção: o que pode estar por trás dela, uma pergunta para entender melhor e duas respostas curtas e honestas."
+    }
+   ],
+   "exemplo": {
+    "produto": "aulas particulares de redação",
+    "objecoes": "está caro; meu filho não vai ter tempo; vou ver com meu marido"
+   },
+   "guia": {
+    "quando": "Quando você perde vendas sempre pelos mesmos motivos.",
+    "adaptar": [
+     "Pergunte antes de responder: a objeção real costuma ser outra.",
+     "Aceite um 'não' educado."
+    ],
+    "erros": [
+     "Insistir até o cliente desistir de falar com você.",
+     "Desconto como única resposta."
+    ]
+   }
+  },
+  {
+   "id": "mk-nome",
+   "titulo": "Ideias de nome para negócio ou produto",
+   "resumo": "Nomes com critérios e checagem",
+   "nivel": "iniciante",
+   "tags": [
+    "nome",
+    "marca",
+    "branding",
+    "naming"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "O que é",
+     "tipo": "texto",
+     "placeholder": "Ex.: brechó online de roupas de festa",
+     "obrigatorio": true
+    },
+    {
+     "id": "sensacao",
+     "rotulo": "Sensação que o nome deve passar",
+     "tipo": "texto",
+     "placeholder": "Ex.: elegante e acessível"
+    },
+    {
+     "id": "evitar",
+     "rotulo": "Evitar (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: palavras em inglês"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira 20 nomes para {{negocio}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#sensacao}}Deve passar: {{sensacao}}. {{/sensacao}}{{#evitar}}Evitar: {{evitar}}.{{/evitar}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Agrupe por estilo (descritivo, inventado, metáfora, com nome próprio). Para os 5 melhores, diga por quê e como verificar se estão livres: INPI, domínio .com.br e @ nas redes."
+    }
+   ],
+   "exemplo": {
+    "negocio": "brechó online de roupas de festa",
+    "sensacao": "elegante e acessível",
+    "evitar": "palavras em inglês"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   },
+   "dica": "A IA não sabe se o nome está registrado; consulte o INPI antes de investir.",
+   "guia": {
+    "quando": "Ao abrir um negócio, lançar um produto ou nomear um projeto.",
+    "adaptar": [
+     "Fale os nomes em voz alta e soletre por telefone.",
+     "Pesquise no INPI e no registro.br."
+    ],
+    "erros": [
+     "Escolher nome já registrado por outra empresa do ramo.",
+     "Nome difícil de escrever."
+    ]
+   }
+  },
+  {
+   "id": "mk-pesquisa-cliente",
+   "titulo": "Pesquisa de satisfação",
+   "resumo": "Perguntas curtas que geram decisão",
+   "nivel": "iniciante",
+   "tags": [
+    "pesquisa",
+    "satisfação",
+    "nps",
+    "cliente"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "Negócio",
+     "tipo": "texto",
+     "placeholder": "Ex.: clínica veterinária",
+     "obrigatorio": true
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "O que quer descobrir",
+     "tipo": "texto",
+     "placeholder": "Ex.: por que clientes não voltam para as vacinas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma pesquisa de satisfação curta para clientes de {{negocio}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Quero descobrir: {{objetivo}}.",
+     "se": "objetivo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 7 perguntas, com tipo (nota de 0 a 10, múltipla escolha, aberta), sem perguntas que induzam a resposta. Inclua o texto de convite para WhatsApp e como analisar as respostas."
+    }
+   ],
+   "exemplo": {
+    "negocio": "clínica veterinária",
+    "objetivo": "por que clientes não voltam para as vacinas"
+   },
+   "guia": {
+    "quando": "Quando você quer ouvir clientes sem pesquisa longa.",
+    "adaptar": [
+     "Mande logo depois do atendimento.",
+     "Responda quem deu nota baixa."
+    ],
+    "erros": [
+     "Pesquisa longa: ninguém termina.",
+     "Perguntas que já sugerem a resposta."
+    ]
+   }
+  },
+  {
+   "id": "mk-depoimento",
+   "titulo": "Pedir depoimento a um cliente",
+   "resumo": "Mensagem e perguntas que geram depoimentos úteis",
+   "nivel": "iniciante",
+   "tags": [
+    "depoimento",
+    "prova social",
+    "cliente",
+    "avaliação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "servico",
+     "rotulo": "Serviço prestado",
+     "tipo": "texto",
+     "placeholder": "Ex.: reforma de cozinha",
+     "obrigatorio": true
+    },
+    {
+     "id": "cliente",
+     "rotulo": "Cliente",
+     "tipo": "texto",
+     "placeholder": "Ex.: dona Marta, satisfeita"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma mensagem pedindo depoimento{{#cliente}} a {{cliente}}{{/cliente}} sobre {{servico}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mensagem curta e gentil, com 3 perguntas que ajudam a pessoa a escrever (como era antes, o que mudou, para quem recomendaria) e um pedido de autorização para publicar com nome e foto ou só com as iniciais."
+    }
+   ],
+   "exemplo": {
+    "servico": "reforma de cozinha",
+    "cliente": "dona Marta"
+   },
+   "guia": {
+    "quando": "Depois de um trabalho bem-sucedido.",
+    "adaptar": [
+     "Peça logo após a entrega, quando a satisfação está alta.",
+     "Guarde a autorização por escrito."
+    ],
+    "erros": [
+     "Publicar sem autorização.",
+     "Reescrever o depoimento mudando o sentido."
+    ]
+   }
+  },
+  {
+   "id": "mk-plano-mes",
+   "titulo": "Plano de marketing de um mês",
+   "resumo": "Objetivo, ações, canais e números para acompanhar",
+   "nivel": "avancado",
+   "tags": [
+    "plano de marketing",
+    "estratégia",
+    "pequenos negócios"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "Negócio",
+     "tipo": "texto",
+     "placeholder": "Ex.: escola de inglês para crianças",
+     "obrigatorio": true
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo do mês",
+     "tipo": "texto",
+     "placeholder": "Ex.: 15 matrículas novas",
+     "obrigatorio": true
+    },
+    {
+     "id": "verba",
+     "rotulo": "Verba",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 1.500"
+    },
+    {
+     "id": "canais",
+     "rotulo": "Canais que já usa",
+     "tipo": "texto",
+     "placeholder": "Ex.: Instagram e indicação"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de marketing de 4 semanas para {{negocio}}, com o objetivo de {{objetivo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#verba}}Verba: {{verba}}. {{/verba}}{{#canais}}Canais atuais: {{canais}}.{{/canais}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela por semana com ações, canal, responsável, custo e indicador. Termine com os 3 números para acompanhar toda semana e o que fazer se não estiverem melhorando."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Seja realista para uma equipe pequena."
+    }
+   ],
+   "exemplo": {
+    "negocio": "escola de inglês para crianças",
+    "objetivo": "15 matrículas novas",
+    "verba": "R$ 1.500",
+    "canais": "Instagram e indicação"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   },
+   "guia": {
+    "quando": "Quando tem uma meta comercial e precisa organizar as ações.",
+    "adaptar": [
+     "Escolha poucas ações bem feitas.",
+     "Revise toda segunda com os números."
+    ],
+    "erros": [
+     "Plano cheio de ações sem responsável.",
+     "Não medir o que trouxe cliente."
+    ]
+   }
+  }
+ ]
+}

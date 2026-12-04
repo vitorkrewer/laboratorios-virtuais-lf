@@ -291,6 +291,190 @@
     "href": "../trabalho/#/teoria/reunioes-projetos",
     "titulo": "Reuniões, projetos e planejamento"
    }
+  },
+  {
+   "id": "pq-resumo-artigo",
+   "titulo": "Resumo de artigo para a revisão",
+   "resumo": "Objetivo, método, resultados e limitações",
+   "nivel": "intermediario",
+   "tags": [
+    "artigo",
+    "revisão de literatura",
+    "tcc",
+    "resumo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "uso",
+     "rotulo": "Para que vai usar",
+     "tipo": "texto",
+     "placeholder": "Ex.: revisão de literatura do TCC sobre evasão escolar",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Resuma o artigo que vou colar para: {{uso}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Vou colar o texto do artigo abaixo."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com: referência completa (como aparece no artigo), objetivo, método, amostra, principais resultados, limitações e como se relaciona com o meu tema. Indique a página de cada dado."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só o artigo colado; o que não constar, escreva 'não consta'."
+    }
+   ],
+   "exemplo": {
+    "uso": "revisão de literatura do TCC sobre evasão escolar"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/busca-documentos",
+    "titulo": "Buscar em documentos (RAG) sem programar"
+   },
+   "praticasPadrao": {
+    "material": true
+   },
+   "guia": {
+    "quando": "Para cada artigo lido na revisão.",
+    "adaptar": [
+     "Guarde as tabelas numa planilha.",
+     "Confira os números no original."
+    ],
+    "erros": [
+     "Resumir artigo que não colou.",
+     "Citar o resumo e não o artigo."
+    ]
+   }
+  },
+  {
+   "id": "pq-entrevista",
+   "titulo": "Roteiro de entrevista de pesquisa",
+   "resumo": "Perguntas abertas, ordem e cuidados éticos",
+   "nivel": "intermediario",
+   "tags": [
+    "entrevista",
+    "pesquisa qualitativa",
+    "roteiro",
+    "ética"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: experiência de mães que voltam a estudar",
+     "obrigatorio": true
+    },
+    {
+     "id": "participantes",
+     "rotulo": "Participantes",
+     "tipo": "texto",
+     "placeholder": "Ex.: estudantes do EJA"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um roteiro de entrevista semiestruturada sobre {{tema}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Participantes: {{participantes}}.",
+     "se": "participantes"
+    },
+    {
+     "parte": "formato",
+     "texto": "Abertura, 8 a 12 perguntas abertas em blocos, perguntas de aprofundamento e encerramento. Inclua os cuidados de consentimento e de sigilo."
+    }
+   ],
+   "exemplo": {
+    "tema": "experiência de mães que voltam a estudar",
+    "participantes": "estudantes do EJA"
+   },
+   "dica": "Pesquisas com pessoas costumam precisar de aprovação em comitê de ética; confira com o orientador.",
+   "guia": {
+    "quando": "Antes de entrevistar participantes de pesquisa.",
+    "adaptar": [
+     "Teste o roteiro com uma pessoa.",
+     "Grave só com consentimento."
+    ],
+    "erros": [
+     "Perguntas que induzem resposta.",
+     "Pular o termo de consentimento."
+    ]
+   }
+  },
+  {
+   "id": "pq-normas",
+   "titulo": "Formatar referências e citações",
+   "resumo": "ABNT, APA ou Vancouver",
+   "nivel": "iniciante",
+   "tags": [
+    "abnt",
+    "apa",
+    "referências",
+    "citação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "norma",
+     "rotulo": "Norma",
+     "tipo": "select",
+     "opcoes": [
+      "ABNT",
+      "APA",
+      "Vancouver"
+     ],
+     "padrao": "ABNT"
+    },
+    {
+     "id": "dados",
+     "rotulo": "Dados das obras",
+     "tipo": "area",
+     "placeholder": "Cole autor, título, ano, editora, link...",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Formate estas referências segundo a norma {{norma}}: {{dados}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Lista em ordem correta e um exemplo de citação no texto para cada uma."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não complete dados que faltam: marque [COMPLETAR]."
+    }
+   ],
+   "exemplo": {
+    "norma": "ABNT",
+    "dados": "Paulo Freire, Pedagogia da autonomia, Paz e Terra, 1996, São Paulo"
+   },
+   "dica": "Confira a edição mais recente da norma exigida pela sua instituição.",
+   "guia": {
+    "quando": "Na hora de montar a lista de referências.",
+    "adaptar": [
+     "Use os dados da ficha catalográfica.",
+     "Confira com o manual da instituição."
+    ],
+    "erros": [
+     "Deixar a IA inventar ano ou editora.",
+     "Misturar normas."
+    ]
+   }
   }
  ]
 }

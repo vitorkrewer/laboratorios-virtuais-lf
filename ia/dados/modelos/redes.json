@@ -1,0 +1,868 @@
+{
+ "id": "redes",
+ "titulo": "Redes sociais e conteúdo",
+ "icone": "fa-hashtag",
+ "cor": "#e879f9",
+ "descricao": "Ideias de conteúdo, legendas, roteiros de vídeo curto, carrosséis, bio e respostas a comentários.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "revisar"
+ ],
+ "modelos": [
+  {
+   "id": "rs-ideias",
+   "titulo": "30 ideias de conteúdo",
+   "resumo": "Pautas variadas para um mês, sem repetir o óbvio",
+   "nivel": "iniciante",
+   "tags": [
+    "redes sociais",
+    "conteúdo",
+    "ideias",
+    "pautas",
+    "instagram"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "perfil",
+     "rotulo": "Sobre o que é o perfil",
+     "tipo": "texto",
+     "placeholder": "Ex.: nutricionista que atende online",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: mulheres de 30 a 50 anos que trabalham fora"
+    },
+    {
+     "id": "rede",
+     "rotulo": "Rede principal",
+     "tipo": "select",
+     "opcoes": [
+      "Instagram",
+      "TikTok",
+      "LinkedIn",
+      "Facebook",
+      "YouTube",
+      "X (Twitter)",
+      "WhatsApp (status ou canal)"
+     ],
+     "padrao": "Instagram"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Liste 30 ideias de conteúdo para um perfil de {{perfil}} no {{rede}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com: ideia, formato (carrossel, vídeo curto, foto, enquete), objetivo (educar, entreter, vender, gerar conversa) e um gancho de primeira frase. Distribua os objetivos e evite as 5 ideias mais batidas do nicho."
+    }
+   ],
+   "exemplo": {
+    "perfil": "nutricionista que atende online",
+    "publico": "mulheres de 30 a 50 anos que trabalham fora",
+    "rede": "Instagram"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   },
+   "dica": "Escolha 8 ideias e aprofunde: 30 ideias medianas valem menos que 8 boas.",
+   "guia": {
+    "quando": "Quando você não sabe o que postar ou sente que repete sempre o mesmo.",
+    "adaptar": [
+     "Peça ideias só de um formato que funciona melhor para você.",
+     "Cole seus 5 posts que mais deram resultado e peça ideias parecidas."
+    ],
+    "erros": [
+     "Postar ideia genérica sem a sua experiência.",
+     "Seguir tudo sem olhar as métricas do seu perfil."
+    ]
+   }
+  },
+  {
+   "id": "rs-legenda",
+   "titulo": "Legenda para post",
+   "resumo": "Gancho, conteúdo e chamada",
+   "nivel": "iniciante",
+   "tags": [
+    "legenda",
+    "post",
+    "instagram",
+    "copy"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "sobre",
+     "rotulo": "Sobre o que é o post",
+     "tipo": "area",
+     "placeholder": "Ex.: foto da nova coleção de canecas pintadas à mão",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "rede",
+     "rotulo": "Rede",
+     "tipo": "select",
+     "opcoes": [
+      "Instagram",
+      "TikTok",
+      "LinkedIn",
+      "Facebook",
+      "YouTube",
+      "X (Twitter)",
+      "WhatsApp (status ou canal)"
+     ],
+     "padrao": "Instagram"
+    },
+    {
+     "id": "acao",
+     "rotulo": "O que quer que a pessoa faça",
+     "tipo": "texto",
+     "placeholder": "Ex.: chamar no direct para encomendar"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma legenda para o {{rede}} sobre: {{sobre}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Chamada para ação: {{acao}}.",
+     "se": "acao"
+    },
+    {
+     "parte": "formato",
+     "texto": "Três versões: curta (até 2 linhas), média (até 6 linhas) e em formato de história. A primeira frase precisa prender a atenção. Até 5 hashtags relevantes, sem hashtags genéricas demais."
+    }
+   ],
+   "exemplo": {
+    "sobre": "foto da nova coleção de canecas pintadas à mão",
+    "rede": "Instagram",
+    "acao": "chamar no direct para encomendar"
+   },
+   "guia": {
+    "quando": "Sempre que tiver a imagem ou vídeo e faltar o texto.",
+    "adaptar": [
+     "Misture partes das versões.",
+     "Leia em voz alta: legenda boa soa como você falando."
+    ],
+    "erros": [
+     "Copiar a legenda sem tirar frases que você nunca diria.",
+     "Hashtags demais ou sem relação com o post."
+    ]
+   }
+  },
+  {
+   "id": "rs-carrossel",
+   "titulo": "Carrossel educativo",
+   "resumo": "Slide a slide, com texto curto",
+   "nivel": "intermediario",
+   "tags": [
+    "carrossel",
+    "instagram",
+    "linkedin",
+    "educativo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5 erros ao pedir empréstimo",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: quem está endividado pela primeira vez"
+    },
+    {
+     "id": "slides",
+     "rotulo": "Slides",
+     "tipo": "select",
+     "opcoes": [
+      "5",
+      "7",
+      "10"
+     ],
+     "padrao": "7"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um carrossel de {{slides}} slides sobre: {{tema}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Para: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "formato",
+     "texto": "Slide 1: título que gera curiosidade. Slides do meio: uma ideia por slide, até 25 palavras. Último: resumo e chamada para ação. Para cada slide, sugira também a imagem ou ícone."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Informações corretas e sem promessas exageradas; marque [VERIFICAR] em números."
+    }
+   ],
+   "exemplo": {
+    "tema": "5 erros ao pedir empréstimo",
+    "publico": "quem está endividado pela primeira vez",
+    "slides": "7"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   },
+   "guia": {
+    "quando": "Para ensinar algo em sequência, no Instagram ou LinkedIn.",
+    "adaptar": [
+     "Confira os números antes de publicar.",
+     "Monte no Canva ou similar com fonte grande."
+    ],
+    "erros": [
+     "Slides com parágrafos: ninguém lê.",
+     "Título que promete mais do que o conteúdo entrega."
+    ]
+   }
+  },
+  {
+   "id": "rs-roteiro-reels",
+   "titulo": "Roteiro de vídeo curto (Reels, TikTok, Shorts)",
+   "resumo": "Gancho em 3 segundos, conteúdo e fechamento",
+   "nivel": "iniciante",
+   "tags": [
+    "vídeo curto",
+    "reels",
+    "tiktok",
+    "shorts",
+    "roteiro"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: como conservar ervas frescas por mais tempo",
+     "obrigatorio": true
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "30",
+       "rotulo": "30 segundos",
+       "valor": "30 segundos"
+      },
+      {
+       "id": "60",
+       "rotulo": "60 segundos",
+       "valor": "60 segundos"
+      },
+      {
+       "id": "90",
+       "rotulo": "90 segundos",
+       "valor": "90 segundos"
+      }
+     ],
+     "padrao": "30"
+    },
+    {
+     "id": "aparece",
+     "rotulo": "Você aparece falando?",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "sim",
+       "rotulo": "sim",
+       "valor": "sim, falando para a câmera"
+      },
+      {
+       "id": "nao",
+       "rotulo": "não",
+       "valor": "não, só mãos ou imagens com texto e narração"
+      }
+     ],
+     "padrao": "sim"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o roteiro de um vídeo de {{duracao}} sobre: {{tema}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Formato: {{aparece}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com tempo, o que aparece na tela, o que é falado e o texto na tela. Gancho nos 3 primeiros segundos, um único recado principal e fechamento com chamada. Dê 3 opções de gancho."
+    }
+   ],
+   "exemplo": {
+    "tema": "como conservar ervas frescas por mais tempo",
+    "duracao": "30",
+    "aparece": "sim"
+   },
+   "dica": "Grave o gancho três vezes de jeitos diferentes e escolha o melhor.",
+   "guia": {
+    "quando": "Antes de gravar, para não improvisar e passar do tempo.",
+    "adaptar": [
+     "Fale o roteiro em voz alta e corte o que soar artificial.",
+     "Coloque legendas: muita gente assiste sem som."
+    ],
+    "erros": [
+     "Começar com 'oi, gente, tudo bem?': perde os 3 segundos.",
+     "Querer ensinar 5 coisas num vídeo de 30 segundos."
+    ]
+   }
+  },
+  {
+   "id": "rs-bio",
+   "titulo": "Bio do perfil",
+   "resumo": "Quem você é, para quem e o próximo passo",
+   "nivel": "iniciante",
+   "tags": [
+    "bio",
+    "perfil",
+    "instagram",
+    "apresentação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Quem você é ou o que vende",
+     "tipo": "texto",
+     "placeholder": "Ex.: confeiteira de bolos de festa em Recife",
+     "obrigatorio": true
+    },
+    {
+     "id": "diferencial",
+     "rotulo": "Diferencial",
+     "tipo": "texto",
+     "placeholder": "Ex.: bolos sem lactose"
+    },
+    {
+     "id": "acao",
+     "rotulo": "Ação",
+     "tipo": "texto",
+     "placeholder": "Ex.: encomendas pelo link"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva 5 opções de bio de rede social para: {{quem}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Diferencial: {{diferencial}}.",
+     "se": "diferencial"
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 150 caracteres cada, com o que faço, para quem e {{#acao}}a ação ({{acao}}){{/acao}}{{^acao}}uma ação clara{{/acao}}. Varie o tom: direta, divertida, profissional."
+    }
+   ],
+   "exemplo": {
+    "quem": "confeiteira de bolos de festa em Recife",
+    "diferencial": "bolos sem lactose",
+    "acao": "encomendas pelo link"
+   },
+   "guia": {
+    "quando": "Ao criar ou renovar um perfil.",
+    "adaptar": [
+     "Teste a bio com alguém que não conhece o seu trabalho.",
+     "Inclua cidade se atende presencialmente."
+    ],
+    "erros": [
+     "Bio cheia de emojis e sem dizer o que você faz.",
+     "Frases vagas como 'transformando vidas'."
+    ]
+   }
+  },
+  {
+   "id": "rs-responder-comentario",
+   "titulo": "Responder comentários e críticas",
+   "resumo": "Educado, rápido e sem briga",
+   "nivel": "iniciante",
+   "tags": [
+    "comentários",
+    "crítica",
+    "atendimento",
+    "redes sociais"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "comentario",
+     "rotulo": "Comentário",
+     "tipo": "area",
+     "placeholder": "Cole aqui",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "contexto",
+     "rotulo": "Contexto (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: o pedido realmente atrasou por erro nosso"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva respostas para este comentário: {{comentario}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Contexto: {{contexto}}.",
+     "se": "contexto"
+    },
+    {
+     "parte": "formato",
+     "texto": "Duas opções: resposta pública curta e, se for crítica, convite para resolver no privado. Tom educado, sem ironia e sem expor dados do cliente."
+    }
+   ],
+   "exemplo": {
+    "comentario": "Pedi há 10 dias e até agora nada. Péssimo!",
+    "contexto": "o pedido realmente atrasou por erro nosso"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/atendimento",
+    "titulo": "Atendimento e comunicação com clientes"
+   },
+   "guia": {
+    "quando": "Quando chega um comentário negativo ou uma pergunta em público.",
+    "adaptar": [
+     "Responda rápido e leve a solução para o privado.",
+     "Agradeça elogios também."
+    ],
+    "erros": [
+     "Apagar crítica legítima: costuma piorar.",
+     "Discutir em público."
+    ]
+   }
+  },
+  {
+   "id": "rs-calendario",
+   "titulo": "Calendário editorial do mês",
+   "resumo": "Datas, temas e formatos distribuídos",
+   "nivel": "intermediario",
+   "tags": [
+    "calendário",
+    "planejamento",
+    "redes sociais",
+    "datas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "perfil",
+     "rotulo": "Perfil",
+     "tipo": "texto",
+     "placeholder": "Ex.: loja de roupas infantis",
+     "obrigatorio": true
+    },
+    {
+     "id": "mes",
+     "rotulo": "Mês",
+     "tipo": "texto",
+     "placeholder": "Ex.: outubro",
+     "obrigatorio": true
+    },
+    {
+     "id": "freq",
+     "rotulo": "Posts por semana",
+     "tipo": "select",
+     "opcoes": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "7"
+     ],
+     "padrao": "4"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o calendário de posts de {{mes}} para {{perfil}}, com {{freq}} posts por semana."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com data, tema, formato, objetivo e ideia de imagem. Inclua as datas comemorativas do mês que combinam com o perfil e marque [VERIFICAR] nas datas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Varie os formatos e não ponha mais de um post de venda seguido."
+    }
+   ],
+   "exemplo": {
+    "perfil": "loja de roupas infantis",
+    "mes": "outubro",
+    "freq": "4"
+   },
+   "guia": {
+    "quando": "No fim do mês, para planejar o seguinte.",
+    "adaptar": [
+     "Grave ou produza vários posts num só dia.",
+     "Deixe espaço para posts do momento."
+    ],
+    "erros": [
+     "Calendário só de vendas.",
+     "Datas comemorativas sem relação com o seu público."
+    ]
+   }
+  },
+  {
+   "id": "rs-linkedin-post",
+   "titulo": "Post para o LinkedIn",
+   "resumo": "Experiência, aprendizado e conversa",
+   "nivel": "iniciante",
+   "tags": [
+    "linkedin",
+    "post",
+    "carreira",
+    "profissional"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "experiencia",
+     "rotulo": "O que aconteceu ou o que aprendeu",
+     "tipo": "area",
+     "placeholder": "Ex.: liderei a migração de um sistema e quase perdemos o prazo",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "texto",
+     "placeholder": "Ex.: mostrar experiência em gestão de projetos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um post para o LinkedIn a partir desta experiência: {{experiencia}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Objetivo: {{objetivo}}.",
+     "se": "objetivo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Primeira linha forte, parágrafos de 1 a 2 frases, um aprendizado concreto e uma pergunta para o leitor no fim. Até 1.300 caracteres, sem jargões e sem exageros."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não exponha a empresa, clientes ou colegas sem autorização."
+    }
+   ],
+   "exemplo": {
+    "experiencia": "liderei a migração de um sistema e quase perdemos o prazo; o que salvou foi reduzir o escopo",
+    "objetivo": "mostrar experiência em gestão de projetos"
+   },
+   "guia": {
+    "quando": "Quando você quer compartilhar algo do trabalho e se posicionar profissionalmente.",
+    "adaptar": [
+     "Conte um erro e o que mudou: gera mais conversa que vitória.",
+     "Responda os comentários na primeira hora."
+    ],
+    "erros": [
+     "Post que parece escrito por IA: frases de efeito vazias.",
+     "Expor informação confidencial."
+    ]
+   }
+  },
+  {
+   "id": "rs-hashtags",
+   "titulo": "Pesquisa de palavras-chave e hashtags",
+   "resumo": "Termos que o seu público procura",
+   "nivel": "intermediario",
+   "tags": [
+    "hashtags",
+    "palavras-chave",
+    "seo",
+    "alcance"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema do conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: receitas veganas fáceis",
+     "obrigatorio": true
+    },
+    {
+     "id": "rede",
+     "rotulo": "Rede",
+     "tipo": "select",
+     "opcoes": [
+      "Instagram",
+      "TikTok",
+      "LinkedIn",
+      "Facebook",
+      "YouTube",
+      "X (Twitter)",
+      "WhatsApp (status ou canal)"
+     ],
+     "padrao": "Instagram"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira palavras-chave e hashtags para conteúdo sobre {{tema}} no {{rede}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Três grupos: termos amplos, termos médios e termos específicos (de cauda longa), 5 a 8 em cada. Diga como verificar o volume na própria rede e onde usar palavras-chave além das hashtags (legenda, texto do vídeo, título)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente números de volume de busca."
+    }
+   ],
+   "exemplo": {
+    "tema": "receitas veganas fáceis",
+    "rede": "Instagram"
+   },
+   "guia": {
+    "quando": "Quando o conteúdo é bom e quase ninguém encontra.",
+    "adaptar": [
+     "Confira cada termo na busca da própria rede.",
+     "Use os termos específicos: concorrência menor."
+    ],
+    "erros": [
+     "Usar hashtag famosa sem relação: atrai público errado.",
+     "Acreditar em número de volume que a IA não tem."
+    ]
+   }
+  },
+  {
+   "id": "rs-collab",
+   "titulo": "Mensagem para parceria ou collab",
+   "resumo": "Proposta curta para outro perfil ou marca",
+   "nivel": "intermediario",
+   "tags": [
+    "parceria",
+    "collab",
+    "influência",
+    "marcas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "eu",
+     "rotulo": "Seu perfil",
+     "tipo": "texto",
+     "placeholder": "Ex.: perfil de trilhas no interior de SP, 8 mil seguidores",
+     "obrigatorio": true
+    },
+    {
+     "id": "parceiro",
+     "rotulo": "Com quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: loja de equipamentos de camping da região",
+     "obrigatorio": true
+    },
+    {
+     "id": "proposta",
+     "rotulo": "Ideia de parceria",
+     "tipo": "area",
+     "placeholder": "Ex.: vídeo testando os produtos numa trilha",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma mensagem propondo parceria de {{eu}} com {{parceiro}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Ideia: {{proposta}}.",
+     "se": "proposta"
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 8 linhas: quem sou com um dado concreto, por que esse parceiro, a proposta, o que cada lado ganha e um próximo passo simples."
+    }
+   ],
+   "exemplo": {
+    "eu": "perfil de trilhas no interior de SP, 8 mil seguidores",
+    "parceiro": "loja de equipamentos de camping da região",
+    "proposta": "vídeo testando os produtos numa trilha"
+   },
+   "guia": {
+    "quando": "Quando quer propor uma parceria e precisa ser levado a sério.",
+    "adaptar": [
+     "Mostre um exemplo de conteúdo seu parecido.",
+     "Seja claro se é permuta ou pago."
+    ],
+    "erros": [
+     "Mensagem copiada e colada para várias marcas.",
+     "Não dizer o que o parceiro ganha."
+    ]
+   }
+  },
+  {
+   "id": "rs-reaproveitar",
+   "titulo": "Transformar um conteúdo em vários",
+   "resumo": "Um vídeo ou texto vira posts em vários formatos",
+   "nivel": "intermediario",
+   "tags": [
+    "reaproveitar",
+    "conteúdo",
+    "repurpose",
+    "vídeo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "origem",
+     "rotulo": "Conteúdo original",
+     "tipo": "select",
+     "opcoes": [
+      "vídeo longo",
+      "artigo de blog",
+      "aula",
+      "live",
+      "podcast"
+     ],
+     "padrao": "vídeo longo"
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: como montar uma reserva de emergência",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme um {{origem}} sobre {{tema}} em vários conteúdos."
+    },
+    {
+     "parte": "material",
+     "texto": "Vou colar a transcrição ou o texto abaixo."
+    },
+    {
+     "parte": "formato",
+     "texto": "Entregue: 3 ideias de vídeo curto com gancho, 1 carrossel de 7 slides, 2 legendas, 1 post para LinkedIn e 5 frases para stories. Use só o que está no material."
+    }
+   ],
+   "exemplo": {
+    "origem": "vídeo longo",
+    "tema": "como montar uma reserva de emergência"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/resumir",
+    "titulo": "Resumir reuniões, documentos e conversas"
+   },
+   "praticasPadrao": {
+    "material": true
+   },
+   "guia": {
+    "quando": "Depois de produzir algo grande, para render semanas de posts.",
+    "adaptar": [
+     "Cole a transcrição completa (o YouTube gera automaticamente).",
+     "Adapte o tom para cada rede."
+    ],
+    "erros": [
+     "Postar tudo no mesmo dia.",
+     "Deixar a IA inventar o que você não disse."
+    ]
+   }
+  },
+  {
+   "id": "rs-analisar-metricas",
+   "titulo": "Entender as métricas do perfil",
+   "resumo": "O que os números dizem e o que testar",
+   "nivel": "intermediario",
+   "tags": [
+    "métricas",
+    "análise",
+    "instagram",
+    "desempenho"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "dados",
+     "rotulo": "Números dos últimos posts",
+     "tipo": "area",
+     "placeholder": "Ex.: post | alcance | curtidas | salvamentos | compartilhamentos",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise o desempenho destes posts."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Dados: {{dados}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Quais posts se destacaram e o que têm em comum, quais métricas importam para crescer (alcance, salvamentos, compartilhamentos), 3 hipóteses e 3 testes para as próximas 2 semanas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não tire conclusão forte com poucos posts; diga quando os dados forem insuficientes."
+    }
+   ],
+   "exemplo": {
+    "dados": "carrossel dicas | 3200 | 180 | 95 | 40\nfoto produto | 900 | 60 | 3 | 1\nvídeo bastidores | 5100 | 300 | 20 | 70"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Uma vez por mês, para decidir o que repetir e o que mudar.",
+    "adaptar": [
+     "Compare formatos e temas, não só posts isolados.",
+     "Teste uma coisa por vez."
+    ],
+    "erros": [
+     "Olhar só curtidas.",
+     "Mudar tudo depois de um post fraco."
+    ]
+   }
+  }
+ ]
+}

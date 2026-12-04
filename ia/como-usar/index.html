@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como usar prompts, passo a passo | Learning Fly</title>
+    <meta name="description" content="Guia prático para usar modelos de prompt: escolher, preencher, enviar para a IA, conferir a resposta, pedir ajustes, proteger seus dados e guardar os prompts que funcionam. Com checklist e pedidos de ajuste prontos para copiar.">
+    <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/engine/engine.css">
+    <script src="../../shared/engine/theme.js"></script>
+    <link rel="stylesheet" href="../oficina/oficina.css">
+</head>
+<body class="gp-page">
+    <header class="topbar">
+        <a class="hub-link" href="../oficina/" title="Voltar à Oficina de Prompts"><i class="fa-solid fa-arrow-left"></i><span>Oficina</span></a>
+        <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Como usar prompts</strong><span>Oficina de Prompts</span></div></a>
+        <nav class="main-nav" aria-label="Ferramentas">
+            <a href="../construtor/" title="Passo a passo"><i class="fa-solid fa-shoe-prints"></i><span>Passo a passo</span></a>
+            <a href="../biblioteca/" title="Biblioteca"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
+            <a href="../1001/" title="1001 prompts"><i class="fa-solid fa-bolt"></i><span>1001 prompts</span></a>
+            <a href="./" class="on" title="Como usar"><i class="fa-solid fa-compass"></i><span>Como usar</span></a>
+            <a href="../gerador/" title="Didáticos"><i class="fa-solid fa-chalkboard-user"></i><span>Didáticos</span></a>
+            <a href="../ferramentas/" title="Ferramentas"><i class="fa-solid fa-toolbox"></i><span>Ferramentas</span></a>
+            <a href="../teoria/" title="Teoria"><i class="fa-solid fa-book-open"></i><span>Teoria</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view cu-page">
+            <div class="page-head gp-head">
+                <span class="eyebrow"><i class="fa-solid fa-compass"></i> Oficina de Prompts</span>
+                <h1>Como usar prompts, passo a passo</h1>
+                <p>Um prompt é o pedido que você faz para a inteligência artificial. Os modelos da <a href="../biblioteca/">biblioteca</a> e os <a href="../1001/">1001 prompts prontos</a> já trazem um bom pedido montado. Este guia mostra o que fazer antes e, principalmente, <strong>depois</strong> de copiar: é na conferência e nos ajustes que a resposta fica boa.</p>
+            </div>
+
+            <nav class="cu-toc" aria-label="Etapas do guia">
+                <a href="#escolher"><b>1</b>Escolher</a><a href="#preencher"><b>2</b>Preencher</a><a href="#enviar"><b>3</b>Enviar</a><a href="#conferir"><b>4</b>Conferir</a><a href="#ajustar"><b>5</b>Ajustar</a><a href="#proteger"><b>6</b>Proteger dados</a><a href="#guardar"><b>7</b>Guardar</a><a href="#imagens"><b>8</b>Imagens</a><a href="#erros"><b>9</b>Erros comuns</a>
+            </nav>
+
+            <section class="block cu-step" id="escolher">
+                <div class="block-head"><span class="kicker">Etapa 1</span><h2>Escolha o ponto de partida</h2></div>
+                <div class="cu-cols">
+                    <a class="cu-pick" href="../1001/" style="--c:#fbbf24"><i class="fa-solid fa-bolt"></i><b>1001 prompts prontos</b><span>Pedidos curtos para copiar e colar. Troque os <code>[trechos entre colchetes]</code> e envie. Bom para o dia a dia.</span></a>
+                    <a class="cu-pick" href="../biblioteca/" style="--c:#818cf8"><i class="fa-solid fa-book-open-reader"></i><b>Biblioteca de modelos</b><span>Formulários que montam um prompt completo e anotado. Bom quando o resultado importa: trabalho, estudo, dinheiro, saúde.</span></a>
+                    <a class="cu-pick" href="../construtor/" style="--c:#34d399"><i class="fa-solid fa-shoe-prints"></i><b>Construtor passo a passo</b><span>Seis perguntas simples para quem nunca escreveu um prompt ou não achou um modelo parecido.</span></a>
+                </div>
+                <p class="cu-p">Não achou nada parecido? Escolha o modelo mais próximo e adapte. Cada modelo da biblioteca tem um <strong>Guia deste modelo</strong> com quando usar, como adaptar e os erros mais comuns.</p>
+            </section>
+
+            <section class="block cu-step" id="preencher">
+                <div class="block-head"><span class="kicker">Etapa 2</span><h2>Preencha com detalhes de verdade</h2></div>
+                <p class="cu-p">A IA não conhece a sua situação. O que você não escrever, ela vai supor, e a suposição costuma ser genérica. Compare:</p>
+                <div class="cu-cmp">
+                    <div class="cu-bad"><span><i class="fa-solid fa-xmark"></i> Vago</span><p>Me ajude a fazer um cardápio.</p></div>
+                    <div class="cu-good"><span><i class="fa-solid fa-check"></i> Com detalhes</span><p>Monte um cardápio de jantar para 5 dias, para 2 adultos e uma criança de 6 anos que não come peixe, com até 30 minutos de preparo e ingredientes de mercado comum. Gaste no máximo 250 reais.</p></div>
+                </div>
+                <ul class="cu-list">
+                    <li><b>Para quem é</b> e <b>para que vai usar</b>: muda tudo no tom e no tamanho.</li>
+                    <li><b>Limites</b>: prazo, orçamento, tamanho, o que não pode aparecer.</li>
+                    <li><b>Material</b>: se a resposta depende de um texto, cole o texto. A IA não leu o seu e-mail nem o seu contrato.</li>
+                    <li>Na biblioteca, toque em <b>Exemplo</b> para ver o modelo preenchido e depois troque pelos seus dados.</li>
+                </ul>
+                <p class="cu-more"><i class="fa-solid fa-book"></i> Estude: <a href="../dia-a-dia/#/teoria/primeiro-pedido">Seu primeiro bom pedido</a> · <a href="../dia-a-dia/#/teoria/contexto">Contexto: quem, para quem e para quê</a> · <a href="../dia-a-dia/#/teoria/formato">Formato, tamanho e tom</a></p>
+            </section>
+
+            <section class="block cu-step" id="enviar">
+                <div class="block-head"><span class="kicker">Etapa 3</span><h2>Envie para o assistente que você já usa</h2></div>
+                <ul class="cu-list">
+                    <li><b>Copie</b> o prompt e cole numa <b>conversa nova</b>. Conversas antigas misturam assuntos e a IA pode usar o que ficou para trás.</li>
+                    <li>Os prompts funcionam em qualquer assistente de conversa (ChatGPT, Claude, Gemini, Copilot e outros). Veja as diferenças no <a href="../ferramentas/">guia de ferramentas</a>.</li>
+                    <li>Se o prompt pede para você <b>colar um material</b>, cole logo depois do prompt, na mesma mensagem, entre aspas ou depois de uma linha "Material:".</li>
+                    <li>Se o prompt diz "me pergunte o que faltar", <b>responda às perguntas</b>: é por isso que a resposta melhora.</li>
+                </ul>
+            </section>
+
+            <section class="block cu-step" id="conferir">
+                <div class="block-head"><span class="kicker">Etapa 4</span><h2>Confira a resposta antes de usar</h2>
+                    <p class="muted-p">A IA escreve com segurança mesmo quando erra. Marque o que você já conferiu.</p></div>
+                <div class="cu-check" id="cuCheck">
+                    <label><input type="checkbox"> <span><b>Respondeu ao que eu pedi?</b> Formato, tamanho e público certos.</span></label>
+                    <label><input type="checkbox"> <span><b>Os fatos conferem?</b> Datas, números, leis, nomes e preços foram checados numa fonte confiável.</span></label>
+                    <label><input type="checkbox"> <span><b>As contas fecham?</b> Refiz as contas importantes ou pedi para mostrar o cálculo.</span></label>
+                    <label><input type="checkbox"> <span><b>As fontes existem?</b> Abri os links e conferi se os livros e artigos citados são reais.</span></label>
+                    <label><input type="checkbox"> <span><b>Não inventou sobre mim?</b> Não acrescentou fatos, experiências ou dados que eu não dei.</span></label>
+                    <label><input type="checkbox"> <span><b>Sobrou algum [VERIFICAR] ou [PREENCHER]?</b> Os modelos marcam assim o que você precisa completar ou checar.</span></label>
+                    <label><input type="checkbox"> <span><b>Soa como eu?</b> Li em voz alta e ajustei palavras que eu não usaria.</span></label>
+                    <label><input type="checkbox"> <span><b>É assunto de especialista?</b> Saúde, direito, impostos e investimentos: a resposta ajuda a preparar a conversa, não substitui o profissional.</span></label>
+                </div>
+                <p class="cu-prog" id="cuProg" aria-live="polite"></p>
+                <p class="cu-more"><i class="fa-solid fa-book"></i> Estude: <a href="../dia-a-dia/#/teoria/alucinacao">Quando a IA inventa</a> · <a href="../dia-a-dia/#/teoria/avaliar">Avaliar uma resposta</a> · <a href="../trabalho/#/teoria/revisao-humana">Revisão humana, vieses e responsabilidade</a></p>
+            </section>
+
+            <section class="block cu-step" id="ajustar">
+                <div class="block-head"><span class="kicker">Etapa 5</span><h2>Peça ajustes, não recomece</h2>
+                    <p class="muted-p">A primeira resposta é um rascunho. Continue na mesma conversa com pedidos curtos. Toque para copiar.</p></div>
+                <div class="cu-fix" id="cuFix"></div>
+                <p class="cu-more"><i class="fa-solid fa-book"></i> Estude: <a href="../dia-a-dia/#/teoria/conversa">Conversar em rodadas</a> · <a href="../avancado/#/teoria/autocritica">Autocrítica, revisão e votação</a></p>
+            </section>
+
+            <section class="block cu-step" id="proteger">
+                <div class="block-head"><span class="kicker">Etapa 6</span><h2>Proteja seus dados e os dos outros</h2></div>
+                <div class="cu-cols cu-two">
+                    <div class="cu-box cu-no"><h3><i class="fa-solid fa-ban"></i> Nunca cole</h3><ul>
+                        <li>Senhas, códigos de verificação e tokens.</li>
+                        <li>Número de cartão, dados bancários e chaves de acesso.</li>
+                        <li>CPF, RG e documentos completos de outras pessoas.</li>
+                        <li>Prontuários, laudos e dados de pacientes ou clientes identificados.</li>
+                        <li>Segredos da empresa que a política de uso não permite.</li>
+                    </ul></div>
+                    <div class="cu-box cu-yes"><h3><i class="fa-solid fa-shield-halved"></i> Faça assim</h3><ul>
+                        <li>Troque nomes por papéis: "Cliente A", "minha chefe", "paciente de 40 anos".</li>
+                        <li>Apague números de documentos, endereços e telefones antes de colar.</li>
+                        <li>Use a conta da empresa quando o assunto for de trabalho.</li>
+                        <li>Veja nas configurações do assistente se as conversas podem ser usadas para treino e desative se preferir.</li>
+                        <li>Desconfie de textos colados que "mandam" a IA fazer algo: podem ser instruções escondidas.</li>
+                    </ul></div>
+                </div>
+                <p class="cu-more"><i class="fa-solid fa-book"></i> Estude: <a href="../dia-a-dia/#/teoria/privacidade">Privacidade e segurança</a> · <a href="../trabalho/#/teoria/dados-empresa">Dados da empresa, sigilo e LGPD</a> · <a href="../avancado/#/teoria/injecao">Injeção de prompt e segurança</a></p>
+            </section>
+
+            <section class="block cu-step" id="guardar">
+                <div class="block-head"><span class="kicker">Etapa 7</span><h2>Guarde o que funcionou</h2></div>
+                <ul class="cu-list">
+                    <li>Nos <a href="../1001/">1001 prompts</a>, toque na <b>estrela</b> para favoritar. Os favoritos ficam salvos neste navegador.</li>
+                    <li>Na biblioteca, os campos que você preencheu ficam salvos neste navegador; o botão <b>Baixar</b> salva o prompt em arquivo.</li>
+                    <li>Quando ajustar um prompt e o resultado ficar bom, peça: <em>"Reescreva o meu pedido original incorporando os ajustes desta conversa, para eu reutilizar."</em> Guarde essa versão numa nota.</li>
+                    <li>Organize por tarefa ("e-mail de cobrança", "plano de aula"), não por data.</li>
+                </ul>
+                <p class="cu-more"><i class="fa-solid fa-book"></i> Estude: <a href="../dia-a-dia/#/teoria/projetos-ia">Mitos, projetos e sua biblioteca de prompts</a> · <a href="../trabalho/#/teoria/modelos-equipe">Modelos de prompt para a equipe</a></p>
+            </section>
+
+            <section class="block cu-step" id="imagens">
+                <div class="block-head"><span class="kicker">Etapa 8</span><h2>Prompts de imagem</h2></div>
+                <p class="cu-p">Geradores de imagem respondem melhor a descrições visuais concretas. Uma ordem que funciona:</p>
+                <ol class="cu-ord">
+                    <li><b>Assunto</b>: quem ou o quê, fazendo o quê.</li>
+                    <li><b>Cenário</b>: onde, hora do dia, clima.</li>
+                    <li><b>Enquadramento</b>: close, plano médio, vista de cima.</li>
+                    <li><b>Luz e cores</b>: luz suave da janela, tons quentes, alto contraste.</li>
+                    <li><b>Estilo</b>: foto, aquarela, ilustração plana, 3D, linha.</li>
+                    <li><b>Formato</b>: quadrado, vertical para celular, horizontal.</li>
+                    <li><b>O que evitar</b>: texto na imagem, mãos deformadas, fundo poluído.</li>
+                </ol>
+                <div class="lab-note"><i class="fa-solid fa-scale-balanced"></i> Descreva estilos por características (cores, traço, técnica), não pelo nome de artistas vivos. Não crie imagens realistas de pessoas reais, logotipos de marcas ou personagens protegidos. Confira se a ferramenta permite uso comercial antes de publicar.</div>
+                <p class="cu-more"><i class="fa-solid fa-bolt"></i> Prontos para copiar: <a href="../1001/#s=imagens">1001 prompts · Imagens</a> · Modelos completos: <a href="../biblioteca/#c=imagens">Biblioteca · Imagens</a></p>
+            </section>
+
+            <section class="block cu-step" id="erros">
+                <div class="block-head"><span class="kicker">Etapa 9</span><h2>Os erros mais comuns</h2></div>
+                <div class="cu-errs">
+                    <div><b>Pedido de uma linha</b><span>Resposta genérica. Diga para quem, para quê e com que limites.</span></div>
+                    <div><b>Aceitar a primeira resposta</b><span>Quase sempre dá para melhorar com dois ou três ajustes.</span></div>
+                    <div><b>Não colar o material</b><span>A IA inventa o conteúdo do documento que não viu.</span></div>
+                    <div><b>Confiar em números e leis</b><span>Confira em fonte oficial. Peça para mostrar as contas.</span></div>
+                    <div><b>Misturar assuntos na mesma conversa</b><span>Abra uma conversa nova para cada tarefa.</span></div>
+                    <div><b>Colar dados sensíveis</b><span>Anonimize antes. Na dúvida, não cole.</span></div>
+                    <div><b>Pedir tudo de uma vez</b><span>Tarefas grandes saem melhores em etapas: plano, depois cada parte.</span></div>
+                    <div><b>Publicar sem revisar</b><span>Você responde pelo que assina, posta ou envia.</span></div>
+                </div>
+                <p class="cu-more"><i class="fa-solid fa-book"></i> Para ir além: <a href="../dia-a-dia/">IA no dia a dia</a> · <a href="../trabalho/">Prompts para o trabalho</a> · <a href="../avancado/">Técnicas avançadas</a></p>
+            </section>
+        </section>
+    </main>
+    <footer class="foot">
+        <span>Oficina de Prompts · <a href="../">IA e Engenharia de Prompt</a> · <a href="../../">Learning Fly</a></span>
+        <span>Nada do que você marca nesta página sai do seu navegador.</span>
+        <span class="foot-dev">Desenvolvido por <a href="https://aleatorioehipersensivel.com.br/" target="_blank" rel="noopener">Vitor Krewer</a></span>
+    </footer>
+    <script src="../oficina/kit.js"></script>
+    <script>
+    (function () {
+        var K = window.PromptKit;
+        var FIX = [
+            ['Mais curto', 'Deixe a resposta com a metade do tamanho, mantendo só o essencial.'],
+            ['Mais simples', 'Reescreva em linguagem simples, como para alguém que nunca ouviu falar do assunto. Frases curtas.'],
+            ['Mais formal', 'Reescreva num tom mais formal e profissional, sem ficar frio.'],
+            ['Mais caloroso', 'Reescreva num tom mais próximo e gentil, sem exageros.'],
+            ['Em tópicos', 'Organize a resposta em tópicos curtos, com os mais importantes primeiro.'],
+            ['Em tabela', 'Transforme a resposta numa tabela com colunas claras.'],
+            ['Mostre as contas', 'Mostre o passo a passo dos cálculos, com os números usados em cada etapa, para eu conferir.'],
+            ['O que é incerto?', 'Liste o que nesta resposta pode estar errado ou desatualizado e o que eu devo conferir em fonte oficial.'],
+            ['Faltou algo?', 'O que você precisou supor para responder? Liste as suposições e me pergunte o que faltar.'],
+            ['3 versões', 'Me dê 3 versões diferentes desta resposta, com estilos distintos, para eu escolher.'],
+            ['Critique e melhore', 'Aponte os 3 pontos mais fracos da sua resposta e reescreva corrigindo-os.'],
+            ['Com a minha voz', 'Reescreva usando o meu jeito de escrever. Exemplo de texto meu: [cole um texto seu].'],
+            ['Próximos passos', 'Termine com uma lista de próximos passos práticos, com o que fazer hoje.'],
+            ['Explique o porquê', 'Explique por que você sugeriu isso e quais seriam as alternativas.'],
+            ['Para outro público', 'Adapte a resposta para [público], mudando exemplos e vocabulário.'],
+            ['Salvar o prompt', 'Reescreva o meu pedido original incorporando os ajustes desta conversa, para eu reutilizar em outra ocasião.']
+        ];
+        var box = K.$('#cuFix');
+        box.innerHTML = FIX.map(function (f, i) { return '<button type="button" data-i="' + i + '"><b>' + K.esc(f[0]) + '</b><span>' + K.esc(f[1]) + '</span><i class="fa-regular fa-copy" aria-hidden="true"></i></button>'; }).join('');
+        box.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) K.copy(FIX[+b.dataset.i][1], 'Pedido de ajuste copiado. Cole na mesma conversa.'); });
+        var cks = K.$$('#cuCheck input'), prog = K.$('#cuProg');
+        function upd() { var n = cks.filter(function (c) { return c.checked; }).length; prog.textContent = n === cks.length ? 'Tudo conferido. Pode usar a resposta.' : n + ' de ' + cks.length + ' itens conferidos.'; prog.classList.toggle('ok', n === cks.length); }
+        cks.forEach(function (c) { c.addEventListener('change', upd); }); upd();
+    })();
+    </script>
+</body>
+</html>

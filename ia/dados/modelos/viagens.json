@@ -1,0 +1,705 @@
+{
+ "id": "viagens",
+ "titulo": "Viagens e passeios",
+ "icone": "fa-plane",
+ "cor": "#22d3ee",
+ "descricao": "Roteiros, orçamento, mala, documentos, passeios com crianças e viagens econômicas.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "etapas"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Preços, horários e regras de entrada mudam. Confirme em fontes oficiais e com as empresas antes de comprar.",
+ "modelos": [
+  {
+   "id": "vg-roteiro",
+   "titulo": "Roteiro dia a dia",
+   "resumo": "Atrações agrupadas por região, com tempo realista",
+   "nivel": "iniciante",
+   "tags": [
+    "viagem",
+    "roteiro",
+    "turismo",
+    "passeios"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "destino",
+     "rotulo": "Destino",
+     "tipo": "texto",
+     "placeholder": "Ex.: Salvador",
+     "obrigatorio": true
+    },
+    {
+     "id": "dias",
+     "rotulo": "Dias",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4 dias",
+     "obrigatorio": true
+    },
+    {
+     "id": "perfil",
+     "rotulo": "Quem vai e do que gosta",
+     "tipo": "texto",
+     "placeholder": "Ex.: casal, gosta de história, comida e praia"
+    },
+    {
+     "id": "ritmo",
+     "rotulo": "Ritmo",
+     "tipo": "texto",
+     "placeholder": "Ex.: tranquilo, sem acordar cedo"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um roteiro de {{dias}} em {{destino}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#perfil}}Viajantes: {{perfil}}. {{/perfil}}{{#ritmo}}Ritmo: {{ritmo}}.{{/ritmo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Por dia: manhã, tarde e noite, agrupando lugares próximos, com tempo de deslocamento estimado, uma sugestão de refeição típica e um plano B para chuva."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Marque [VERIFICAR] em horários de funcionamento e preços."
+    }
+   ],
+   "exemplo": {
+    "destino": "Salvador",
+    "dias": "4 dias",
+    "perfil": "casal, gosta de história, comida e praia",
+    "ritmo": "tranquilo, sem acordar cedo"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/casa",
+    "titulo": "Em casa: cozinha, viagens, estudos e contas"
+   },
+   "guia": {
+    "quando": "Ao planejar uma viagem e não saber como encaixar tudo.",
+    "adaptar": [
+     "Diga onde vai se hospedar para agrupar melhor.",
+     "Confira se as atrações abrem no dia da semana."
+    ],
+    "erros": [
+     "Roteiro apertado demais.",
+     "Comprar ingresso com horário que a IA inventou."
+    ]
+   }
+  },
+  {
+   "id": "vg-orcamento",
+   "titulo": "Orçamento da viagem",
+   "resumo": "Quanto vai gastar e onde economizar",
+   "nivel": "iniciante",
+   "tags": [
+    "orçamento",
+    "viagem",
+    "economia",
+    "planilha"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "destino",
+     "rotulo": "Destino e duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: Gramado, 5 dias, casal",
+     "obrigatorio": true
+    },
+    {
+     "id": "limite",
+     "rotulo": "Limite total",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 5.000"
+    },
+    {
+     "id": "origem",
+     "rotulo": "Saindo de",
+     "tipo": "texto",
+     "placeholder": "Ex.: Belo Horizonte"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma planilha de orçamento para: {{destino}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#origem}}Saindo de {{origem}}. {{/origem}}{{#limite}}Limite: {{limite}}.{{/limite}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela por categoria (transporte, hospedagem, alimentação, passeios, transporte local, imprevistos de 10%), com valor estimado e onde conferir o preço real. Depois, 5 formas de economizar sem estragar a viagem."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Indique que os valores são estimativas e marque [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "destino": "Gramado, 5 dias, casal",
+    "limite": "R$ 5.000",
+    "origem": "Belo Horizonte"
+   },
+   "guia": {
+    "quando": "Antes de comprar passagem e hospedagem.",
+    "adaptar": [
+     "Troque as estimativas pelos preços reais conforme pesquisar.",
+     "Inclua taxas e bagagem."
+    ],
+    "erros": [
+     "Confiar em preços de memória da IA.",
+     "Esquecer a reserva para imprevistos."
+    ]
+   }
+  },
+  {
+   "id": "vg-mala",
+   "titulo": "Lista de mala",
+   "resumo": "Por clima, duração e tipo de viagem",
+   "nivel": "iniciante",
+   "tags": [
+    "mala",
+    "bagagem",
+    "checklist",
+    "viagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "viagem",
+     "rotulo": "Viagem",
+     "tipo": "texto",
+     "placeholder": "Ex.: 7 dias em Bariloche no inverno",
+     "obrigatorio": true
+    },
+    {
+     "id": "quem",
+     "rotulo": "Quem vai",
+     "tipo": "texto",
+     "placeholder": "Ex.: família com criança de 5 anos"
+    },
+    {
+     "id": "bagagem",
+     "rotulo": "Bagagem",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "mao",
+       "rotulo": "só de mão",
+       "valor": "só bagagem de mão"
+      },
+      {
+       "id": "despachada",
+       "rotulo": "despachada",
+       "valor": "mala despachada"
+      }
+     ],
+     "padrao": "mao"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Faça uma lista de mala para: {{viagem}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#quem}}Quem vai: {{quem}}. {{/quem}}Levo {{bagagem}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Por categoria (roupas com quantidade, higiene, remédios, documentos, eletrônicos, crianças), com caixas de marcar (☐). Marque o que vai na bagagem de mão e o que é proibido levar nela."
+    }
+   ],
+   "exemplo": {
+    "viagem": "7 dias em Bariloche no inverno",
+    "quem": "família com criança de 5 anos",
+    "bagagem": "despachada"
+   },
+   "dica": "Regras de bagagem variam por companhia: confira o site antes.",
+   "guia": {
+    "quando": "Na semana da viagem.",
+    "adaptar": [
+     "Guarde a lista para a próxima viagem.",
+     "Coloque remédios e documentos na bagagem de mão."
+    ],
+    "erros": [
+     "Levar líquidos acima do limite na mão.",
+     "Mala cheia sem espaço para a volta."
+    ]
+   }
+  },
+  {
+   "id": "vg-documentos",
+   "titulo": "Documentos e exigências de uma viagem",
+   "resumo": "O que levar e o que conferir antes",
+   "nivel": "intermediario",
+   "tags": [
+    "documentos",
+    "passaporte",
+    "menores",
+    "viagem internacional"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "destino",
+     "rotulo": "Destino",
+     "tipo": "texto",
+     "placeholder": "Ex.: Chile",
+     "obrigatorio": true
+    },
+    {
+     "id": "quem",
+     "rotulo": "Quem viaja",
+     "tipo": "texto",
+     "placeholder": "Ex.: adulto e filho de 10 anos viajando só com a mãe",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Liste os documentos e exigências para {{quem}} viajar para {{destino}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Checklist com: documento de identidade aceito, regras para menores, vacinas, seguro-viagem, comprovantes que podem pedir. Para cada item, a fonte oficial onde confirmar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "As regras mudam: marque [VERIFICAR] e indique sites oficiais (Polícia Federal, consulado, Anvisa, Itamaraty)."
+    }
+   ],
+   "exemplo": {
+    "destino": "Chile",
+    "quem": "adulto e filho de 10 anos viajando só com a mãe"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   },
+   "dica": "Este é o ponto em que um erro estraga a viagem: confirme cada item na fonte oficial.",
+   "guia": {
+    "quando": "Algumas semanas antes de uma viagem, sobretudo internacional ou com menores.",
+    "adaptar": [
+     "Confira a validade dos documentos.",
+     "Imprima autorizações e comprovantes."
+    ],
+    "erros": [
+     "Confiar na lista sem conferir a fonte oficial.",
+     "Deixar autorização de menor para a última hora."
+    ]
+   }
+  },
+  {
+   "id": "vg-criancas",
+   "titulo": "Viagem com crianças",
+   "resumo": "Ritmo, paradas e atividades por idade",
+   "nivel": "iniciante",
+   "tags": [
+    "crianças",
+    "família",
+    "viagem de carro",
+    "passeio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "viagem",
+     "rotulo": "Viagem",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 horas de carro até a praia",
+     "obrigatorio": true
+    },
+    {
+     "id": "idades",
+     "rotulo": "Idades",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2 e 7 anos",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje {{viagem}} com crianças de {{idades}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Horário de saída, paradas, o que levar ao alcance da mão, atividades sem tela e com tela, lanches práticos e um plano para enjoo e choro. No destino, uma rotina leve para os primeiros dias."
+    }
+   ],
+   "exemplo": {
+    "viagem": "6 horas de carro até a praia",
+    "idades": "2 e 7 anos"
+   },
+   "guia": {
+    "quando": "Antes de viagens longas com crianças pequenas.",
+    "adaptar": [
+     "Leve brinquedos novos e guarde para o meio da viagem.",
+     "Saia no horário da soneca do menor."
+    ],
+    "erros": [
+     "Roteiro de adulto com crianças.",
+     "Esquecer cadeirinha e regras de transporte."
+    ]
+   }
+  },
+  {
+   "id": "vg-economica",
+   "titulo": "Viagem econômica",
+   "resumo": "Destinos e escolhas para gastar pouco",
+   "nivel": "iniciante",
+   "tags": [
+    "viagem barata",
+    "economia",
+    "destinos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "origem",
+     "rotulo": "Saindo de",
+     "tipo": "texto",
+     "placeholder": "Ex.: Campinas",
+     "obrigatorio": true
+    },
+    {
+     "id": "limite",
+     "rotulo": "Orçamento total",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 1.500 para 2 pessoas",
+     "obrigatorio": true
+    },
+    {
+     "id": "gosta",
+     "rotulo": "Do que gosta",
+     "tipo": "texto",
+     "placeholder": "Ex.: natureza e cidades pequenas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira 5 viagens possíveis saindo de {{origem}} com {{limite}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Gostamos de: {{gosta}}.",
+     "se": "gosta"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada uma: por que vale, como chegar, época mais barata, onde economizar e uma estimativa marcada [VERIFICAR]. Termine com 5 estratégias gerais de economia."
+    }
+   ],
+   "exemplo": {
+    "origem": "Campinas",
+    "limite": "R$ 1.500 para 2 pessoas",
+    "gosta": "natureza e cidades pequenas"
+   },
+   "guia": {
+    "quando": "Quando quer viajar e o dinheiro é curto.",
+    "adaptar": [
+     "Seja flexível com datas.",
+     "Compare ônibus, carro e avião com custos reais."
+    ],
+    "erros": [
+     "Escolher só pelo preço e ignorar segurança.",
+     "Esquecer custos locais."
+    ]
+   }
+  },
+  {
+   "id": "vg-gastronomia",
+   "titulo": "Roteiro gastronômico",
+   "resumo": "Pratos típicos e onde provar",
+   "nivel": "iniciante",
+   "tags": [
+    "comida",
+    "gastronomia",
+    "turismo",
+    "pratos típicos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "destino",
+     "rotulo": "Destino",
+     "tipo": "texto",
+     "placeholder": "Ex.: Belém",
+     "obrigatorio": true
+    },
+    {
+     "id": "restricoes",
+     "rotulo": "Restrições (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: não como frutos do mar"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Liste os pratos e bebidas típicos de {{destino}} que vale provar."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Restrições: {{restricoes}}.",
+     "se": "restricoes"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada um: o que é, como se come, tipo de lugar onde encontrar (mercado, feira, restaurante tradicional) e faixa de preço. Indique como achar lugares bem avaliados em vez de citar nomes que podem ter fechado."
+    }
+   ],
+   "exemplo": {
+    "destino": "Belém",
+    "restricoes": "não como frutos do mar"
+   },
+   "guia": {
+    "quando": "Para quem gosta de conhecer um lugar pela comida.",
+    "adaptar": [
+     "Peça para separar o que dá para provar em um dia.",
+     "Confira avaliações recentes."
+    ],
+    "erros": [
+     "Ir a um restaurante que a IA citou sem conferir se existe.",
+     "Ignorar alergias e restrições."
+    ]
+   }
+  },
+  {
+   "id": "vg-frases",
+   "titulo": "Frases úteis no idioma local",
+   "resumo": "Para hotel, restaurante, transporte e emergência",
+   "nivel": "iniciante",
+   "tags": [
+    "idiomas",
+    "frases",
+    "viagem",
+    "pronúncia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idioma",
+     "rotulo": "Idioma",
+     "tipo": "texto",
+     "placeholder": "Ex.: espanhol",
+     "obrigatorio": true
+    },
+    {
+     "id": "situacoes",
+     "rotulo": "Situações",
+     "tipo": "checks",
+     "opcoes": [
+      {
+       "id": "hotel",
+       "rotulo": "hotel",
+       "valor": "hotel"
+      },
+      {
+       "id": "restaurante",
+       "rotulo": "restaurante",
+       "valor": "restaurante"
+      },
+      {
+       "id": "transporte",
+       "rotulo": "transporte",
+       "valor": "transporte"
+      },
+      {
+       "id": "compras",
+       "rotulo": "compras",
+       "valor": "compras"
+      },
+      {
+       "id": "emergencia",
+       "rotulo": "emergência e saúde",
+       "valor": "emergência e saúde"
+      }
+     ],
+     "padrao": [
+      "hotel",
+      "restaurante",
+      "emergencia"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um kit de frases em {{idioma}} para: {{situacoes|virgula}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com: português, {{idioma}}, como pronunciar (escrita simples). Até 10 frases por situação e 3 frases para entender respostas comuns."
+    }
+   ],
+   "exemplo": {
+    "idioma": "espanhol",
+    "situacoes": [
+     "hotel",
+     "restaurante",
+     "emergencia"
+    ]
+   },
+   "guia": {
+    "quando": "Antes de viajar para um país com outro idioma.",
+    "adaptar": [
+     "Salve offline no celular.",
+     "Pratique as de emergência em voz alta."
+    ],
+    "erros": [
+     "Depender só do tradutor sem internet.",
+     "Frases longas demais para usar na hora."
+    ]
+   }
+  },
+  {
+   "id": "vg-imprevisto",
+   "titulo": "Resolver um imprevisto na viagem",
+   "resumo": "Voo cancelado, bagagem extraviada, reserva com problema",
+   "nivel": "intermediario",
+   "tags": [
+    "imprevisto",
+    "voo cancelado",
+    "bagagem",
+    "direitos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "problema",
+     "rotulo": "O que aconteceu",
+     "tipo": "area",
+     "placeholder": "Ex.: voo cancelado e a companhia ofereceu remarcação só para daqui a 2 dias",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "onde",
+     "rotulo": "Onde você está",
+     "tipo": "texto",
+     "placeholder": "Ex.: aeroporto de Guarulhos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a resolver este problema de viagem: {{problema}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Onde estou: {{onde}}.",
+     "se": "onde"
+    },
+    {
+     "parte": "formato",
+     "texto": "O que fazer agora em ordem, o que pedir à empresa, que comprovantes guardar e onde reclamar depois. Separe o que é direito geralmente previsto do que depende de confirmação."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Indique as normas citadas com [VERIFICAR] e as fontes oficiais (ANAC, Procon, consumidor.gov.br)."
+    }
+   ],
+   "exemplo": {
+    "problema": "voo cancelado e a companhia ofereceu remarcação só para daqui a 2 dias",
+    "onde": "aeroporto de Guarulhos"
+   },
+   "dica": "Guarde todos os comprovantes de gastos extras e o número de protocolo.",
+   "guia": {
+    "quando": "Quando algo dá errado durante a viagem e você precisa agir rápido.",
+    "adaptar": [
+     "Peça tudo por escrito no balcão.",
+     "Fotografe a etiqueta da bagagem."
+    ],
+    "erros": [
+     "Aceitar a primeira oferta sem perguntar alternativas.",
+     "Perder comprovantes."
+    ]
+   }
+  },
+  {
+   "id": "vg-mochilao",
+   "titulo": "Planejar uma viagem longa ou mochilão",
+   "resumo": "Etapas, deslocamentos e orçamento por dia",
+   "nivel": "avancado",
+   "tags": [
+    "mochilão",
+    "viagem longa",
+    "roteiro",
+    "américa do sul"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "regiao",
+     "rotulo": "Região",
+     "tipo": "texto",
+     "placeholder": "Ex.: norte da Argentina e Bolívia",
+     "obrigatorio": true
+    },
+    {
+     "id": "dias",
+     "rotulo": "Dias",
+     "tipo": "texto",
+     "placeholder": "Ex.: 20 dias",
+     "obrigatorio": true
+    },
+    {
+     "id": "diaria",
+     "rotulo": "Orçamento por dia",
+     "tipo": "texto",
+     "placeholder": "Ex.: 250 reais por pessoa"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma viagem de {{dias}} por {{regiao}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Orçamento por dia: {{diaria}}.",
+     "se": "diaria"
+    },
+    {
+     "parte": "formato",
+     "texto": "Etapas com cidade, dias em cada uma, como chegar à próxima e tempo de viagem. Alertas de altitude, clima e segurança. Checklist de documentos e saúde. Marque [VERIFICAR] em rotas e preços."
+    }
+   ],
+   "exemplo": {
+    "regiao": "norte da Argentina e Bolívia",
+    "dias": "20 dias",
+    "diaria": "250 reais por pessoa"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "Ao planejar viagens com várias cidades.",
+    "adaptar": [
+     "Planeje a primeira semana em detalhe e deixe o resto flexível.",
+     "Confira fronteiras e horários de ônibus."
+    ],
+    "erros": [
+     "Mudar de cidade todo dia.",
+     "Ignorar avisos de saúde da região."
+    ]
+   }
+  }
+ ]
+}

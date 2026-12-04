@@ -26,11 +26,13 @@
         <a class="hub-link" href="../" title="Voltar a IA e Prompts"><i class="fa-solid fa-arrow-left"></i><span>IA e Prompts</span></a>
         <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Oficina de Prompts</strong><span>Monte, copie e use</span></div></a>
         <nav class="main-nav" aria-label="Ferramentas">
-            <a href="../construtor/"><i class="fa-solid fa-shoe-prints"></i><span>Passo a passo</span></a>
-            <a href="../biblioteca/"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
-            <a href="../gerador/"><i class="fa-solid fa-chalkboard-user"></i><span>Didáticos</span></a>
-            <a href="../ferramentas/"><i class="fa-solid fa-toolbox"></i><span>Ferramentas</span></a>
-            <a href="../teoria/"><i class="fa-solid fa-book-open"></i><span>Teoria</span></a>
+            <a href="../construtor/" title="Passo a passo"><i class="fa-solid fa-shoe-prints"></i><span>Passo a passo</span></a>
+            <a href="../biblioteca/" title="Biblioteca"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
+            <a href="../1001/" title="1001 prompts"><i class="fa-solid fa-bolt"></i><span>1001 prompts</span></a>
+            <a href="../como-usar/" title="Como usar"><i class="fa-solid fa-compass"></i><span>Como usar</span></a>
+            <a href="../gerador/" title="Didáticos"><i class="fa-solid fa-chalkboard-user"></i><span>Didáticos</span></a>
+            <a href="../ferramentas/" title="Ferramentas"><i class="fa-solid fa-toolbox"></i><span>Ferramentas</span></a>
+            <a href="../teoria/" title="Teoria"><i class="fa-solid fa-book-open"></i><span>Teoria</span></a>
         </nav>
     </header>
 
@@ -57,8 +59,22 @@
                         <span class="of-lv">Para todos os níveis</span>
                         <i class="fa-solid fa-book-open-reader"></i>
                         <b>Biblioteca de modelos</b>
-                        <span>Modelos prontos para casa, família, dinheiro, estudos, concursos, preparação de aulas, trabalho, advocacia, saúde, psicologia, pequenos negócios, carreira, dados, programação e ferramentas de IA. Busque, preencha e copie.</span>
-                        <small><span id="ofModels">205</span> modelos · iniciante, intermediário e avançado</small>
+                        <span>Modelos prontos para casa, família, dinheiro, viagens, cozinha, estudos, concursos, preparação de aulas, trabalho, advocacia, saúde, psicologia, pequenos negócios, marketing, redes sociais, imagens, vídeo, produtividade, pesquisa, carreira, dados, programação e ferramentas de IA. Cada modelo tem um guia de uso. Busque, preencha e copie.</span>
+                        <small><span id="ofModels">401</span> modelos · iniciante, intermediário e avançado</small>
+                    </a>
+                    <a class="of-tool" href="../1001/" style="--c:#fbbf24">
+                        <span class="of-lv">Para copiar e colar já</span>
+                        <i class="fa-solid fa-bolt"></i>
+                        <b>1001 prompts prontos</b>
+                        <span>Pedidos curtos em 20 seções: imagens, produtividade, pesquisa, escrita, trabalho, estudos, dinheiro, saúde, casa, viagens e mais. Troque os [trechos], favorite e copie.</span>
+                        <small><span id="ofMil">1001</span> prompts · busca, favoritos e preenchimento</small>
+                    </a>
+                    <a class="of-tool" href="../como-usar/" style="--c:#2dd4bf">
+                        <span class="of-lv">Antes e depois de copiar</span>
+                        <i class="fa-solid fa-compass"></i>
+                        <b>Como usar prompts</b>
+                        <span>O passo a passo completo: escolher, preencher, enviar, conferir a resposta, pedir ajustes, proteger seus dados e guardar o que funcionou.</span>
+                        <small>9 etapas · checklist e 16 pedidos de ajuste prontos</small>
                     </a>
                     <a class="of-tool" href="../gerador/" style="--c:#38bdf8">
                         <span class="of-lv">Para professores e estudantes</span>
@@ -123,6 +139,7 @@
             K.setMeta(r[0], r[1]);
             K.$('#ofAnat').innerHTML = K.partesGrid(Object.keys(r[0].partes)).replace(/href="\.\.\//g, 'href="../');
             K.$('#ofObjs').textContent = r[3].objetivos.length;
+            K.loadJSON('../dados/1001/prompts.json').then(function (d) { K.$('#ofMil').textContent = d.prompts.length; }).catch(function () {});
             return Promise.all(r[2].colecoes.map(function (c) { return K.loadJSON(D + c.arquivo); })).then(function (cols) {
                 var n = cols.reduce(function (a, c) { return a + c.modelos.length; }, 0);
                 K.$('#ofModels').textContent = n;

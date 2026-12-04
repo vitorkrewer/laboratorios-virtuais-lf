@@ -360,6 +360,183 @@
     "href": "../dia-a-dia/#/teoria/contexto",
     "titulo": "Contexto: quem, para quem e para quê"
    }
+  },
+  {
+   "id": "id-pronuncia",
+   "titulo": "Treinar pronúncia",
+   "resumo": "Sons difíceis, palavras e frases",
+   "nivel": "iniciante",
+   "tags": [
+    "pronúncia",
+    "idiomas",
+    "fala"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idioma",
+     "rotulo": "Idioma",
+     "tipo": "texto",
+     "placeholder": "Ex.: inglês",
+     "obrigatorio": true
+    },
+    {
+     "id": "dificuldade",
+     "rotulo": "O que é difícil",
+     "tipo": "texto",
+     "placeholder": "Ex.: o som do 'th' e palavras terminadas em -ed"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um treino de pronúncia de {{idioma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Dificuldade: {{dificuldade}}.",
+     "se": "dificuldade"
+    },
+    {
+     "parte": "formato",
+     "texto": "Explicação simples de como posicionar a boca, 10 palavras e 5 frases para treinar, pares de palavras parecidas e uma rotina de 10 minutos por dia."
+    }
+   ],
+   "exemplo": {
+    "idioma": "inglês",
+    "dificuldade": "o som do 'th' e palavras terminadas em -ed"
+   },
+   "dica": "Use o modo de voz do assistente ou grave-se e compare com áudios nativos.",
+   "guia": {
+    "quando": "Quando você entende, mas não se faz entender.",
+    "adaptar": [
+     "Grave e ouça a sua voz.",
+     "Treine poucas palavras por dia."
+    ],
+    "erros": [
+     "Só ler sem falar.",
+     "Treinar sons sem ouvir exemplos."
+    ]
+   }
+  },
+  {
+   "id": "id-traduzir",
+   "titulo": "Traduzir com naturalidade",
+   "resumo": "Tradução que não parece robô",
+   "nivel": "iniciante",
+   "tags": [
+    "tradução",
+    "idiomas",
+    "e-mail"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "de_para",
+     "rotulo": "De qual para qual idioma",
+     "tipo": "texto",
+     "placeholder": "Ex.: português para espanhol",
+     "obrigatorio": true
+    },
+    {
+     "id": "uso",
+     "rotulo": "Para que serve",
+     "tipo": "texto",
+     "placeholder": "Ex.: e-mail para um fornecedor"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Traduza o texto que vou colar, {{de_para}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Uso: {{uso}}.",
+     "se": "uso"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tradução natural, não palavra por palavra. Depois, explique 3 escolhas que mudaram em relação ao original e marque expressões que mudam de país para país."
+    }
+   ],
+   "exemplo": {
+    "de_para": "português para espanhol",
+    "uso": "e-mail para um fornecedor"
+   },
+   "dica": "Documentos oficiais pedem tradutor juramentado.",
+   "praticasPadrao": {
+    "material": true
+   },
+   "guia": {
+    "quando": "Para mensagens e textos do dia a dia em outro idioma.",
+    "adaptar": [
+     "Diga o país de destino.",
+     "Peça para um falante revisar textos importantes."
+    ],
+    "erros": [
+     "Traduzir contrato só com IA.",
+     "Não dizer o tom."
+    ]
+   }
+  },
+  {
+   "id": "id-serie",
+   "titulo": "Aprender com séries e músicas",
+   "resumo": "Vocabulário e expressões de um episódio",
+   "nivel": "iniciante",
+   "tags": [
+    "séries",
+    "músicas",
+    "idiomas",
+    "vocabulário"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "idioma",
+     "rotulo": "Idioma",
+     "tipo": "texto",
+     "placeholder": "Ex.: inglês",
+     "obrigatorio": true
+    },
+    {
+     "id": "conteudo",
+     "rotulo": "O que você assistiu ou ouviu",
+     "tipo": "texto",
+     "placeholder": "Ex.: episódio de uma série de comédia sobre escritório",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a aprender {{idioma}} com: {{conteudo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Como assistir para aprender (legendas, repetição), um caderno de expressões e como revisar. Se eu colar trechos da legenda, explique as expressões e gírias."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não reproduza letras de músicas nem roteiros inteiros."
+    }
+   ],
+   "exemplo": {
+    "idioma": "inglês",
+    "conteudo": "episódio de uma série de comédia sobre escritório"
+   },
+   "guia": {
+    "quando": "Para aprender com o que você já gosta de assistir.",
+    "adaptar": [
+     "Reveja cenas curtas várias vezes.",
+     "Anote expressões, não palavras soltas."
+    ],
+    "erros": [
+     "Assistir com legenda em português sempre.",
+     "Pedir a letra inteira de músicas."
+    ]
+   }
   }
  ]
 }

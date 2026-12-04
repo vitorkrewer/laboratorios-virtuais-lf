@@ -38,6 +38,7 @@
             <a href="#mapa"><i class="fa-solid fa-diagram-project"></i><span>Mapa</span></a>
             <a href="oficina/"><i class="fa-solid fa-toolbox"></i><span>Oficina</span></a>
             <a href="biblioteca/" class="nav-hl"><i class="fa-solid fa-book-open-reader"></i><span>Prompts</span></a>
+            <a href="1001/"><i class="fa-solid fa-bolt"></i><span>1001 prompts</span></a>
             <a href="glossario/"><i class="fa-solid fa-spell-check"></i><span>Glossário</span></a>
         </nav>
     </header>
@@ -51,8 +52,8 @@
                     <p>Livros interativos em espiral, do uso em casa ao trabalho, às técnicas avançadas e ao programador. Cada um tem trilhas por objetivo, teoria gratuita em formato wiki, testes rápidos com correção imediata e simuladores que rodam no navegador, sem conta e sem chave de API. Seu progresso fica salvo neste navegador.</p>
                     <div class="cta-row">
                         <a class="btn primary" href="#comecar"><i class="fa-solid fa-signs-post"></i> Por onde começar</a>
-                        <a class="btn pr-hero-btn" href="biblioteca/"><i class="fa-solid fa-book-open-reader"></i> <span><b data-pr="modelos">205</b> prompts prontos</span></a>
-                        <a class="btn ghost" href="oficina/"><i class="fa-solid fa-toolbox"></i> Oficina</a>
+                        <a class="btn pr-hero-btn" href="biblioteca/"><i class="fa-solid fa-book-open-reader"></i> <span><b data-pr="modelos">401</b> prompts prontos</span></a>
+                        <a class="btn ghost" href="1001/"><i class="fa-solid fa-bolt"></i> <span data-pr="mil">1001</span> prompts rápidos</a>
                     </div>
                     <div class="stats" id="hubStats"></div>
                 </div>
@@ -67,8 +68,8 @@
                         <div class="pr-lib-top">
                             <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
                             <div><span class="of-lv">Biblioteca de prompts</span>
-                                <b><span data-pr="modelos">205</span> prompts prontos</b>
-                                <small><span data-pr="colecoes">30</span> coleções em <span data-pr="grupos">6</span> áreas · do iniciante ao avançado</small></div>
+                                <b><span data-pr="modelos">401</span> prompts prontos</b>
+                                <small><span data-pr="colecoes">46</span> coleções em <span data-pr="grupos">8</span> áreas · do iniciante ao avançado</small></div>
                         </div>
                         <form class="pr-search" id="prSearch" action="biblioteca/" role="search">
                             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
@@ -79,6 +80,8 @@
                             <a href="biblioteca/#g=pessoal"><i class="fa-solid fa-house"></i>Vida pessoal</a>
                             <a href="biblioteca/#g=estudo"><i class="fa-solid fa-graduation-cap"></i>Estudo e ensino</a>
                             <a href="biblioteca/#g=trabalho"><i class="fa-solid fa-briefcase"></i>Trabalho e negócios</a>
+                            <a href="biblioteca/#g=produtividade"><i class="fa-solid fa-list-check"></i>Produtividade e pesquisa</a>
+                            <a href="biblioteca/#g=criacao"><i class="fa-solid fa-image"></i>Imagens e conteúdo</a>
                             <a href="biblioteca/#g=saude-psi"><i class="fa-solid fa-stethoscope"></i>Saúde e psicologia</a>
                             <a href="biblioteca/#g=tecnologia"><i class="fa-solid fa-code"></i>Técnicas e código</a>
                             <a href="biblioteca/#g=ferramentas"><i class="fa-solid fa-toolbox"></i>Ferramentas de IA</a>
@@ -86,6 +89,8 @@
                         <div class="pr-cta"><a class="btn primary" href="biblioteca/"><i class="fa-solid fa-book-open-reader"></i> Abrir a biblioteca</a><a class="btn ghost" href="oficina/"><i class="fa-solid fa-toolbox"></i> Conhecer a Oficina</a></div>
                     </div>
                     <div class="pr-side">
+                        <a class="pr-tool" href="1001/" style="--c:#fbbf24"><i class="fa-solid fa-bolt"></i><div><b>1001 prompts prontos</b><span>Curtos, para copiar e colar: imagens, tarefas, pesquisa, dinheiro, viagens e muito mais.</span></div><em><span data-pr="secoes">20</span> seções · favoritos e busca</em></a>
+                        <a class="pr-tool" href="como-usar/" style="--c:#2dd4bf"><i class="fa-solid fa-compass"></i><div><b>Como usar prompts</b><span>Escolher, preencher, conferir a resposta, pedir ajustes e proteger seus dados.</span></div><em>9 etapas · checklist e ajustes prontos</em></a>
                         <a class="pr-tool" href="construtor/" style="--c:#34d399"><i class="fa-solid fa-shoe-prints"></i><div><b>Construtor passo a passo</b><span>Nunca usou IA? Perguntas simples montam o seu pedido.</span></div><em><span data-pr="objetivos">11</span> tipos de pedido</em></a>
                         <a class="pr-tool" href="gerador/" style="--c:#38bdf8"><i class="fa-solid fa-chalkboard-user"></i><div><b>Gerador de prompts didáticos</b><span>Apostilas, questões com Bloom, fichamentos e artigos.</span></div><em>6 modelos acadêmicos</em></a>
                         <a class="pr-tool" href="ferramentas/" style="--c:#d97757"><i class="fa-solid fa-toolbox"></i><div><b>Guia de ferramentas de IA</b><span>Claude Desktop, NotebookLM, Gemini, Cursor e Antigravity.</span></div><em><span data-pr="ferramentas">5</span> ferramentas · <span data-pr="roteiros">5</span> roteiros</em></a>
@@ -136,6 +141,7 @@
             var j = function (u) { return fetch(u).then(function (r) { return r.json(); }); };
             var chs = (window.MATH.catalog || []).filter(function (b) { return b.status === 'disponivel'; }).reduce(function (n, b) { return n + b.chapters; }, 0);
             set('capitulos', chs);
+            j('dados/1001/prompts.json').then(function (d) { set('mil', d.prompts.length); set('secoes', d.secoes.length); }).catch(function () { /* mantém o HTML */ });
             document.getElementById('prSearch').addEventListener('submit', function (e) {
                 e.preventDefault();
                 var q = document.getElementById('prQ').value.trim();

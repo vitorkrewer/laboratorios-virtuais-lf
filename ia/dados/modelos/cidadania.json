@@ -287,6 +287,218 @@
     "href": "../trabalho/#/teoria/emails",
     "titulo": "E-mails e mensagens: tom, clareza e ação"
    }
+  },
+  {
+   "id": "ci-votar-informado",
+   "titulo": "Me informar sobre propostas e candidaturas",
+   "resumo": "Comparar propostas com fontes",
+   "nivel": "intermediario",
+   "tags": [
+    "eleições",
+    "voto",
+    "propostas",
+    "cidadania"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "cargo",
+     "rotulo": "Cargo e lugar",
+     "tipo": "texto",
+     "placeholder": "Ex.: prefeitura de Campinas",
+     "obrigatorio": true
+    },
+    {
+     "id": "temas",
+     "rotulo": "Temas que importam para você",
+     "tipo": "texto",
+     "placeholder": "Ex.: transporte e creches"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a organizar como pesquisar as propostas para {{cargo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Temas: {{temas}}.",
+     "se": "temas"
+    },
+    {
+     "parte": "formato",
+     "texto": "Onde encontrar fontes oficiais (planos de governo no site da Justiça Eleitoral, histórico de votações e projetos), uma tabela para comparar candidaturas pelos meus temas e perguntas para checar promessas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Seja neutro: não recomende candidatos nem partidos."
+    }
+   ],
+   "exemplo": {
+    "cargo": "prefeitura de Campinas",
+    "temas": "transporte e creches"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   },
+   "dica": "Use fontes oficiais e veículos de lados diferentes.",
+   "guia": {
+    "quando": "Antes de eleições, para decidir com informação.",
+    "adaptar": [
+     "Leia os planos de governo originais.",
+     "Compare promessas com o histórico."
+    ],
+    "erros": [
+     "Pedir à IA em quem votar.",
+     "Informar-se só por correntes de WhatsApp."
+    ]
+   }
+  },
+  {
+   "id": "ci-ouvidoria",
+   "titulo": "Usar a ouvidoria ou o Fala.BR",
+   "resumo": "Reclamar, sugerir ou pedir informação ao governo",
+   "nivel": "iniciante",
+   "tags": [
+    "ouvidoria",
+    "fala.br",
+    "lei de acesso à informação",
+    "serviço público"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "area",
+     "placeholder": "Ex.: posto de saúde sem médico há 3 semanas",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Tipo",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "reclamacao",
+       "rotulo": "reclamação",
+       "valor": "reclamação"
+      },
+      {
+       "id": "informacao",
+       "rotulo": "pedido de informação (LAI)",
+       "valor": "pedido de acesso à informação"
+      },
+      {
+       "id": "sugestao",
+       "rotulo": "sugestão",
+       "valor": "sugestão"
+      }
+     ],
+     "padrao": "reclamacao"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma manifestação do tipo {{tipo}} sobre: {{assunto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Texto objetivo com fatos, local, datas e o que eu peço. Depois, onde registrar (ouvidoria do órgão, Fala.BR, ouvidoria municipal) e como acompanhar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Marque [VERIFICAR] nos prazos de resposta citados."
+    }
+   ],
+   "exemplo": {
+    "assunto": "posto de saúde do bairro sem médico há 3 semanas",
+    "tipo": "reclamacao"
+   },
+   "guia": {
+    "quando": "Quando um serviço público falha ou você quer uma informação pública.",
+    "adaptar": [
+     "Guarde o protocolo.",
+     "Peça informação com pergunta clara (LAI)."
+    ],
+    "erros": [
+     "Manifestação sem local e data.",
+     "Perder o prazo de recurso."
+    ]
+   }
+  },
+  {
+   "id": "ci-aluguel",
+   "titulo": "Entender direitos de quem aluga",
+   "resumo": "Reajuste, reparos, caução e saída",
+   "nivel": "iniciante",
+   "tags": [
+    "aluguel",
+    "inquilino",
+    "contrato",
+    "direitos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "duvida",
+     "rotulo": "Dúvida",
+     "tipo": "area",
+     "placeholder": "Ex.: o dono quer aumentar 20% no meio do contrato",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "lado",
+     "rotulo": "Você é",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "inquilino",
+       "rotulo": "inquilino",
+       "valor": "inquilino"
+      },
+      {
+       "id": "proprietario",
+       "rotulo": "proprietário",
+       "valor": "proprietário"
+      }
+     ],
+     "padrao": "inquilino"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique, para um {{lado}}, esta dúvida sobre aluguel residencial: {{duvida}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Linguagem simples: o que costuma valer, o que depende do contrato, o que fazer agora e onde buscar ajuda (Procon, Defensoria, advogado)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Indique a Lei do Inquilinato com [VERIFICAR] nos artigos e não substitua um advogado."
+    }
+   ],
+   "exemplo": {
+    "duvida": "o dono quer aumentar 20% no meio do contrato",
+    "lado": "inquilino"
+   },
+   "guia": {
+    "quando": "Quando surge um conflito com inquilino ou proprietário.",
+    "adaptar": [
+     "Tenha o contrato em mãos.",
+     "Registre combinados por escrito."
+    ],
+    "erros": [
+     "Agir só com base na IA em casos de despejo.",
+     "Combinados só de boca."
+    ]
+   }
   }
  ]
 }

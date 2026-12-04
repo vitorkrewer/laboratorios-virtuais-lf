@@ -288,6 +288,168 @@
     "href": "../trabalho/#/teoria/planilhas",
     "titulo": "Planilhas e números"
    }
+  },
+  {
+   "id": "dd-pesquisa-resultados",
+   "titulo": "Analisar respostas de um formulário",
+   "resumo": "Contagens, temas e conclusões",
+   "nivel": "intermediario",
+   "tags": [
+    "formulário",
+    "pesquisa",
+    "análise",
+    "respostas abertas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "respostas",
+     "rotulo": "Respostas",
+     "tipo": "area",
+     "placeholder": "Cole as respostas (sem nomes e contatos)",
+     "obrigatorio": true,
+     "linhas": 6
+    },
+    {
+     "id": "pergunta",
+     "rotulo": "O que quer descobrir",
+     "tipo": "texto",
+     "placeholder": "Ex.: o que mais incomoda os clientes"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise estas respostas de formulário."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Respostas: {{respostas}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Quero descobrir: {{pergunta}}.",
+     "se": "pergunta"
+    },
+    {
+     "parte": "formato",
+     "texto": "Contagem das respostas fechadas, temas das respostas abertas com quantas vezes aparecem e um exemplo de cada, conclusões com cuidado e o que perguntar na próxima pesquisa."
+    }
+   ],
+   "exemplo": {
+    "respostas": "Nota 4 - entrega atrasou\nNota 5 - adorei o atendimento\nNota 2 - produto veio diferente da foto\nNota 3 - demorou para responder no WhatsApp",
+    "pergunta": "o que mais incomoda os clientes"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "dica": "Remova nomes, e-mails e telefones antes de colar.",
+   "guia": {
+    "quando": "Depois de fechar uma pesquisa com respostas abertas.",
+    "adaptar": [
+     "Confira a contagem dos temas por amostragem.",
+     "Separe por grupo, se houver."
+    ],
+    "erros": [
+     "Colar dados pessoais.",
+     "Conclusões fortes com poucas respostas."
+    ]
+   }
+  },
+  {
+   "id": "dd-indicadores",
+   "titulo": "Definir indicadores de um objetivo",
+   "resumo": "O que medir, como e com que frequência",
+   "nivel": "intermediario",
+   "tags": [
+    "indicadores",
+    "kpi",
+    "metas",
+    "gestão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "area",
+     "placeholder": "Ex.: reduzir faltas dos alunos no 2º semestre",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha indicadores para acompanhar este objetivo: {{objetivo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "3 a 5 indicadores com: o que mede, fórmula, fonte do dado, frequência, meta sugerida e um alerta de como o indicador pode enganar."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "reduzir faltas dos alunos no 2º semestre"
+   },
+   "guia": {
+    "quando": "Quando precisa provar se algo está melhorando.",
+    "adaptar": [
+     "Escolha indicadores que você consegue medir.",
+     "Defina a linha de base antes."
+    ],
+    "erros": [
+     "Indicador que ninguém atualiza.",
+     "Medir o que é fácil e não o que importa."
+    ]
+   }
+  },
+  {
+   "id": "dd-estatistica",
+   "titulo": "Entender uma estatística",
+   "resumo": "Média, mediana, porcentagem e margem de erro",
+   "nivel": "iniciante",
+   "tags": [
+    "estatística",
+    "porcentagem",
+    "média",
+    "interpretar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "numero",
+     "rotulo": "O número ou a frase",
+     "tipo": "area",
+     "placeholder": "Ex.: 'o crime caiu 50%'; 'a margem de erro é de 3 pontos'",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique em linguagem simples: {{numero}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "O que significa, o que falta saber para interpretar (base, período, comparação), um exemplo com números redondos e as armadilhas comuns."
+    }
+   ],
+   "exemplo": {
+    "numero": "'os casos caíram 50% em um ano'"
+   },
+   "guia": {
+    "quando": "Quando um número em notícia ou relatório parece forte demais.",
+    "adaptar": [
+     "Pergunte sempre: 50% de quanto?",
+     "Procure a fonte do número."
+    ],
+    "erros": [
+     "Comparar porcentagens de bases diferentes.",
+     "Confundir média com mediana."
+    ]
+   }
   }
  ]
 }

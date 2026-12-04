@@ -1,0 +1,652 @@
+{
+ "id": "empreender",
+ "titulo": "Pequenos negócios e MEI",
+ "icone": "fa-store",
+ "cor": "#f97316",
+ "descricao": "Validar uma ideia, organizar finanças do negócio, atendimento, fornecedores, processos e rotina de quem empreende sozinho.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "etapas"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "em-validar",
+   "titulo": "Validar uma ideia de negócio",
+   "resumo": "Testes baratos antes de investir",
+   "nivel": "iniciante",
+   "tags": [
+    "empreender",
+    "validação",
+    "ideia",
+    "mvp"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ideia",
+     "rotulo": "Ideia",
+     "tipo": "area",
+     "placeholder": "Ex.: vender marmitas fit para academias do bairro",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "cidade",
+     "rotulo": "Onde",
+     "tipo": "texto",
+     "placeholder": "Ex.: Uberlândia"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a validar esta ideia antes de investir: {{ideia}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Local: {{cidade}}.",
+     "se": "cidade"
+    },
+    {
+     "parte": "formato",
+     "texto": "Hipóteses que precisam ser verdade, 5 testes baratos de 1 a 2 semanas (com o que medir e qual resultado indica seguir), perguntas para potenciais clientes e os sinais para desistir ou mudar a ideia."
+    }
+   ],
+   "exemplo": {
+    "ideia": "vender marmitas fit para academias do bairro",
+    "cidade": "Uberlândia"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas, debate e pensamento crítico"
+   },
+   "dica": "Venda antes de produzir em escala: pré-venda é o teste mais honesto.",
+   "guia": {
+    "quando": "Antes de gastar dinheiro com ponto, estoque ou equipamento.",
+    "adaptar": [
+     "Defina antes qual resultado faz você seguir.",
+     "Converse com 10 potenciais clientes."
+    ],
+    "erros": [
+     "Perguntar só a amigos e família.",
+     "Confundir elogio com intenção de compra."
+    ]
+   }
+  },
+  {
+   "id": "em-fluxo-caixa",
+   "titulo": "Fluxo de caixa simples",
+   "resumo": "Entradas, saídas e o que sobra no mês",
+   "nivel": "iniciante",
+   "tags": [
+    "fluxo de caixa",
+    "finanças",
+    "mei",
+    "pequeno negócio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "entradas",
+     "rotulo": "Entradas do mês",
+     "tipo": "area",
+     "placeholder": "Ex.: vendas cerca de 9.000; delivery 2.000",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "saidas",
+     "rotulo": "Saídas do mês",
+     "tipo": "area",
+     "placeholder": "Ex.: aluguel 1.800; insumos 4.000; DAS do MEI; embalagens 400; internet 120",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o fluxo de caixa do mês do meu negócio."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Entradas: {{entradas}}. Saídas: {{saidas}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela de entradas e saídas, separando fixas e variáveis, saldo, margem e 3 alertas. Depois, um modelo de planilha semanal para eu preencher. Separe o dinheiro do negócio do dinheiro pessoal."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não confunda faturamento com lucro."
+    }
+   ],
+   "exemplo": {
+    "entradas": "vendas no balcão cerca de 9.000; delivery 2.000",
+    "saidas": "aluguel 1.800; insumos 4.000; DAS do MEI; embalagens 400; internet 120; taxa do app 20% do delivery"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Todo mês, para saber se o negócio dá lucro de verdade.",
+    "adaptar": [
+     "Lance o seu pró-labore como saída.",
+     "Atualize toda semana, não só no fim do mês."
+    ],
+    "erros": [
+     "Misturar contas pessoais.",
+     "Esquecer taxas de cartão e aplicativos."
+    ]
+   }
+  },
+  {
+   "id": "em-mei",
+   "titulo": "Dúvidas sobre o MEI",
+   "resumo": "Obrigações, limites e onde confirmar",
+   "nivel": "iniciante",
+   "tags": [
+    "mei",
+    "microempreendedor",
+    "impostos",
+    "formalização"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "duvida",
+     "rotulo": "Sua dúvida",
+     "tipo": "area",
+     "placeholder": "Ex.: posso contratar um funcionário? quanto posso faturar?",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique em linguagem simples: {{duvida}}, para quem é MEI no Brasil."
+    },
+    {
+     "parte": "formato",
+     "texto": "Resposta direta, o que fazer na prática e onde confirmar (Portal do Empreendedor, Receita Federal, Sebrae)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Valores e regras mudam: marque [VERIFICAR] em limites, valores e prazos e diga quando procurar um contador."
+    }
+   ],
+   "exemplo": {
+    "duvida": "posso contratar um funcionário? qual o limite de faturamento?"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   },
+   "dica": "Limites e valores do MEI mudam por lei: confira sempre no portal oficial.",
+   "guia": {
+    "quando": "Quando surge uma dúvida de formalização e você quer entender antes de falar com o contador.",
+    "adaptar": [
+     "Use um assistente com busca para valores atuais.",
+     "Guarde os comprovantes do DAS."
+    ],
+    "erros": [
+     "Tomar decisão fiscal só com a resposta da IA.",
+     "Ignorar a declaração anual."
+    ]
+   }
+  },
+  {
+   "id": "em-fornecedor",
+   "titulo": "Negociar com fornecedor",
+   "resumo": "Prazo, preço e condições",
+   "nivel": "intermediario",
+   "tags": [
+    "fornecedor",
+    "negociação",
+    "compras",
+    "custos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "fornecedor",
+     "rotulo": "Fornecedor e item",
+     "tipo": "texto",
+     "placeholder": "Ex.: distribuidora de embalagens",
+     "obrigatorio": true
+    },
+    {
+     "id": "situacao",
+     "rotulo": "Situação",
+     "tipo": "area",
+     "placeholder": "Ex.: compro 2 mil reais por mês há 1 ano; preço subiu 15%",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "quero",
+     "rotulo": "O que quer",
+     "tipo": "texto",
+     "placeholder": "Ex.: manter o preço por 6 meses ou prazo de 30 dias"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me prepare para negociar com {{fornecedor}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação: {{situacao}}.{{#quero}} Quero: {{quero}}.{{/quero}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Argumentos em ordem de força, o que posso oferecer em troca, mensagem de abertura e os limites (até onde aceito). Sugira 2 fornecedores alternativos a pesquisar como plano B."
+    }
+   ],
+   "exemplo": {
+    "fornecedor": "distribuidora de embalagens",
+    "situacao": "compro 2 mil reais por mês há 1 ano; o preço subiu 15% sem aviso",
+    "quero": "manter o preço por 6 meses ou prazo de 30 dias"
+   },
+   "guia": {
+    "quando": "Quando custos subiram ou você quer condições melhores.",
+    "adaptar": [
+     "Tenha cotação de outro fornecedor.",
+     "Ofereça algo em troca (volume, pagamento antecipado)."
+    ],
+    "erros": [
+     "Negociar sem saber o seu limite.",
+     "Romper com o fornecedor no impulso."
+    ]
+   }
+  },
+  {
+   "id": "em-processo",
+   "titulo": "Documentar um processo do negócio",
+   "resumo": "Passo a passo para outra pessoa fazer igual",
+   "nivel": "intermediario",
+   "tags": [
+    "processo",
+    "procedimento",
+    "checklist",
+    "equipe"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "processo",
+     "rotulo": "Processo",
+     "tipo": "texto",
+     "placeholder": "Ex.: abrir a loja de manhã",
+     "obrigatorio": true
+    },
+    {
+     "id": "como_faz",
+     "rotulo": "Como você faz hoje",
+     "tipo": "area",
+     "placeholder": "Ex.: desligo o alarme, ligo as máquinas, confiro o caixa...",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme este processo num passo a passo: {{processo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Como faço: {{como_faz}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Lista numerada com cada passo, o que verificar, tempo aproximado e o que fazer se algo der errado. Termine com uma checklist de uma página para imprimir."
+    }
+   ],
+   "exemplo": {
+    "processo": "abrir a loja de manhã",
+    "como_faz": "desligo o alarme, acendo as luzes, ligo a máquina de café e o forno, confiro o troco do caixa, reponho a vitrine, abro as portas às 7h"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/modelos-equipe",
+    "titulo": "Modelos de prompt para a equipe"
+   },
+   "guia": {
+    "quando": "Quando só você sabe fazer algo e quer delegar ou tirar férias.",
+    "adaptar": [
+     "Teste o passo a passo com alguém que nunca fez.",
+     "Inclua fotos dos equipamentos."
+    ],
+    "erros": [
+     "Escrever de memória e pular passos 'óbvios'.",
+     "Nunca atualizar o documento."
+    ]
+   }
+  },
+  {
+   "id": "em-atendimento",
+   "titulo": "Respostas prontas para o atendimento",
+   "resumo": "Perguntas frequentes no WhatsApp e redes",
+   "nivel": "iniciante",
+   "tags": [
+    "atendimento",
+    "whatsapp business",
+    "respostas rápidas",
+    "cliente"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "Negócio",
+     "tipo": "texto",
+     "placeholder": "Ex.: manicure a domicílio",
+     "obrigatorio": true
+    },
+    {
+     "id": "info",
+     "rotulo": "Informações",
+     "tipo": "area",
+     "placeholder": "Ex.: preços, área atendida, horários, formas de pagamento, política de cancelamento",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie respostas prontas para o atendimento de {{negocio}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Informações: {{info}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "12 respostas curtas (saudação, preços, horários, como agendar, pagamento, cancelamento, atraso, reclamação, pós-atendimento, pedido de avaliação, fora do horário, indicação). Use só as informações dadas; marque [INSERIR] onde faltar."
+    }
+   ],
+   "exemplo": {
+    "negocio": "manicure a domicílio",
+    "info": "manicure 35, pé e mão 60; atende zona sul; seg a sáb 9h às 19h; PIX ou cartão; cancelamento com 3 horas de antecedência"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/atendimento",
+    "titulo": "Atendimento e comunicação com clientes"
+   },
+   "dica": "Cadastre como respostas rápidas no WhatsApp Business.",
+   "guia": {
+    "quando": "Quando você responde as mesmas perguntas várias vezes por dia.",
+    "adaptar": [
+     "Personalize com o nome do cliente.",
+     "Revise quando mudar preço ou política."
+    ],
+    "erros": [
+     "Resposta automática fria demais.",
+     "Prometer o que não está na política."
+    ]
+   }
+  },
+  {
+   "id": "em-precificar-servico",
+   "titulo": "Preço de um serviço",
+   "resumo": "Hora de trabalho, custos e margem",
+   "nivel": "intermediario",
+   "tags": [
+    "preço",
+    "serviço",
+    "orçamento",
+    "autônomo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "servico",
+     "rotulo": "Serviço",
+     "tipo": "texto",
+     "placeholder": "Ex.: instalação de ar-condicionado",
+     "obrigatorio": true
+    },
+    {
+     "id": "custos",
+     "rotulo": "Custos e tempo",
+     "tipo": "area",
+     "placeholder": "Ex.: 3 horas; material 120; deslocamento 30; quero ganhar 60 por hora",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "mercado",
+     "rotulo": "Preço da concorrência",
+     "tipo": "texto",
+     "placeholder": "Ex.: entre 350 e 500"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Calcule o preço de {{servico}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Custos e tempo: {{custos}}.{{#mercado}} Concorrência: {{mercado}}.{{/mercado}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Mostre a conta (tempo, materiais, deslocamento, impostos, taxas de cartão, reserva para garantia), o preço mínimo, o preço sugerido e como apresentar o valor ao cliente."
+    }
+   ],
+   "exemplo": {
+    "servico": "instalação de ar-condicionado split",
+    "custos": "3 horas; material 120; deslocamento 30; quero ganhar 60 por hora; imposto do MEI fixo",
+    "mercado": "entre 350 e 500"
+   },
+   "guia": {
+    "quando": "Quando você cobra 'no olho' e não sabe se está ganhando.",
+    "adaptar": [
+     "Inclua o tempo de orçamento e deslocamento.",
+     "Reveja o preço a cada 6 meses."
+    ],
+    "erros": [
+     "Cobrar só o material e a mão de obra direta.",
+     "Copiar o preço do concorrente sem saber os seus custos."
+    ]
+   }
+  },
+  {
+   "id": "em-cliente-perdido",
+   "titulo": "Reconquistar clientes que sumiram",
+   "resumo": "Mensagem e oferta para quem não volta",
+   "nivel": "iniciante",
+   "tags": [
+    "clientes",
+    "retenção",
+    "fidelização",
+    "whatsapp"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "Negócio",
+     "tipo": "texto",
+     "placeholder": "Ex.: barbearia",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Há quanto tempo não vêm",
+     "tipo": "texto",
+     "placeholder": "Ex.: mais de 2 meses"
+    },
+    {
+     "id": "oferta",
+     "rotulo": "O que pode oferecer",
+     "tipo": "texto",
+     "placeholder": "Ex.: hidratação grátis no próximo corte"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva mensagens para clientes de {{negocio}} que não voltam{{#tempo}} há {{tempo}}{{/tempo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Posso oferecer: {{oferta}}.",
+     "se": "oferta"
+    },
+    {
+     "parte": "formato",
+     "texto": "3 versões curtas e pessoais (saudade, novidade, oferta), cada uma com uma pergunta simples que convida a responder. Sem tom de cobrança."
+    }
+   ],
+   "exemplo": {
+    "negocio": "barbearia",
+    "tempo": "mais de 2 meses",
+    "oferta": "hidratação grátis no próximo corte"
+   },
+   "dica": "Só envie para quem autorizou receber mensagens.",
+   "guia": {
+    "quando": "Quando a base de clientes antigos está parada.",
+    "adaptar": [
+     "Mande para poucos e veja a resposta.",
+     "Pergunte por que não voltaram."
+    ],
+    "erros": [
+     "Mensagem em massa impessoal.",
+     "Oferta que dá prejuízo."
+    ]
+   }
+  },
+  {
+   "id": "em-contratar",
+   "titulo": "Contratar alguém para o negócio",
+   "resumo": "Anúncio, entrevista e primeiro dia",
+   "nivel": "intermediario",
+   "tags": [
+    "contratação",
+    "entrevista",
+    "funcionário",
+    "vaga"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "vaga",
+     "rotulo": "Vaga",
+     "tipo": "texto",
+     "placeholder": "Ex.: atendente de padaria, 6h por dia",
+     "obrigatorio": true
+    },
+    {
+     "id": "requisitos",
+     "rotulo": "O que precisa",
+     "tipo": "area",
+     "placeholder": "Ex.: simpatia, trabalhar sábado, saber caixa",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a contratar para a vaga: {{vaga}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Requisitos: {{requisitos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Anúncio curto para redes e grupos, 8 perguntas de entrevista (com o que observar nas respostas), um teste prático simples e o roteiro do primeiro dia."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem requisitos discriminatórios (idade, gênero, aparência, estado civil). Para regras trabalhistas, indique procurar um contador ou o site do governo."
+    }
+   ],
+   "exemplo": {
+    "vaga": "atendente de padaria, 6 horas por dia",
+    "requisitos": "simpatia, disponibilidade aos sábados, saber operar caixa"
+   },
+   "guia": {
+    "quando": "Quando vai contratar a primeira pessoa ou repor alguém.",
+    "adaptar": [
+     "Faça o teste prático, não só a conversa.",
+     "Formalize a contratação corretamente."
+    ],
+    "erros": [
+     "Anúncio com exigências discriminatórias.",
+     "Contratar sem combinar horário e tarefas por escrito."
+    ]
+   }
+  },
+  {
+   "id": "em-plano-90",
+   "titulo": "Plano de 90 dias para o negócio",
+   "resumo": "3 prioridades, metas e rotina semanal",
+   "nivel": "avancado",
+   "tags": [
+    "planejamento",
+    "metas",
+    "crescimento",
+    "estratégia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Situação atual",
+     "tipo": "area",
+     "placeholder": "Ex.: faturo 6 mil, quero 10 mil; trabalho sozinha; vendo pelo Instagram",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de 90 dias para o meu negócio."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "3 prioridades com meta numérica, ações por mês, rotina semanal de 1 hora para acompanhar os números e o que eu devo parar de fazer para ter tempo."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Realista para quem trabalha sozinho."
+    }
+   ],
+   "exemplo": {
+    "situacao": "faturo 6 mil por mês, quero chegar a 10 mil; trabalho sozinha; vendo pelo Instagram e por indicação"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "No começo de um trimestre ou depois de um período ruim.",
+    "adaptar": [
+     "Revise o plano todo mês com os números reais.",
+     "Corte uma atividade para cada nova que entrar."
+    ],
+    "erros": [
+     "Muitas prioridades.",
+     "Plano sem números."
+    ]
+   }
+  }
+ ]
+}

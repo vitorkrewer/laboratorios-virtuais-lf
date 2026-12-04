@@ -239,6 +239,235 @@
     "href": "../dia-a-dia/#/teoria/privacidade",
     "titulo": "Privacidade e segurança"
    }
+  },
+  {
+   "id": "pr-pedir-ajuda-ia",
+   "titulo": "Pedir ajuda à IA para qualquer coisa",
+   "resumo": "Um pedido simples em 3 partes",
+   "nivel": "iniciante",
+   "tags": [
+    "primeiros passos",
+    "pedido simples",
+    "iniciante"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "preciso",
+     "rotulo": "O que você precisa",
+     "tipo": "area",
+     "placeholder": "Ex.: escrever uma mensagem para o síndico sobre um vazamento",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "detalhes",
+     "rotulo": "Detalhes",
+     "tipo": "texto",
+     "placeholder": "Ex.: o vazamento vem do apartamento de cima há 1 semana"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude com isto: {{preciso}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Detalhes: {{detalhes}}.",
+     "se": "detalhes"
+    },
+    {
+     "parte": "formato",
+     "texto": "Responda em linguagem simples, com frases curtas. Se faltar informação, me pergunte antes."
+    }
+   ],
+   "exemplo": {
+    "preciso": "escrever uma mensagem para o síndico sobre um vazamento",
+    "detalhes": "o vazamento vem do apartamento de cima há 1 semana"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/primeiro-pedido",
+    "titulo": "Seu primeiro bom pedido"
+   },
+   "dica": "Quanto mais detalhes, melhor a resposta.",
+   "guia": {
+    "quando": "Para qualquer pedido, quando você ainda está aprendendo a usar IA.",
+    "adaptar": [
+     "Diga para quem é e para quê.",
+     "Peça ajustes: 'mais curto', 'mais formal'."
+    ],
+    "erros": [
+     "Pedido de uma palavra só.",
+     "Colar senhas ou documentos."
+    ]
+   }
+  },
+  {
+   "id": "pr-entender-app",
+   "titulo": "Entender um aplicativo novo",
+   "resumo": "Para que serve e os primeiros passos",
+   "nivel": "iniciante",
+   "tags": [
+    "aplicativo",
+    "celular",
+    "iniciante",
+    "gov.br"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "app",
+     "rotulo": "Aplicativo",
+     "tipo": "texto",
+     "placeholder": "Ex.: aplicativo do banco; gov.br; Meu SUS Digital",
+     "obrigatorio": true
+    },
+    {
+     "id": "quero",
+     "rotulo": "O que quer fazer",
+     "tipo": "texto",
+     "placeholder": "Ex.: ver meu cartão de vacina"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique como usar o aplicativo {{app}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Quero: {{quero}}.",
+     "se": "quero"
+    },
+    {
+     "parte": "formato",
+     "texto": "Passo a passo numerado, um passo por linha, dizendo onde tocar. Inclua cuidados de segurança e onde pedir ajuda oficial."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se não tiver certeza dos menus, diga que podem ter mudado."
+    }
+   ],
+   "exemplo": {
+    "app": "Meu SUS Digital",
+    "quero": "ver meu cartão de vacina"
+   },
+   "guia": {
+    "quando": "Ao instalar um aplicativo que você não conhece.",
+    "adaptar": [
+     "Baixe só da loja oficial.",
+     "Faça junto com alguém da primeira vez."
+    ],
+    "erros": [
+     "Seguir passos de outra versão do app.",
+     "Dar senha por telefone."
+    ]
+   }
+  },
+  {
+   "id": "pr-ditado",
+   "titulo": "Usar a voz para falar com a IA",
+   "resumo": "Ditar pedidos e ouvir respostas",
+   "nivel": "iniciante",
+   "tags": [
+    "voz",
+    "ditado",
+    "acessibilidade",
+    "iniciante"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "celular",
+     "rotulo": "Celular ou computador",
+     "tipo": "texto",
+     "placeholder": "Ex.: celular Android",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ensine a usar a voz para conversar com um assistente de IA no {{celular}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Passos simples: como ativar o microfone, como ditar um pedido, como ouvir a resposta e 3 pedidos de exemplo para eu testar."
+    }
+   ],
+   "exemplo": {
+    "celular": "celular Android"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/fotos-voz",
+    "titulo": "Fotos, arquivos e voz"
+   },
+   "guia": {
+    "quando": "Para quem tem dificuldade de digitar.",
+    "adaptar": [
+     "Fale devagar e com pausas.",
+     "Confira o texto antes de enviar."
+    ],
+    "erros": [
+     "Ditar dados pessoais em lugar público.",
+     "Enviar sem conferir o que foi transcrito."
+    ]
+   }
+  },
+  {
+   "id": "pr-foto-ajuda",
+   "titulo": "Tirar foto e perguntar à IA",
+   "resumo": "Plantas, etiquetas, avisos e objetos",
+   "nivel": "iniciante",
+   "tags": [
+    "foto",
+    "imagem",
+    "iniciante",
+    "perguntar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "sobre",
+     "rotulo": "Sobre a foto",
+     "tipo": "texto",
+     "placeholder": "Ex.: planta com folhas amarelas",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Vou enviar uma foto de: {{sobre}}. Me diga o que você vê e como posso resolver."
+    },
+    {
+     "parte": "formato",
+     "texto": "Resposta curta, com o que é provável, o que fazer e quando procurar um especialista."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se não tiver certeza, diga."
+    }
+   ],
+   "exemplo": {
+    "sobre": "planta com folhas amarelas"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/fotos-voz",
+    "titulo": "Fotos, arquivos e voz"
+   },
+   "guia": {
+    "quando": "Quando não sabe o que é algo ou como resolver.",
+    "adaptar": [
+     "Tire a foto com boa luz.",
+     "Mande mais de um ângulo."
+    ],
+    "erros": [
+     "Fotografar documentos com dados pessoais.",
+     "Confiar em identificação de cogumelos, remédios ou doenças."
+    ]
+   }
   }
  ]
 }

@@ -1,0 +1,2257 @@
+{
+"casa/cardapio": {
+"quando": "Quando você quer planejar as refeições da semana com o que já tem em casa.",
+"adaptar": [
+"Diga o que não pode faltar (marmita, lanche das crianças).",
+"Peça a lista de compras só do que falta."
+],
+"erros": [
+"Esquecer restrições e alergias.",
+"Cardápio com receitas demoradas em dias corridos."
+]
+},
+"casa/rotina": {
+"quando": "Quando as tarefas da casa caem sempre nas mesmas pessoas.",
+"adaptar": [
+"Inclua quanto tempo cada um tem por dia.",
+"Combine a divisão com todos antes de colar na geladeira."
+],
+"erros": [
+"Rotina perfeita que ninguém consegue cumprir.",
+"Esquecer tarefas invisíveis (contas, compras, consultas)."
+]
+},
+"casa/viagem": {
+"quando": "Ao planejar uma viagem curta de família ou amigos.",
+"adaptar": [
+"Diga onde vai se hospedar.",
+"Peça um plano B para dias de chuva."
+],
+"erros": [
+"Confiar em preços e horários sem conferir.",
+"Roteiro apertado demais."
+]
+},
+"casa/reclamacao": {
+"quando": "Quando uma empresa não resolveu um problema e você quer ser levado a sério.",
+"adaptar": [
+"Inclua datas e protocolos.",
+"Diga o que você quer como solução."
+],
+"erros": [
+"Mensagem só com raiva e sem fatos.",
+"Citar leis sem ter certeza."
+]
+},
+"casa/documento-dificil": {
+"quando": "Quando recebeu uma conta, contrato ou carta que não entendeu.",
+"adaptar": [
+"Cole o trecho exato que confunde.",
+"Pergunte o que fazer em seguida."
+],
+"erros": [
+"Colar documento com CPF e dados bancários sem apagar.",
+"Tomar decisão jurídica só com a explicação."
+]
+},
+"casa/presente": {
+"quando": "Quando precisa de ideias de presente que combinem com a pessoa.",
+"adaptar": [
+"Dê detalhes do que a pessoa gosta e já tem.",
+"Peça opções em faixas de preço."
+],
+"erros": [
+"Pedir ideias sem dizer nada da pessoa.",
+"Comprar sem conferir onde encontrar."
+]
+},
+"familia/conversa-filho": {
+"quando": "Antes de uma conversa difícil com uma criança ou adolescente.",
+"adaptar": [
+"Diga como a criança costuma reagir.",
+"Peça frases para responder perguntas difíceis."
+],
+"erros": [
+"Usar o texto como discurso decorado.",
+"Dar detalhes demais para a idade."
+]
+},
+"familia/rotina-criancas": {
+"quando": "Quando as manhãs e noites com as crianças viram correria.",
+"adaptar": [
+"Inclua os horários fixos de escola e atividades.",
+"Teste por uma semana e ajuste."
+],
+"erros": [
+"Rotina sem tempo livre.",
+"Mudar tudo de uma vez."
+]
+},
+"familia/ajudar-licao": {
+"quando": "Quando seu filho pede ajuda numa lição e você não quer dar a resposta pronta.",
+"adaptar": [
+"Cole o enunciado exato.",
+"Peça perguntas que levem a criança a pensar."
+],
+"erros": [
+"Fazer a lição pela criança.",
+"Usar método diferente do ensinado na escola sem avisar."
+]
+},
+"familia/festa-infantil": {
+"quando": "Ao organizar uma festa infantil com orçamento limitado.",
+"adaptar": [
+"Dê o número de crianças e adultos.",
+"Peça um cronograma da semana anterior."
+],
+"erros": [
+"Esquecer alergias dos convidados.",
+"Deixar tudo para o último dia."
+]
+},
+"familia/regras-telas": {
+"quando": "Quando o uso de celular e telas virou briga em casa.",
+"adaptar": [
+"Inclua a opinião das crianças no combinado.",
+"Defina também regras para os adultos."
+],
+"erros": [
+"Regras impostas sem conversa.",
+"Proibir tudo de uma vez."
+]
+},
+"familia/mensagem-escola": {
+"quando": "Quando precisa escrever para a escola sobre um problema ou pedido.",
+"adaptar": [
+"Diga o que já aconteceu e com quem falou.",
+"Peça uma versão curta para a agenda."
+],
+"erros": [
+"Mensagem acusatória.",
+"Não dizer o que você espera da escola."
+]
+},
+"dinheiro/entender-juros": {
+"quando": "Antes de aceitar uma compra parcelada, empréstimo ou financiamento.",
+"adaptar": [
+"Cole todos os números da oferta (valor à vista, parcelas, taxa).",
+"Peça a comparação com pagar à vista."
+],
+"erros": [
+"Olhar só o valor da parcela.",
+"Ignorar o custo efetivo total (CET)."
+]
+},
+"dinheiro/sair-dividas": {
+"quando": "Quando as dívidas saíram do controle.",
+"adaptar": [
+"Liste juros de cada dívida.",
+"Diga quanto sobra por mês de verdade."
+],
+"erros": [
+"Pegar novo empréstimo caro para pagar outro.",
+"Negociar parcela que não cabe."
+]
+},
+"dinheiro/comparar-compra": {
+"quando": "Antes de uma compra que pesa no orçamento.",
+"adaptar": [
+"Diga como vai usar o produto.",
+"Peça o que conferir na loja."
+],
+"erros": [
+"Comprar pelo desconto e não pela necessidade.",
+"Ignorar garantia e manutenção."
+]
+},
+"dinheiro/meta-guardar": {
+"quando": "Quando quer juntar dinheiro para algo específico.",
+"adaptar": [
+"Dê a renda e os gastos reais.",
+"Peça onde guardar com segurança."
+],
+"erros": [
+"Meta impossível que desanima.",
+"Guardar 'o que sobrar' em vez de separar no começo do mês."
+]
+},
+"dinheiro/golpe-financeiro": {
+"quando": "Quando recebe uma oferta, cobrança ou mensagem suspeita.",
+"adaptar": [
+"Cole a mensagem inteira, sem clicar em links.",
+"Pergunte como confirmar com a empresa pelos canais oficiais."
+],
+"erros": [
+"Clicar no link para conferir.",
+"Passar códigos recebidos por SMS."
+]
+},
+"saude/consulta": {
+"quando": "Antes de uma consulta, para não esquecer nada.",
+"adaptar": [
+"Anote desde quando sente cada sintoma.",
+"Leve a lista impressa."
+],
+"erros": [
+"Usar a lista como autodiagnóstico.",
+"Omitir remédios e suplementos que toma."
+]
+},
+"saude/entender-exame": {
+"quando": "Quando quer entender os termos de um exame ou bula antes do retorno.",
+"adaptar": [
+"Cole só o trecho com a dúvida.",
+"Anote perguntas para o médico."
+],
+"erros": [
+"Interpretar o resultado como diagnóstico.",
+"Mudar tratamento por conta própria."
+]
+},
+"saude/habitos": {
+"quando": "Quando quer começar um hábito saudável sem exagero.",
+"adaptar": [
+"Comece com uma mudança pequena.",
+"Diga o que já tentou."
+],
+"erros": [
+"Planos radicais que duram uma semana.",
+"Ignorar orientação médica que você já tem."
+]
+},
+"saude/diario-sintomas": {
+"quando": "Quando um sintoma vai e volta e você quer mostrar ao profissional.",
+"adaptar": [
+"Anote também o que comeu ou fez antes.",
+"Leve a tabela na consulta."
+],
+"erros": [
+"Usar o diário para se diagnosticar.",
+"Anotar só nos dias ruins."
+]
+},
+"saude/horarios-remedios": {
+"quando": "Quando há vários remédios e horários confusos.",
+"adaptar": [
+"Cole a receita exatamente como está.",
+"Confira a tabela com o farmacêutico."
+],
+"erros": [
+"Mudar dose ou horário da receita.",
+"Não incluir remédios sem receita."
+]
+},
+"saude/cuidador": {
+"quando": "Quando você cuida de um familiar e está sobrecarregado.",
+"adaptar": [
+"Liste quem pode ajudar e quando.",
+"Inclua o seu descanso no plano."
+],
+"erros": [
+"Assumir tudo sozinho.",
+"Esquecer consultas e renovações de receita."
+]
+},
+"saude/apoio-emocional": {
+"quando": "Quando você ou alguém próximo precisa de apoio em saúde mental.",
+"adaptar": [
+"Diga a cidade para achar serviços públicos.",
+"Peça como começar a conversa com alguém de confiança."
+],
+"erros": [
+"Usar a IA no lugar de ajuda profissional.",
+"Esperar piorar para buscar apoio."
+]
+},
+"cidadania/meus-direitos": {
+"quando": "Quando quer entender seus direitos antes de agir.",
+"adaptar": [
+"Diga a cidade e o estado.",
+"Peça onde confirmar cada ponto."
+],
+"erros": [
+"Agir só com a resposta sem consultar órgão ou advogado.",
+"Omitir detalhes importantes do caso."
+]
+},
+"cidadania/requerimento": {
+"quando": "Quando precisa fazer um pedido formal a um órgão, faculdade ou empresa.",
+"adaptar": [
+"Inclua números de protocolo e documentos.",
+"Peça a lista de anexos."
+],
+"erros": [
+"Requerimento sem pedido claro.",
+"Esquecer prazo e assinatura."
+]
+},
+"cidadania/explicar-contrato": {
+"quando": "Antes de assinar um contrato de aluguel, serviço ou compra.",
+"adaptar": [
+"Cole as cláusulas que preocupam.",
+"Pergunte o que negociar."
+],
+"erros": [
+"Assinar só com a leitura da IA em contratos de valor alto.",
+"Colar dados pessoais sem necessidade."
+]
+},
+"cidadania/passo-burocracia": {
+"quando": "Quando precisa de um serviço público e não sabe por onde começar.",
+"adaptar": [
+"Diga a cidade.",
+"Confirme no site oficial do órgão."
+],
+"erros": [
+"Ir ao órgão sem conferir documentos e horários.",
+"Pagar intermediário por serviço gratuito."
+]
+},
+"cidadania/carta-reclamacao-orgao": {
+"quando": "Quando um serviço público não funcionou e você quer registrar.",
+"adaptar": [
+"Inclua datas e protocolos anteriores.",
+"Use a ouvidoria oficial."
+],
+"erros": [
+"Reclamação genérica sem fatos.",
+"Perder o número do protocolo."
+]
+},
+"primeiros/ensinar-celular": {
+"quando": "Quando você quer aprender a fazer algo no celular.",
+"adaptar": [
+"Diga a marca e o modelo.",
+"Peça um passo por vez."
+],
+"erros": [
+"Seguir passos de outro sistema (Android x iPhone).",
+"Instalar aplicativos fora da loja oficial."
+]
+},
+"primeiros/primeira-vez-ia": {
+"quando": "Na primeira conversa com um assistente de IA.",
+"adaptar": [
+"Conte o que você faz no dia a dia.",
+"Teste uma das sugestões na hora."
+],
+"erros": [
+"Achar que a IA sabe tudo e não erra.",
+"Colar dados pessoais."
+]
+},
+"primeiros/ajudar-parente": {
+"quando": "Quando vai ensinar tecnologia a pais ou avós.",
+"adaptar": [
+"Diga a maior dificuldade da pessoa.",
+"Peça um material para imprimir."
+],
+"erros": [
+"Fazer pela pessoa em vez de ensinar.",
+"Ensinar várias coisas no mesmo dia."
+]
+},
+"primeiros/seguranca-digital": {
+"quando": "Para proteger contas e celular de golpes.",
+"adaptar": [
+"Diga quais apps e bancos usa.",
+"Faça um item da lista por dia."
+],
+"erros": [
+"Deixar a verificação em duas etapas para depois.",
+"Usar a mesma senha em tudo."
+]
+},
+"estudos/explicar": {
+"quando": "Quando um assunto não entra com a explicação do livro.",
+"adaptar": [
+"Diga o que já sabe.",
+"Peça um exemplo do seu dia a dia."
+],
+"erros": [
+"Pedir explicação sem dizer seu nível.",
+"Não testar se entendeu."
+]
+},
+"estudos/plano-estudos": {
+"quando": "Quando há uma prova ou meta com data.",
+"adaptar": [
+"Seja honesto sobre o tempo disponível.",
+"Revise o plano toda semana."
+],
+"erros": [
+"Plano que ignora trabalho e sono.",
+"Só ler, sem exercícios."
+]
+},
+"estudos/revisar-perguntas": {
+"quando": "Para revisar testando a memória, e não relendo.",
+"adaptar": [
+"Responda sem consultar.",
+"Peça mais perguntas do que errou."
+],
+"erros": [
+"Ler perguntas e respostas juntas.",
+"Revisar só o que já sabe."
+]
+},
+"estudos/tutor": {
+"quando": "Quando quer aprender a resolver, não só ver a resposta.",
+"adaptar": [
+"Mostre sua tentativa.",
+"Peça dica antes da resposta."
+],
+"erros": [
+"Pedir a resposta pronta.",
+"Desistir na primeira dica."
+]
+},
+"estudos/corrigir-redacao": {
+"quando": "Para melhorar uma redação com critérios claros.",
+"adaptar": [
+"Cole a proposta e os critérios.",
+"Reescreva você mesmo depois do feedback."
+],
+"erros": [
+"Pedir para a IA reescrever tudo.",
+"Ignorar os critérios da banca."
+]
+},
+"estudos/resumo-estudo": {
+"quando": "Para transformar um texto longo em material de estudo.",
+"adaptar": [
+"Cole o texto, não só o título.",
+"Peça perguntas além do resumo."
+],
+"erros": [
+"Estudar só pelo resumo.",
+"Resumo de memória da IA sobre um texto que ela não viu."
+]
+},
+"concursos/cc-plano-edital": {
+"quando": "Logo depois de sair o edital ou ao começar a estudar.",
+"adaptar": [
+"Cole o conteúdo programático e os pesos.",
+"Diga suas matérias fortes e fracas."
+],
+"erros": [
+"Plano que trata todas as matérias igual.",
+"Não reservar tempo para questões."
+]
+},
+"concursos/cc-questoes-banca": {
+"quando": "Para treinar no estilo da banca.",
+"adaptar": [
+"Informe a banca e o cargo.",
+"Peça comentários de cada alternativa."
+],
+"erros": [
+"Tratar questão gerada como questão oficial.",
+"Ignorar questões reais de provas anteriores."
+]
+},
+"concursos/cc-explicar-erro": {
+"quando": "Depois de errar uma questão e não entender o gabarito.",
+"adaptar": [
+"Cole enunciado e alternativas completos.",
+"Diga por que marcou a sua."
+],
+"erros": [
+"Aceitar explicação que contradiz a lei sem conferir.",
+"Não anotar o erro num caderno."
+]
+},
+"concursos/cc-lei-seca": {
+"quando": "Para estudar artigos de lei sem decorar sem entender.",
+"adaptar": [
+"Cole o texto atualizado da lei.",
+"Peça pegadinhas comuns."
+],
+"erros": [
+"Estudar versão desatualizada da norma.",
+"Confiar em artigo citado de memória."
+]
+},
+"concursos/cc-revisao": {
+"quando": "Para não esquecer o que estudou semanas atrás.",
+"adaptar": [
+"Use um app de cartões.",
+"Siga as datas de revisão."
+],
+"erros": [
+"Reler sem se testar.",
+"Pular revisões."
+]
+},
+"concursos/cc-discursiva": {
+"quando": "Para treinar discursivas com critérios da banca.",
+"adaptar": [
+"Cole o espelho ou os critérios publicados.",
+"Escreva à mão no tempo da prova."
+],
+"erros": [
+"Pedir que a IA escreva a resposta modelo e decorar.",
+"Ignorar o limite de linhas."
+]
+},
+"concursos/cc-simulado": {
+"quando": "Depois de um simulado, para decidir o que estudar.",
+"adaptar": [
+"Cole o desempenho por matéria.",
+"Inclua o tempo gasto."
+],
+"erros": [
+"Olhar só a nota final.",
+"Estudar mais o que já vai bem."
+]
+},
+"concursos/cc-mapa": {
+"quando": "Para revisar um tema em poucos minutos.",
+"adaptar": [
+"Peça no formato que você usa (lista ou ramos).",
+"Complete com suas anotações."
+],
+"erros": [
+"Mapa com informação demais.",
+"Não conferir com o material."
+]
+},
+"idiomas/conversar": {
+"quando": "Para praticar conversação sem vergonha de errar.",
+"adaptar": [
+"Diga o seu nível real.",
+"Peça correções só no fim, se travar."
+],
+"erros": [
+"Conversar sempre em temas fáceis.",
+"Ignorar as correções."
+]
+},
+"idiomas/corrigir-texto-idioma": {
+"quando": "Quando escreveu algo em outro idioma e quer aprender com os erros.",
+"adaptar": [
+"Peça explicação de cada correção.",
+"Reescreva você mesmo."
+],
+"erros": [
+"Copiar a versão corrigida sem entender.",
+"Textos importantes sem revisão humana."
+]
+},
+"idiomas/vocabulario": {
+"quando": "Para aprender palavras de um tema que você vai usar.",
+"adaptar": [
+"Escolha temas do seu dia a dia.",
+"Use as palavras em frases suas."
+],
+"erros": [
+"Listas enormes sem prática.",
+"Decorar sem ouvir a pronúncia."
+]
+},
+"idiomas/frases-viagem": {
+"quando": "Antes de viajar para um país com outro idioma.",
+"adaptar": [
+"Salve offline.",
+"Treine em voz alta."
+],
+"erros": [
+"Frases longas difíceis de lembrar.",
+"Esquecer frases de emergência."
+]
+},
+"idiomas/plano-idioma": {
+"quando": "Quando quer estudar um idioma com constância.",
+"adaptar": [
+"Diga o seu objetivo (viagem, trabalho, prova).",
+"Inclua prática de fala."
+],
+"erros": [
+"Plano só de gramática.",
+"Metas irreais de fluência rápida."
+]
+},
+"aulas/au-sequencia": {
+"quando": "Ao planejar várias aulas sobre um tema.",
+"adaptar": [
+"Informe a turma e o que ela já sabe.",
+"Peça avaliação ao longo das aulas."
+],
+"erros": [
+"Sequência sem progressão.",
+"Copiar sem adaptar à realidade da turma."
+]
+},
+"aulas/au-explicacao": {
+"quando": "Quando um conceito sempre gera dúvida na turma.",
+"adaptar": [
+"Diga os erros que os alunos cometem.",
+"Peça analogias do contexto deles."
+],
+"erros": [
+"Analogia que gera novo erro.",
+"Explicação longa demais."
+]
+},
+"aulas/au-exercicios": {
+"quando": "Para montar uma lista do básico ao desafio.",
+"adaptar": [
+"Defina quantos de cada nível.",
+"Revise o gabarito."
+],
+"erros": [
+"Usar o gabarito sem conferir.",
+"Todos os exercícios iguais."
+]
+},
+"aulas/au-diagnostica": {
+"quando": "No começo de um conteúdo, para saber de onde partir.",
+"adaptar": [
+"Inclua perguntas sobre pré-requisitos.",
+"Analise as respostas com a IA depois."
+],
+"erros": [
+"Avaliação longa demais.",
+"Dar nota à diagnóstica."
+]
+},
+"aulas/au-slides": {
+"quando": "Para preparar slides de aula com o que falar.",
+"adaptar": [
+"Peça imagens sugeridas.",
+"Deixe espaço para perguntas."
+],
+"erros": [
+"Slides cheios de texto.",
+"Ler os slides."
+]
+},
+"aulas/au-material-base": {
+"quando": "Quando você já tem um texto e quer transformá-lo em aula.",
+"adaptar": [
+"Cole o material completo.",
+"Diga o tempo da aula."
+],
+"erros": [
+"Pedir aula sem colar o material.",
+"Ignorar o nível da turma."
+]
+},
+"aulas/au-videoaula": {
+"quando": "Para gravar uma videoaula curta.",
+"adaptar": [
+"Defina um objetivo único.",
+"Ensaie antes de gravar."
+],
+"erros": [
+"Vídeo longo demais.",
+"Começo sem gancho."
+]
+},
+"aulas/au-turma-heterogenea": {
+"quando": "Quando a turma tem níveis muito diferentes.",
+"adaptar": [
+"Descreva os grupos de alunos.",
+"Mantenha o mesmo objetivo para todos."
+],
+"erros": [
+"Rotular alunos na frente da turma.",
+"Atividades sem ligação entre os níveis."
+]
+},
+"aulas/au-ia-alunos": {
+"quando": "Para propor uma atividade em que os alunos usam IA com regras.",
+"adaptar": [
+"Peça a reflexão dos alunos sobre o uso.",
+"Combine como citar o uso da IA."
+],
+"erros": [
+"Atividade em que a IA faz tudo.",
+"Ignorar a política da escola."
+]
+},
+"professores/plano-aula": {
+"quando": "Ao planejar uma aula.",
+"adaptar": [
+"Inclua os recursos disponíveis.",
+"Confira os códigos da BNCC no documento oficial."
+],
+"erros": [
+"Código BNCC citado sem conferir.",
+"Plano sem avaliação."
+]
+},
+"professores/rubrica": {
+"quando": "Para avaliar trabalhos com critérios claros.",
+"adaptar": [
+"Mostre a rubrica aos alunos antes.",
+"Teste com um trabalho real."
+],
+"erros": [
+"Níveis vagos.",
+"Critérios demais."
+]
+},
+"professores/adaptar-atividade": {
+"quando": "Para incluir um aluno com necessidade específica.",
+"adaptar": [
+"Descreva a necessidade, sem dados identificáveis.",
+"Converse com a família e a equipe."
+],
+"erros": [
+"Mudar o objetivo da atividade.",
+"Expor o aluno."
+]
+},
+"professores/comunicado-familias": {
+"quando": "Para avisos e convites às famílias.",
+"adaptar": [
+"Peça uma versão curta para WhatsApp.",
+"Inclua data e o que a família precisa fazer."
+],
+"erros": [
+"Comunicado longo.",
+"Linguagem técnica."
+]
+},
+"professores/feedback-aluno": {
+"quando": "Para dar retorno a um trabalho de aluno.",
+"adaptar": [
+"Cite trechos do trabalho.",
+"Termine com um próximo passo."
+],
+"erros": [
+"Feedback genérico.",
+"Só apontar erros."
+]
+},
+"professores/atividade-ativa": {
+"quando": "Para uma aula mais participativa.",
+"adaptar": [
+"Diga o espaço e o tempo disponível.",
+"Prepare as instruções impressas."
+],
+"erros": [
+"Atividade sem objetivo claro.",
+"Grupos grandes demais."
+]
+},
+"professores/pei": {
+"quando": "Depois de uma reunião pedagógica, para registrar encaminhamentos.",
+"adaptar": [
+"Use iniciais em vez de nomes.",
+"Confira com a coordenação."
+],
+"erros": [
+"Colar dados sensíveis de alunos.",
+"Ata sem responsáveis."
+]
+},
+"pesquisa/pergunta-pesquisa": {
+"quando": "No começo do TCC ou projeto de pesquisa.",
+"adaptar": [
+"Diga o tempo e os recursos que tem.",
+"Leve ao orientador."
+],
+"erros": [
+"Pergunta ampla demais.",
+"Escolher tema sem fontes disponíveis."
+]
+},
+"pesquisa/revisao-literatura": {
+"quando": "Ao começar a buscar artigos.",
+"adaptar": [
+"Teste os termos nas bases reais.",
+"Anote cada busca feita."
+],
+"erros": [
+"Usar referências que a IA citou sem conferir se existem.",
+"Buscar só em português."
+]
+},
+"pesquisa/questionario": {
+"quando": "Ao montar um questionário de pesquisa.",
+"adaptar": [
+"Teste com 5 pessoas antes.",
+"Peça revisão de vieses."
+],
+"erros": [
+"Perguntas que induzem a resposta.",
+"Questionário longo demais."
+]
+},
+"pesquisa/metodologia": {
+"quando": "Ao escrever a metodologia.",
+"adaptar": [
+"Descreva exatamente o que fez.",
+"Confira com normas da sua área."
+],
+"erros": [
+"Metodologia genérica.",
+"Prometer o que não foi feito."
+]
+},
+"pesquisa/apresentar-tcc": {
+"quando": "Antes da defesa do TCC.",
+"adaptar": [
+"Treine as perguntas da banca.",
+"Cronometre a fala."
+],
+"erros": [
+"Ler os slides.",
+"Ignorar as limitações do trabalho."
+]
+},
+"didaticos/didatico": {
+"quando": "Para produzir apostilas e roteiros de estudo.",
+"adaptar": [
+"Defina público e objetivo.",
+"Revise o conteúdo técnico."
+],
+"erros": [
+"Publicar sem revisão.",
+"Material longo sem exercícios."
+]
+},
+"didaticos/livro": {
+"quando": "Para rascunhar capítulos de livro no ensino superior.",
+"adaptar": [
+"Forneça a ementa e a bibliografia.",
+"Confira todas as referências."
+],
+"erros": [
+"Referências inventadas.",
+"Copiar sem reescrever com sua voz."
+]
+},
+"didaticos/questoes": {
+"quando": "Para montar banco de questões por nível de Bloom.",
+"adaptar": [
+"Revise cada gabarito.",
+"Varie os níveis."
+],
+"erros": [
+"Questões com duas respostas certas.",
+"Usar sem revisão."
+]
+},
+"didaticos/concurso": {
+"quando": "Para apostilas focadas num edital.",
+"adaptar": [
+"Cole o conteúdo do edital.",
+"Confira a legislação vigente."
+],
+"erros": [
+"Lei desatualizada.",
+"Conteúdo fora do edital."
+]
+},
+"didaticos/fichamento": {
+"quando": "Para fichar um texto acadêmico.",
+"adaptar": [
+"Cole o texto ou o trecho.",
+"Anote as páginas."
+],
+"erros": [
+"Fichar sem ter lido.",
+"Citação sem página."
+]
+},
+"didaticos/artigo": {
+"quando": "Para estruturar e revisar um artigo científico.",
+"adaptar": [
+"Traga seus dados e resultados.",
+"Siga as normas da revista."
+],
+"erros": [
+"Deixar a IA criar resultados.",
+"Referências não conferidas."
+]
+},
+"trabalho/ata": {
+"quando": "Logo depois de uma reunião.",
+"adaptar": [
+"Cole a transcrição ou suas notas.",
+"Envie no mesmo dia."
+],
+"erros": [
+"Ata sem decisões e responsáveis.",
+"Gravar sem avisar."
+]
+},
+"trabalho/plano-projeto": {
+"quando": "No início de um projeto com prazo.",
+"adaptar": [
+"Informe a equipe e restrições.",
+"Revise o plano toda semana."
+],
+"erros": [
+"Plano sem folga.",
+"Etapas sem responsável."
+]
+},
+"trabalho/relatorio": {
+"quando": "Quando precisa levar um relatório longo para quem decide.",
+"adaptar": [
+"Diga qual decisão o leitor precisa tomar.",
+"Cole o relatório completo."
+],
+"erros": [
+"Resumo sem recomendação.",
+"Cortar números importantes."
+]
+},
+"trabalho/apresentacao": {
+"quando": "Para montar uma apresentação com mensagem clara.",
+"adaptar": [
+"Defina o objetivo antes.",
+"Ensaie com o tempo real."
+],
+"erros": [
+"Slides com parágrafos.",
+"Começar pelos slides."
+]
+},
+"trabalho/formula-planilha": {
+"quando": "Quando precisa de uma fórmula e não sabe montar.",
+"adaptar": [
+"Diga o programa e o idioma.",
+"Teste em poucas linhas."
+],
+"erros": [
+"Não conferir o resultado.",
+"Fórmula numa planilha sem cópia."
+]
+},
+"trabalho/feedback": {
+"quando": "Antes de dar um feedback a alguém da equipe.",
+"adaptar": [
+"Cite fatos, não impressões.",
+"Termine com um combinado."
+],
+"erros": [
+"Feedback por mensagem quando pede conversa.",
+"Generalizar ('você sempre')."
+]
+},
+"escrita/email": {
+"quando": "Para e-mails que precisam de resposta.",
+"adaptar": [
+"Diga o que você quer que a pessoa faça.",
+"Peça versão mais curta."
+],
+"erros": [
+"Assunto vago.",
+"Pedido escondido no fim."
+]
+},
+"escrita/mensagem-dificil": {
+"quando": "Para recusar, cobrar ou dar más notícias.",
+"adaptar": [
+"Diga a relação com a pessoa.",
+"Espere antes de enviar."
+],
+"erros": [
+"Mensagem no calor do momento.",
+"Rodeios demais."
+]
+},
+"escrita/revisar-texto": {
+"quando": "Para revisar sem perder o seu estilo.",
+"adaptar": [
+"Peça para explicar cada correção.",
+"Aceite só o que concorda."
+],
+"erros": [
+"Aceitar tudo e perder sua voz.",
+"Revisar sem dizer o objetivo."
+]
+},
+"escrita/post": {
+"quando": "Para posts curtos com chamada.",
+"adaptar": [
+"Diga a rede e o público.",
+"Misture as variações."
+],
+"erros": [
+"Texto genérico.",
+"Hashtags demais."
+]
+},
+"escrita/curriculo": {
+"quando": "Para adaptar o currículo a uma vaga.",
+"adaptar": [
+"Cole a descrição da vaga.",
+"Inclua resultados com números."
+],
+"erros": [
+"Inventar experiência.",
+"Currículo igual para todas as vagas."
+]
+},
+"escrita/adaptar-publico": {
+"quando": "Quando o mesmo conteúdo precisa ir para outro público.",
+"adaptar": [
+"Diga quem vai ler.",
+"Defina o tamanho."
+],
+"erros": [
+"Perder informação essencial.",
+"Simplificar até ficar errado."
+]
+},
+"advocacia/adv-resumo-autos": {
+"quando": "Para ter visão rápida de um processo.",
+"adaptar": [
+"Anonimize partes e dados.",
+"Confira cada fase nos autos."
+],
+"erros": [
+"Colar dados sigilosos sem necessidade.",
+"Confiar no resumo sem ler as peças."
+]
+},
+"advocacia/adv-linha-tempo": {
+"quando": "Depois do relato do cliente.",
+"adaptar": [
+"Separe fato com prova de alegação.",
+"Peça o que falta comprovar."
+],
+"erros": [
+"Misturar fatos e opiniões.",
+"Datas sem conferir."
+]
+},
+"advocacia/adv-contrato-riscos": {
+"quando": "Antes de o cliente assinar um contrato.",
+"adaptar": [
+"Diga o lado do seu cliente.",
+"Cole as cláusulas completas."
+],
+"erros": [
+"Análise sem o contrato real.",
+"Ignorar lei específica do setor."
+]
+},
+"advocacia/adv-minuta": {
+"quando": "Para estruturar uma peça antes de redigir.",
+"adaptar": [
+"Traga a tese e os fatos.",
+"Pesquise a jurisprudência você mesmo."
+],
+"erros": [
+"Usar jurisprudência citada pela IA sem conferir.",
+"Protocolar texto sem revisão."
+]
+},
+"advocacia/adv-pesquisa": {
+"quando": "Para planejar uma pesquisa de jurisprudência.",
+"adaptar": [
+"Teste os termos no site do tribunal.",
+"Anote os filtros usados."
+],
+"erros": [
+"Citar julgados que a IA inventou.",
+"Pesquisa em um só tribunal."
+]
+},
+"advocacia/adv-revisar-peca": {
+"quando": "Antes de protocolar uma peça.",
+"adaptar": [
+"Peça o ponto de vista da parte contrária.",
+"Revise a fundamentação."
+],
+"erros": [
+"Aceitar críticas sem checar.",
+"Revisar só a forma."
+]
+},
+"advocacia/adv-cliente": {
+"quando": "Para explicar ao cliente sem juridiquês.",
+"adaptar": [
+"Diga o canal (WhatsApp, e-mail, reunião).",
+"Inclua os próximos passos."
+],
+"erros": [
+"Prometer resultado.",
+"Texto técnico demais."
+]
+},
+"advocacia/adv-entrevista": {
+"quando": "Antes da primeira conversa com o cliente.",
+"adaptar": [
+"Adapte à área do caso.",
+"Peça a lista de documentos."
+],
+"erros": [
+"Roteiro rígido demais.",
+"Esquecer prazos de prescrição."
+]
+},
+"advocacia/adv-comparar-versoes": {
+"quando": "Quando a outra parte devolveu o contrato alterado.",
+"adaptar": [
+"Cole as duas versões.",
+"Diga o lado do cliente."
+],
+"erros": [
+"Comparar só os trechos que você lembrou.",
+"Ignorar mudanças de vírgula que mudam sentido."
+]
+},
+"negocios/calendario-posts": {
+"quando": "No fim do mês, para planejar o próximo.",
+"adaptar": [
+"Inclua datas e promoções.",
+"Varie os formatos."
+],
+"erros": [
+"Só posts de venda.",
+"Esquecer as métricas."
+]
+},
+"negocios/responder-cliente": {
+"quando": "Quando chega reclamação ou pedido difícil.",
+"adaptar": [
+"Cole a mensagem e a sua política.",
+"Responda rápido."
+],
+"erros": [
+"Discutir com o cliente.",
+"Prometer fora da política."
+]
+},
+"negocios/preco": {
+"quando": "Para definir ou revisar preço de venda.",
+"adaptar": [
+"Inclua o valor do seu tempo.",
+"Inclua taxas de cartão."
+],
+"erros": [
+"Copiar o preço do concorrente.",
+"Esquecer custos fixos."
+]
+},
+"negocios/proposta-comercial": {
+"quando": "Para enviar orçamento ou proposta a um cliente.",
+"adaptar": [
+"Defina o que está fora do escopo.",
+"Dê validade à proposta."
+],
+"erros": [
+"Proposta sem prazo.",
+"Escopo vago."
+]
+},
+"negocios/descricao-produto": {
+"quando": "Para anúncios de loja online.",
+"adaptar": [
+"Cole as especificações reais.",
+"Inclua cuidados de uso."
+],
+"erros": [
+"Exagerar qualidades.",
+"Copiar descrição de concorrente."
+]
+},
+"negocios/faq-negocio": {
+"quando": "Para responder perguntas repetidas.",
+"adaptar": [
+"Cole as informações do negócio.",
+"Atualize quando mudar."
+],
+"erros": [
+"Respostas que inventam regras.",
+"FAQ longa demais."
+]
+},
+"negocios/analise-concorrencia": {
+"quando": "Antes de definir posicionamento ou preço.",
+"adaptar": [
+"Liste os concorrentes reais.",
+"Visite ou compre deles."
+],
+"erros": [
+"Confiar em dados de memória da IA.",
+"Copiar o concorrente."
+]
+},
+"negocios/plano-negocio": {
+"quando": "Para tirar uma ideia do papel com clareza.",
+"adaptar": [
+"Traga números reais da sua cidade.",
+"Valide com potenciais clientes."
+],
+"erros": [
+"Projeções otimistas sem base.",
+"Ignorar capital de giro."
+]
+},
+"carreira/simular-entrevista": {
+"quando": "Dias antes de uma entrevista.",
+"adaptar": [
+"Cole a descrição da vaga.",
+"Responda falando."
+],
+"erros": [
+"Decorar respostas.",
+"Treinar só perguntas fáceis."
+]
+},
+"carreira/linkedin": {
+"quando": "Para revisar o perfil profissional.",
+"adaptar": [
+"Inclua resultados com números.",
+"Use palavras da área."
+],
+"erros": [
+"Perfil genérico.",
+"Exagerar cargos."
+]
+},
+"carreira/negociar-salario": {
+"quando": "Antes de negociar salário.",
+"adaptar": [
+"Pesquise faixas reais do mercado.",
+"Ensaie as respostas."
+],
+"erros": [
+"Pedir sem argumento.",
+"Aceitar a primeira oferta sem pensar."
+]
+},
+"carreira/mudar-carreira": {
+"quando": "Quando pensa em mudar de área.",
+"adaptar": [
+"Liste habilidades que você já tem.",
+"Converse com quem trabalha na área nova."
+],
+"erros": [
+"Largar tudo sem plano.",
+"Ignorar o tempo de transição."
+]
+},
+"carreira/autoavaliacao": {
+"quando": "Antes da avaliação de desempenho.",
+"adaptar": [
+"Traga entregas com datas.",
+"Inclua aprendizados."
+],
+"erros": [
+"Autoavaliação vaga.",
+"Só falar de dificuldades."
+]
+},
+"carreira/networking": {
+"quando": "Para contatar alguém profissionalmente.",
+"adaptar": [
+"Diga por que essa pessoa.",
+"Peça algo pequeno."
+],
+"erros": [
+"Mensagem genérica.",
+"Pedir emprego no primeiro contato."
+]
+},
+"decisoes/comparar": {
+"quando": "Quando há várias opções e critérios.",
+"adaptar": [
+"Dê pesos aos critérios.",
+"Confira as notas que a IA deu."
+],
+"erros": [
+"Critérios demais.",
+"Deixar a IA decidir."
+]
+},
+"decisoes/lados": {
+"quando": "Para entender uma questão polêmica.",
+"adaptar": [
+"Peça o melhor argumento de cada lado.",
+"Busque fontes de cada lado."
+],
+"erros": [
+"Ouvir só o lado que concorda.",
+"Tomar a síntese como verdade."
+]
+},
+"decisoes/pre-mortem": {
+"quando": "Antes de lançar um plano importante.",
+"adaptar": [
+"Imagine o fracasso com detalhes.",
+"Transforme riscos em ações."
+],
+"erros": [
+"Lista sem ações.",
+"Desanimar em vez de ajustar."
+]
+},
+"decisoes/checar": {
+"quando": "Antes de compartilhar uma notícia.",
+"adaptar": [
+"Cole o texto completo.",
+"Procure a fonte original."
+],
+"erros": [
+"Compartilhar antes de checar.",
+"Confiar só na análise da IA."
+]
+},
+"decisoes/orcamento": {
+"quando": "Para organizar o dinheiro do mês.",
+"adaptar": [
+"Use gastos reais do extrato.",
+"Separe fixos e variáveis."
+],
+"erros": [
+"Orçamento de memória.",
+"Esquecer gastos anuais."
+]
+},
+"criar/historia": {
+"quando": "Para criar uma história com o nome e os gostos de uma criança.",
+"adaptar": [
+"Leia antes de contar.",
+"Peça versão com ilustrações sugeridas."
+],
+"erros": [
+"Usar dados pessoais demais.",
+"Histórias longas para crianças pequenas."
+]
+},
+"criar/ideias": {
+"quando": "Quando precisa de ideias novas.",
+"adaptar": [
+"Diga o que evitar.",
+"Peça muitas e escolha poucas."
+],
+"erros": [
+"Aceitar as primeiras ideias.",
+"Restrições de menos."
+]
+},
+"criar/roteiro-video": {
+"quando": "Para vídeos curtos de 60 segundos.",
+"adaptar": [
+"Teste 3 ganchos.",
+"Coloque legendas."
+],
+"erros": [
+"Introdução longa.",
+"Muitos recados."
+]
+},
+"criar/brincadeira": {
+"quando": "Para festas, aulas e encontros.",
+"adaptar": [
+"Diga espaço, tempo e material.",
+"Tenha uma reserva."
+],
+"erros": [
+"Brincadeira que exclui alguém.",
+"Regras complicadas."
+]
+},
+"dados/analisar-tabela": {
+"quando": "Para tirar conclusões de uma tabela.",
+"adaptar": [
+"Remova dados pessoais antes.",
+"Peça as contas para conferir."
+],
+"erros": [
+"Conclusão forte com poucos dados.",
+"Confundir correlação com causa."
+]
+},
+"dados/sql": {
+"quando": "Para escrever uma consulta SQL.",
+"adaptar": [
+"Cole a estrutura das tabelas.",
+"Teste num ambiente seguro."
+],
+"erros": [
+"Rodar UPDATE ou DELETE sem testar.",
+"Não dizer qual banco usa."
+]
+},
+"dados/painel": {
+"quando": "Para desenhar um painel de indicadores.",
+"adaptar": [
+"Diga quem vai usar e para qual decisão.",
+"Poucos números."
+],
+"erros": [
+"Painel com tudo.",
+"Indicador sem dono."
+]
+},
+"dados/explicar-numeros": {
+"quando": "Para levar números a quem decide.",
+"adaptar": [
+"Diga a decisão em jogo.",
+"Comece pela conclusão."
+],
+"erros": [
+"Mostrar a planilha inteira.",
+"Esconder a incerteza."
+]
+},
+"dados/limpar-dados": {
+"quando": "Antes de analisar dados bagunçados.",
+"adaptar": [
+"Trabalhe numa cópia.",
+"Anote os passos."
+],
+"erros": [
+"Apagar sem conferir.",
+"Colar dados pessoais."
+]
+},
+"saude-pro/sp-caso-estudo": {
+"quando": "Para estudar casos clínicos com raciocínio guiado.",
+"adaptar": [
+"Use casos fictícios ou anonimizados.",
+"Confira condutas em diretrizes."
+],
+"erros": [
+"Usar dados de pacientes reais.",
+"Tomar a discussão como conduta clínica."
+]
+},
+"saude-pro/sp-artigo": {
+"quando": "Para ler um artigo com olhar crítico.",
+"adaptar": [
+"Cole o artigo ou seções.",
+"Confira os números no original."
+],
+"erros": [
+"Resumo sem o artigo.",
+"Ignorar limitações do estudo."
+]
+},
+"saude-pro/sp-pico": {
+"quando": "Para montar uma busca bibliográfica.",
+"adaptar": [
+"Teste a estratégia nas bases.",
+"Confira os descritores no DeCS/MeSH."
+],
+"erros": [
+"Descritores que a IA inventou.",
+"Busca sem registro."
+]
+},
+"saude-pro/sp-orientacao": {
+"quando": "Para reescrever orientações ao paciente em linguagem simples.",
+"adaptar": [
+"Cole a sua orientação.",
+"Revise antes de entregar."
+],
+"erros": [
+"A IA acrescentar condutas.",
+"Entregar sem revisão profissional."
+]
+},
+"saude-pro/sp-educativo": {
+"quando": "Para materiais de sala de espera e grupos.",
+"adaptar": [
+"Defina o público.",
+"Valide com a equipe."
+],
+"erros": [
+"Informação sem fonte.",
+"Linguagem técnica."
+]
+},
+"saude-pro/sp-plantao": {
+"quando": "Para padronizar a passagem de plantão.",
+"adaptar": [
+"Adapte ao setor.",
+"Valide com a equipe."
+],
+"erros": [
+"Preencher com dados reais no assistente.",
+"Formulário longo demais."
+]
+},
+"saude-pro/sp-pop": {
+"quando": "Para rascunhar um procedimento operacional padrão.",
+"adaptar": [
+"Use as normas da instituição.",
+"Valide com responsáveis técnicos."
+],
+"erros": [
+"Implantar sem validação.",
+"Copiar de outra instituição."
+]
+},
+"saude-pro/sp-conversa-dificil": {
+"quando": "Para treinar comunicação de más notícias ou conflitos.",
+"adaptar": [
+"Defina o protocolo (ex.: SPIKES).",
+"Repita com variações."
+],
+"erros": [
+"Treinar sem feedback.",
+"Usar casos reais identificáveis."
+]
+},
+"saude-pro/sp-questoes": {
+"quando": "Para treinar para provas da área.",
+"adaptar": [
+"Revise os gabaritos.",
+"Peça explicação dos erros."
+],
+"erros": [
+"Confiar em gabarito sem conferir.",
+"Questões fora do edital."
+]
+},
+"saude-pro/sp-medicamentos": {
+"quando": "Para estudar uma classe de medicamentos.",
+"adaptar": [
+"Confira em referências oficiais.",
+"Foque em mecanismo e cuidados."
+],
+"erros": [
+"Usar para prescrever.",
+"Doses de memória."
+]
+},
+"saude-pro/sp-sessao-clinica": {
+"quando": "Para preparar apresentação de caso.",
+"adaptar": [
+"Anonimize o caso.",
+"Inclua perguntas para discussão."
+],
+"erros": [
+"Dados identificáveis.",
+"Slides com texto demais."
+]
+},
+"saude-pro/sp-registro": {
+"quando": "Para treinar a clareza de registros fictícios.",
+"adaptar": [
+"Use textos de treino, sem dados reais.",
+"Aplique o roteiro da instituição."
+],
+"erros": [
+"Colar prontuário real.",
+"Aceitar reescrita que muda o sentido clínico."
+]
+},
+"psicologia/ps-abordagens": {
+"quando": "Para comparar abordagens teóricas num tema.",
+"adaptar": [
+"Peça autores e conceitos-chave.",
+"Confira na bibliografia."
+],
+"erros": [
+"Generalizações sobre abordagens.",
+"Referências não conferidas."
+]
+},
+"psicologia/ps-caso-ficticio": {
+"quando": "Para estudo ou supervisão com casos fictícios.",
+"adaptar": [
+"Defina o contexto e a dificuldade.",
+"Discuta os pontos éticos."
+],
+"erros": [
+"Basear-se em paciente real.",
+"Caso estereotipado."
+]
+},
+"psicologia/ps-formulacao": {
+"quando": "Para treinar formulação de caso.",
+"adaptar": [
+"Escolha a abordagem.",
+"Responda antes de ver o comentário."
+],
+"erros": [
+"Usar vinheta real.",
+"Pular etapas."
+]
+},
+"psicologia/ps-psicoeducacao": {
+"quando": "Para materiais de psicoeducação.",
+"adaptar": [
+"Inclua onde buscar ajuda.",
+"Revise a linguagem."
+],
+"erros": [
+"Material que diagnostica.",
+"Falta de contatos de apoio."
+]
+},
+"psicologia/ps-grupo": {
+"quando": "Para planejar grupos e oficinas.",
+"adaptar": [
+"Defina combinados e avaliação.",
+"Adapte ao público."
+],
+"erros": [
+"Encontros sem objetivo.",
+"Ignorar critérios de inclusão."
+]
+},
+"psicologia/ps-documento": {
+"quando": "Para conhecer a estrutura de documentos psicológicos.",
+"adaptar": [
+"Use a Resolução CFP vigente.",
+"Não inclua dados de pessoas."
+],
+"erros": [
+"Colar conteúdo de atendimento real.",
+"Usar modelo sem conferir a norma."
+]
+},
+"psicologia/ps-revisar-escrita": {
+"quando": "Para revisar trechos sem dados identificáveis.",
+"adaptar": [
+"Anonimize tudo.",
+"Aceite só mudanças que mantêm o sentido."
+],
+"erros": [
+"Colar documento real.",
+"Juízos de valor."
+]
+},
+"psicologia/ps-cliente-simulado": {
+"quando": "Para treinar habilidades de entrevista.",
+"adaptar": [
+"Use PAUSA para pedir devolutiva.",
+"Varie o personagem."
+],
+"erros": [
+"Tratar como supervisão clínica.",
+"Personagem baseado em cliente real."
+]
+},
+"psicologia/ps-instrumento": {
+"quando": "Para estudar um teste ou escala.",
+"adaptar": [
+"Consulte o manual oficial.",
+"Veja se o instrumento é aprovado pelo SATEPSI."
+],
+"erros": [
+"Pedir itens ou crivos.",
+"Aplicar sem formação."
+]
+},
+"psicologia/ps-pesquisa": {
+"quando": "Para planejar uma revisão de literatura.",
+"adaptar": [
+"Teste nas bases (BVS-Psi, PubMed).",
+"Registre a estratégia."
+],
+"erros": [
+"Referências inventadas.",
+"Descritores não conferidos."
+]
+},
+"psicologia/ps-orientacao-escola": {
+"quando": "Para orientar pais ou professores sobre um tema geral.",
+"adaptar": [
+"Mantenha geral, sem casos.",
+"Inclua quando procurar ajuda."
+],
+"erros": [
+"Diagnosticar à distância.",
+"Expor alunos."
+]
+},
+"psicologia/ps-autocuidado": {
+"quando": "Para cuidar de quem cuida.",
+"adaptar": [
+"Inclua limites e rede de apoio.",
+"Revise a cada mês."
+],
+"erros": [
+"Plano só de produtividade.",
+"Ignorar sinais de esgotamento."
+]
+},
+"tecnicas/few-shot": {
+"quando": "Para classificar ou formatar seguindo um padrão.",
+"adaptar": [
+"Use exemplos equilibrados entre categorias.",
+"Teste com casos difíceis."
+],
+"erros": [
+"Exemplos só de um tipo.",
+"Poucos exemplos ambíguos."
+]
+},
+"tecnicas/passo-a-passo": {
+"quando": "Para contas e lógica.",
+"adaptar": [
+"Peça verificação no fim.",
+"Confira as contas."
+],
+"erros": [
+"Aceitar resultado sem ver o raciocínio.",
+"Problema mal descrito."
+]
+},
+"tecnicas/autocritica": {
+"quando": "Quando a qualidade importa mais que a velocidade.",
+"adaptar": [
+"Defina critérios concretos.",
+"Leia a crítica antes da versão final."
+],
+"erros": [
+"Critérios vagos.",
+"Aceitar a versão final sem conferir."
+]
+},
+"tecnicas/so-no-texto": {
+"quando": "Para respostas apoiadas só num documento.",
+"adaptar": [
+"Exija citação do trecho.",
+"Peça 'não consta' quando faltar."
+],
+"erros": [
+"Permitir conhecimento externo.",
+"Documento incompleto."
+]
+},
+"tecnicas/json": {
+"quando": "Para extrair dados estruturados.",
+"adaptar": [
+"Defina tipos e campos obrigatórios.",
+"Valide o JSON."
+],
+"erros": [
+"Sem regra para dado ausente.",
+"Confiar sem validar."
+]
+},
+"tecnicas/sistema": {
+"quando": "Para configurar um assistente com regras fixas.",
+"adaptar": [
+"Teste com casos de borda.",
+"Inclua a saída de emergência."
+],
+"erros": [
+"Regras contraditórias.",
+"Não testar."
+]
+},
+"codigo/especificacao": {
+"quando": "No começo de um projeto de software.",
+"adaptar": [
+"Defina o que fica para depois.",
+"Aprove o plano antes do código."
+],
+"erros": [
+"Pedir o app inteiro de uma vez.",
+"Pular a especificação."
+]
+},
+"codigo/regras-projeto": {
+"quando": "Para orientar agentes de código no repositório.",
+"adaptar": [
+"Inclua comandos de teste.",
+"Atualize quando mudar a stack."
+],
+"erros": [
+"Regras longas e vagas.",
+"Esquecer o que é proibido."
+]
+},
+"codigo/funcionalidade": {
+"quando": "Para pedir uma nova funcionalidade.",
+"adaptar": [
+"Inclua casos de teste.",
+"Diga o que não mexer."
+],
+"erros": [
+"Escopo aberto.",
+"Aceitar sem testar."
+]
+},
+"codigo/bug": {
+"quando": "Para corrigir um bug com evidência.",
+"adaptar": [
+"Cole o erro completo.",
+"Peça um teste que reproduz."
+],
+"erros": [
+"Corrigir sintoma sem causa.",
+"Não reproduzir antes."
+]
+},
+"codigo/laco": {
+"quando": "Quando a IA fica corrigindo e quebrando.",
+"adaptar": [
+"Volte à última versão boa.",
+"Peça diagnóstico antes de código."
+],
+"erros": [
+"Continuar no mesmo laço.",
+"Não usar controle de versão."
+]
+},
+"codigo/testes": {
+"quando": "Para testes que pegam erro de verdade.",
+"adaptar": [
+"Peça casos de borda.",
+"Prove que o teste falha sem a correção."
+],
+"erros": [
+"Testes que só passam.",
+"Testar a implementação, não o comportamento."
+]
+},
+"codigo/refatorar": {
+"quando": "Para organizar código sem mudar o comportamento.",
+"adaptar": [
+"Testes antes.",
+"Passos pequenos com commit."
+],
+"erros": [
+"Refatorar sem testes.",
+"Mudar comportamento junto."
+]
+},
+"codigo/explicar-codigo": {
+"quando": "Quando herdou código que não escreveu.",
+"adaptar": [
+"Peça o fluxo principal.",
+"Pergunte sobre efeitos colaterais."
+],
+"erros": [
+"Mudar antes de entender.",
+"Colar segredos."
+]
+},
+"codigo/seguranca-publicar": {
+"quando": "Antes de publicar um projeto.",
+"adaptar": [
+"Liste os dados que o app guarda.",
+"Corrija o mais grave primeiro."
+],
+"erros": [
+"Publicar com chaves no código.",
+"Ignorar autenticação."
+]
+},
+"codigo/retomar": {
+"quando": "Quando a conversa ficou longa e vai começar outra.",
+"adaptar": [
+"Inclua o estado e as decisões.",
+"Liste os próximos passos."
+],
+"erros": [
+"Perder decisões importantes.",
+"Resumo vago."
+]
+},
+"claude-desktop/cd-organizar-pasta": {
+"quando": "Para organizar uma pasta bagunçada com o agente.",
+"adaptar": [
+"Peça o plano antes de mover.",
+"Faça backup."
+],
+"erros": [
+"Permitir apagar.",
+"Pasta com documentos sensíveis sem necessidade."
+]
+},
+"claude-desktop/cd-renomear": {
+"quando": "Para renomear muitos arquivos.",
+"adaptar": [
+"Peça prévia dos nomes.",
+"Teste numa pasta pequena."
+],
+"erros": [
+"Renomear sem prévia.",
+"Perder a extensão."
+]
+},
+"claude-desktop/cd-ler-documentos": {
+"quando": "Para comparar vários documentos.",
+"adaptar": [
+"Diga o que extrair.",
+"Confira por amostragem."
+],
+"erros": [
+"Confiar sem conferir.",
+"Documentos sigilosos sem necessidade."
+]
+},
+"claude-desktop/cd-pesquisa-planilha": {
+"quando": "Para pesquisar e montar uma planilha com fontes.",
+"adaptar": [
+"Peça data de consulta.",
+"Abra alguns links."
+],
+"erros": [
+"Dados sem fonte.",
+"Colunas demais."
+]
+},
+"claude-desktop/cd-agendada": {
+"quando": "Para relatórios que rodam sozinhos.",
+"adaptar": [
+"Revise os primeiros.",
+"Defina onde salvar."
+],
+"erros": [
+"Esquecer de monitorar.",
+"Acesso além do necessário."
+]
+},
+"claude-desktop/cd-navegador": {
+"quando": "Para tarefas no navegador com confirmação.",
+"adaptar": [
+"Comece só com leitura.",
+"Aprove o passo final."
+],
+"erros": [
+"Dar senhas ao agente.",
+"Deixar concluir compras sozinho."
+]
+},
+"claude-desktop/cd-converter": {
+"quando": "Para converter arquivos em lote.",
+"adaptar": [
+"Teste com poucos arquivos.",
+"Mantenha os originais."
+],
+"erros": [
+"Sobrescrever originais.",
+"Formato de saída errado."
+]
+},
+"claude-desktop/cd-instrucoes": {
+"quando": "Para definir instruções permanentes.",
+"adaptar": [
+"Seja específico.",
+"Revise depois de uma semana."
+],
+"erros": [
+"Dados sensíveis nas instruções.",
+"Regras contraditórias."
+]
+},
+"claude-desktop/cd-relatorio-final": {
+"quando": "Depois que o agente terminou.",
+"adaptar": [
+"Peça lista do que mudou.",
+"Confira por amostragem."
+],
+"erros": [
+"Aceitar 'pronto' sem ver.",
+"Não guardar o relatório."
+]
+},
+"claude-desktop/cd-pasta-processo": {
+"quando": "Para organizar a pasta de um processo.",
+"adaptar": [
+"Peça planilha de prazos.",
+"Confira datas nos autos."
+],
+"erros": [
+"Confiar em prazos sem conferir.",
+"Apagar arquivos."
+]
+},
+"claude-desktop/cd-banco-questoes": {
+"quando": "Para montar banco de questões de provas anteriores.",
+"adaptar": [
+"Separe por assunto.",
+"Confira os gabaritos oficiais."
+],
+"erros": [
+"Misturar provas de bancas diferentes sem marcar.",
+"Perder a fonte."
+]
+},
+"claude-desktop/cd-materiais-aula": {
+"quando": "Para preparar materiais da semana a partir da pasta.",
+"adaptar": [
+"Revise as folhas.",
+"Guarde versões."
+],
+"erros": [
+"Imprimir sem revisar.",
+"Pasta desorganizada na origem."
+]
+},
+"notebooklm/nlm-perguntar-fontes": {
+"quando": "Para perguntar só às fontes do caderno.",
+"adaptar": [
+"Peça citações.",
+"Compare documentos."
+],
+"erros": [
+"Fontes incompletas.",
+"Confiar sem abrir a citação."
+]
+},
+"notebooklm/nlm-guia-estudo": {
+"quando": "Para estudar a partir das fontes.",
+"adaptar": [
+"Diga a prova e o nível.",
+"Use as perguntas para se testar."
+],
+"erros": [
+"Estudar só pelo guia.",
+"Fontes desatualizadas."
+]
+},
+"notebooklm/nlm-audio": {
+"quando": "Para personalizar o resumo em áudio.",
+"adaptar": [
+"Defina foco e público.",
+"Ouça com o material aberto."
+],
+"erros": [
+"Áudio longo demais.",
+"Confiar sem conferir dados."
+]
+},
+"notebooklm/nlm-video": {
+"quando": "Para um vídeo-resumo das fontes.",
+"adaptar": [
+"Defina objetivo.",
+"Revise antes de mostrar à turma."
+],
+"erros": [
+"Vídeo sem revisão.",
+"Fontes de baixa qualidade."
+]
+},
+"notebooklm/nlm-quiz": {
+"quando": "Para testar o que aprendeu das fontes.",
+"adaptar": [
+"Escolha a dificuldade.",
+"Revise os erros."
+],
+"erros": [
+"Só perguntas fáceis.",
+"Não revisar."
+]
+},
+"notebooklm/nlm-pesquisa": {
+"quando": "Para encontrar boas fontes para um caderno.",
+"adaptar": [
+"Prefira fontes oficiais.",
+"Verifique cada fonte."
+],
+"erros": [
+"Fontes de baixa qualidade.",
+"Caderno com fontes demais."
+]
+},
+"notebooklm/nlm-edital": {
+"quando": "Para estudar com o edital como fonte.",
+"adaptar": [
+"Inclua o edital completo.",
+"Pergunte por itens específicos."
+],
+"erros": [
+"Edital desatualizado.",
+"Ignorar retificações."
+]
+},
+"notebooklm/nlm-comparar-julgados": {
+"quando": "Para comparar decisões reunidas.",
+"adaptar": [
+"Inclua o inteiro teor.",
+"Confira as citações."
+],
+"erros": [
+"Ementas só.",
+"Concluir sem ler."
+]
+},
+"notebooklm/nlm-aula-alunos": {
+"quando": "Para materiais aos alunos a partir das fontes.",
+"adaptar": [
+"Revise antes de compartilhar.",
+"Adapte à turma."
+],
+"erros": [
+"Compartilhar sem revisão.",
+"Fontes com direitos restritos."
+]
+},
+"gemini/gm-gem": {
+"quando": "Para um assistente seu numa tarefa que se repete.",
+"adaptar": [
+"Teste com casos reais.",
+"Anexe arquivos de referência."
+],
+"erros": [
+"Instruções vagas.",
+"Dados sensíveis nos arquivos."
+]
+},
+"gemini/gm-deep-research": {
+"quando": "Para uma pesquisa aprofundada com relatório.",
+"adaptar": [
+"Defina escopo e perguntas.",
+"Abra as fontes principais."
+],
+"erros": [
+"Escopo amplo demais.",
+"Confiar sem conferir."
+]
+},
+"gemini/gm-canvas": {
+"quando": "Para criar documentos ou páginas juntos.",
+"adaptar": [
+"Peça versões.",
+"Edite você mesmo."
+],
+"erros": [
+"Aceitar sem revisar.",
+"Pedido vago."
+]
+},
+"gemini/gm-aprender": {
+"quando": "Para aprender com um tutor que pergunta.",
+"adaptar": [
+"Diga o que já sabe.",
+"Responda antes de ver a explicação."
+],
+"erros": [
+"Pedir respostas prontas.",
+"Pular exercícios."
+]
+},
+"gemini/gm-email-drive": {
+"quando": "Para resumir e-mails e arquivos do Google.",
+"adaptar": [
+"Defina período e assunto.",
+"Confira os originais."
+],
+"erros": [
+"Acesso sem necessidade.",
+"Confiar sem abrir os e-mails."
+]
+},
+"gemini/gm-quiz-turma": {
+"quando": "Para quiz interativo em sala.",
+"adaptar": [
+"Teste antes da aula.",
+"Revise gabaritos."
+],
+"erros": [
+"Erros no gabarito.",
+"Perguntas fora do conteúdo."
+]
+},
+"gemini/gm-gem-tutor-concurso": {
+"quando": "Para um tutor que cobra como a banca.",
+"adaptar": [
+"Informe banca e edital.",
+"Revise questões duvidosas."
+],
+"erros": [
+"Tratar questões como oficiais.",
+"Ignorar a lei atualizada."
+]
+},
+"cursor/cu-regras": {
+"quando": "Para orientar o agente do Cursor no projeto.",
+"adaptar": [
+"Inclua convenções e proibições.",
+"Atualize com o tempo."
+],
+"erros": [
+"Regras genéricas.",
+"Esquecer comandos de teste."
+]
+},
+"cursor/cu-plano": {
+"quando": "Para tarefas grandes no Cursor.",
+"adaptar": [
+"Aprove o plano.",
+"Divida em etapas."
+],
+"erros": [
+"Codar sem plano.",
+"Plano sem critérios de pronto."
+]
+},
+"cursor/cu-debug": {
+"quando": "Para investigar um bug no Cursor.",
+"adaptar": [
+"Cole erro e passos.",
+"Peça hipóteses com evidência."
+],
+"erros": [
+"Corrigir sem reproduzir.",
+"Aceitar mudanças grandes."
+]
+},
+"cursor/cu-revisar-diff": {
+"quando": "Antes de aceitar mudanças do agente.",
+"adaptar": [
+"Revise arquivo por arquivo.",
+"Rode os testes."
+],
+"erros": [
+"Aceitar tudo.",
+"Commit sem ler."
+]
+},
+"cursor/cu-tarefa-agente": {
+"quando": "Para tarefas em segundo plano.",
+"adaptar": [
+"Defina o que é pronto.",
+"Limite o escopo."
+],
+"erros": [
+"Tarefa aberta.",
+"Não revisar o resultado."
+]
+},
+"antigravity/ag-missao": {
+"quando": "Para dar uma missão a um agente.",
+"adaptar": [
+"Defina limites claros.",
+"Peça relatório final."
+],
+"erros": [
+"Objetivo vago.",
+"Sem limites."
+]
+},
+"antigravity/ag-paralelo": {
+"quando": "Para dividir trabalho entre agentes.",
+"adaptar": [
+"Tarefas realmente independentes.",
+"Integre com testes."
+],
+"erros": [
+"Tarefas que dependem uma da outra.",
+"Não revisar a integração."
+]
+},
+"antigravity/ag-testar-navegador": {
+"quando": "Para testar a aplicação no navegador.",
+"adaptar": [
+"Liste os fluxos.",
+"Peça evidências (capturas)."
+],
+"erros": [
+"Testar só o caminho feliz.",
+"Ambiente de produção."
+]
+},
+"antigravity/ag-prototipo": {
+"quando": "Para tirar uma ideia do papel rápido.",
+"adaptar": [
+"Descreva o público.",
+"Trate como protótipo."
+],
+"erros": [
+"Publicar o protótipo como produto.",
+"Dados reais no protótipo."
+]
+}
+}

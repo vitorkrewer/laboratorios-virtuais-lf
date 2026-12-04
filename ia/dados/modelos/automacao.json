@@ -1,0 +1,531 @@
+{
+ "id": "automacao",
+ "titulo": "Automação e assistentes",
+ "icone": "fa-robot",
+ "cor": "#60a5fa",
+ "descricao": "Instruções permanentes, assistentes personalizados, automações sem programar e prompts que viram ferramentas.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "revisar"
+ ],
+ "modelos": [
+  {
+   "id": "au-instrucoes",
+   "titulo": "Instruções personalizadas do assistente",
+   "resumo": "O que a IA deve saber sobre você e como responder",
+   "nivel": "iniciante",
+   "tags": [
+    "instruções personalizadas",
+    "memória",
+    "configuração",
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "sobre",
+     "rotulo": "Sobre você",
+     "tipo": "area",
+     "placeholder": "Ex.: professora de história do ensino médio, Porto Alegre",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "preferencias",
+     "rotulo": "Como prefere as respostas",
+     "tipo": "area",
+     "placeholder": "Ex.: diretas, com exemplos brasileiros, sem emojis",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "evitar",
+     "rotulo": "O que evitar",
+     "tipo": "texto",
+     "placeholder": "Ex.: listas longas, inglês"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva as instruções personalizadas (o texto que o assistente lê antes de toda conversa) para mim."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Sobre mim: {{sobre}}. Preferências: {{preferencias}}.{{#evitar}} Evitar: {{evitar}}.{{/evitar}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Duas partes curtas: 'sobre mim' e 'como responder', em frases diretas, com até 1.000 caracteres no total. Inclua: avisar quando não tiver certeza e perguntar antes de tarefas longas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não inclua dados sensíveis (documentos, endereço, saúde)."
+    }
+   ],
+   "exemplo": {
+    "sobre": "professora de história do ensino médio em Porto Alegre",
+    "preferencias": "diretas, com exemplos brasileiros, sem emojis",
+    "evitar": "listas muito longas"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/system-prompt",
+    "titulo": "O prompt de sistema"
+   },
+   "dica": "Cada assistente tem um lugar diferente para isso (instruções personalizadas, preferências, Gems, projetos).",
+   "guia": {
+    "quando": "Quando você repete o mesmo contexto em toda conversa.",
+    "adaptar": [
+     "Revise depois de uma semana de uso.",
+     "Crie instruções diferentes por projeto, se o assistente permitir."
+    ],
+    "erros": [
+     "Colocar dados pessoais sensíveis.",
+     "Instruções longas e contraditórias."
+    ]
+   }
+  },
+  {
+   "id": "au-assistente",
+   "titulo": "Assistente para uma tarefa que se repete",
+   "resumo": "Gem, GPT, Projeto ou agente com instruções fixas",
+   "nivel": "intermediario",
+   "tags": [
+    "assistente",
+    "gem",
+    "gpt personalizado",
+    "agente",
+    "projeto"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "nome",
+     "rotulo": "Nome do assistente",
+     "tipo": "texto",
+     "placeholder": "Ex.: Revisor de propostas",
+     "obrigatorio": true
+    },
+    {
+     "id": "faz",
+     "rotulo": "O que ele faz",
+     "tipo": "area",
+     "placeholder": "Ex.: revisa propostas comerciais antes de eu enviar",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "regras",
+     "rotulo": "Regras e critérios",
+     "tipo": "area",
+     "placeholder": "Ex.: confere preço, prazo, escopo, tom; nunca muda valores",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva as instruções de um assistente chamado {{nome}} que: {{faz}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Regras: {{regras}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Instruções com: papel, objetivo, passo a passo do que fazer quando receber um arquivo ou texto, formato de saída fixo, o que nunca fazer e uma frase de abertura que pede o material. Depois, 3 testes para eu verificar se funciona."
+    }
+   ],
+   "exemplo": {
+    "nome": "Revisor de propostas",
+    "faz": "revisa propostas comerciais antes de eu enviar",
+    "regras": "confere preço, prazo, escopo, tom e erros; aponta problemas em lista; nunca muda valores sem perguntar"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/system-prompt",
+    "titulo": "O prompt de sistema"
+   },
+   "guia": {
+    "quando": "Quando você faz a mesma tarefa com IA toda semana.",
+    "adaptar": [
+     "Teste com casos fáceis, difíceis e estranhos.",
+     "Anexe exemplos de bons resultados."
+    ],
+    "erros": [
+     "Instruções vagas ('seja útil').",
+     "Não testar antes de confiar."
+    ]
+   }
+  },
+  {
+   "id": "au-zapier",
+   "titulo": "Automatizar uma tarefa entre aplicativos",
+   "resumo": "Planejar uma automação sem programar",
+   "nivel": "intermediario",
+   "tags": [
+    "automação",
+    "zapier",
+    "make",
+    "integração",
+    "sem código"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tarefa_rep",
+     "rotulo": "O que você faz manualmente",
+     "tipo": "area",
+     "placeholder": "Ex.: quando chega um formulário, copio os dados para a planilha e mando um e-mail de boas-vindas",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "apps",
+     "rotulo": "Apps que usa",
+     "tipo": "texto",
+     "placeholder": "Ex.: Google Forms, Planilhas, Gmail"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma automação para: {{tarefa_rep}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Apps: {{apps}}.",
+     "se": "apps"
+    },
+    {
+     "parte": "formato",
+     "texto": "Gatilho, passos, dados que passam de um app para o outro, onde a IA pode entrar (resumir, classificar, escrever) e opções de ferramenta (recursos nativos dos apps, Zapier, Make, Power Automate). Inclua como testar e o que pode dar errado."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Os menus das ferramentas mudam: descreva a lógica e marque [VERIFICAR] nos nomes de botões."
+    }
+   ],
+   "exemplo": {
+    "tarefa_rep": "quando chega um formulário de inscrição, copio os dados para a planilha e mando um e-mail de boas-vindas",
+    "apps": "Google Forms, Planilhas, Gmail"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "Quando você copia e cola dados entre aplicativos toda semana.",
+    "adaptar": [
+     "Comece com uma automação simples e teste.",
+     "Veja se o próprio app já tem a função."
+    ],
+    "erros": [
+     "Automatizar e esquecer de monitorar.",
+     "Passar dados pessoais para ferramentas sem avaliar a privacidade."
+    ]
+   }
+  },
+  {
+   "id": "au-prompt-reutilizavel",
+   "titulo": "Transformar um pedido em modelo reutilizável",
+   "resumo": "Com campos para trocar a cada uso",
+   "nivel": "intermediario",
+   "tags": [
+    "modelo",
+    "template",
+    "prompt reutilizável",
+    "biblioteca"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "prompt",
+     "rotulo": "Um prompt que funcionou",
+     "tipo": "area",
+     "placeholder": "Cole aqui",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme este prompt num modelo reutilizável: {{prompt}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Identifique o que muda a cada uso e troque por campos em maiúsculas entre chaves, como {PUBLICO}. Organize em partes (papel, contexto, tarefa, formato, restrições). Depois, liste os campos com uma explicação e um exemplo de cada."
+    }
+   ],
+   "exemplo": {
+    "prompt": "Você é um professor de matemática. Crie 10 exercícios de equação do 1º grau para o 7º ano, do fácil ao difícil, com gabarito comentado."
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/modelos-equipe",
+    "titulo": "Modelos de prompt para a equipe"
+   },
+   "dica": "Guarde os modelos numa nota ou documento organizado por tarefa.",
+   "guia": {
+    "quando": "Quando um prompt deu certo e você vai usar de novo.",
+    "adaptar": [
+     "Teste o modelo com dados diferentes.",
+     "Compartilhe com a equipe com um exemplo preenchido."
+    ],
+    "erros": [
+     "Campos demais: o modelo fica difícil de usar.",
+     "Esquecer de anotar para que serve."
+    ]
+   }
+  },
+  {
+   "id": "au-agente-navegador",
+   "titulo": "Pedido para um agente que usa o navegador",
+   "resumo": "Tarefa com limites e confirmação",
+   "nivel": "avancado",
+   "tags": [
+    "agente",
+    "navegador",
+    "automação",
+    "computer use"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tarefa_ag",
+     "rotulo": "Tarefa",
+     "tipo": "area",
+     "placeholder": "Ex.: pesquisar 10 fornecedores de embalagem e montar uma planilha",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "limites",
+     "rotulo": "Limites",
+     "tipo": "area",
+     "placeholder": "Ex.: não preencher formulários, não comprar nada, não criar contas",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Tarefa para você executar no navegador: {{tarefa_ag}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Limites: {{limites}}. Antes de qualquer ação que envia, compra, publica ou apaga, pare e peça a minha confirmação. Não digite senhas nem dados de pagamento."
+    },
+    {
+     "parte": "formato",
+     "texto": "Primeiro me mostre o plano. Depois de executar, entregue o resultado e um relatório do que fez, com os links visitados."
+    }
+   ],
+   "exemplo": {
+    "tarefa_ag": "pesquisar 10 fornecedores de embalagem para delivery em SP e montar uma planilha com contato, preço mínimo e prazo",
+    "limites": "não preencher formulários, não comprar nada, não criar contas"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/agentes",
+    "titulo": "Agentes: o laço e os limites"
+   },
+   "dica": "Agentes podem errar e ser enganados por páginas: revise sempre antes de confirmar.",
+   "guia": {
+    "quando": "Quando o assistente tem um modo de agente que navega por você.",
+    "adaptar": [
+     "Comece com tarefas só de leitura.",
+     "Acompanhe as primeiras execuções."
+    ],
+    "erros": [
+     "Dar acesso a contas e senhas.",
+     "Deixar o agente concluir compras ou envios sem revisão."
+    ]
+   }
+  },
+  {
+   "id": "au-resumo-diario",
+   "titulo": "Resumo diário automático",
+   "resumo": "Prompt para uma tarefa agendada",
+   "nivel": "avancado",
+   "tags": [
+    "tarefa agendada",
+    "resumo",
+    "automação",
+    "rotina"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "fontes",
+     "rotulo": "De onde vêm as informações",
+     "tipo": "area",
+     "placeholder": "Ex.: e-mails do dia, agenda de amanhã, tarefas atrasadas",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "horario",
+     "rotulo": "Quando",
+     "tipo": "texto",
+     "placeholder": "Ex.: todo dia às 18h"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o prompt de uma tarefa agendada que me entrega um resumo{{#horario}} {{horario}}{{/horario}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Fontes: {{fontes}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "O prompt deve pedir: até 10 linhas, o que precisa de resposta minha primeiro, compromissos de amanhã e tarefas atrasadas, sem inventar nada que não esteja nas fontes. Inclua o que fazer quando uma fonte estiver indisponível."
+    }
+   ],
+   "exemplo": {
+    "fontes": "e-mails do dia, agenda de amanhã, tarefas atrasadas",
+    "horario": "todo dia às 18h"
+   },
+   "estude": {
+    "href": "../programadores/#/teoria/agentes",
+    "titulo": "Agentes: o laço e os limites"
+   },
+   "guia": {
+    "quando": "Quando seu assistente permite tarefas agendadas e acesso a e-mail e agenda.",
+    "adaptar": [
+     "Leia os resumos com atenção na primeira semana.",
+     "Ajuste o prompt quando algo importante faltar."
+    ],
+    "erros": [
+     "Confiar 100% no resumo para compromissos importantes.",
+     "Dar acesso a contas que não precisam."
+    ]
+   }
+  },
+  {
+   "id": "au-classificar",
+   "titulo": "Classificar mensagens ou pedidos automaticamente",
+   "resumo": "Categorias, exemplos e regra para dúvidas",
+   "nivel": "avancado",
+   "tags": [
+    "classificação",
+    "triagem",
+    "atendimento",
+    "automação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "categorias",
+     "rotulo": "Categorias",
+     "tipo": "area",
+     "placeholder": "Ex.: orçamento, reclamação, suporte, outros",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "exemplos",
+     "rotulo": "Exemplos de cada categoria",
+     "tipo": "area",
+     "placeholder": "Ex.: 'quanto custa...' → orçamento",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um prompt que classifique mensagens nestas categorias: {{categorias}}."
+    },
+    {
+     "parte": "exemplos",
+     "texto": "Exemplos: {{exemplos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "O prompt deve responder só com a categoria e um grau de confiança (alta, média, baixa), usar 'outros' quando nenhuma servir e nunca responder ao cliente. Inclua 6 mensagens de teste com a resposta esperada."
+    }
+   ],
+   "exemplo": {
+    "categorias": "orçamento, reclamação, suporte, outros",
+    "exemplos": "'quanto custa a instalação?' → orçamento\n'o técnico não apareceu' → reclamação\n'como reinicio o aparelho?' → suporte"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/few-shot",
+    "titulo": "Exemplos bem escolhidos (few-shot)"
+   },
+   "guia": {
+    "quando": "Quando muitas mensagens chegam e precisam ir para a pessoa certa.",
+    "adaptar": [
+     "Teste com mensagens reais (sem dados pessoais).",
+     "Revise as de confiança baixa à mão."
+    ],
+    "erros": [
+     "Categorias que se sobrepõem.",
+     "Exemplos só de casos fáceis."
+    ]
+   }
+  },
+  {
+   "id": "au-revisar-agente",
+   "titulo": "Revisar o que um agente fez",
+   "resumo": "Checklist antes de aceitar o trabalho",
+   "nivel": "intermediario",
+   "tags": [
+    "agente",
+    "revisão",
+    "controle",
+    "segurança"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "relatorio",
+     "rotulo": "O que o agente disse que fez",
+     "tipo": "area",
+     "placeholder": "Cole o relatório ou a resposta final",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a revisar o trabalho de um agente de IA."
+    },
+    {
+     "parte": "material",
+     "texto": "Relatório do agente: {{relatorio}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Lista do que devo conferir com os próprios olhos (arquivos, valores, mensagens enviadas, mudanças), perguntas para o agente responder com evidências e sinais de que algo foi feito pela metade."
+    }
+   ],
+   "exemplo": {
+    "relatorio": "Organizei os 230 arquivos em 12 pastas, renomeei 180 e apaguei 15 duplicados."
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/avaliar",
+    "titulo": "Avaliar uma resposta"
+   },
+   "guia": {
+    "quando": "Depois que um agente terminou uma tarefa no seu computador ou em contas suas.",
+    "adaptar": [
+     "Confira por amostragem os itens mais importantes.",
+     "Peça a lista de tudo que foi alterado."
+    ],
+    "erros": [
+     "Aceitar 'pronto' sem conferir.",
+     "Deixar o agente apagar sem lixeira ou cópia."
+    ]
+   }
+  }
+ ]
+}

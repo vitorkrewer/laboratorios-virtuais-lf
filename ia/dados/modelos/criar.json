@@ -291,6 +291,291 @@
     "href": "../avancado/#/teoria/criatividade",
     "titulo": "Ideias com método"
    }
+  },
+  {
+   "id": "cr-poema",
+   "titulo": "Poema ou texto para uma data especial",
+   "resumo": "Aniversário, homenagem, despedida",
+   "nivel": "iniciante",
+   "tags": [
+    "poema",
+    "homenagem",
+    "aniversário",
+    "texto"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quem e ocasião",
+     "tipo": "texto",
+     "placeholder": "Ex.: avó que faz 90 anos",
+     "obrigatorio": true
+    },
+    {
+     "id": "detalhes",
+     "rotulo": "Detalhes que devem aparecer",
+     "tipo": "area",
+     "placeholder": "Ex.: horta, bolo de fubá, histórias do sítio",
+     "linhas": 2
+    },
+    {
+     "id": "forma",
+     "rotulo": "Forma",
+     "tipo": "select",
+     "opcoes": [
+      "poema rimado",
+      "verso livre",
+      "texto curto em prosa"
+     ],
+     "padrao": "poema rimado"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um {{forma}} original para {{para}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Inclua: {{detalhes}}.",
+     "se": "detalhes"
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 16 versos ou 10 linhas, linguagem simples e afetiva, sem clichês. Duas versões."
+    }
+   ],
+   "exemplo": {
+    "para": "avó que faz 90 anos",
+    "detalhes": "horta, bolo de fubá, histórias do sítio",
+    "forma": "poema rimado"
+   },
+   "dica": "Troque uma ou duas palavras para soar como você.",
+   "guia": {
+    "quando": "Para cartões, discursos curtos e homenagens.",
+    "adaptar": [
+     "Traga lembranças concretas.",
+     "Leia em voz alta antes."
+    ],
+    "erros": [
+     "Texto genérico que serviria para qualquer pessoa.",
+     "Rimas forçadas."
+    ]
+   }
+  },
+  {
+   "id": "cr-nome-criativo",
+   "titulo": "Nomes criativos",
+   "resumo": "Para pet, personagem, time, projeto ou evento",
+   "nivel": "iniciante",
+   "tags": [
+    "nomes",
+    "criatividade",
+    "pet",
+    "personagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "para",
+     "rotulo": "Para quê",
+     "tipo": "texto",
+     "placeholder": "Ex.: gata laranja e preguiçosa",
+     "obrigatorio": true
+    },
+    {
+     "id": "estilo",
+     "rotulo": "Estilo",
+     "tipo": "texto",
+     "placeholder": "Ex.: engraçado, curto"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira 20 nomes para {{para}}."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Estilo: {{estilo}}.",
+     "se": "estilo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Agrupe em 4 estilos, com uma linha explicando os 3 melhores."
+    }
+   ],
+   "exemplo": {
+    "para": "gata laranja e preguiçosa",
+    "estilo": "engraçado, curto"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   },
+   "guia": {
+    "quando": "Quando precisa batizar algo e as ideias acabaram.",
+    "adaptar": [
+     "Peça mais no estilo que gostou.",
+     "Fale os nomes em voz alta."
+    ],
+    "erros": [
+     "Escolher o primeiro da lista.",
+     "Nome igual a marca registrada, para projetos comerciais."
+    ]
+   }
+  },
+  {
+   "id": "cr-jogo-perguntas",
+   "titulo": "Jogo de perguntas e respostas",
+   "resumo": "Para festa, aula, viagem ou família",
+   "nivel": "iniciante",
+   "tags": [
+    "quiz",
+    "jogo",
+    "perguntas",
+    "festa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: filmes de animação e curiosidades de animais",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: crianças de 8 a 12 anos"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantas perguntas",
+     "tipo": "select",
+     "opcoes": [
+      "10",
+      "20",
+      "30"
+     ],
+     "padrao": "20"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie {{qtd}} perguntas de quiz sobre {{tema}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Para: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "formato",
+     "texto": "Em 3 níveis de dificuldade, com 4 alternativas, resposta certa e uma curiosidade curta."
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use só fatos de que tenha certeza; marque [VERIFICAR] o que for duvidoso."
+    }
+   ],
+   "exemplo": {
+    "tema": "animais curiosos",
+    "publico": "crianças de 8 a 12 anos",
+    "qtd": "20"
+   },
+   "guia": {
+    "quando": "Para animar encontros e aulas.",
+    "adaptar": [
+     "Confira as respostas antes do jogo.",
+     "Misture níveis."
+    ],
+    "erros": [
+     "Perguntas com respostas erradas.",
+     "Só perguntas difíceis."
+    ]
+   }
+  },
+  {
+   "id": "cr-conto",
+   "titulo": "Conto curto com começo, meio e fim",
+   "resumo": "Personagens, conflito e final",
+   "nivel": "intermediario",
+   "tags": [
+    "conto",
+    "história",
+    "escrita criativa",
+    "ficção"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ideia",
+     "rotulo": "Ideia",
+     "tipo": "area",
+     "placeholder": "Ex.: um carteiro que entrega cartas para o futuro",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "genero",
+     "rotulo": "Gênero",
+     "tipo": "select",
+     "opcoes": [
+      "aventura",
+      "mistério",
+      "comédia",
+      "ficção científica",
+      "drama"
+     ],
+     "padrao": "mistério"
+    },
+    {
+     "id": "tamanho",
+     "rotulo": "Tamanho",
+     "tipo": "select",
+     "opcoes": [
+      "300 palavras",
+      "800 palavras",
+      "1.500 palavras"
+     ],
+     "padrao": "800 palavras"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um conto de {{genero}} com cerca de {{tamanho}} a partir desta ideia: {{ideia}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Um personagem principal com desejo claro, um conflito, uma virada e um final que responde à pergunta do começo. Diálogos curtos."
+    }
+   ],
+   "exemplo": {
+    "ideia": "um carteiro que entrega cartas para o futuro",
+    "genero": "mistério",
+    "tamanho": "800 palavras"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   },
+   "guia": {
+    "quando": "Para treinar escrita criativa ou criar histórias para aulas.",
+    "adaptar": [
+     "Peça só o esboço primeiro.",
+     "Reescreva com a sua voz."
+    ],
+    "erros": [
+     "Publicar como seu sem revisão.",
+     "Pedir no estilo de um autor vivo."
+    ]
+   }
   }
  ]
 }

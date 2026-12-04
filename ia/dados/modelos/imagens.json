@@ -1,0 +1,1352 @@
+{
+ "id": "imagens",
+ "titulo": "Criar imagens com IA",
+ "icone": "fa-image",
+ "cor": "#f472b6",
+ "descricao": "Prompts para geradores de imagem: assunto, estilo, composição, luz e proporção. Servem para ChatGPT, Gemini, Copilot, Midjourney, Firefly e outros.",
+ "praticas": [
+  "perguntar",
+  "etapas"
+ ],
+ "aviso": "Imagens geradas por IA não devem se passar por fotos reais de pessoas, fatos ou documentos. Respeite direitos de imagem e marcas.",
+ "modelos": [
+  {
+   "id": "img-descrever",
+   "titulo": "Imagem a partir de uma ideia",
+   "resumo": "Assunto, estilo, luz e enquadramento num só pedido",
+   "nivel": "iniciante",
+   "tags": [
+    "imagem",
+    "foto",
+    "ilustração",
+    "gerar imagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ideia",
+     "rotulo": "O que você quer ver",
+     "tipo": "area",
+     "placeholder": "Ex.: uma xícara de café fumegante numa janela com chuva lá fora",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "estilo",
+     "rotulo": "Estilo",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "foto",
+       "rotulo": "fotografia realista",
+       "valor": "fotografia realista"
+      },
+      {
+       "id": "ilustra",
+       "rotulo": "ilustração digital",
+       "valor": "ilustração digital"
+      },
+      {
+       "id": "aquarela",
+       "rotulo": "aquarela",
+       "valor": "pintura em aquarela"
+      },
+      {
+       "id": "3d",
+       "rotulo": "3D suave",
+       "valor": "renderização 3D com formas arredondadas e materiais foscos"
+      },
+      {
+       "id": "plano",
+       "rotulo": "ilustração plana",
+       "valor": "ilustração plana (flat), com poucas cores e formas simples"
+      },
+      {
+       "id": "lapis",
+       "rotulo": "desenho a lápis",
+       "valor": "desenho a lápis, com sombreado suave"
+      }
+     ],
+     "padrao": "foto"
+    },
+    {
+     "id": "prop",
+     "rotulo": "Formato",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "quadrada",
+       "rotulo": "quadrada (1:1)",
+       "valor": "proporção quadrada (1:1)"
+      },
+      {
+       "id": "vertical",
+       "rotulo": "vertical (9:16)",
+       "valor": "proporção vertical (9:16), para stories e telas de celular"
+      },
+      {
+       "id": "retrato",
+       "rotulo": "retrato (4:5)",
+       "valor": "proporção 4:5, para feed"
+      },
+      {
+       "id": "horizontal",
+       "rotulo": "horizontal (16:9)",
+       "valor": "proporção horizontal (16:9)"
+      }
+     ],
+     "padrao": "quadrada"
+    },
+    {
+     "id": "clima",
+     "rotulo": "Clima ou sensação (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: aconchegante, fim de tarde"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma imagem: {{ideia}}."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Estilo: {{estilo}}.{{#clima}} Clima: {{clima}}.{{/clima}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Enquadramento claro, um único assunto principal em foco, fundo que não disputa atenção, {{prop}}. Sem texto escrito na imagem."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não imite o estilo de um artista vivo pelo nome, não use marcas, logotipos de terceiros nem o rosto de pessoas reais."
+    }
+   ],
+   "exemplo": {
+    "ideia": "uma xícara de café fumegante numa janela com chuva lá fora",
+    "estilo": "foto",
+    "prop": "quadrada",
+    "clima": "aconchegante, fim de tarde"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/fotos-voz",
+    "titulo": "Fotos, arquivos e voz"
+   },
+   "dica": "Peça 3 ou 4 variações e escolha uma antes de ajustar detalhes.",
+   "guia": {
+    "quando": "Quando você tem uma ideia de imagem e quer um bom primeiro resultado sem conhecer termos técnicos.",
+    "adaptar": [
+     "Troque o estilo para comparar: a mesma ideia em foto, aquarela e 3D muda muito.",
+     "Se a imagem vier poluída, descreva menos coisas: um assunto, um cenário, uma luz."
+    ],
+    "erros": [
+     "Descrever dez elementos de uma vez: o gerador ignora parte deles.",
+     "Pedir texto escrito dentro da imagem: muitos geradores ainda erram letras."
+    ]
+   }
+  },
+  {
+   "id": "img-melhorar-prompt",
+   "titulo": "Melhorar um prompt de imagem",
+   "resumo": "A IA reescreve o seu pedido com termos de fotografia e arte",
+   "nivel": "iniciante",
+   "tags": [
+    "imagem",
+    "prompt de imagem",
+    "midjourney",
+    "melhorar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "prompt",
+     "rotulo": "Seu prompt atual",
+     "tipo": "area",
+     "placeholder": "Ex.: cachorro na praia bonito",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "problema",
+     "rotulo": "O que não ficou bom (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: ficou com cara de desenho; o cachorro saiu cortado"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Reescreva este prompt de geração de imagem para ficar mais preciso: \"{{prompt}}\"."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que não ficou bom no resultado: {{problema}}.",
+     "se": "problema"
+    },
+    {
+     "parte": "formato",
+     "texto": "Entregue 3 versões: uma curta (até 25 palavras), uma detalhada (assunto, cenário, luz, lente ou técnica, cores, proporção) e uma em inglês, porque alguns geradores entendem melhor. Depois explique em uma linha o que cada termo novo faz."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não imite o estilo de um artista vivo pelo nome, não use marcas, logotipos de terceiros nem o rosto de pessoas reais."
+    }
+   ],
+   "exemplo": {
+    "prompt": "cachorro na praia bonito",
+    "problema": "ficou com cara de desenho e o cachorro saiu cortado"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   },
+   "dica": "Guarde as versões que funcionaram: viram o seu vocabulário de imagem.",
+   "guia": {
+    "quando": "Quando a imagem saiu genérica, cortada ou diferente do que você imaginou.",
+    "adaptar": [
+     "Diga o que deu errado: a reescrita fica muito melhor com esse dado.",
+     "Use a versão em inglês em geradores que entendem pior o português."
+    ],
+    "erros": [
+     "Trocar tudo de uma vez: mude uma coisa por rodada para saber o que funcionou.",
+     "Copiar termos técnicos sem saber o efeito: leia a explicação de cada um."
+    ]
+   }
+  },
+  {
+   "id": "img-post",
+   "titulo": "Imagem para post de rede social",
+   "resumo": "Visual da marca, espaço para texto e formato certo",
+   "nivel": "iniciante",
+   "tags": [
+    "imagem",
+    "instagram",
+    "post",
+    "redes sociais",
+    "marketing"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto do post",
+     "tipo": "texto",
+     "placeholder": "Ex.: promoção de bolo de pote para o Dia das Mães",
+     "obrigatorio": true
+    },
+    {
+     "id": "marca",
+     "rotulo": "Cores e jeito da marca",
+     "tipo": "texto",
+     "placeholder": "Ex.: rosa claro e marrom, delicada e caseira"
+    },
+    {
+     "id": "prop",
+     "rotulo": "Formato",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "quadrada",
+       "rotulo": "quadrada (1:1)",
+       "valor": "proporção quadrada (1:1)"
+      },
+      {
+       "id": "vertical",
+       "rotulo": "vertical (9:16)",
+       "valor": "proporção vertical (9:16), para stories e telas de celular"
+      },
+      {
+       "id": "retrato",
+       "rotulo": "retrato (4:5)",
+       "valor": "proporção 4:5, para feed"
+      },
+      {
+       "id": "horizontal",
+       "rotulo": "horizontal (16:9)",
+       "valor": "proporção horizontal (16:9)"
+      }
+     ],
+     "padrao": "retrato"
+    },
+    {
+     "id": "espaco",
+     "rotulo": "Deixar espaço para texto?",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "sim",
+       "rotulo": "sim",
+       "valor": "sim"
+      },
+      {
+       "id": "nao",
+       "rotulo": "não",
+       "valor": "nao"
+      }
+     ],
+     "padrao": "sim"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma imagem para um post sobre: {{assunto}}."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Identidade visual: {{marca}}.",
+     "se": "marca"
+    },
+    {
+     "parte": "formato",
+     "texto": "{{prop}}. Composição simples, com o produto ou tema bem visível."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Deixe uma área limpa no terço superior para eu colocar o texto depois; não escreva nada na imagem.",
+     "se": "espaco=sim"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não imite o estilo de um artista vivo pelo nome, não use marcas, logotipos de terceiros nem o rosto de pessoas reais."
+    }
+   ],
+   "exemplo": {
+    "assunto": "promoção de bolo de pote para o Dia das Mães",
+    "marca": "rosa claro e marrom, delicada e caseira",
+    "prop": "retrato",
+    "espaco": "sim"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/atendimento",
+    "titulo": "Atendimento e comunicação com clientes"
+   },
+   "dica": "Coloque o texto do post num editor (Canva, Express, o próprio app da rede): fica legível e editável.",
+   "guia": {
+    "quando": "Quando você precisa de uma arte para o feed ou stories e não tem foto própria.",
+    "adaptar": [
+     "Repita as mesmas cores e estilo em todos os posts para criar identidade.",
+     "Para produto real, prefira foto do produto de verdade e use a IA só no fundo."
+    ],
+    "erros": [
+     "Mostrar um produto 'perfeito' que não existe: o cliente se sente enganado.",
+     "Colocar o preço dentro da imagem gerada: as letras podem sair erradas."
+    ]
+   }
+  },
+  {
+   "id": "img-produto",
+   "titulo": "Foto de produto em cenário",
+   "resumo": "Cena de catálogo ou loja online",
+   "nivel": "intermediario",
+   "tags": [
+    "imagem",
+    "produto",
+    "loja online",
+    "catálogo",
+    "e-commerce"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto",
+     "tipo": "area",
+     "placeholder": "Ex.: sabonete artesanal de lavanda, barra retangular roxa",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "cena",
+     "rotulo": "Cenário",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "estudio",
+       "rotulo": "fundo neutro de estúdio",
+       "valor": "fundo neutro de estúdio, sombra suave"
+      },
+      {
+       "id": "natural",
+       "rotulo": "ambiente natural",
+       "valor": "ambiente natural com elementos ligados ao produto"
+      },
+      {
+       "id": "uso",
+       "rotulo": "em uso",
+       "valor": "o produto sendo usado, mostrando só as mãos"
+      }
+     ],
+     "padrao": "natural"
+    },
+    {
+     "id": "prop",
+     "rotulo": "Formato",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "quadrada",
+       "rotulo": "quadrada (1:1)",
+       "valor": "proporção quadrada (1:1)"
+      },
+      {
+       "id": "vertical",
+       "rotulo": "vertical (9:16)",
+       "valor": "proporção vertical (9:16), para stories e telas de celular"
+      },
+      {
+       "id": "retrato",
+       "rotulo": "retrato (4:5)",
+       "valor": "proporção 4:5, para feed"
+      },
+      {
+       "id": "horizontal",
+       "rotulo": "horizontal (16:9)",
+       "valor": "proporção horizontal (16:9)"
+      }
+     ],
+     "padrao": "quadrada"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma foto de produto realista de: {{produto}}."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Cenário: {{cena}}. Luz suave e lateral, foco nítido no produto, profundidade de campo rasa, cores fiéis."
+    },
+    {
+     "parte": "formato",
+     "texto": "{{prop}}. O produto ocupa cerca de metade da imagem."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem texto, sem logotipos e sem rostos."
+    }
+   ],
+   "exemplo": {
+    "produto": "sabonete artesanal de lavanda, barra retangular roxa",
+    "cena": "natural",
+    "prop": "quadrada"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/atendimento",
+    "titulo": "Atendimento e comunicação com clientes"
+   },
+   "dica": "Para vender, mostre o produto real; a imagem gerada serve para ambientação e testes de layout.",
+   "guia": {
+    "quando": "Quando você quer testar cenários e composições para fotos de catálogo antes de fotografar, ou criar ambientação.",
+    "adaptar": [
+     "Envie uma foto do seu produto, se o gerador aceitar imagem de referência.",
+     "Peça a mesma cena em três luzes: manhã, estúdio e fim de tarde."
+    ],
+    "erros": [
+     "Usar a imagem gerada como se fosse o produto real na loja.",
+     "Descrever o produto vagamente: diga cor, formato, tamanho e material."
+    ]
+   }
+  },
+  {
+   "id": "img-ilustracao-infantil",
+   "titulo": "Ilustração para livro ou atividade infantil",
+   "resumo": "Personagem consistente e cenas para crianças",
+   "nivel": "intermediario",
+   "tags": [
+    "imagem",
+    "ilustração",
+    "infantil",
+    "livro",
+    "professores"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "personagem",
+     "rotulo": "Personagem",
+     "tipo": "area",
+     "placeholder": "Ex.: uma tartaruga pequena de casco verde com uma mochila amarela",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "cena",
+     "rotulo": "Cena",
+     "tipo": "area",
+     "placeholder": "Ex.: a tartaruga chegando atrasada na escola da floresta",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "estilo",
+     "rotulo": "Estilo",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "foto",
+       "rotulo": "fotografia realista",
+       "valor": "fotografia realista"
+      },
+      {
+       "id": "ilustra",
+       "rotulo": "ilustração digital",
+       "valor": "ilustração digital"
+      },
+      {
+       "id": "aquarela",
+       "rotulo": "aquarela",
+       "valor": "pintura em aquarela"
+      },
+      {
+       "id": "3d",
+       "rotulo": "3D suave",
+       "valor": "renderização 3D com formas arredondadas e materiais foscos"
+      },
+      {
+       "id": "plano",
+       "rotulo": "ilustração plana",
+       "valor": "ilustração plana (flat), com poucas cores e formas simples"
+      },
+      {
+       "id": "lapis",
+       "rotulo": "desenho a lápis",
+       "valor": "desenho a lápis, com sombreado suave"
+      }
+     ],
+     "padrao": "aquarela"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma ilustração infantil. Personagem: {{personagem}}. Cena: {{cena}}."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Estilo: {{estilo}}, cores alegres e suaves, traços simples, expressões claras, adequada a crianças de 4 a 8 anos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem texto na imagem. Não imite o estilo de um artista vivo pelo nome, não use marcas, logotipos de terceiros nem o rosto de pessoas reais."
+    }
+   ],
+   "exemplo": {
+    "personagem": "uma tartaruga pequena de casco verde com uma mochila amarela",
+    "cena": "a tartaruga chegando atrasada na escola da floresta",
+    "estilo": "aquarela"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/exemplos",
+    "titulo": "Mostre um exemplo"
+   },
+   "dica": "Para manter o personagem igual em várias cenas, repita a mesma descrição palavra por palavra em todos os pedidos.",
+   "guia": {
+    "quando": "Quando você precisa de ilustrações para uma história, atividade ou material de sala.",
+    "adaptar": [
+     "Guarde a descrição do personagem num bloco fixo e cole em todas as cenas.",
+     "Se o gerador aceitar imagem de referência, use a primeira ilustração aprovada."
+    ],
+    "erros": [
+     "Mudar a descrição do personagem a cada cena: ele sai diferente.",
+     "Pedir personagens de desenhos famosos: são protegidos por direitos."
+    ]
+   }
+  },
+  {
+   "id": "img-logo",
+   "titulo": "Ideias de logotipo e ícone",
+   "resumo": "Rascunhos para levar a um designer",
+   "nivel": "intermediario",
+   "tags": [
+    "imagem",
+    "logo",
+    "logotipo",
+    "marca",
+    "ícone"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "Nome e ramo",
+     "tipo": "texto",
+     "placeholder": "Ex.: Raiz, horta orgânica por assinatura",
+     "obrigatorio": true
+    },
+    {
+     "id": "valores",
+     "rotulo": "O que a marca deve passar",
+     "tipo": "texto",
+     "placeholder": "Ex.: frescor, simplicidade, cuidado"
+    },
+    {
+     "id": "cores",
+     "rotulo": "Cores (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: verde e terracota"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie 4 rascunhos diferentes de símbolo para a marca {{negocio}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "A marca deve passar: {{valores}}.",
+     "se": "valores"
+    },
+    {
+     "parte": "estilo",
+     "texto": "Símbolo simples, legível em tamanho pequeno, fundo branco, poucas cores{{#cores}} ({{cores}}){{/cores}}, estilo vetorial plano."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não escreva o nome na imagem e não imite logotipos existentes."
+    }
+   ],
+   "exemplo": {
+    "negocio": "Raiz, horta orgânica por assinatura",
+    "valores": "frescor, simplicidade, cuidado",
+    "cores": "verde e terracota"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   },
+   "dica": "Use os rascunhos como referência para um designer vetorizar e registrar; imagem gerada não é arquivo de marca pronto.",
+   "guia": {
+    "quando": "Quando você quer explorar direções visuais para uma marca antes de contratar ou fazer o design final.",
+    "adaptar": [
+     "Peça variações de uma só direção que você gostou, em vez de começar do zero.",
+     "Teste o símbolo em preto e branco e bem pequeno."
+    ],
+    "erros": [
+     "Usar a imagem gerada direto como logotipo registrado: confira semelhança com marcas existentes.",
+     "Pedir o nome escrito: as letras saem tortas e o arquivo não é vetorial."
+    ]
+   }
+  },
+  {
+   "id": "img-editar-foto",
+   "titulo": "Editar uma foto sua com IA",
+   "resumo": "Fundo, luz, objetos indesejados e enquadramento",
+   "nivel": "iniciante",
+   "tags": [
+    "imagem",
+    "editar foto",
+    "remover objeto",
+    "fundo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "mudar",
+     "rotulo": "O que mudar",
+     "tipo": "area",
+     "placeholder": "Ex.: tirar a lixeira do fundo, deixar o céu mais azul e endireitar o horizonte",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "manter",
+     "rotulo": "O que não pode mudar",
+     "tipo": "area",
+     "placeholder": "Ex.: as pessoas, as roupas e as expressões",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Edite a foto que estou enviando: {{mudar}}."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Mantenha exatamente igual: {{manter}}.",
+     "se": "manter"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Mudanças discretas e realistas. Não altere rostos, corpos nem a idade aparente de ninguém."
+    }
+   ],
+   "exemplo": {
+    "mudar": "tirar a lixeira do fundo, deixar o céu mais azul e endireitar o horizonte",
+    "manter": "as pessoas, as roupas e as expressões"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/fotos-voz",
+    "titulo": "Fotos, arquivos e voz"
+   },
+   "dica": "Guarde sempre a foto original. Edição forte em foto de documento ou de prova não é aceita.",
+   "guia": {
+    "quando": "Quando você tem uma foto boa com um detalhe atrapalhando.",
+    "adaptar": [
+     "Peça uma mudança por vez: tirar objeto, depois luz, depois cor.",
+     "Diga o que não pode mudar; é o que mais evita estragos."
+    ],
+    "erros": [
+     "Editar fotos de outras pessoas sem consentimento.",
+     "Usar foto editada como prova, documento ou anúncio sem avisar."
+    ]
+   }
+  },
+  {
+   "id": "img-storyboard",
+   "titulo": "Storyboard em quadros",
+   "resumo": "Cenas de um vídeo ou apresentação, quadro a quadro",
+   "nivel": "intermediario",
+   "tags": [
+    "imagem",
+    "storyboard",
+    "vídeo",
+    "roteiro"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "historia",
+     "rotulo": "O que acontece",
+     "tipo": "area",
+     "placeholder": "Ex.: cliente perde o ônibus, pede um carro pelo app e chega a tempo na entrevista",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "quadros",
+     "rotulo": "Quadros",
+     "tipo": "select",
+     "opcoes": [
+      "4",
+      "6",
+      "8"
+     ],
+     "padrao": "6"
+    },
+    {
+     "id": "estilo",
+     "rotulo": "Estilo",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "foto",
+       "rotulo": "fotografia realista",
+       "valor": "fotografia realista"
+      },
+      {
+       "id": "ilustra",
+       "rotulo": "ilustração digital",
+       "valor": "ilustração digital"
+      },
+      {
+       "id": "aquarela",
+       "rotulo": "aquarela",
+       "valor": "pintura em aquarela"
+      },
+      {
+       "id": "3d",
+       "rotulo": "3D suave",
+       "valor": "renderização 3D com formas arredondadas e materiais foscos"
+      },
+      {
+       "id": "plano",
+       "rotulo": "ilustração plana",
+       "valor": "ilustração plana (flat), com poucas cores e formas simples"
+      },
+      {
+       "id": "lapis",
+       "rotulo": "desenho a lápis",
+       "valor": "desenho a lápis, com sombreado suave"
+      }
+     ],
+     "padrao": "lapis"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Divida esta história em {{quadros}} quadros de storyboard: {{historia}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada quadro: número, descrição da cena, enquadramento (plano aberto, médio ou close), ação e fala ou legenda. Depois, um prompt de imagem por quadro, no estilo {{estilo}}, repetindo a descrição dos personagens para manter a consistência."
+    }
+   ],
+   "exemplo": {
+    "historia": "cliente perde o ônibus, pede um carro pelo app e chega a tempo na entrevista",
+    "quadros": "6",
+    "estilo": "lapis"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "dica": "Gere primeiro o texto do storyboard, aprove, e só depois as imagens, uma por vez.",
+   "guia": {
+    "quando": "Quando você vai gravar um vídeo, fazer uma animação ou uma apresentação em sequência.",
+    "adaptar": [
+     "Aprove o texto dos quadros antes de gerar qualquer imagem.",
+     "Fixe a descrição dos personagens no começo de cada prompt."
+    ],
+    "erros": [
+     "Gerar todas as imagens antes de fechar a história.",
+     "Variar o estilo entre quadros: o storyboard perde unidade."
+    ]
+   }
+  },
+  {
+   "id": "img-infografico",
+   "titulo": "Rascunho de infográfico",
+   "resumo": "Estrutura, ícones e hierarquia de um infográfico",
+   "nivel": "intermediario",
+   "tags": [
+    "imagem",
+    "infográfico",
+    "design",
+    "comunicação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: como separar o lixo reciclável",
+     "obrigatorio": true
+    },
+    {
+     "id": "dados",
+     "rotulo": "Informações que devem aparecer",
+     "tipo": "area",
+     "placeholder": "Ex.: 4 cores das lixeiras e exemplos de cada uma",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: moradores de um condomínio"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um infográfico sobre {{tema}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Use apenas estas informações: {{dados}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "formato",
+     "texto": "Entregue: título curto, ordem de leitura, blocos com até 12 palavras cada, sugestão de ícone para cada bloco e paleta de 3 cores. Depois, um prompt de imagem para gerar só os ícones, sem texto."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente números ou fatos que eu não forneci."
+    }
+   ],
+   "exemplo": {
+    "tema": "como separar o lixo reciclável",
+    "dados": "azul: papel; vermelho: plástico; verde: vidro; amarelo: metal; com 2 exemplos de cada",
+    "publico": "moradores de um condomínio"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   },
+   "dica": "Monte o texto num editor (Canva, Slides) e use a IA só para os ícones: o texto fica certo e editável.",
+   "guia": {
+    "quando": "Quando você precisa explicar algo visualmente, num cartaz, post ou slide.",
+    "adaptar": [
+     "Dê os dados você mesmo: infográfico com número errado espalha erro.",
+     "Peça a versão para impressão em A4 e a versão para celular."
+    ],
+    "erros": [
+     "Deixar a IA escrever o texto dentro da imagem: sai com erros de letra.",
+     "Colocar informação demais: infográfico bom tem poucos blocos."
+    ]
+   }
+  },
+  {
+   "id": "img-fundo",
+   "titulo": "Fundo, papel de parede ou textura",
+   "resumo": "Imagens decorativas sem assunto principal",
+   "nivel": "iniciante",
+   "tags": [
+    "imagem",
+    "papel de parede",
+    "fundo",
+    "textura",
+    "estampa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou sensação",
+     "tipo": "texto",
+     "placeholder": "Ex.: folhas tropicais em tons de verde escuro",
+     "obrigatorio": true
+    },
+    {
+     "id": "prop",
+     "rotulo": "Formato",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "quadrada",
+       "rotulo": "quadrada (1:1)",
+       "valor": "proporção quadrada (1:1)"
+      },
+      {
+       "id": "vertical",
+       "rotulo": "vertical (9:16)",
+       "valor": "proporção vertical (9:16), para stories e telas de celular"
+      },
+      {
+       "id": "retrato",
+       "rotulo": "retrato (4:5)",
+       "valor": "proporção 4:5, para feed"
+      },
+      {
+       "id": "horizontal",
+       "rotulo": "horizontal (16:9)",
+       "valor": "proporção horizontal (16:9)"
+      }
+     ],
+     "padrao": "vertical"
+    },
+    {
+     "id": "uso",
+     "rotulo": "Uso",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "tela",
+       "rotulo": "tela do celular",
+       "valor": "papel de parede de celular, com área central tranquila para os ícones"
+      },
+      {
+       "id": "slide",
+       "rotulo": "fundo de slide",
+       "valor": "fundo de slide, com área clara para texto"
+      },
+      {
+       "id": "estampa",
+       "rotulo": "estampa",
+       "valor": "padrão contínuo que se repete sem emenda"
+      }
+     ],
+     "padrao": "tela"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma imagem decorativa: {{tema}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para {{uso}}. {{prop}}. Sem texto, sem pessoas e sem logotipos."
+    }
+   ],
+   "exemplo": {
+    "tema": "folhas tropicais em tons de verde escuro",
+    "prop": "vertical",
+    "uso": "tela"
+   },
+   "guia": {
+    "quando": "Quando você quer um fundo para celular, slide, convite ou estampa.",
+    "adaptar": [
+     "Para slides, peça contraste baixo: o texto precisa aparecer por cima.",
+     "Para estampa, peça 'padrão contínuo sem emendas'."
+    ],
+    "erros": [
+     "Fundo muito detalhado atrás de texto: fica ilegível.",
+     "Esquecer o formato: papel de parede horizontal fica cortado no celular."
+    ]
+   }
+  },
+  {
+   "id": "img-personagem",
+   "titulo": "Personagem consistente para usar em várias imagens",
+   "resumo": "Ficha do personagem e prompts que o mantêm igual",
+   "nivel": "avancado",
+   "tags": [
+    "imagem",
+    "personagem",
+    "mascote",
+    "consistência"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ideia",
+     "rotulo": "Ideia do personagem",
+     "tipo": "area",
+     "placeholder": "Ex.: mascote de uma escola de idiomas, uma coruja jovem e curiosa",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "usos",
+     "rotulo": "Onde vai aparecer",
+     "tipo": "area",
+     "placeholder": "Ex.: posts, apostila e certificado",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie a ficha visual de um personagem original: {{ideia}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Ele vai aparecer em: {{usos}}.",
+     "se": "usos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Ficha com: aparência (formas, cores com nomes simples, proporções), roupa ou acessório fixo, 3 expressões, o que nunca muda. Depois, um bloco de descrição de 40 a 60 palavras para colar em todos os prompts e 3 prompts de exemplo em situações diferentes."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "O personagem deve ser original, sem lembrar personagens conhecidos."
+    }
+   ],
+   "exemplo": {
+    "ideia": "mascote de uma escola de idiomas, uma coruja jovem e curiosa",
+    "usos": "posts, apostila e certificado"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/estrutura",
+    "titulo": "Estrutura: seções, marcações e ordem"
+   },
+   "dica": "O bloco de descrição fixo é o segredo: cole-o sempre igual, no começo do prompt.",
+   "guia": {
+    "quando": "Quando o mesmo personagem precisa aparecer em várias imagens, como mascote ou em uma história.",
+    "adaptar": [
+     "Use a imagem aprovada como referência, se o gerador permitir.",
+     "Mantenha poucos detalhes marcantes: muitos detalhes variam mais."
+    ],
+    "erros": [
+     "Descrever o personagem com palavras diferentes a cada vez.",
+     "Personagem parecido com um famoso: risco de direitos autorais."
+    ]
+   }
+  },
+  {
+   "id": "img-capa",
+   "titulo": "Capa de e-book, apostila ou vídeo",
+   "resumo": "Imagem de capa com espaço para título",
+   "nivel": "iniciante",
+   "tags": [
+    "imagem",
+    "capa",
+    "e-book",
+    "apostila",
+    "thumbnail"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "titulo",
+     "rotulo": "Título do material",
+     "tipo": "texto",
+     "placeholder": "Ex.: Finanças para quem está começando",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: jovens de 18 a 25 anos"
+    },
+    {
+     "id": "estilo",
+     "rotulo": "Estilo",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "foto",
+       "rotulo": "fotografia realista",
+       "valor": "fotografia realista"
+      },
+      {
+       "id": "ilustra",
+       "rotulo": "ilustração digital",
+       "valor": "ilustração digital"
+      },
+      {
+       "id": "aquarela",
+       "rotulo": "aquarela",
+       "valor": "pintura em aquarela"
+      },
+      {
+       "id": "3d",
+       "rotulo": "3D suave",
+       "valor": "renderização 3D com formas arredondadas e materiais foscos"
+      },
+      {
+       "id": "plano",
+       "rotulo": "ilustração plana",
+       "valor": "ilustração plana (flat), com poucas cores e formas simples"
+      },
+      {
+       "id": "lapis",
+       "rotulo": "desenho a lápis",
+       "valor": "desenho a lápis, com sombreado suave"
+      }
+     ],
+     "padrao": "plano"
+    },
+    {
+     "id": "prop",
+     "rotulo": "Formato",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "quadrada",
+       "rotulo": "quadrada (1:1)",
+       "valor": "proporção quadrada (1:1)"
+      },
+      {
+       "id": "vertical",
+       "rotulo": "vertical (9:16)",
+       "valor": "proporção vertical (9:16), para stories e telas de celular"
+      },
+      {
+       "id": "retrato",
+       "rotulo": "retrato (4:5)",
+       "valor": "proporção 4:5, para feed"
+      },
+      {
+       "id": "horizontal",
+       "rotulo": "horizontal (16:9)",
+       "valor": "proporção horizontal (16:9)"
+      }
+     ],
+     "padrao": "retrato"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie a imagem de capa para um material chamado \"{{titulo}}\"."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "estilo",
+     "texto": "Estilo: {{estilo}}. Um elemento central que represente o tema, cores com bom contraste."
+    },
+    {
+     "parte": "formato",
+     "texto": "{{prop}}. Deixe o terço superior livre para o título, que vou escrever depois. Não escreva texto na imagem."
+    }
+   ],
+   "exemplo": {
+    "titulo": "Finanças para quem está começando",
+    "publico": "jovens de 18 a 25 anos",
+    "estilo": "plano",
+    "prop": "retrato"
+   },
+   "dica": "Para thumbnail de vídeo, use formato horizontal e um elemento grande, visível em tela pequena.",
+   "guia": {
+    "quando": "Quando você precisa de uma capa para um material ou miniatura de vídeo.",
+    "adaptar": [
+     "Escreva o título num editor por cima da imagem.",
+     "Peça versões com e sem rosto ilustrado para comparar."
+    ],
+    "erros": [
+     "Título dentro da imagem gerada, com letras erradas.",
+     "Capa muito escura ou detalhada: some na tela pequena."
+    ]
+   }
+  },
+  {
+   "id": "img-descrever-foto",
+   "titulo": "Descrever uma imagem (acessibilidade)",
+   "resumo": "Texto alternativo e descrição para quem não vê",
+   "nivel": "iniciante",
+   "tags": [
+    "imagem",
+    "acessibilidade",
+    "texto alternativo",
+    "alt"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "uso",
+     "rotulo": "Para onde vai",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "alt",
+       "rotulo": "texto alternativo de site ou post",
+       "valor": "texto alternativo (alt) de até 125 caracteres"
+      },
+      {
+       "id": "longa",
+       "rotulo": "descrição completa",
+       "valor": "descrição completa, em até 5 frases, da esquerda para a direita e do mais importante ao detalhe"
+      }
+     ],
+     "padrao": "alt"
+    },
+    {
+     "id": "contexto",
+     "rotulo": "Contexto (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: post da padaria sobre o pão do dia"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Descreva a imagem que estou enviando para pessoas que não podem vê-la."
+    },
+    {
+     "parte": "formato",
+     "texto": "Faça um {{uso}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Contexto em que a imagem será usada: {{contexto}}.",
+     "se": "contexto"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Descreva o que se vê, sem adivinhar identidade, idade exata, origem ou sentimentos das pessoas. Se houver texto na imagem, transcreva."
+    }
+   ],
+   "exemplo": {
+    "uso": "alt",
+    "contexto": "post da padaria sobre o pão do dia"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/fotos-voz",
+    "titulo": "Fotos, arquivos e voz"
+   },
+   "dica": "Leia a descrição olhando a imagem: a IA às vezes vê o que não está lá.",
+   "guia": {
+    "quando": "Quando você publica imagens em site, rede social ou material e quer incluir quem usa leitor de tela.",
+    "adaptar": [
+     "Diga o contexto: a mesma foto pede descrições diferentes num cardápio e num relatório.",
+     "Para gráficos, peça os números principais na descrição."
+    ],
+    "erros": [
+     "Começar com 'imagem de': o leitor de tela já avisa que é imagem.",
+     "Aceitar sem conferir: a IA pode errar objetos e textos."
+    ]
+   }
+  },
+  {
+   "id": "img-serie",
+   "titulo": "Série de imagens com o mesmo estilo",
+   "resumo": "Várias imagens que parecem da mesma coleção",
+   "nivel": "avancado",
+   "tags": [
+    "imagem",
+    "série",
+    "identidade visual",
+    "feed"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "itens",
+     "rotulo": "Uma imagem para cada item",
+     "tipo": "area",
+     "placeholder": "Ex.: segunda: café; terça: pão; quarta: frutas; quinta: bolo; sexta: suco",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "estilo_fixo",
+     "rotulo": "Estilo fixo",
+     "tipo": "area",
+     "placeholder": "Ex.: foto de cima, mesa de madeira clara, luz da manhã, tons quentes",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "prop",
+     "rotulo": "Formato",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "quadrada",
+       "rotulo": "quadrada (1:1)",
+       "valor": "proporção quadrada (1:1)"
+      },
+      {
+       "id": "vertical",
+       "rotulo": "vertical (9:16)",
+       "valor": "proporção vertical (9:16), para stories e telas de celular"
+      },
+      {
+       "id": "retrato",
+       "rotulo": "retrato (4:5)",
+       "valor": "proporção 4:5, para feed"
+      },
+      {
+       "id": "horizontal",
+       "rotulo": "horizontal (16:9)",
+       "valor": "proporção horizontal (16:9)"
+      }
+     ],
+     "padrao": "quadrada"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um prompt de imagem para cada item da lista, todos com o mesmo estilo, para formar uma série: {{itens}}."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Estilo fixo, repetido igual em todos os prompts: {{estilo_fixo}}. {{prop}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Uma linha por prompt. Primeiro o bloco de estilo, depois só o que muda. No fim, diga o que eu devo manter igual se gerar mais imagens depois."
+    }
+   ],
+   "exemplo": {
+    "itens": "segunda: café; terça: pão; quarta: frutas; quinta: bolo; sexta: suco",
+    "estilo_fixo": "foto de cima, mesa de madeira clara, luz da manhã, tons quentes",
+    "prop": "quadrada"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/estrutura",
+    "titulo": "Estrutura: seções, marcações e ordem"
+   },
+   "guia": {
+    "quando": "Quando você precisa de várias imagens que pareçam de uma mesma coleção: feed, slides, cardápio.",
+    "adaptar": [
+     "Gere a primeira, aprove e use-a como referência para as outras.",
+     "Mude só o assunto entre os prompts; mexer na luz quebra a série."
+    ],
+    "erros": [
+     "Reescrever o estilo com palavras diferentes em cada prompt.",
+     "Misturar formatos na mesma série."
+    ]
+   }
+  }
+ ]
+}

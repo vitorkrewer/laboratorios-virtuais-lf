@@ -1,0 +1,765 @@
+{
+ "id": "pesquisa-web",
+ "titulo": "Pesquisa e checagem",
+ "icone": "fa-magnifying-glass-chart",
+ "cor": "#38bdf8",
+ "descricao": "Pesquisar com fontes, comparar informações, checar notícias e resumir o que foi encontrado, sem confiar cegamente na IA.",
+ "praticas": [
+  "perguntar",
+  "seguras",
+  "material"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "pw-pesquisa-fontes",
+   "titulo": "Pesquisar um assunto com fontes",
+   "resumo": "Resposta com fontes e o que ainda é incerto",
+   "nivel": "iniciante",
+   "tags": [
+    "pesquisa",
+    "fontes",
+    "busca",
+    "internet"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pergunta",
+     "rotulo": "Sua pergunta",
+     "tipo": "texto",
+     "placeholder": "Ex.: quais são as regras para levar um cachorro em voo nacional?",
+     "obrigatorio": true
+    },
+    {
+     "id": "onde",
+     "rotulo": "Lugar e data importam?",
+     "tipo": "texto",
+     "placeholder": "Ex.: Brasil, regras atuais"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Pesquise e responda: {{pergunta}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Considere: {{onde}}.",
+     "se": "onde"
+    },
+    {
+     "parte": "fontes",
+     "texto": "Use fontes oficiais ou reconhecidas e cite cada uma com o link e a data. Separe o que é fato confirmado do que é opinião ou varia caso a caso."
+    },
+    {
+     "parte": "formato",
+     "texto": "Resposta direta em até 5 linhas, depois os detalhes e no fim o que eu devo confirmar diretamente com a fonte oficial."
+    }
+   ],
+   "exemplo": {
+    "pergunta": "quais são as regras para levar um cachorro em voo nacional?",
+    "onde": "Brasil, regras atuais"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   },
+   "dica": "Só funciona bem em assistentes com busca na web ligada. Abra os links: a IA às vezes cita fontes que não dizem aquilo.",
+   "guia": {
+    "quando": "Quando a resposta depende de regras, preços ou fatos atuais.",
+    "adaptar": [
+     "Peça fontes oficiais (governo, órgão regulador, fabricante).",
+     "Pergunte de novo citando o link para conferir um ponto."
+    ],
+    "erros": [
+     "Usar um assistente sem busca para fatos recentes.",
+     "Confiar no resumo sem abrir nenhum link."
+    ]
+   }
+  },
+  {
+   "id": "pw-checar-noticia",
+   "titulo": "Checar uma notícia ou mensagem",
+   "resumo": "Sinais de alerta e como verificar antes de compartilhar",
+   "nivel": "iniciante",
+   "tags": [
+    "fake news",
+    "checagem",
+    "desinformação",
+    "golpe"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "texto",
+     "rotulo": "A mensagem ou notícia",
+     "tipo": "area",
+     "placeholder": "Cole aqui o texto ou o link",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a verificar se esta mensagem é confiável: {{texto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Liste os sinais de alerta (urgência, sem fonte, erro de data, apelo emocional, montagem), o que pode ser verificado e como (sites de checagem, fonte original, busca reversa de imagem) e uma conclusão provisória: provavelmente verdadeiro, falso ou não dá para saber."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não afirme que é falso ou verdadeiro sem evidência; diga o grau de certeza."
+    }
+   ],
+   "exemplo": {
+    "texto": "URGENTE! Governo vai cancelar todos os CPFs não atualizados até sexta. Clique no link para regularizar."
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/avaliar",
+    "titulo": "Avaliar uma resposta"
+   },
+   "dica": "Na dúvida, não compartilhe. Mensagens com link e urgência costumam ser golpe.",
+   "guia": {
+    "quando": "Antes de compartilhar algo que chegou no WhatsApp ou viu numa rede social.",
+    "adaptar": [
+     "Procure a mesma notícia em veículos conhecidos.",
+     "Para imagens, use a busca reversa (Google Lens, TinEye)."
+    ],
+    "erros": [
+     "Tomar a análise da IA como prova final.",
+     "Clicar no link suspeito para 'conferir'."
+    ]
+   }
+  },
+  {
+   "id": "pw-comparar-fontes",
+   "titulo": "Comparar o que fontes diferentes dizem",
+   "resumo": "Onde concordam, onde divergem e por quê",
+   "nivel": "intermediario",
+   "tags": [
+    "pesquisa",
+    "fontes",
+    "comparar",
+    "análise"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: o efeito do café na pressão arterial",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Compare o que diferentes fontes dizem sobre: {{tema}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Vou colar os trechos das fontes abaixo, cada um com o nome da fonte."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com: ponto, o que cada fonte diz, onde concordam e onde divergem. Depois, possíveis razões das divergências (data, método, interesse, público) e o que continua sem resposta."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só os trechos colados; se algo não estiver neles, diga que não consta."
+    }
+   ],
+   "exemplo": {
+    "tema": "o efeito do café na pressão arterial"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/busca-documentos",
+    "titulo": "Buscar em documentos (RAG) sem programar"
+   },
+   "praticasPadrao": {
+    "material": true
+   },
+   "guia": {
+    "quando": "Quando você encontrou informações contraditórias e quer entender por quê.",
+    "adaptar": [
+     "Cole o trecho e o nome de cada fonte, com data.",
+     "Inclua fontes de lados diferentes."
+    ],
+    "erros": [
+     "Colar só fontes que concordam com você.",
+     "Pedir que a IA complete com o que 'sabe': perde a rastreabilidade."
+    ]
+   }
+  },
+  {
+   "id": "pw-resumir-artigo",
+   "titulo": "Resumir um artigo ou reportagem",
+   "resumo": "Ideia central, dados e o que falta",
+   "nivel": "iniciante",
+   "tags": [
+    "resumo",
+    "artigo",
+    "reportagem",
+    "leitura"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tamanho",
+     "rotulo": "Tamanho",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "curto",
+       "rotulo": "5 linhas",
+       "valor": "em 5 linhas"
+      },
+      {
+       "id": "medio",
+       "rotulo": "1 parágrafo por seção",
+       "valor": "com um parágrafo por seção do texto"
+      }
+     ],
+     "padrao": "curto"
+    },
+    {
+     "id": "foco",
+     "rotulo": "Foco (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: o que muda para pequenas empresas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Resuma o texto que vou colar {{tamanho}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Foque em: {{foco}}.",
+     "se": "foco"
+    },
+    {
+     "parte": "formato",
+     "texto": "Depois do resumo: os 3 dados ou números mais importantes, com a frase de onde saíram, e o que o texto não responde."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não acrescente nada que não esteja no texto."
+    }
+   ],
+   "exemplo": {
+    "tamanho": "curto",
+    "foco": "o que muda para pequenas empresas"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/resumir",
+    "titulo": "Resumir reuniões, documentos e conversas"
+   },
+   "praticasPadrao": {
+    "material": true
+   },
+   "guia": {
+    "quando": "Quando você precisa entender rápido um texto longo.",
+    "adaptar": [
+     "Peça a frase original de cada dado para conferir.",
+     "Diga para quê você vai usar o resumo."
+    ],
+    "erros": [
+     "Resumir sem colar o texto, só o título: a IA inventa.",
+     "Compartilhar o resumo como se fosse o texto completo."
+    ]
+   }
+  },
+  {
+   "id": "pw-explicar-tema",
+   "titulo": "Entender um tema de notícia",
+   "resumo": "Contexto, atores e linha do tempo",
+   "nivel": "iniciante",
+   "tags": [
+    "notícias",
+    "atualidades",
+    "contexto",
+    "política"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: reforma tributária",
+     "obrigatorio": true
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Seu nível",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "zero",
+       "rotulo": "do zero",
+       "valor": "do zero, sem termos técnicos"
+      },
+      {
+       "id": "basico",
+       "rotulo": "sei o básico",
+       "valor": "para quem já sabe o básico"
+      }
+     ],
+     "padrao": "zero"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique {{tema}} {{nivel}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Partes: o que é, por que está sendo discutido, quem são os principais envolvidos e o que cada um defende, linha do tempo resumida e o que muda na vida de uma pessoa comum."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Apresente os lados de forma equilibrada e indique o que pode ter mudado depois da sua data de conhecimento."
+    }
+   ],
+   "exemplo": {
+    "tema": "reforma tributária",
+    "nivel": "zero"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   },
+   "dica": "Para temas em andamento, use um assistente com busca e confira a data das informações.",
+   "guia": {
+    "quando": "Quando todo mundo comenta um assunto e você não entendeu o começo da história.",
+    "adaptar": [
+     "Peça as fontes para atualizar.",
+     "Pergunte o que cada lado diria da explicação."
+    ],
+    "erros": [
+     "Usar informação desatualizada para decidir algo.",
+     "Tomar a explicação como opinião neutra sem conferir os lados."
+    ]
+   }
+  },
+  {
+   "id": "pw-perguntas-busca",
+   "titulo": "Montar uma boa busca no Google",
+   "resumo": "Palavras, operadores e onde procurar",
+   "nivel": "intermediario",
+   "tags": [
+    "busca",
+    "google",
+    "operadores",
+    "pesquisa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quero",
+     "rotulo": "O que você quer encontrar",
+     "tipo": "texto",
+     "placeholder": "Ex.: modelos de contrato de aluguel de temporada em PDF",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte buscas para eu encontrar: {{quero}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "5 buscas diferentes, do geral ao específico, usando aspas, site:, filetype:, sinal de menos e intervalo de datas quando fizer sentido. Para cada uma, uma linha dizendo o que ela encontra. Sugira também 2 sites ou bases onde procurar direto."
+    }
+   ],
+   "exemplo": {
+    "quero": "modelos de contrato de aluguel de temporada em PDF"
+   },
+   "guia": {
+    "quando": "Quando a busca devolve muita coisa irrelevante.",
+    "adaptar": [
+     "Teste as buscas e conte o que veio: a IA ajusta.",
+     "Use site:gov.br para fontes oficiais."
+    ],
+    "erros": [
+     "Busca longa demais, como pergunta inteira com muitas palavras.",
+     "Ficar só na primeira página de resultados."
+    ]
+   }
+  },
+  {
+   "id": "pw-avaliar-site",
+   "titulo": "Avaliar se um site é confiável",
+   "resumo": "Quem publica, quando e com que interesse",
+   "nivel": "iniciante",
+   "tags": [
+    "confiabilidade",
+    "fontes",
+    "site",
+    "checagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "site",
+     "rotulo": "Site ou página",
+     "tipo": "texto",
+     "placeholder": "Ex.: endereço e nome da página",
+     "obrigatorio": true
+    },
+    {
+     "id": "uso",
+     "rotulo": "Para que vai usar",
+     "tipo": "texto",
+     "placeholder": "Ex.: trabalho da faculdade"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a avaliar a confiabilidade desta página: {{site}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Vou usar para: {{uso}}.",
+     "se": "uso"
+    },
+    {
+     "parte": "formato",
+     "texto": "Checklist com o que eu devo olhar: autor e instituição, data, fontes citadas, interesse comercial, tom, erros evidentes, o que outras fontes dizem. Para cada item, como verificar. No fim, o que você conseguiu observar e o que eu preciso conferir."
+    }
+   ],
+   "exemplo": {
+    "site": "blog que diz que um chá cura diabetes",
+    "uso": "decidir se mostro para minha mãe"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/avaliar",
+    "titulo": "Avaliar uma resposta"
+   },
+   "guia": {
+    "quando": "Antes de usar um site como fonte para estudo, trabalho ou decisão.",
+    "adaptar": [
+     "Desconfie de sites que vendem o que recomendam.",
+     "Procure o 'Quem somos' e a data."
+    ],
+    "erros": [
+     "Confiar porque o site tem aparência profissional.",
+     "Usar um blog anônimo como fonte de saúde."
+    ]
+   }
+  },
+  {
+   "id": "pw-dados-oficiais",
+   "titulo": "Encontrar dados oficiais",
+   "resumo": "Onde estão os números e como citá-los",
+   "nivel": "intermediario",
+   "tags": [
+    "dados",
+    "ibge",
+    "estatística",
+    "fontes oficiais"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "dado",
+     "rotulo": "Que dado você procura",
+     "tipo": "texto",
+     "placeholder": "Ex.: população e renda média de um município",
+     "obrigatorio": true
+    },
+    {
+     "id": "lugar",
+     "rotulo": "Lugar",
+     "tipo": "texto",
+     "placeholder": "Ex.: Londrina, PR"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Indique onde encontrar dados oficiais sobre: {{dado}}{{#lugar}} em {{lugar}}{{/lugar}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Fontes prováveis (IBGE, DataSUS, INEP, Banco Central, portais de transparência ou equivalentes), o caminho para chegar ao dado, o ano mais recente que costuma existir e como citar a fonte."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não me dê o número de memória; diga onde buscar e marque [VERIFICAR] se citar algum valor."
+    }
+   ],
+   "exemplo": {
+    "dado": "população e renda média de um município",
+    "lugar": "Londrina, PR"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   },
+   "dica": "Números de memória da IA podem estar desatualizados ou inventados; vá na fonte.",
+   "guia": {
+    "quando": "Quando você precisa de um número confiável para trabalho, aula ou relatório.",
+    "adaptar": [
+     "Anote a data de acesso e a tabela de onde saiu o dado.",
+     "Compare duas fontes quando possível."
+    ],
+    "erros": [
+     "Copiar o número que a IA deu sem fonte.",
+     "Misturar anos diferentes na mesma comparação."
+    ]
+   }
+  },
+  {
+   "id": "pw-pesquisa-compra",
+   "titulo": "Pesquisar antes de uma compra grande",
+   "resumo": "Critérios, reclamações e perguntas ao vendedor",
+   "nivel": "iniciante",
+   "tags": [
+    "compras",
+    "pesquisa",
+    "consumo",
+    "comparar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "O que vai comprar",
+     "tipo": "texto",
+     "placeholder": "Ex.: geladeira frost free de até 4 mil reais",
+     "obrigatorio": true
+    },
+    {
+     "id": "uso",
+     "rotulo": "Uso",
+     "tipo": "texto",
+     "placeholder": "Ex.: família de 4, cozinha pequena"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a pesquisar antes de comprar: {{produto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Uso: {{uso}}.",
+     "se": "uso"
+    },
+    {
+     "parte": "formato",
+     "texto": "Critérios que importam e por quê, especificações mínimas, onde ver reclamações (Reclame Aqui, Consumidor.gov.br, avaliações), perguntas para o vendedor e armadilhas comuns (garantia estendida, frete, voltagem)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não recomende marca ou modelo sem fonte atual; preços e modelos mudam."
+    }
+   ],
+   "exemplo": {
+    "produto": "geladeira frost free de até 4 mil reais",
+    "uso": "família de 4, cozinha pequena"
+   },
+   "guia": {
+    "quando": "Antes de gastar muito em um produto ou serviço.",
+    "adaptar": [
+     "Meça o espaço e confira a voltagem antes.",
+     "Leia reclamações recentes, não só a nota média."
+    ],
+    "erros": [
+     "Comprar o modelo que a IA citou sem conferir se ainda existe.",
+     "Decidir só pelo preço sem ver o custo de manutenção e energia."
+    ]
+   }
+  },
+  {
+   "id": "pw-relatorio-pesquisa",
+   "titulo": "Organizar o que você pesquisou",
+   "resumo": "Notas soltas viram um resumo com fontes",
+   "nivel": "intermediario",
+   "tags": [
+    "pesquisa",
+    "anotações",
+    "resumo",
+    "organizar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pergunta",
+     "rotulo": "Pergunta da pesquisa",
+     "tipo": "texto",
+     "placeholder": "Ex.: vale a pena instalar energia solar em casa?",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize as minhas anotações de pesquisa sobre: {{pergunta}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Vou colar as anotações e os links abaixo."
+    },
+    {
+     "parte": "formato",
+     "texto": "Resumo de uma página com: resposta curta, principais argumentos com a fonte de cada um, números com fonte, pontos em aberto e próximos passos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só o que está nas anotações e marque [VERIFICAR] onde faltar fonte."
+    }
+   ],
+   "exemplo": {
+    "pergunta": "vale a pena instalar energia solar em casa?"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/documentos-longos",
+    "titulo": "Documentos longos: pergunte ao texto"
+   },
+   "praticasPadrao": {
+    "material": true
+   },
+   "guia": {
+    "quando": "Depois de pesquisar várias abas e anotar coisas soltas.",
+    "adaptar": [
+     "Cole os links junto com as anotações.",
+     "Peça uma versão de 5 linhas para mandar a alguém."
+    ],
+    "erros": [
+     "Misturar anotação sua com fato da fonte sem marcar.",
+     "Perder os links: guarde-os desde o começo."
+    ]
+   }
+  },
+  {
+   "id": "pw-perguntar-especialista",
+   "titulo": "Preparar perguntas para um especialista",
+   "resumo": "Para não sair da conversa com dúvida",
+   "nivel": "iniciante",
+   "tags": [
+    "perguntas",
+    "especialista",
+    "consulta",
+    "preparar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "quem",
+     "rotulo": "Com quem vai conversar",
+     "tipo": "texto",
+     "placeholder": "Ex.: contador, arquiteto, advogado, professor",
+     "obrigatorio": true
+    },
+    {
+     "id": "situacao",
+     "rotulo": "Situação",
+     "tipo": "area",
+     "placeholder": "Ex.: abri um MEI e não sei se devo virar ME",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Prepare perguntas para eu levar a um {{quem}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 10 perguntas em ordem de prioridade, os documentos que eu devo levar e o que anotar durante a conversa. Explique em uma linha por que cada pergunta importa."
+    }
+   ],
+   "exemplo": {
+    "quem": "contador",
+    "situacao": "abri um MEI e o faturamento está perto do limite; não sei se devo virar ME"
+   },
+   "guia": {
+    "quando": "Antes de uma consulta paga ou uma reunião curta com quem entende do assunto.",
+    "adaptar": [
+     "Leve impressas as 3 perguntas mais importantes.",
+     "Anote as respostas e confira depois com a IA o que não entendeu."
+    ],
+    "erros": [
+     "Usar a IA no lugar do especialista em decisões com consequência legal ou de saúde.",
+     "Levar perguntas demais para uma consulta curta."
+    ]
+   }
+  },
+  {
+   "id": "pw-linha-tempo",
+   "titulo": "Linha do tempo de um assunto",
+   "resumo": "Datas e fatos em ordem, com fontes",
+   "nivel": "intermediario",
+   "tags": [
+    "linha do tempo",
+    "história",
+    "datas",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: história do Plano Real",
+     "obrigatorio": true
+    },
+    {
+     "id": "periodo",
+     "rotulo": "Período",
+     "tipo": "texto",
+     "placeholder": "Ex.: de 1993 a 1999"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma linha do tempo sobre {{tema}}{{#periodo}}, {{periodo}}{{/periodo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com data, fato e por que importou, em ordem. No máximo 15 linhas. Marque [VERIFICAR] em datas de que não tenha certeza."
+    }
+   ],
+   "exemplo": {
+    "tema": "história do Plano Real",
+    "periodo": "de 1993 a 1999"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/alucinacao",
+    "titulo": "Quando a IA inventa"
+   },
+   "dica": "Datas são onde a IA mais erra: confira as principais.",
+   "guia": {
+    "quando": "Para estudar história, entender um processo ou montar um material.",
+    "adaptar": [
+     "Peça as fontes de cada data, se o assistente tiver busca.",
+     "Limite o período: fica mais preciso."
+    ],
+    "erros": [
+     "Usar a linha do tempo numa prova ou publicação sem conferir as datas.",
+     "Pedir períodos enormes: perde detalhe."
+    ]
+   }
+  }
+ ]
+}
