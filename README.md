@@ -1,17 +1,28 @@
-# Laboratórios Virtuais - Learning Fly 🚀
+# Laboratórios Virtuais · Learning Fly 🚀
 
-Este repositório reúne uma coleção de **Laboratórios Virtuais** e ferramentas interativas desenvolvidas para apoiar o ensino e aprendizagem em diversas áreas, como Engenharia, Química, Tecnologia e Design.
+**© 2025–2026 Vitor Krewer. Todos os direitos reservados.**
+Este repositório é público para que o site funcione e possa ser consultado, mas **o conteúdo não é de uso livre**: cópia, reprodução e redistribuição não são permitidas sem autorização prévia e por escrito do autor. Veja [Direitos autorais e uso](#-direitos-autorais-e-uso).
 
-Cada projeto é independente e utiliza tecnologias web modernas para oferecer experiências imersivas diretamente no navegador.
+Coleção de **laboratórios virtuais e livros interativos** para o ensino e a aprendizagem de Matemática, Física, Química, Inteligência Artificial e Engenharia de Prompt, Tecnologia, Design e Educação. Tudo roda no navegador, sem cadastro.
+
+**Acesse:** [learningfly.com.br](https://learningfly.com.br/)
 
 ---
 
-## 🌐 Portal Central (GitHub Pages)
+## 🧭 Áreas
 
-O repositório conta com um **Portal Institucional / Hub de Navegação** hospedado na raiz (`/index.html`), permitindo navegar entre todos os laboratórios com busca em tempo real e filtros por área de conhecimento.
+| Área | Endereço | O que tem |
+|---|---|---|
+| Matemática | [`/matematica/`](https://learningfly.com.br/matematica/) | 8 livros interativos, simuladores e glossário de 216 verbetes |
+| Física | [`/fisica/`](https://learningfly.com.br/fisica/) | 8 livros, simuladores (incluindo planetário) e glossário de 235 verbetes |
+| Química | [`/quimica/`](https://learningfly.com.br/quimica/) | 3 livros, 15 simuladores, rotas por curso e glossário |
+| IA e Engenharia de Prompt | [`/ia/`](https://learningfly.com.br/ia/) | 4 livros e a Oficina de Prompts: Biblioteca com 460 modelos, 1001 prompts, fluxos, avaliador e Minha área |
+| Jurídico | [`/juridico/`](https://learningfly.com.br/juridico/) | IA para a advocacia, peças processuais e biblioteca de peças |
+| Professor | [`/professor/`](https://learningfly.com.br/professor/) | Professor + IA e Educação inclusiva |
+| Tecnologia | [`/sql-playground/`](https://learningfly.com.br/sql-playground/) · [`/graph-rag-lab/`](https://learningfly.com.br/graph-rag-lab/) · [`/nlp-textlab/`](https://learningfly.com.br/nlp-textlab/) · [`/git-labs-simulator/`](https://learningfly.com.br/git-labs-simulator/) · [`/kali-linux-labs-beginner/`](https://learningfly.com.br/kali-linux-labs-beginner/) | SQL, grafos e RAG, PLN, Git e cibersegurança |
+| Design e Engenharia | [`/desenho-universal-engenharias/`](https://learningfly.com.br/desenho-universal-engenharias/) · [`/design-thinking-build-projects/`](https://learningfly.com.br/design-thinking-build-projects/) | Desenho técnico, desenho universal e design thinking |
 
-- **URL de Produção:** `https://vitorkrewer.github.io/laboratorios-virtuais-lf/`
-- **Execução Local:** Basta abrir o arquivo `index.html` da raiz no navegador ou rodar um servidor HTTP local.
+O portal central (`/index.html`) reúne todos os laboratórios, com busca e filtros por área.
 
 ---
 
@@ -157,40 +168,53 @@ Dois livros interativos para professores da educação básica, no mesmo motor d
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Tecnologias
 
-Os laboratórios foram construídos com foco em performance e usabilidade, utilizando principalmente HTML5, CSS3 e JavaScript Moderno (ES6+), além de bibliotecas específicas:
+HTML, CSS e JavaScript (ES6+), sem etapa de build. Os livros de Matemática, Física, Química, IA e Professor usam um motor próprio e compartilhado (`shared/engine/`): o conteúdo de cada livro é só `book.js` e arquivos Markdown.
 
-- **Estilização:** TailwindCSS, Bootstrap 5, CSS Modules.
-- **Interatividade:** Anime.js (animações), Chart.js (gráficos), SQL.js (banco de dados WASM).
-- **Utilitários:** jsPDF e html2canvas (geração de relatórios), FontAwesome e Bootstrap Icons.
+Bibliotecas de terceiros, carregadas por CDN: KaTeX (fórmulas), Marked (Markdown), Font Awesome e Bootstrap Icons (ícones), Anime.js (animações), Chart.js (gráficos), SQL.js (SQLite em WebAssembly), Xterm.js (terminal), Bootstrap, jsPDF e html2canvas (relatórios). Os dados de estrelas do planetário vêm do projeto d3-celestial (catálogo Hipparcos).
 
-## 🚀 Como Executar
+## 🔧 Manutenção
 
-A maioria dos projetos é estática e pode ser executada simplesmente abrindo o arquivo `index.html` em seu navegador.
+Instruções para o autor e para colaboradores autorizados.
 
-Para projetos que utilizam ES Modules (como o **SQL Playground** e o **Kali Linux Labs**), é recomendável usar um servidor local simples para evitar bloqueios de CORS:
+- O site é estático: um servidor local simples basta para testar (`python -m http.server` na raiz). Projetos com ES Modules e leitura de JSON, como a Oficina de Prompts e o SQL Playground, não funcionam abrindo o arquivo direto do disco.
+- `scripts/validar_oficina.py` confere os modelos da Oficina de Prompts, os 1001 prompts, os fluxos e os links para capítulos. O GitHub Actions roda o validador a cada push em `ia/` ou `juridico/` (`.github/workflows/validar-oficina.yml`).
+- `sitemap.xml` e `robots.txt` ficam na raiz. Ao criar páginas novas, gere o sitemap de novo.
+- Cada área tem o próprio README com a estrutura e o formato dos dados (por exemplo, `ia/README.md`).
 
-```bash
-# Exemplo com Python
-python -m http.server
+## 💬 Sugestões e erros
 
-# Exemplo com Node/NPM (http-server)
-npx http-server .
-```
-
-## 🤝 Contribuição
-
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou pull requests para melhorar os laboratórios existentes ou propor novos.
+Encontrou um erro de conteúdo ou um problema num laboratório? Abra uma *issue* descrevendo a página e o que aconteceu. Pull requests só são aceitos de colaboradores autorizados previamente pelo autor.
 
 ---
 
-## 📄 Licença
+## © Direitos autorais e uso
 
-[![Licença: CC BY-NC 4.0](https://licensebuttons.net/l/by-nc/4.0/88x31.png)](https://creativecommons.org/licenses/by-nc/4.0/)
+**© 2025–2026 Vitor Krewer. Todos os direitos reservados.**
 
-Este projeto está licenciado sob os termos da [Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
+Todo o conteúdo deste repositório e do site [learningfly.com.br](https://learningfly.com.br/) é protegido por direitos autorais: textos, livros, capítulos, exercícios e testes, glossários, simuladores, código-fonte, design, ilustrações, modelos de prompt, os 1001 prompts e demais dados. A marca e o logotipo Learning Fly também pertencem ao autor.
 
-Você pode usá-lo, modificá-lo e compartilhá-lo **para fins não comerciais**, desde que com a devida atribuição a **Vitor Krewer**.  
+No Brasil, a Lei nº 9.610/1998 (Lei de Direitos Autorais) exige autorização prévia e expressa do autor para a utilização da obra, incluindo a reprodução parcial ou integral, a edição e a adaptação (art. 29). Programas de computador têm proteção também pela Lei nº 9.609/1998.
 
-Para qualquer uso comercial, entre em contato diretamente.
+**Não é permitido, sem autorização prévia e por escrito do autor:**
+
+- copiar ou reproduzir o conteúdo ou o código, no todo ou em parte;
+- publicar, hospedar ou espelhar os laboratórios ou partes deles em outro site, plataforma, aplicativo ou ambiente virtual de aprendizagem;
+- adaptar, traduzir ou criar obras derivadas;
+- vender, licenciar ou usar o conteúdo em cursos, apostilas, produtos ou serviços, pagos ou gratuitos;
+- usar o conteúdo para treinar ou alimentar modelos de inteligência artificial.
+
+**É permitido:**
+
+- acessar e usar os laboratórios pelo site para estudar, ensinar e aprender, inclusive projetando-os em sala de aula;
+- compartilhar os links das páginas;
+- citar pequenos trechos com indicação de autoria e da fonte, nos limites do art. 46 da Lei nº 9.610/1998.
+
+**Observações:**
+
+- **Repositório público no GitHub:** pelos Termos de Serviço do GitHub, outros usuários podem ver e fazer *fork* de repositórios públicos dentro do próprio GitHub. Essa permissão vale só dentro da plataforma e não autoriza nenhum dos usos proibidos acima.
+- **Versões anteriores:** até 4 de dezembro de 2026, este repositório indicava a licença Creative Commons Atribuição-NãoComercial 4.0 (CC BY-NC 4.0). Licenças Creative Commons são irrevogáveis: quem obteve uma cópia daquela versão enquanto ela estava publicada sob essa licença pode continuar a usar essa cópia nos termos dela. A partir dessa data, todo o conteúdo é oferecido apenas nos termos deste aviso de direitos reservados.
+- **Conteúdo de terceiros:** as bibliotecas e os dados citados na seção Tecnologias continuam sob as licenças de seus próprios autores.
+
+**Pedidos de autorização** (uso institucional, parcerias, licenciamento): entre em contato pelo site [learningfly.com.br](https://learningfly.com.br/) ou por [aleatorioehipersensivel.com.br](https://aleatorioehipersensivel.com.br/).
