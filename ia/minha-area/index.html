@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha área: perfil, meus prompts e backup | Learning Fly</title>
+    <meta name="description" content="Sua área na Oficina de Prompts: perfil que preenche os modelos automaticamente, coleção pessoal de prompts e backup em arquivo para levar a outro computador. Tudo fica no seu navegador.">
+    <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/engine/engine.css">
+    <script src="../../shared/engine/theme.js"></script>
+    <link rel="stylesheet" href="../oficina/oficina.css">
+</head>
+<body class="gp-page">
+    <header class="topbar">
+        <a class="hub-link" href="../oficina/" title="Voltar à Oficina de Prompts"><i class="fa-solid fa-arrow-left"></i><span>Oficina</span></a>
+        <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Minha área</strong><span>Oficina de Prompts</span></div></a>
+        <nav class="main-nav" aria-label="Ferramentas">
+            <a href="../biblioteca/" title="Biblioteca"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
+            <a href="../1001/" title="1001 prompts"><i class="fa-solid fa-bolt"></i><span>1001 prompts</span></a>
+            <a href="../fluxos/" title="Fluxos"><i class="fa-solid fa-diagram-next"></i><span>Fluxos</span></a>
+            <a href="../avaliador/" title="Avaliador"><i class="fa-solid fa-gauge-high"></i><span>Avaliador</span></a>
+            <a href="../construtor/" title="Passo a passo"><i class="fa-solid fa-shoe-prints"></i><span>Passo a passo</span></a>
+            <a href="../como-usar/" title="Como usar"><i class="fa-solid fa-compass"></i><span>Como usar</span></a>
+            <a href="./" class="on" title="Minha área"><i class="fa-solid fa-user"></i><span>Minha área</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div class="page-head gp-head">
+                <span class="eyebrow"><i class="fa-solid fa-user"></i> Oficina de Prompts</span>
+                <h1>Minha área</h1>
+                <p>Seu perfil, seus prompts guardados e o backup. <strong>Tudo fica só neste navegador</strong>: não há conta nem senha e nada é enviado para servidor. Para levar a outro computador ou não perder ao formatar, baixe uma cópia em arquivo e suba-a depois.</p>
+                <div class="of-stats" id="maStats" aria-live="polite"></div>
+            </div>
+            <nav class="cu-toc" aria-label="Seções">
+                <a href="#perfil"><b><i class="fa-solid fa-id-card"></i></b>Perfil</a><a href="#meus"><b><i class="fa-solid fa-bookmark"></i></b>Meus prompts</a><a href="#backup"><b><i class="fa-solid fa-floppy-disk"></i></b>Backup</a>
+            </nav>
+
+            <section class="block cu-step" id="perfil">
+                <div class="block-head"><span class="kicker">Perfil</span><h2>Preencha uma vez, use em todos os modelos</h2>
+                    <p class="muted-p">Os campos correspondentes da <a href="../biblioteca/">Biblioteca</a> e os trechos dos <a href="../1001/">1001 prompts</a> já abrem preenchidos. Preencha só o que fizer sentido; você pode trocar em cada modelo.</p></div>
+                <label class="ma-switch"><input type="checkbox" id="maAuto"> <span>Preencher os modelos automaticamente com o meu perfil</span></label>
+                <div class="ma-perfil" id="maPerfil"></div>
+                <p class="ma-saved" id="maPSaved" aria-live="polite"></p>
+                <div class="lab-note"><i class="fa-solid fa-shield-halved"></i> Não coloque no perfil senhas, documentos, dados de clientes ou informações sigilosas: o perfil vai junto nos prompts que você copia.</div>
+            </section>
+
+            <section class="block cu-step" id="meus">
+                <div class="block-head"><span class="kicker">Meus prompts</span><h2>Sua coleção de prompts</h2>
+                    <p class="muted-p">Guarde prompts pelo botão <strong>Guardar</strong> na Biblioteca, nos 1001 prompts e no Avaliador, ou escreva um aqui.</p></div>
+                <div class="ma-tools">
+                    <label class="bl-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="maQ" placeholder="Buscar nos meus prompts" aria-label="Buscar nos meus prompts"></label>
+                    <div class="ma-sel"><select id="maPasta" aria-label="Filtrar por pasta"></select></div>
+                    <button type="button" class="btn primary" id="maNovo"><i class="fa-solid fa-plus"></i> Novo prompt</button>
+                </div>
+                <div class="ma-list" id="maList"></div>
+            </section>
+
+            <section class="block cu-step" id="backup">
+                <div class="block-head"><span class="kicker">Backup</span><h2>Leve seus dados para qualquer lugar</h2>
+                    <p class="muted-p">O arquivo <code>.json</code> guarda perfil, meus prompts, favoritos, campos preenchidos e fluxos. Guarde-o no seu computador, num pendrive ou na sua nuvem.</p></div>
+                <div class="cu-cols cu-two">
+                    <div class="cu-box">
+                        <h3><i class="fa-solid fa-download"></i> Baixar uma cópia</h3>
+                        <p class="ma-p" id="maUlt"></p>
+                        <div class="ma-resumo" id="maResumo"></div>
+                        <button type="button" class="btn primary" id="maExp"><i class="fa-solid fa-download"></i> Baixar meus dados</button>
+                        <p class="ma-p ma-warn"><i class="fa-solid fa-triangle-exclamation"></i> O arquivo pode ter informações do seu trabalho. Não compartilhe à toa.</p>
+                    </div>
+                    <div class="cu-box">
+                        <h3><i class="fa-solid fa-upload"></i> Subir uma cópia</h3>
+                        <p class="ma-p">Escolha um arquivo baixado antes nesta página. Você confere o conteúdo antes de confirmar.</p>
+                        <label class="btn ghost ma-file"><i class="fa-solid fa-file-import"></i> Escolher arquivo<input type="file" id="maFile" accept=".json,application/json"></label>
+                        <div class="ma-imp" id="maImp" hidden></div>
+                    </div>
+                </div>
+                <div class="ma-danger">
+                    <div><b>Apagar tudo deste navegador</b><span>Remove perfil, meus prompts, favoritos, campos e fluxos. Baixe uma cópia antes, se quiser guardar.</span></div>
+                    <button type="button" class="btn ghost" id="maDel"><i class="fa-solid fa-trash-can"></i> Apagar tudo</button>
+                </div>
+            </section>
+        </section>
+    </main>
+    <footer class="foot">
+        <span>Oficina de Prompts · <a href="../">IA e Engenharia de Prompt</a> · <a href="../../">Learning Fly</a></span>
+        <span>Seus dados ficam neste navegador. Limpar os dados do navegador apaga tudo: mantenha um backup.</span>
+        <span class="foot-dev">Desenvolvido por <a href="https://aleatorioehipersensivel.com.br/" target="_blank" rel="noopener">Vitor Krewer</a></span>
+    </footer>
+    <script src="../oficina/kit.js"></script>
+    <script src="../oficina/meus-dados.js"></script>
+    <script src="minha-area.js"></script>
+</body>
+</html>

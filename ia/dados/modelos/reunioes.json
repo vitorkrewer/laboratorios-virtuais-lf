@@ -185,7 +185,7 @@
      "texto": "Me ajude a conduzir uma reunião sobre: {{situacao}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Resultado que preciso: {{objetivo}}."
     },
     {

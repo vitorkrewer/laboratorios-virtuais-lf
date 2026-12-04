@@ -327,7 +327,7 @@
      "texto": "Respostas: {{respostas}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Quero descobrir: {{pergunta}}.",
      "se": "pergunta"
     },

@@ -10,7 +10,12 @@
     let SEC = [], P = [], BYID = {}, S, shown = PER, cur = null, lastFocus = null;
     const F = { q: '', s: 'todas' };
     const save = () => ST.set(S);
-    const trechos = p => { const out = []; (p.match(/\[[^\]]+\]/g) || []).forEach(m => { const k = m.slice(1, -1); if (!out.includes(k)) out.push(k); }); return out; };
+    /* trechos a preencher; marcadores em maiúsculas, como [VERIFICAR], são instruções para a IA e ficam como estão */
+    const marcador = k => /^[A-ZÀ-Ý0-9 ]+$/.test(k);
+    const trechos = p => { const out = []; (p.match(/\[[^\]]+\]/g) || []).forEach(m => { const k = m.slice(1, -1); if (!marcador(k) && !out.includes(k)) out.push(k); }); return out; };
+    /* perfil (ia/oficina/meus-dados.js): preenche trechos como [negócio], [público], [cidade] */
+    const MD = window.MeusDados || null;
+    const doPerfil = k => { if (!MD) return ''; const pf = MD.perfil(), id = MD.perfilDoTrecho(k); return pf.auto && id ? String(pf.campos[id] || '').trim() : ''; };
     const marca = t => esc(t).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>');
 
     function lista() {
@@ -55,7 +60,7 @@
     /* ---------- preencher ---------- */
     function montar(p) {
         const v = S.vals[p.id] || {};
-        return p.p.replace(/\[([^\]]+)\]/g, (m, k) => (v[k] || '').trim() || m);
+        return p.p.replace(/\[([^\]]+)\]/g, (m, k) => marcador(k) ? m : k in v ? (String(v[k]).trim() || m) : (doPerfil(k) || m));
     }
     function prev() { $('#mpPrev').innerHTML = marca(montar(cur)); }
     function openFill(p) {
@@ -64,8 +69,8 @@
         $('#mpMT').textContent = p.t;
         $('#mpFields').innerHTML = trechos(p.p).map((k, i) => {
             const longo = /cole|texto|lista|anota|descri|dados|relato|mensagem|e-mail|resum|c[oó]digo|perguntas|respostas|gastos|tarefas/i.test(k);
-            const id = 'mpf' + i, val = esc(v[k] || '');
-            return '<label class="mp-f" for="' + id + '"><span>' + esc(k) + '</span>' + (longo ? '<textarea id="' + id + '" data-k="' + esc(k) + '" rows="3">' + val + '</textarea>' : '<input id="' + id + '" type="text" data-k="' + esc(k) + '" value="' + val + '" autocomplete="off">') + '</label>';
+            const id = 'mpf' + i, pf = k in v ? '' : doPerfil(k), val = esc(k in v ? v[k] : pf);
+            return '<label class="mp-f" for="' + id + '"><span>' + esc(k) + (pf ? ' <em class="mp-pf"><i class="fa-solid fa-id-card"></i> do seu perfil</em>' : '') + '</span>' + (longo ? '<textarea id="' + id + '" data-k="' + esc(k) + '" rows="3">' + val + '</textarea>' : '<input id="' + id + '" type="text" data-k="' + esc(k) + '" value="' + val + '" autocomplete="off">') + '</label>';
         }).join('');
         prev();
         $('#mpModal').hidden = false; document.body.classList.add('mp-lock');
@@ -88,13 +93,13 @@
     }
     function start() {
         S = ST.get({ fav: [], vals: {} }); S.fav = (S.fav || []).filter(id => BYID[id]); S.vals = S.vals || {};
-        $('#mpStats').innerHTML = '<span><b>' + P.length + '</b> prompts</span><span><b>' + SEC.length + '</b> seções</span><span><b>' + P.filter(p => p.p.includes('[')).length + '</b> com campos para preencher</span>';
+        $('#mpStats').innerHTML = '<span><b>' + P.length + '</b> prompts</span><span><b>' + SEC.length + '</b> seções</span><span><b>' + P.filter(p => trechos(p.p).length).length + '</b> com campos para preencher</span>';
         $('#mpQ').addEventListener('input', e => { F.q = e.target.value; shown = PER; renderList(); });
         $('#mpSecs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; F.s = b.dataset.s; shown = PER; setHash(); renderList(); });
         $('#mpMore').addEventListener('click', () => { shown += PER; renderList(); });
         $('#mpGrid').addEventListener('click', e => {
             const c = e.target.closest('[data-copy]'), f = e.target.closest('[data-fill]'), fv = e.target.closest('[data-fav]');
-            if (c) { const p = BYID[c.dataset.copy]; K.copy(montar(p), p.p.includes('[') ? 'Copiado. Troque os [trechos] antes de enviar.' : 'Prompt copiado. Cole numa conversa nova com a IA.'); }
+            if (c) { const t = montar(BYID[c.dataset.copy]); K.copy(t, trechos(t).length ? 'Copiado. Troque os [trechos] antes de enviar.' : 'Prompt copiado. Cole numa conversa nova com a IA.'); }
             else if (f) openFill(BYID[f.dataset.fill]);
             else if (fv) {
                 const id = fv.dataset.fav, i = S.fav.indexOf(id);
@@ -108,14 +113,19 @@
         $('#mpFields').addEventListener('input', e => {
             const k = e.target.dataset.k; if (!cur || !k) return;
             S.vals[cur.id] = S.vals[cur.id] || {}; S.vals[cur.id][k] = e.target.value;
-            if (!Object.values(S.vals[cur.id]).some(x => x.trim())) delete S.vals[cur.id];
             save(); prev();
         });
         $('#mpMCopy').addEventListener('click', () => {
             const t = montar(cur);
-            K.copy(t, /\[[^\]]+\]/.test(t) ? 'Copiado. Ainda há [trechos] para completar.' : 'Prompt copiado. Cole numa conversa nova com a IA.');
+            K.copy(t, trechos(t).length ? 'Copiado. Ainda há [trechos] para completar.' : 'Prompt copiado. Cole numa conversa nova com a IA.');
         });
         $('#mpMClear').addEventListener('click', () => { delete S.vals[cur.id]; save(); openFill(cur); });
+        const gs = $('#mpMSave');
+        if (gs) { gs.hidden = !MD; gs.addEventListener('click', () => {
+            const sc = SEC.find(x => x.id === cur.s);
+            MD.guardarPrompt({ titulo: cur.t, texto: montar(cur), pasta: sc.titulo, origem: { tipo: '1001', ref: 'nº ' + cur._i, link: location.pathname + '#p=' + cur.id } });
+            K.toast('Guardado em Minha área > Meus prompts.');
+        }); }
         $('#mpClose').addEventListener('click', closeFill);
         $('#mpModal').addEventListener('click', e => { if (e.target.id === 'mpModal') closeFill(); });
         document.addEventListener('keydown', e => {
@@ -129,6 +139,7 @@
         });
         window.addEventListener('hashchange', route);
         route();
+        if (MD) MD.lembrete('../');
     }
     K.loadJSON('../dados/1001/prompts.json').then(d => {
         SEC = d.secoes; P = d.prompts;

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliador de prompt: o que falta no seu pedido | Learning Fly</title>
+    <meta name="description" content="Cole um prompt e veja na hora o que ele tem e o que falta: tarefa, contexto, público, objetivo, formato, tom, papel, exemplos, restrições e verificação. Com nota, alertas de dados sensíveis e versão melhorada. A análise acontece no seu navegador.">
+    <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/engine/engine.css">
+    <script src="../../shared/engine/theme.js"></script>
+    <link rel="stylesheet" href="../oficina/oficina.css">
+</head>
+<body class="gp-page">
+    <header class="topbar">
+        <a class="hub-link" href="../oficina/" title="Voltar à Oficina de Prompts"><i class="fa-solid fa-arrow-left"></i><span>Oficina</span></a>
+        <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Avaliador de prompt</strong><span>Oficina de Prompts</span></div></a>
+        <nav class="main-nav" aria-label="Ferramentas">
+            <a href="../biblioteca/" title="Biblioteca"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
+            <a href="../1001/" title="1001 prompts"><i class="fa-solid fa-bolt"></i><span>1001 prompts</span></a>
+            <a href="../fluxos/" title="Fluxos"><i class="fa-solid fa-diagram-next"></i><span>Fluxos</span></a>
+            <a href="./" class="on" title="Avaliador"><i class="fa-solid fa-gauge-high"></i><span>Avaliador</span></a>
+            <a href="../construtor/" title="Passo a passo"><i class="fa-solid fa-shoe-prints"></i><span>Passo a passo</span></a>
+            <a href="../como-usar/" title="Como usar"><i class="fa-solid fa-compass"></i><span>Como usar</span></a>
+            <a href="../minha-area/" title="Minha área"><i class="fa-solid fa-user"></i><span>Minha área</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div class="page-head gp-head">
+                <span class="eyebrow"><i class="fa-solid fa-gauge-high"></i> Oficina de Prompts</span>
+                <h1>Avaliador de prompt</h1>
+                <p>Cole um prompt que você escreveu e veja o que ele tem e o que falta para a IA entender bem o pedido. A análise é feita por regras simples, <strong>aqui no seu navegador</strong>: o texto não é enviado a lugar nenhum. A nota é um guia, não uma garantia de boa resposta.</p>
+            </div>
+            <div class="av-wrap">
+                <div class="av-left">
+                    <div class="gp-card">
+                        <div class="av-lh"><h3><i class="fa-solid fa-pen"></i>Seu prompt</h3>
+                            <div class="av-ex" role="group" aria-label="Exemplos para testar"><span>Testar com:</span><button type="button" class="btn small ghost" data-ex="0">fraco</button><button type="button" class="btn small ghost" data-ex="1">médio</button><button type="button" class="btn small ghost" data-ex="2">bom</button></div></div>
+                        <label for="avTxt" class="av-sr">Prompt para avaliar</label>
+                        <textarea id="avTxt" rows="14" placeholder="Cole aqui o seu prompt. Ex.: Escreva um e-mail para o meu cliente pedindo o pagamento atrasado..."></textarea>
+                        <div class="av-cnt" id="avCnt" aria-live="polite"></div>
+                        <div class="gp-actions">
+                            <button type="button" class="btn primary" id="avCopy"><i class="fa-regular fa-copy"></i> Copiar</button>
+                            <button type="button" class="btn small" id="avSave"><i class="fa-solid fa-bookmark"></i> Guardar</button>
+                            <button type="button" class="btn small ghost" id="avClear"><i class="fa-solid fa-eraser"></i> Limpar</button>
+                        </div>
+                    </div>
+                    <details class="gp-card av-melhor" id="avMelhorBox">
+                        <summary><i class="fa-solid fa-wand-magic-sparkles"></i> Versão melhorada <span>com as partes que faltam para você completar</span></summary>
+                        <pre id="avMelhor"></pre>
+                        <div class="gp-actions"><button type="button" class="btn small primary" id="avMCopy"><i class="fa-regular fa-copy"></i> Copiar versão melhorada</button><button type="button" class="btn small ghost" id="avMUse"><i class="fa-solid fa-arrow-up"></i> Levar para o editor</button></div>
+                    </details>
+                </div>
+                <div class="av-right" aria-live="polite">
+                    <div class="gp-card av-score" id="avScore"></div>
+                    <div class="gp-card" id="avAlerts" hidden></div>
+                    <div class="gp-card"><h3><i class="fa-solid fa-list-check"></i>As 10 partes de um bom pedido</h3><div class="av-list" id="avList"></div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="foot">
+        <span>Oficina de Prompts · <a href="../">IA e Engenharia de Prompt</a> · <a href="../../">Learning Fly</a></span>
+        <span>A análise acontece no seu navegador. O último texto fica salvo só aqui.</span>
+        <span class="foot-dev">Desenvolvido por <a href="https://aleatorioehipersensivel.com.br/" target="_blank" rel="noopener">Vitor Krewer</a></span>
+    </footer>
+    <script src="../oficina/kit.js"></script>
+    <script src="../oficina/meus-dados.js"></script>
+    <script src="avaliador.js"></script>
+</body>
+</html>

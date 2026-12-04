@@ -1,0 +1,416 @@
+{
+  "sobre": "Fluxos encadeados da Oficina de Prompts: cada etapa abre um modelo da Biblioteca; a resposta da IA colada numa etapa vira contexto das seguintes.",
+  "fluxos": [
+    {
+      "id": "lancamento",
+      "area": "Marketing e publicidade",
+      "icone": "fa-rocket",
+      "cor": "#f472b6",
+      "titulo": "Lançar um produto no digital",
+      "descricao": "Do cliente à campanha: quem compra, o que dizer, o plano de lançamento, os anúncios e os e-mails, com checagem ética no fim.",
+      "resultado": "Persona, posicionamento, cronograma de lançamento, anúncios e régua de e-mails coerentes entre si.",
+      "etapas": [
+        {
+          "modelo": "mkt-digital/md-persona",
+          "titulo": "Persona a partir de dados reais",
+          "objetivo": "Definir para quem é o produto, separando dado de hipótese."
+        },
+        {
+          "modelo": "mkt-digital/md-posicionamento",
+          "titulo": "Posicionamento e mensagens-chave",
+          "objetivo": "Transformar a persona em uma mensagem principal e três pilares."
+        },
+        {
+          "modelo": "mkt-digital/md-lancamento",
+          "titulo": "Plano de lançamento digital",
+          "objetivo": "Planejar o antes, o durante e o depois do lançamento."
+        },
+        {
+          "modelo": "trafego/tp-meta-ads",
+          "titulo": "Variações de anúncio para redes sociais",
+          "objetivo": "Criar anúncios com ângulos diferentes, usando os pilares de mensagem."
+        },
+        {
+          "modelo": "crm-email/ce-regua",
+          "titulo": "Régua de relacionamento",
+          "objetivo": "Montar a sequência de e-mails para quem se cadastrou."
+        },
+        {
+          "modelo": "publicidade/pb-checagem",
+          "titulo": "Checagem ética e legal de uma peça",
+          "objetivo": "Revisar as peças principais antes de publicar."
+        }
+      ]
+    },
+    {
+      "id": "conteudo-seo",
+      "area": "Marketing e publicidade",
+      "icone": "fa-magnifying-glass-chart",
+      "cor": "#38bdf8",
+      "titulo": "Estratégia de conteúdo e SEO",
+      "descricao": "Das palavras-chave ao calendário: clusters, briefing de artigo, revisão da página e reaproveitamento nas redes.",
+      "resultado": "Mapa de temas, briefing pronto para o redator, página revisada e calendário do mês.",
+      "etapas": [
+        {
+          "modelo": "mkt-digital/md-seo-palavras",
+          "titulo": "Pesquisa de palavras-chave e clusters",
+          "objetivo": "Organizar as palavras-chave em clusters por intenção."
+        },
+        {
+          "modelo": "mkt-digital/md-briefing-seo",
+          "titulo": "Briefing de artigo otimizado para SEO",
+          "objetivo": "Escrever o briefing do artigo prioritário."
+        },
+        {
+          "modelo": "mkt-digital/md-onpage",
+          "titulo": "Revisar SEO de uma página",
+          "objetivo": "Revisar a página publicada ou a página que vai receber o tráfego."
+        },
+        {
+          "modelo": "mkt-digital/md-calendario",
+          "titulo": "Calendário editorial do mês",
+          "objetivo": "Distribuir os temas no calendário do mês."
+        },
+        {
+          "modelo": "redes/rs-reaproveitar",
+          "titulo": "Transformar um conteúdo em vários",
+          "objetivo": "Transformar o artigo em conteúdos para as redes."
+        }
+      ]
+    },
+    {
+      "id": "campanha",
+      "area": "Marketing e publicidade",
+      "icone": "fa-lightbulb",
+      "cor": "#facc15",
+      "titulo": "Campanha de agência, do briefing à apresentação",
+      "descricao": "O caminho de um job: briefing, pesquisa, conceito, títulos, roteiro, checagem e defesa para o cliente.",
+      "resultado": "Briefing validado, conceito com assinatura, peças principais e roteiro de apresentação.",
+      "etapas": [
+        {
+          "modelo": "publicidade/pb-briefing",
+          "titulo": "Briefing de campanha",
+          "objetivo": "Transformar o pedido do cliente em briefing completo."
+        },
+        {
+          "modelo": "publicidade/pb-pesquisa-criativa",
+          "titulo": "Pesquisa para a criação",
+          "objetivo": "Levantar códigos da categoria e tensões do público."
+        },
+        {
+          "modelo": "publicidade/pb-conceito",
+          "titulo": "Conceito criativo e grande ideia",
+          "objetivo": "Abrir três caminhos criativos e escolher um."
+        },
+        {
+          "modelo": "publicidade/pb-titulos",
+          "titulo": "Títulos e chamadas publicitárias",
+          "objetivo": "Gerar títulos para o caminho escolhido."
+        },
+        {
+          "modelo": "publicidade/pb-roteiro-video",
+          "titulo": "Roteiro de filme publicitário",
+          "objetivo": "Escrever o roteiro do filme principal."
+        },
+        {
+          "modelo": "publicidade/pb-checagem",
+          "titulo": "Checagem ética e legal de uma peça",
+          "objetivo": "Checar as peças pelo CDC e pelo CONAR."
+        },
+        {
+          "modelo": "publicidade/pb-defesa",
+          "titulo": "Apresentação e defesa criativa",
+          "objetivo": "Montar o roteiro da apresentação ao cliente."
+        }
+      ]
+    },
+    {
+      "id": "trafego",
+      "area": "Marketing e publicidade",
+      "icone": "fa-bullseye",
+      "cor": "#fb923c",
+      "titulo": "Montar e otimizar tráfego pago",
+      "descricao": "Das contas ao relatório: quanto pagar por cliente, públicos, estrutura, anúncios, rastreamento e diagnóstico.",
+      "resultado": "CPA máximo, estrutura de campanhas, anúncios, padrão de UTMs e relatório mensal.",
+      "etapas": [
+        {
+          "modelo": "trafego/tp-unit",
+          "titulo": "Contas de CAC, LTV e ROAS",
+          "objetivo": "Calcular CAC, LTV e o CPA máximo."
+        },
+        {
+          "modelo": "trafego/tp-publicos",
+          "titulo": "Públicos e segmentação",
+          "objetivo": "Definir os públicos por etapa do funil."
+        },
+        {
+          "modelo": "trafego/tp-estrutura",
+          "titulo": "Estrutura de campanhas",
+          "objetivo": "Estruturar campanhas e dividir a verba."
+        },
+        {
+          "modelo": "trafego/tp-google-rsa",
+          "titulo": "Anúncio responsivo de pesquisa (Google Ads)",
+          "objetivo": "Escrever os anúncios de pesquisa."
+        },
+        {
+          "modelo": "trafego/tp-utm",
+          "titulo": "Padrão de UTMs e nomes",
+          "objetivo": "Padronizar o rastreamento."
+        },
+        {
+          "modelo": "trafego/tp-diagnostico",
+          "titulo": "Diagnóstico de campanha que piorou",
+          "objetivo": "Diagnosticar o que piorou depois das primeiras semanas."
+        },
+        {
+          "modelo": "trafego/tp-relatorio",
+          "titulo": "Relatório de performance para cliente",
+          "objetivo": "Fechar o mês com o relatório para o cliente."
+        }
+      ]
+    },
+    {
+      "id": "discovery",
+      "area": "Produto",
+      "icone": "fa-cubes",
+      "cor": "#34d399",
+      "titulo": "Da descoberta à entrega (product owner)",
+      "descricao": "Objetivo, entrevistas, síntese, experimento, histórias, critérios de aceitação e notas de versão.",
+      "resultado": "Objetivo de produto, aprendizados de discovery, histórias prontas para a sprint e comunicação da entrega.",
+      "etapas": [
+        {
+          "modelo": "produto/po-objetivo",
+          "titulo": "Visão e objetivo de produto",
+          "objetivo": "Escolher o objetivo de produto do ciclo."
+        },
+        {
+          "modelo": "produto/po-entrevista",
+          "titulo": "Roteiro de entrevista de discovery",
+          "objetivo": "Preparar as entrevistas com usuários."
+        },
+        {
+          "modelo": "produto/po-sintese",
+          "titulo": "Síntese de entrevistas e feedbacks",
+          "objetivo": "Sintetizar o que as entrevistas mostraram."
+        },
+        {
+          "modelo": "produto/po-experimento",
+          "titulo": "Hipótese e experimento",
+          "objetivo": "Testar a solução mais promissora antes de construir."
+        },
+        {
+          "modelo": "produto/po-historias",
+          "titulo": "Histórias de usuário a partir de um requisito",
+          "objetivo": "Quebrar a solução validada em histórias de usuário."
+        },
+        {
+          "modelo": "produto/po-criterios",
+          "titulo": "Critérios de aceitação em Gherkin",
+          "objetivo": "Escrever os critérios de aceitação da primeira história."
+        },
+        {
+          "modelo": "produto/po-release",
+          "titulo": "Notas de versão para usuários",
+          "objetivo": "Comunicar a entrega aos usuários."
+        }
+      ]
+    },
+    {
+      "id": "backlog",
+      "area": "Produto",
+      "icone": "fa-layer-group",
+      "cor": "#2dd4bf",
+      "titulo": "Organizar backlog e roadmap",
+      "descricao": "Quebrar o épico, priorizar com critério, montar o roadmap por resultados e comunicar as escolhas.",
+      "resultado": "Backlog fatiado e priorizado, roadmap agora/próximo/depois e mensagem para stakeholders.",
+      "etapas": [
+        {
+          "modelo": "produto/po-refinar",
+          "titulo": "Refinar e quebrar um épico",
+          "objetivo": "Quebrar o épico em entregas pequenas."
+        },
+        {
+          "modelo": "produto/po-priorizar",
+          "titulo": "Priorizar o backlog",
+          "objetivo": "Priorizar os itens com um método explícito."
+        },
+        {
+          "modelo": "produto/po-roadmap",
+          "titulo": "Roadmap por resultados",
+          "objetivo": "Montar o roadmap por problemas e resultados."
+        },
+        {
+          "modelo": "produto/po-stakeholders",
+          "titulo": "Comunicar com stakeholders",
+          "objetivo": "Comunicar o que entra e o que fica de fora."
+        }
+      ]
+    },
+    {
+      "id": "negocio",
+      "area": "Negócios e carreira",
+      "icone": "fa-store",
+      "cor": "#4ade80",
+      "titulo": "Tirar um negócio do papel",
+      "descricao": "Validar a ideia, planejar, calcular o preço, definir a proposta de valor e os primeiros 90 dias.",
+      "resultado": "Ideia testada, plano de uma página, preço calculado e plano de 90 dias.",
+      "etapas": [
+        {
+          "modelo": "empreender/em-validar",
+          "titulo": "Validar uma ideia de negócio",
+          "objetivo": "Testar a ideia antes de investir."
+        },
+        {
+          "modelo": "negocios/plano-negocio",
+          "titulo": "Plano de negócio simples",
+          "objetivo": "Organizar o plano de negócio simples."
+        },
+        {
+          "modelo": "negocios/preco",
+          "titulo": "Calcular o preço de venda",
+          "objetivo": "Calcular o preço de venda."
+        },
+        {
+          "modelo": "marketing/mk-proposta-valor",
+          "titulo": "Proposta de valor em uma frase",
+          "objetivo": "Escrever a proposta de valor."
+        },
+        {
+          "modelo": "empreender/em-plano-90",
+          "titulo": "Plano de 90 dias para o negócio",
+          "objetivo": "Planejar os primeiros 90 dias."
+        }
+      ]
+    },
+    {
+      "id": "vaga",
+      "area": "Negócios e carreira",
+      "icone": "fa-user-tie",
+      "cor": "#a3e635",
+      "titulo": "Candidatar-se a uma vaga",
+      "descricao": "Currículo adaptado, perfil do LinkedIn, simulação de entrevista e negociação da proposta.",
+      "resultado": "Currículo e carta para a vaga, perfil atualizado, respostas treinadas e argumentos de negociação.",
+      "etapas": [
+        {
+          "modelo": "escrita/curriculo",
+          "titulo": "Currículo e carta de apresentação",
+          "objetivo": "Adaptar o currículo e a carta à vaga."
+        },
+        {
+          "modelo": "carreira/linkedin",
+          "titulo": "Perfil do LinkedIn",
+          "objetivo": "Alinhar o perfil do LinkedIn ao currículo."
+        },
+        {
+          "modelo": "carreira/simular-entrevista",
+          "titulo": "Simular uma entrevista de emprego",
+          "objetivo": "Treinar a entrevista com feedback."
+        },
+        {
+          "modelo": "carreira/negociar-salario",
+          "titulo": "Preparar uma negociação de salário",
+          "objetivo": "Preparar a negociação da proposta."
+        }
+      ]
+    },
+    {
+      "id": "prova",
+      "area": "Estudos e ensino",
+      "icone": "fa-graduation-cap",
+      "cor": "#22d3ee",
+      "titulo": "Estudar para uma prova",
+      "descricao": "Plano de estudos, explicações sob medida, perguntas de revisão e um tutor para os pontos difíceis.",
+      "resultado": "Plano com datas, resumos dos temas difíceis e rodadas de revisão.",
+      "etapas": [
+        {
+          "modelo": "estudos/plano-estudos",
+          "titulo": "Plano de estudos",
+          "objetivo": "Montar o plano até a data da prova."
+        },
+        {
+          "modelo": "estudos/explicar",
+          "titulo": "Explicar um assunto do jeito certo para mim",
+          "objetivo": "Entender os temas mais difíceis do plano."
+        },
+        {
+          "modelo": "estudos/revisar-perguntas",
+          "titulo": "Revisar com perguntas",
+          "objetivo": "Revisar com perguntas."
+        },
+        {
+          "modelo": "estudos/tutor",
+          "titulo": "Tutor que não entrega a resposta",
+          "objetivo": "Resolver exercícios com ajuda, sem receber a resposta pronta."
+        }
+      ]
+    },
+    {
+      "id": "aula",
+      "area": "Estudos e ensino",
+      "icone": "fa-chalkboard-user",
+      "cor": "#818cf8",
+      "titulo": "Planejar uma aula completa",
+      "descricao": "Sequência didática, explicação do conceito central, exercícios graduados e slides.",
+      "resultado": "Plano da sequência, explicação, lista de exercícios e roteiro de slides alinhados.",
+      "etapas": [
+        {
+          "modelo": "aulas/au-sequencia",
+          "titulo": "Sequência didática",
+          "objetivo": "Planejar a sequência didática."
+        },
+        {
+          "modelo": "aulas/au-explicacao",
+          "titulo": "Explicar um conceito difícil",
+          "objetivo": "Preparar a explicação do conceito central."
+        },
+        {
+          "modelo": "aulas/au-exercicios",
+          "titulo": "Lista de exercícios graduada",
+          "objetivo": "Criar a lista de exercícios graduada."
+        },
+        {
+          "modelo": "aulas/au-slides",
+          "titulo": "Roteiro de slides",
+          "objetivo": "Montar o roteiro de slides."
+        }
+      ]
+    },
+    {
+      "id": "projeto",
+      "area": "Trabalho",
+      "icone": "fa-diagram-project",
+      "cor": "#fbbf24",
+      "titulo": "Conduzir um projeto",
+      "descricao": "Kickoff, cronograma, riscos, relatórios de status e retrospectiva no fim.",
+      "resultado": "Apresentação de início, cronograma, mapa de riscos, status semanal e lições aprendidas.",
+      "etapas": [
+        {
+          "modelo": "reunioes/re-kickoff",
+          "titulo": "Apresentação de início de projeto",
+          "objetivo": "Preparar a reunião de início do projeto."
+        },
+        {
+          "modelo": "reunioes/re-cronograma",
+          "titulo": "Cronograma de projeto",
+          "objetivo": "Montar o cronograma."
+        },
+        {
+          "modelo": "reunioes/re-riscos",
+          "titulo": "Mapa de riscos do projeto",
+          "objetivo": "Mapear os riscos e as respostas."
+        },
+        {
+          "modelo": "reunioes/re-status",
+          "titulo": "Relatório de status do projeto",
+          "objetivo": "Escrever o relatório de status."
+        },
+        {
+          "modelo": "reunioes/re-retrospectiva",
+          "titulo": "Retrospectiva de projeto ou sprint",
+          "objetivo": "Conduzir a retrospectiva no fim."
+        }
+      ]
+    }
+  ]
+}

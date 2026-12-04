@@ -658,7 +658,7 @@
      "texto": "Crie uma pesquisa de satisfação curta para clientes de {{negocio}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Quero descobrir: {{objetivo}}.",
      "se": "objetivo"
     },

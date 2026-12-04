@@ -18,7 +18,7 @@
       "porque": "Dá à IA o que ela não tem como saber: a sua situação, os detalhes, o que já foi feito. Sem contexto, ela responde para uma pessoa média imaginária.",
       "estude": {
         "href": "../dia-a-dia/#/teoria/contexto",
-        "titulo": "Contexto, público e objetivo"
+        "titulo": "Contexto: quem, para quem e para quê"
       }
     },
     "tarefa": {
@@ -28,7 +28,7 @@
       "porque": "Diz exatamente o que você quer, com um verbo claro (explique, escreva, compare, resuma). É a parte que mais muda o resultado.",
       "estude": {
         "href": "../dia-a-dia/#/teoria/primeiro-pedido",
-        "titulo": "O primeiro bom pedido"
+        "titulo": "Seu primeiro bom pedido"
       }
     },
     "publico": {
@@ -38,7 +38,7 @@
       "porque": "O mesmo assunto muda de palavras, exemplos e profundidade conforme quem vai ler. Dizer o que o leitor já sabe evita explicações demais ou de menos.",
       "estude": {
         "href": "../dia-a-dia/#/teoria/contexto",
-        "titulo": "Contexto, público e objetivo"
+        "titulo": "Contexto: quem, para quem e para quê"
       }
     },
     "objetivos": {
@@ -48,7 +48,7 @@
       "porque": "Dizer para que serve o resultado (e como saber se ficou bom) orienta o que a IA precisa desenvolver.",
       "estude": {
         "href": "../dia-a-dia/#/teoria/contexto",
-        "titulo": "Contexto, público e objetivo"
+        "titulo": "Contexto: quem, para quem e para quê"
       }
     },
     "conteudo": {
@@ -58,7 +58,7 @@
       "porque": "A lista do que deve entrar é o esqueleto. Quanto mais específica, menos a IA preenche com o que é comum.",
       "estude": {
         "href": "../dia-a-dia/#/teoria/contexto",
-        "titulo": "Contexto, público e objetivo"
+        "titulo": "Contexto: quem, para quem e para quê"
       }
     },
     "exemplos": {
@@ -68,7 +68,7 @@
       "porque": "Um ou dois exemplos do que você quer ensinam o padrão melhor que muitas palavras de descrição.",
       "estude": {
         "href": "../dia-a-dia/#/teoria/exemplos",
-        "titulo": "Mostrar exemplos"
+        "titulo": "Mostre um exemplo"
       }
     },
     "estrutura": {
@@ -89,6 +89,16 @@
       "estude": {
         "href": "../dia-a-dia/#/teoria/formato",
         "titulo": "Formato, tamanho e tom"
+      }
+    },
+    "estilo": {
+      "rotulo": "Estilo visual",
+      "icone": "fa-palette",
+      "cor": "#e879f9",
+      "porque": "Estilo, luz, cores e enquadramento descritos por características dão imagens mais próximas do que você imaginou, sem copiar artistas ou marcas.",
+      "estude": {
+        "href": "../dia-a-dia/#/teoria/fotos-voz",
+        "titulo": "Fotos, arquivos e voz"
       }
     },
     "formato": {
@@ -118,7 +128,7 @@
       "porque": "Quando o texto vai junto, a IA trabalha sobre ele em vez de \"lembrar\". Marcadores separam o material das instruções.",
       "estude": {
         "href": "../trabalho/#/teoria/documentos-longos",
-        "titulo": "Documentos longos"
+        "titulo": "Documentos longos: pergunte ao texto"
       }
     },
     "processo": {
@@ -128,7 +138,7 @@
       "porque": "Pedidos grandes saem melhores em etapas: plano primeiro, depois uma parte por vez, com você conferindo no meio.",
       "estude": {
         "href": "../avancado/#/teoria/decompor",
-        "titulo": "Decompor tarefas"
+        "titulo": "Decompor tarefas e encadear prompts"
       }
     },
     "restricoes": {
@@ -148,7 +158,7 @@
       "porque": "Pedir uma revisão com critérios antes da entrega faz a IA achar erros que passariam. A conferência final continua sendo sua.",
       "estude": {
         "href": "../avancado/#/teoria/autocritica",
-        "titulo": "Autocrítica e revisão"
+        "titulo": "Autocrítica, revisão e votação"
       }
     },
     "seguranca": {

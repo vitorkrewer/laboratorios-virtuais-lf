@@ -241,7 +241,7 @@
      "texto": "Resuma o texto que vou colar {{tamanho}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Foque em: {{foco}}.",
      "se": "foco"
     },

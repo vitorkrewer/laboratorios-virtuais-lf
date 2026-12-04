@@ -430,7 +430,7 @@
      "texto": "Monte o plano de mídia de {{campanha}}, com {{verba}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Objetivo: {{objetivo}}.",
      "se": "objetivo"
     },
@@ -618,7 +618,7 @@
      "texto": "Resultados: {{dados}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Meta combinada: {{meta}}.",
      "se": "meta"
     },

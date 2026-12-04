@@ -813,7 +813,7 @@
      "texto": "Dados: {{dados}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Objetivo do site: {{objetivo}}.",
      "se": "objetivo"
     },

@@ -361,7 +361,7 @@
      "texto": "Priorize estes itens do backlog usando {{metodo}}: {{itens}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Objetivo de produto: {{objetivo}}.",
      "se": "objetivo"
     },
@@ -514,7 +514,7 @@
      "se": "perfil"
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Hipótese: {{hipotese}}.",
      "se": "hipotese"
     },
@@ -586,7 +586,7 @@
      "texto": "Anotações: {{notas}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Pergunta de pesquisa: {{pergunta}}.",
      "se": "pergunta"
     },

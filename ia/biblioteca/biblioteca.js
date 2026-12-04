@@ -17,6 +17,9 @@
     const nivelLabel = id => (IDX.niveis.find(n => n.id === id) || { rotulo: id }).rotulo;
     const keyOf = m => m.colecao + '/' + m.id;
     const save = () => ST.set(S);
+    /* perfil e "Meus prompts" (ia/oficina/meus-dados.js); páginas que reaproveitam a biblioteca sem esse arquivo seguem funcionando */
+    const MD = window.MeusDados || null;
+    const AREA = (CFG.metaRoot || '../') + 'minha-area/';
 
     /* ---------- lista ---------- */
     function card(m) {
@@ -90,6 +93,29 @@
             '<p class="bl-guia-f">Na dúvida, toque em <strong>Exemplo</strong> para ver o modelo preenchido. Depois de enviar, confira a resposta: <a href="' + COMO + '">como usar prompts, passo a passo</a>.</p></div></details>';
     }
     function stateOf(m) { const k = keyOf(m); S.vals[k] = S.vals[k] || {}; S.opts[k] = S.opts[k] || {}; return { vals: S.vals[k], opts: S.opts[k] }; }
+    /* barra do perfil acima do formulário */
+    function perfilIds(m) { return MD ? m.ids.filter(id => MD.perfilDoCampo(m.F[id])) : []; }
+    function renderPerfil() {
+        const box = $('#blPerfil'); if (!box) return;
+        const ids = perfilIds(cur); if (!ids.length) { box.hidden = true; return; }
+        const k = keyOf(cur), pf = MD.perfil(), st = stateOf(cur);
+        const comValor = ids.filter(id => pf.campos[MD.perfilDoCampo(cur.F[id])]);
+        const aplic = (S.pf[k] || []).filter(id => String(st.vals[id] || '').trim());
+        const nomes = l => l.map(id => '<b>' + esc(cur.F[id].rotulo.replace(/ \(opcional\)$/, '')) + '</b>').join(', ');
+        box.hidden = false;
+        if (aplic.length) box.innerHTML = '<i class="fa-solid fa-id-card"></i><span>Preenchido com o seu perfil: ' + nomes(aplic) + '.</span><button type="button" class="btn small ghost" data-pf="undo">Desfazer</button><a class="btn small ghost" href="' + AREA + '#perfil">Editar perfil</a>';
+        else if (comValor.length) box.innerHTML = '<i class="fa-solid fa-id-card"></i><span>Seu perfil pode preencher: ' + nomes(comValor) + '.</span><button type="button" class="btn small" data-pf="apply">Usar meu perfil</button>';
+        else box.innerHTML = '<i class="fa-solid fa-id-card"></i><span>Crie seu perfil para preencher ' + nomes(ids) + ' automaticamente.</span><a class="btn small ghost" href="' + AREA + '#perfil">Criar perfil</a>';
+    }
+    function aplicarPerfil(forcar) {
+        const k = keyOf(cur), st = stateOf(cur);
+        if (!MD || (!forcar && S.pf[k])) return;
+        const pf = MD.perfil(); if (!forcar && !pf.auto) return;
+        if (forcar) pf.auto = true;
+        const feitos = [];
+        perfilIds(cur).forEach(id => { const v = String(pf.campos[MD.perfilDoCampo(cur.F[id])] || '').trim(); if (v && !String(st.vals[id] || '').trim()) { st.vals[id] = v; feitos.push(id); } });
+        if (feitos.length || forcar) { S.pf[k] = feitos; save(); }
+    }
     function renderForm() { const st = stateOf(cur); $('#gpForm').innerHTML = K.formHtml(cur, K.effective(cur, st.vals)); $('#gpOpts').innerHTML = K.praticasHtml(cur, st.opts); $('#gpOpts').hidden = !$('#gpOpts').innerHTML; }
     function render() {
         const st = stateOf(cur), r = K.compose(cur, st.vals, st.opts), text = K.toText(cur, r.blocks), a = K.analyze(cur, r.D, text);
@@ -101,7 +127,8 @@
     }
     function openModel(m) {
         cur = m;
-        renderModelHead(m); renderForm(); render();
+        renderModelHead(m); aplicarPerfil(false); renderForm(); renderPerfil(); render();
+        const gs = $('#gpSave'); if (gs) gs.hidden = !MD;
         const rel = ALL.filter(x => x.colecao === m.colecao && x !== m).slice(0, 4);
         $('#blRelated').innerHTML = rel.length ? '<div class="block-head"><span class="kicker">Mais em ' + esc(m._col.titulo) + '</span></div><div class="bl-grid">' + rel.map(card).join('') + '</div>' : '';
         $('#blList').hidden = true; $('#blModel').hidden = false; jump();
@@ -126,10 +153,12 @@
         const el = e.target, st = stateOf(cur);
         if (el.dataset.o) st.opts[el.dataset.o] = el.checked;
         else if (!K.readField($('#gpForm'), cur, el, st.vals)) return;
+        const k = keyOf(cur);
+        if (el.dataset.f && (S.pf[k] || []).includes(el.dataset.f)) { S.pf[k] = S.pf[k].filter(x => x !== el.dataset.f); renderPerfil(); }
         save(); render();
     }
     function start() {
-        S = ST.get({ vals: {}, opts: {}, view: 'ann' });
+        S = ST.get({ vals: {}, opts: {}, view: 'ann' }); S.pf = S.pf || {};
         $('#blQ').addEventListener('input', e => { F.q = e.target.value; renderList(); });
         $('#blLevel').addEventListener('change', e => { F.nivel = e.target.value; renderList(); });
         const setHash = () => history.replaceState(null, '', F.col !== 'todas' ? '#c=' + F.col : F.grupo !== 'todos' ? '#g=' + F.grupo : location.pathname);
@@ -149,10 +178,25 @@
         jump = K.mobileJump();
         $('#gpCopy').addEventListener('click', () => K.copy(render()));
         $('#gpDown').addEventListener('click', () => K.download('prompt-' + cur.id + '.md', render()));
-        $('#gpEx').addEventListener('click', () => { const st = stateOf(cur); Object.keys(st.vals).forEach(k => delete st.vals[k]); Object.assign(st.vals, JSON.parse(JSON.stringify(cur.exemplo || {}))); save(); renderForm(); render(); K.toast('Exemplo preenchido. Troque pelos seus dados.'); });
-        $('#gpClear').addEventListener('click', () => { const st = stateOf(cur); Object.keys(st.vals).forEach(k => delete st.vals[k]); save(); renderForm(); render(); });
+        $('#gpEx').addEventListener('click', () => { const st = stateOf(cur); Object.keys(st.vals).forEach(k => delete st.vals[k]); Object.assign(st.vals, JSON.parse(JSON.stringify(cur.exemplo || {}))); S.pf[keyOf(cur)] = []; save(); renderForm(); renderPerfil(); render(); K.toast('Exemplo preenchido. Troque pelos seus dados.'); });
+        $('#gpClear').addEventListener('click', () => { const st = stateOf(cur); Object.keys(st.vals).forEach(k => delete st.vals[k]); S.pf[keyOf(cur)] = []; save(); renderForm(); renderPerfil(); render(); });
+        const bp = $('#blPerfil');
+        if (bp) bp.addEventListener('click', e => {
+            const b = e.target.closest('[data-pf]'); if (!b || !cur) return;
+            const k = keyOf(cur), st = stateOf(cur);
+            if (b.dataset.pf === 'undo') { (S.pf[k] || []).forEach(id => { delete st.vals[id]; }); S.pf[k] = []; save(); }
+            else aplicarPerfil(true);
+            renderForm(); renderPerfil(); render();
+        });
+        const gs = $('#gpSave');
+        if (gs && MD) gs.addEventListener('click', () => {
+            const text = render(), a = K.analyze(cur, K.effective(cur, stateOf(cur).vals), text);
+            MD.guardarPrompt({ titulo: cur.titulo, texto: text, pasta: cur._col.titulo, origem: { tipo: 'biblioteca', ref: cur.titulo, link: location.pathname.replace(/[^/]*$/, '') + '#m=' + keyOf(cur) } });
+            K.toast(a.missing.length ? 'Guardado em Minha área. Ainda faltam campos essenciais.' : 'Guardado em Minha área > Meus prompts.');
+        });
         window.addEventListener('hashchange', route);
         route();
+        if (MD) MD.lembrete(CFG.metaRoot || '../');
     }
     Promise.all([K.loadJSON(DATA + 'indice.json'), K.loadJSON(META + 'partes.json'), K.loadJSON(META + 'praticas.json')]).then(([idx, partes, praticas]) => {
         if (CFG.metaRoot) Object.values(partes.partes || {}).forEach(p => { if (p.estude && /^\.\.\//.test(p.estude.href)) p.estude.href = CFG.metaRoot + p.estude.href.slice(3); });

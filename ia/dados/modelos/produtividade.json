@@ -178,7 +178,7 @@
      "texto": "Priorize esta lista de tarefas: {{lista}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Meu objetivo principal agora é: {{objetivo}}.",
      "se": "objetivo"
     },
@@ -640,7 +640,7 @@
      "texto": "Me ajude a decidir entre: A) {{opcao_a}} e B) {{opcao_b}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "O que mais importa para mim: {{importa}}.",
      "se": "importa"
     },

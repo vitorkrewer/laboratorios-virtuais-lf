@@ -336,7 +336,7 @@
      "texto": "Explique como usar o aplicativo {{app}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Quero: {{quero}}.",
      "se": "quero"
     },

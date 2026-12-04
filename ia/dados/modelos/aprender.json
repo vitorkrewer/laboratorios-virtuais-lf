@@ -359,7 +359,7 @@
      "texto": "Me ajude a ler e aproveitar: {{livro}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Objetivo: {{objetivo}}.",
      "se": "objetivo"
     },
@@ -421,7 +421,7 @@
      "texto": "Me ajude a escolher um curso de {{tema}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Objetivo: {{objetivo}}.",
      "se": "objetivo"
     },

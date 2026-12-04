@@ -28,6 +28,9 @@ Ferramentas para montar prompts do zero ao avançado, todas com o prompt **anota
 | Guia de ferramentas de IA | `ferramentas/` | todos | Claude Desktop, NotebookLM, Gemini, Cursor e Antigravity: recursos, primeiros passos, boas práticas, cuidados, regras para agentes, os prompts da coleção de cada ferramenta (endereço `#id`) e roteiros por público: concursos, advocacia, professores, saúde e psicologia (endereço `#p=id`) |
 | 1001 prompts prontos | `1001/` | todos | 1001 prompts curtos em 20 seções, com busca, favoritos (`localStorage`), cópia e formulário que transforma cada `[trecho]` em campo (endereços `#s=secao`, `#fav`, `#q=texto`, `#p=id`); dados em `dados/1001/prompts.json` (`secoes` e `prompts: [{ id, s, t, p }]`) |
 | Como usar prompts | `como-usar/` | todos | guia em 9 etapas: escolher, preencher, enviar, conferir (checklist), pedir ajustes (16 pedidos para copiar), proteger dados, guardar, prompts de imagem e erros comuns, com links para a teoria |
+| Fluxos encadeados | `fluxos/` | todos | 11 sequências de modelos da Biblioteca (lançamento, SEO, campanha, tráfego, discovery, backlog, negócio, vaga, prova, aula, projeto). Cada etapa abre o modelo, guarda a resposta aprovada e gera o contexto das etapas anteriores para colar junto do próximo prompt; baixa tudo em `.md` (endereço `#f=id`). Dados em `dados/fluxos.json` |
+| Avaliador de prompt | `avaliador/` | todos | analisa um prompt colado por regras, no navegador: 10 partes com peso (tarefa, contexto, objetivo, público, formato, tom, papel, exemplos, restrições, verificação), nota, alertas de dados sensíveis e trechos sem preencher, e versão melhorada (endereço `#m=id` abre um item de Meus prompts) |
+| Minha área | `minha-area/` | todos | perfil que preenche campos da Biblioteca e trechos dos 1001, Meus prompts (pastas, edição, cópia) e backup em arquivo `.json` com juntar ou substituir. Não há login: os dados ficam no `localStorage` |
 | Índice da teoria | `teoria/` | todos | os capítulos de todos os livros por volta, com busca, progresso e filtro por livro (endereço `#b=livro`); linkado no menu do hub e das páginas da Oficina |
 
 O código comum fica em `oficina/kit.js` (leitura dos modelos, formulário, composição, visão anotada, análise do que falta, cópia, download) e `oficina/oficina.css`.
@@ -89,6 +92,9 @@ ia/
 ├── biblioteca/           # Biblioteca de modelos
 ├── 1001/                 # 1001 prompts prontos (index.html e mil.js)
 ├── como-usar/            # guia: como usar prompts, passo a passo
+├── fluxos/               # fluxos encadeados (index.html e fluxos.js)
+├── avaliador/            # avaliador de prompt (index.html e avaliador.js)
+├── minha-area/           # perfil, meus prompts e backup (index.html e minha-area.js)
 ├── gerador/              # Gerador de Prompts Didáticos (index.html, gerador.js)
 ├── ferramentas/          # Guia de ferramentas de IA (index.html, ferramentas.js)
 ├── dia-a-dia/
@@ -144,3 +150,24 @@ Além do formato dos outros livros (callouts, quiz, KaTeX), os capítulos usam b
 - ` ```resposta `: resposta de exemplo da IA.
 
 Valores em reais devem ter espaço depois do cifrão (`R$ 50`) fora dos blocos de código, para não serem lidos como fórmula.
+
+## Dados do usuário e backup
+
+A Oficina não tem login. Tudo o que a pessoa guarda fica no `localStorage` do navegador, e `oficina/meus-dados.js` reúne as chaves:
+
+| Chave | Conteúdo |
+|---|---|
+| `ia.perfil.v1` | perfil (`campos`, `auto`) |
+| `ia.meus.v1` | Meus prompts (`itens: [{ id, titulo, texto, pasta, nota, origem, criado, atualizado }]`) |
+| `ia.1001.v1` | favoritos e trechos preenchidos dos 1001 |
+| `ia.biblioteca.v1` | campos e práticas de cada modelo da Biblioteca |
+| `ia.fluxos.v1` | respostas e etapas concluídas de cada fluxo |
+| `ia.avaliador.v1`, `ia.construtor.v1`, `ia.gerador.v2`, `jur.pecas.biblioteca.v1` | último texto do Avaliador, Construtor, Gerador e peças jurídicas |
+
+O backup é um arquivo `{ "app": "learningfly-oficina", "formato": 1, "exportadoEm", "dados": { "<chave>": valor } }`. Ao subir, o arquivo é validado (app, formato, tamanho, só chaves conhecidas e dados simples) e a pessoa escolhe **juntar** (o que já está no navegador tem prioridade; Meus prompts juntam por `id`, ficando o mais recente) ou **substituir**. Uma chave nova entra em `CHAVES`; uma mudança de estrutura sobe `FORMATO` e ganha conversão em `migrar()`.
+
+O perfil preenche um campo da Biblioteca quando o `id` do campo (e, em alguns casos, o rótulo) está na lista `bib` de `PERFIL`, e um trecho dos 1001 quando o texto entre colchetes está na lista `t1001`.
+
+## Validação automática
+
+`scripts/validar_oficina.py` (na raiz do repositório) confere índices, modelos, condições, exemplos montados, guias, links de capítulos e de modelos, 1001 prompts e fluxos. Roda no GitHub Actions a cada push em `ia/` ou `juridico/` (`.github/workflows/validar-oficina.yml`) e localmente com `python3 scripts/validar_oficina.py`.

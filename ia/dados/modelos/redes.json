@@ -139,7 +139,7 @@
      "texto": "Escreva uma legenda para o {{rede}} sobre: {{sobre}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Chamada para ação: {{acao}}.",
      "se": "acao"
     },
@@ -572,7 +572,7 @@
      "texto": "Escreva um post para o LinkedIn a partir desta experiência: {{experiencia}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Objetivo: {{objetivo}}.",
      "se": "objetivo"
     },

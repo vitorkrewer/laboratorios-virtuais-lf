@@ -538,7 +538,7 @@
      "texto": "Problema: {{problema}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "O que eu quero: {{quero}}."
     },
     {
@@ -799,7 +799,7 @@
      "texto": "Me ajude a responder esta mensagem: {{mensagem}}."
     },
     {
-     "parte": "objetivo",
+     "parte": "objetivos",
      "texto": "Meu objetivo: {{objetivo}}.",
      "se": "objetivo"
     },

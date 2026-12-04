@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluxos de prompts encadeados | Learning Fly</title>
+    <meta name="description" content="Fluxos de trabalho com IA em etapas: lançamento de produto, SEO, campanha de agência, tráfego pago, discovery de produto, backlog, negócio, vaga de emprego, estudos, aula e projeto. A resposta de cada etapa vira contexto da próxima.">
+    <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/engine/engine.css">
+    <script src="../../shared/engine/theme.js"></script>
+    <link rel="stylesheet" href="../oficina/oficina.css">
+</head>
+<body class="gp-page">
+    <header class="topbar">
+        <a class="hub-link" href="../oficina/" title="Voltar à Oficina de Prompts"><i class="fa-solid fa-arrow-left"></i><span>Oficina</span></a>
+        <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Fluxos encadeados</strong><span>Oficina de Prompts</span></div></a>
+        <nav class="main-nav" aria-label="Ferramentas">
+            <a href="../biblioteca/" title="Biblioteca"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
+            <a href="../1001/" title="1001 prompts"><i class="fa-solid fa-bolt"></i><span>1001 prompts</span></a>
+            <a href="./" class="on" title="Fluxos"><i class="fa-solid fa-diagram-next"></i><span>Fluxos</span></a>
+            <a href="../avaliador/" title="Avaliador"><i class="fa-solid fa-gauge-high"></i><span>Avaliador</span></a>
+            <a href="../construtor/" title="Passo a passo"><i class="fa-solid fa-shoe-prints"></i><span>Passo a passo</span></a>
+            <a href="../como-usar/" title="Como usar"><i class="fa-solid fa-compass"></i><span>Como usar</span></a>
+            <a href="../minha-area/" title="Minha área"><i class="fa-solid fa-user"></i><span>Minha área</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view" id="flList">
+            <div class="page-head gp-head">
+                <span class="eyebrow"><i class="fa-solid fa-diagram-next"></i> Oficina de Prompts</span>
+                <h1>Fluxos encadeados</h1>
+                <p>Trabalhos de verdade raramente cabem num prompt só. Cada fluxo é uma sequência de modelos da <a href="../biblioteca/">Biblioteca</a>: você abre o modelo da etapa, envia para a IA, cola aqui o que quer levar adiante e usa como <strong>contexto</strong> na etapa seguinte. Seu progresso fica salvo neste navegador.</p>
+                <div class="of-stats" id="flStats"></div>
+            </div>
+            <ol class="fl-how">
+                <li><b>1</b><span>Abra o modelo da etapa e preencha.</span></li>
+                <li><b>2</b><span>Envie para a IA, junto com o contexto das etapas anteriores.</span></li>
+                <li><b>3</b><span>Cole aqui a parte da resposta que você aprovou.</span></li>
+                <li><b>4</b><span>Siga para a próxima etapa. No fim, baixe tudo num documento.</span></li>
+            </ol>
+            <div id="flGrid"></div>
+        </section>
+        <section class="view" id="flView" hidden>
+            <a class="bl-back" href="./"><i class="fa-solid fa-arrow-left"></i> Todos os fluxos</a>
+            <div id="flHead"></div>
+            <div class="fl-steps" id="flSteps"></div>
+        </section>
+    </main>
+    <footer class="foot">
+        <span>Oficina de Prompts · <a href="../">IA e Engenharia de Prompt</a> · <a href="../../">Learning Fly</a></span>
+        <span>As respostas coladas ficam só neste navegador. Não cole dados sensíveis de clientes.</span>
+        <span class="foot-dev">Desenvolvido por <a href="https://aleatorioehipersensivel.com.br/" target="_blank" rel="noopener">Vitor Krewer</a></span>
+    </footer>
+    <script src="../oficina/kit.js"></script>
+    <script src="../oficina/meus-dados.js"></script>
+    <script src="fluxos.js"></script>
+</body>
+</html>
