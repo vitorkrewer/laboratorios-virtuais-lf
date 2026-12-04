@@ -1,0 +1,925 @@
+{
+ "id": "trafego",
+ "titulo": "Tráfego pago e performance",
+ "icone": "fa-bullseye",
+ "cor": "#fb923c",
+ "descricao": "Para gestores de tráfego e analistas de performance: anúncios de pesquisa e redes sociais, estrutura de campanhas, públicos, orçamento, testes, UTMs, métricas e relatórios.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Políticas e limites das plataformas mudam: confira na central de ajuda de cada uma antes de publicar.",
+ "modelos": [
+  {
+   "id": "tp-google-rsa",
+   "titulo": "Anúncio responsivo de pesquisa (Google Ads)",
+   "resumo": "Títulos e descrições dentro dos limites",
+   "nivel": "intermediario",
+   "tags": [
+    "google ads",
+    "anúncio",
+    "pesquisa",
+    "rsa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto ou serviço",
+     "tipo": "texto",
+     "placeholder": "Ex.: curso de inglês on-line para adultos",
+     "obrigatorio": true
+    },
+    {
+     "id": "palavras",
+     "rotulo": "Palavras-chave do grupo",
+     "tipo": "texto",
+     "placeholder": "Ex.: curso de inglês online, aprender inglês adulto",
+     "obrigatorio": true
+    },
+    {
+     "id": "diferenciais",
+     "rotulo": "Diferenciais e oferta reais",
+     "tipo": "area",
+     "placeholder": "Ex.: aula experimental grátis; professores certificados; a partir de R$ 189/mês",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "url",
+     "rotulo": "Página de destino",
+     "tipo": "texto",
+     "placeholder": "Ex.: site.com.br/ingles-adultos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como especialista em Google Ads."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um anúncio responsivo de pesquisa para {{produto}}, grupo de palavras-chave: {{palavras}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Diferenciais e oferta: {{diferenciais}}.{{#url}} Página: {{url}}.{{/url}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "15 títulos de até 30 caracteres e 4 descrições de até 90 caracteres, em tabela com a contagem de caracteres de cada um (incluindo espaços). Varie os ângulos: palavra-chave, benefício, oferta, prova, chamada para ação. Sugira quais títulos fixar na posição 1 e crie 2 caminhos de URL (paths) de até 15 caracteres."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Cada título deve fazer sentido sozinho, porque a plataforma combina em qualquer ordem. Nada de promessa que a página não cumpre, nem preço ou prazo que eu não informei."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Recontar os caracteres no final e corrigir o que passar do limite."
+    }
+   ],
+   "exemplo": {
+    "produto": "curso de inglês on-line para adultos",
+    "palavras": "curso de inglês online, aprender inglês adulto",
+    "diferenciais": "aula experimental grátis; professores certificados; a partir de R$ 189 por mês; horários à noite",
+    "url": "site.com.br/ingles-adultos"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/saidas-estruturadas",
+    "titulo": "Saídas estruturadas"
+   },
+   "dica": "Confira a contagem final: modelos de linguagem erram contagem de caracteres com frequência.",
+   "guia": {
+    "quando": "Ao criar ou renovar anúncios de um grupo de palavras-chave.",
+    "adaptar": [
+     "Um grupo de palavras por tema: os títulos ficam mais relevantes.",
+     "Troque os títulos com pior desempenho depois de algumas semanas."
+    ],
+    "erros": [
+     "Títulos que só funcionam juntos.",
+     "Confiar na contagem de caracteres sem conferir."
+    ]
+   }
+  },
+  {
+   "id": "tp-meta-ads",
+   "titulo": "Variações de anúncio para redes sociais",
+   "resumo": "Textos e ideias de criativo para testar",
+   "nivel": "intermediario",
+   "tags": [
+    "meta ads",
+    "anúncio",
+    "criativo",
+    "redes sociais"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto ou oferta",
+     "tipo": "texto",
+     "placeholder": "Ex.: tênis de corrida para iniciantes, frete grátis",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: mulheres de 25 a 45 que começaram a correr"
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "venda",
+       "rotulo": "venda",
+       "valor": "venda"
+      },
+      {
+       "id": "lead",
+       "rotulo": "cadastro",
+       "valor": "cadastro"
+      },
+      {
+       "id": "alcance",
+       "rotulo": "reconhecimento",
+       "valor": "reconhecimento"
+      }
+     ],
+     "padrao": "venda"
+    },
+    {
+     "id": "provas",
+     "rotulo": "Provas e informações reais",
+     "tipo": "area",
+     "placeholder": "Ex.: avaliação média 4,7; troca grátis em 30 dias",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como redator de performance para redes sociais."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Crie 6 variações de anúncio para {{produto}}, com objetivo de {{objetivo}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Provas e informações: {{provas}}.",
+     "se": "provas"
+    },
+    {
+     "parte": "formato",
+     "texto": "Cada variação com um ângulo diferente (dor, desejo, prova, objeção, novidade, comparação justa): texto principal com o gancho nas primeiras palavras, título curto, chamada para ação e a ideia do criativo (cena, texto na imagem, primeiros 3 segundos do vídeo). Termine com um plano de teste: o que comparar primeiro."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem antes e depois de corpo, sem apontar características pessoais do público ('você está acima do peso?'), sem promessas de resultado garantido."
+    }
+   ],
+   "exemplo": {
+    "produto": "tênis de corrida para iniciantes, com frete grátis",
+    "publico": "mulheres de 25 a 45 anos que começaram a correr",
+    "objetivo": "venda",
+    "provas": "avaliação média 4,7 em 2.300 avaliações; troca grátis em 30 dias"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   },
+   "dica": "As plataformas costumam reprovar textos que apontam atributos pessoais do leitor (saúde, aparência, finanças).",
+   "guia": {
+    "quando": "Para alimentar testes de criativo com ângulos realmente diferentes.",
+    "adaptar": [
+     "Teste ângulos antes de testar cores e detalhes.",
+     "Mantenha a promessa igual na página de destino."
+    ],
+    "erros": [
+     "Seis variações que dizem a mesma coisa.",
+     "Texto que fere as políticas de anúncio e é reprovado."
+    ]
+   }
+  },
+  {
+   "id": "tp-estrutura",
+   "titulo": "Estrutura de campanhas",
+   "resumo": "Campanhas, conjuntos, públicos e nomes",
+   "nivel": "avancado",
+   "tags": [
+    "estrutura de campanha",
+    "tráfego pago",
+    "funil",
+    "orçamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "Negócio e objetivo",
+     "tipo": "texto",
+     "placeholder": "Ex.: e-commerce de móveis, vender sofás e mesas",
+     "obrigatorio": true
+    },
+    {
+     "id": "verba",
+     "rotulo": "Verba mensal",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 20 mil",
+     "obrigatorio": true
+    },
+    {
+     "id": "plataformas",
+     "rotulo": "Plataformas",
+     "tipo": "checks",
+     "opcoes": [
+      "Google Ads",
+      "Meta (Facebook e Instagram)",
+      "TikTok Ads",
+      "LinkedIn Ads"
+     ],
+     "padrao": [
+      "Google Ads",
+      "Meta (Facebook e Instagram)"
+     ]
+    },
+    {
+     "id": "dados",
+     "rotulo": "Dados atuais",
+     "tipo": "area",
+     "placeholder": "Ex.: ticket médio R$ 2.400; taxa de conversão do site 0,8%; base de 30 mil clientes",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como gestor de tráfego sênior."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Proponha a estrutura de campanhas para {{negocio}}, com verba de {{verba}}, em: {{plataformas|virgula}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Dados atuais: {{dados}}.",
+     "se": "dados"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada plataforma: campanhas por etapa do funil, objetivo, públicos (frios, semelhantes, remarketing, base), divisão da verba em % e em reais, criativos necessários e critérios para escalar ou pausar. Inclua um padrão de nomes para campanhas e anúncios e a conta de quantas conversões a verba pode gerar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Mostre as contas com as taxas informadas; o que for estimativa, marque [ESTIMATIVA]. Não prometa ROAS."
+    }
+   ],
+   "exemplo": {
+    "negocio": "e-commerce de móveis, vender sofás e mesas",
+    "verba": "R$ 20 mil por mês",
+    "plataformas": [
+     "Google Ads",
+     "Meta (Facebook e Instagram)"
+    ],
+    "dados": "ticket médio R$ 2.400; taxa de conversão do site 0,8%; base de 30 mil clientes"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "Ao abrir uma conta nova ou reorganizar uma conta bagunçada.",
+    "adaptar": [
+     "Comece simples e divida quando houver volume.",
+     "Combine o padrão de nomes com a equipe."
+    ],
+    "erros": [
+     "Verba pulverizada em conjuntos demais para aprender.",
+     "Remarketing sem excluir quem já comprou."
+    ]
+   }
+  },
+  {
+   "id": "tp-negativas",
+   "titulo": "Termos de pesquisa e palavras negativas",
+   "resumo": "Limpar gasto com buscas irrelevantes",
+   "nivel": "intermediario",
+   "tags": [
+    "google ads",
+    "palavras negativas",
+    "termos de pesquisa",
+    "otimização"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "O que você vende",
+     "tipo": "texto",
+     "placeholder": "Ex.: clínica odontológica particular, implantes",
+     "obrigatorio": true
+    },
+    {
+     "id": "termos",
+     "rotulo": "Relatório de termos de pesquisa",
+     "tipo": "area",
+     "placeholder": "Cole termo, cliques, custo e conversões",
+     "obrigatorio": true,
+     "linhas": 6
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise este relatório de termos de pesquisa de {{negocio}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Termos: {{termos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "1) Termos para negativar, agrupados por motivo (gratuito, emprego, curso, outra cidade, concorrente...), com o tipo de correspondência sugerido. 2) Termos bons para virar palavra-chave. 3) Gasto desperdiçado somado. 4) Lista pronta para colar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Cuidado para não negativar termos que convertem: confira a coluna de conversões antes."
+    }
+   ],
+   "exemplo": {
+    "negocio": "clínica odontológica particular, implantes",
+    "termos": "implante dentário preço | 42 | R$ 210 | 3\nimplante dentário sus | 18 | R$ 85 | 0\ncurso de implante dentário | 9 | R$ 40 | 0\nvaga auxiliar dentista | 6 | R$ 22 | 0\nimplante dentário perto de mim | 30 | R$ 160 | 4"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Toda semana nas primeiras semanas da campanha, depois a cada mês.",
+    "adaptar": [
+     "Crie listas de negativas compartilhadas por tema.",
+     "Some o gasto economizado para mostrar ao cliente."
+    ],
+    "erros": [
+     "Negativar palavra ampla demais e perder vendas.",
+     "Nunca olhar o relatório de termos."
+    ]
+   }
+  },
+  {
+   "id": "tp-plano-midia",
+   "titulo": "Plano de mídia e divisão de verba",
+   "resumo": "Canais, verba, metas e cronograma",
+   "nivel": "avancado",
+   "tags": [
+    "plano de mídia",
+    "verba",
+    "kpi",
+    "mídia paga"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "campanha",
+     "rotulo": "Campanha",
+     "tipo": "texto",
+     "placeholder": "Ex.: volta às aulas de uma rede de papelarias",
+     "obrigatorio": true
+    },
+    {
+     "id": "verba",
+     "rotulo": "Verba total e período",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 60 mil em 6 semanas",
+     "obrigatorio": true
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo e meta",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2.000 vendas on-line e fluxo nas lojas"
+    },
+    {
+     "id": "historico",
+     "rotulo": "Histórico de custos (se tiver)",
+     "tipo": "area",
+     "placeholder": "Ex.: CPC médio R$ 1,20; CPM R$ 18; conversão 1,5%",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como planejador de mídia."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Monte o plano de mídia de {{campanha}}, com {{verba}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Objetivo: {{objetivo}}.",
+     "se": "objetivo"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Histórico: {{historico}}.",
+     "se": "historico"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela por canal e semana com verba, formato, objetivo, KPI e meta estimada (impressões, cliques, conversões), mostrando as contas. Inclua reserva para otimização, cenários pessimista, provável e otimista, e os gatilhos para remanejar verba."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Estimativas só a partir do histórico informado; sem histórico, marque [ESTIMATIVA] e explique a premissa."
+    }
+   ],
+   "exemplo": {
+    "campanha": "volta às aulas de uma rede de papelarias",
+    "verba": "R$ 60 mil em 6 semanas",
+    "objetivo": "2.000 vendas on-line e aumento de fluxo nas lojas",
+    "historico": "CPC médio R$ 1,20; CPM R$ 18; conversão do site 1,5%; ticket R$ 140"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Ao propor uma campanha para cliente ou diretoria.",
+    "adaptar": [
+     "Mostre os cenários: protege a sua credibilidade.",
+     "Revise a divisão na segunda semana."
+    ],
+    "erros": [
+     "Meta sem conta por trás.",
+     "Verba toda presa no início da campanha."
+    ]
+   }
+  },
+  {
+   "id": "tp-diagnostico",
+   "titulo": "Diagnóstico de campanha que piorou",
+   "resumo": "Do sintoma à causa provável",
+   "nivel": "avancado",
+   "tags": [
+    "diagnóstico",
+    "performance",
+    "cpa",
+    "ctr"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "metricas",
+     "rotulo": "Métricas de dois períodos",
+     "tipo": "area",
+     "placeholder": "Cole: impressões, CPM, CTR, CPC, conversão, CPA, ROAS, frequência",
+     "obrigatorio": true,
+     "linhas": 6
+    },
+    {
+     "id": "mudancas",
+     "rotulo": "O que mudou no período",
+     "tipo": "area",
+     "placeholder": "Ex.: troca de criativo, aumento de verba, promoção do concorrente, site fora do ar",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como analista de performance."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Diagnostique por que esta campanha piorou."
+    },
+    {
+     "parte": "material",
+     "texto": "Métricas: {{metricas}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Mudanças conhecidas: {{mudancas}}.",
+     "se": "mudancas"
+    },
+    {
+     "parte": "processo",
+     "texto": "Calcule as variações de cada métrica e siga a cadeia: leilão e custo (CPM), atração do anúncio (CTR), custo do clique, conversão da página e valor por venda. Aponte em qual elo está a queda."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela de variações, causas prováveis em ordem de probabilidade com a evidência de cada uma, o que verificar para confirmar e 5 ações, separando o que fazer hoje do que testar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Diferencie fato (está nos números) de hipótese. Sem dados suficientes, diga o que falta."
+    }
+   ],
+   "exemplo": {
+    "metricas": "Semana 1 | CPM R$ 22 | CTR 1,8% | CPC R$ 1,22 | conv. 2,1% | CPA R$ 58 | frequência 1,9\nSemana 2 | CPM R$ 24 | CTR 1,1% | CPC R$ 2,18 | conv. 2,0% | CPA R$ 109 | frequência 3,6",
+    "mudancas": "mesmo criativo há 4 semanas; verba aumentou 30%"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/passo-a-passo",
+    "titulo": "Raciocínio passo a passo"
+   },
+   "guia": {
+    "quando": "Quando o custo por resultado sobe e ninguém sabe por quê.",
+    "adaptar": [
+     "Compare períodos de mesmo tamanho e mesmo dia da semana.",
+     "Olhe também o site: queda de conversão pode ser técnica."
+    ],
+    "erros": [
+     "Mudar tudo de uma vez.",
+     "Culpar o algoritmo sem olhar os números."
+    ]
+   }
+  },
+  {
+   "id": "tp-relatorio",
+   "titulo": "Relatório de performance para cliente",
+   "resumo": "Resultados, aprendizados e próximos passos",
+   "nivel": "intermediario",
+   "tags": [
+    "relatório",
+    "performance",
+    "cliente",
+    "mídia paga"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "cliente",
+     "rotulo": "Cliente e período",
+     "tipo": "texto",
+     "placeholder": "Ex.: Loja Bela Casa, outubro",
+     "obrigatorio": true
+    },
+    {
+     "id": "dados",
+     "rotulo": "Resultados",
+     "tipo": "area",
+     "placeholder": "Cole os números do período e do período anterior",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "meta",
+     "rotulo": "Meta combinada",
+     "tipo": "texto",
+     "placeholder": "Ex.: CPA até R$ 60 e 300 vendas"
+    },
+    {
+     "id": "leitor",
+     "rotulo": "Quem vai ler",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "dono",
+       "rotulo": "dono do negócio",
+       "valor": "dono do negócio"
+      },
+      {
+       "id": "marketing",
+       "rotulo": "time de marketing",
+       "valor": "time de marketing"
+      },
+      {
+       "id": "diretoria",
+       "rotulo": "diretoria",
+       "valor": "diretoria"
+      }
+     ],
+     "padrao": "dono"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o relatório mensal de mídia paga de {{cliente}} para {{leitor}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Resultados: {{dados}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Meta combinada: {{meta}}.",
+     "se": "meta"
+    },
+    {
+     "parte": "formato",
+     "texto": "1) Resumo em 3 frases (bateu a meta? por quê?). 2) Tabela com os números principais e variação. 3) O que funcionou e o que não funcionou, com evidência. 4) Aprendizados. 5) Plano do próximo mês com 3 ações e o que esperar delas."
+    },
+    {
+     "parte": "tom",
+     "texto": "Linguagem de negócio, sem jargão para o dono; explique siglas na primeira vez."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não esconda resultados ruins: explique-os. Use só os números colados."
+    }
+   ],
+   "exemplo": {
+    "cliente": "Loja Bela Casa, outubro",
+    "dados": "Investimento R$ 18.400 (set: 15.000)\nVendas 286 (set: 240)\nCPA R$ 64 (set: 62)\nReceita R$ 97.000 (set: 79.000)\nROAS 5,3 (set: 5,3)",
+    "meta": "CPA até R$ 60 e 300 vendas",
+    "leitor": "dono"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   },
+   "guia": {
+    "quando": "No fechamento do mês ou de uma campanha.",
+    "adaptar": [
+     "Comece pela resposta: bateu ou não a meta.",
+     "Leve o plano do próximo mês pronto."
+    ],
+    "erros": [
+     "Relatório com 30 métricas e nenhuma conclusão.",
+     "Omitir o que deu errado."
+    ]
+   }
+  },
+  {
+   "id": "tp-utm",
+   "titulo": "Padrão de UTMs e nomes",
+   "resumo": "Rastreamento consistente das campanhas",
+   "nivel": "iniciante",
+   "tags": [
+    "utm",
+    "rastreamento",
+    "analytics",
+    "campanha"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "campanhas",
+     "rotulo": "Campanhas e canais",
+     "tipo": "area",
+     "placeholder": "Ex.: Black Friday em Meta, Google, e-mail e influenciadores",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "url",
+     "rotulo": "Página de destino",
+     "tipo": "texto",
+     "placeholder": "Ex.: https://loja.com.br/black-friday"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um padrão de UTMs e de nomes para estas campanhas: {{campanhas}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Página de destino: {{url}}.",
+     "se": "url"
+    },
+    {
+     "parte": "formato",
+     "texto": "Regras para utm_source, utm_medium, utm_campaign, utm_content e utm_term (só minúsculas, sem acento, hífen no lugar de espaço), uma tabela com os links prontos e uma fórmula de planilha que monta o link a partir das colunas."
+    }
+   ],
+   "exemplo": {
+    "campanhas": "Black Friday 2026 em Meta (feed e stories), Google pesquisa, e-mail para a base e 3 influenciadores",
+    "url": "https://loja.com.br/black-friday"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Antes de qualquer campanha, para os relatórios não virarem bagunça.",
+    "adaptar": [
+     "Guarde o padrão numa planilha compartilhada.",
+     "Teste um link antes de publicar."
+    ],
+    "erros": [
+     "Cada pessoa escrevendo 'Instagram' de um jeito.",
+     "UTM em links internos do site."
+    ]
+   }
+  },
+  {
+   "id": "tp-unit",
+   "titulo": "Contas de CAC, LTV e ROAS",
+   "resumo": "Quanto posso pagar por cliente",
+   "nivel": "intermediario",
+   "tags": [
+    "cac",
+    "ltv",
+    "roas",
+    "métricas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "dados",
+     "rotulo": "Seus números",
+     "tipo": "area",
+     "placeholder": "Ex.: ticket R$ 120; margem bruta 45%; 2,3 compras por cliente por ano; investimento R$ 30 mil; 410 clientes novos",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Calcule a economia de aquisição do meu negócio com estes números: {{dados}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mostre as fórmulas e as contas de: CAC, ROAS, LTV em margem (12 meses), relação LTV/CAC, payback e o CPA máximo para empatar e para ter lucro. Explique cada indicador em uma frase e o que melhorar primeiro."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Faça as contas passo a passo e deixe claras as premissas; sem dado, marque [PREENCHER] em vez de supor."
+    }
+   ],
+   "exemplo": {
+    "dados": "ticket médio R$ 120; margem bruta 45%; 2,3 compras por cliente por ano; investimento em mídia R$ 30 mil no mês; 410 clientes novos no mês"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/passo-a-passo",
+    "titulo": "Raciocínio passo a passo"
+   },
+   "dica": "Confira as contas numa planilha: é rápido e evita decisões em cima de um erro de cálculo.",
+   "guia": {
+    "quando": "Para definir quanto pode gastar por venda antes de escalar a verba.",
+    "adaptar": [
+     "Use margem, não faturamento, no LTV.",
+     "Recalcule a cada trimestre."
+    ],
+    "erros": [
+     "ROAS alto com margem baixa: pode dar prejuízo.",
+     "LTV estimado sem dado de recompra."
+    ]
+   }
+  },
+  {
+   "id": "tp-testes",
+   "titulo": "Plano de testes A/B",
+   "resumo": "Hipóteses, prioridade e leitura do resultado",
+   "nivel": "avancado",
+   "tags": [
+    "teste a/b",
+    "cro",
+    "experimento",
+    "hipótese"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "onde",
+     "rotulo": "O que testar",
+     "tipo": "texto",
+     "placeholder": "Ex.: anúncios e página de um app de finanças",
+     "obrigatorio": true
+    },
+    {
+     "id": "dados",
+     "rotulo": "Situação atual",
+     "tipo": "area",
+     "placeholder": "Ex.: CTR 0,9%; conversão da página 3,2%; 40 mil visitas por mês",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de testes A/B para: {{onde}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação atual: {{dados}}.",
+     "se": "dados"
+    },
+    {
+     "parte": "formato",
+     "texto": "8 hipóteses no formato 'se mudarmos X, Y vai melhorar porque Z', priorizadas por impacto, confiança e facilidade (ICE), com métrica principal, tempo estimado para ter amostra suficiente com o volume informado e o que fazer em cada resultado. Explique como evitar conclusões falsas (parar cedo, testar muitas coisas juntas)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Mostre a conta do tamanho de amostra de forma aproximada e marque [ESTIMATIVA]."
+    }
+   ],
+   "exemplo": {
+    "onde": "anúncios e página de cadastro de um app de finanças pessoais",
+    "dados": "CTR dos anúncios 0,9%; conversão da página 3,2%; 40 mil visitas por mês"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/avaliacao",
+    "titulo": "Avaliar prompts com casos de teste"
+   },
+   "guia": {
+    "quando": "Quando o time quer melhorar resultados com método, não no achismo.",
+    "adaptar": [
+     "Uma hipótese por teste.",
+     "Registre todos os testes, inclusive os que falharam."
+    ],
+    "erros": [
+     "Encerrar o teste no primeiro dia bom.",
+     "Testar detalhe pequeno com pouco tráfego."
+    ]
+   }
+  },
+  {
+   "id": "tp-publicos",
+   "titulo": "Públicos e segmentação",
+   "resumo": "Quem atingir em cada etapa",
+   "nivel": "intermediario",
+   "tags": [
+    "público",
+    "segmentação",
+    "remarketing",
+    "lgpd"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: plataforma de gestão para restaurantes",
+     "obrigatorio": true
+    },
+    {
+     "id": "cliente",
+     "rotulo": "Cliente ideal",
+     "tipo": "texto",
+     "placeholder": "Ex.: donos de restaurantes com 2 a 10 unidades"
+    },
+    {
+     "id": "ativos",
+     "rotulo": "Dados próprios disponíveis",
+     "tipo": "texto",
+     "placeholder": "Ex.: lista de clientes, visitantes do site, quem assistiu vídeos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha os públicos para anunciar {{produto}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Cliente ideal: {{cliente}}.",
+     "se": "cliente"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Dados próprios: {{ativos}}.",
+     "se": "ativos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Públicos por etapa (frio, morno, quente, clientes), com critério de segmentação, tamanho esperado [ESTIMATIVA], mensagem adequada, exclusões e quando renovar. Diga o que usar em cada plataforma de forma geral."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use listas de clientes só com base legal na LGPD e sem segmentar por dados sensíveis (saúde, religião, orientação sexual)."
+    }
+   ],
+   "exemplo": {
+    "produto": "plataforma de gestão para restaurantes",
+    "cliente": "donos de restaurantes com 2 a 10 unidades",
+    "ativos": "lista de 4 mil clientes, visitantes do site, quem assistiu 50% dos vídeos"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/dados-empresa",
+    "titulo": "Dados da empresa, sigilo e LGPD"
+   },
+   "guia": {
+    "quando": "Ao estruturar campanhas ou quando o custo de público frio está alto.",
+    "adaptar": [
+     "Exclua clientes atuais das campanhas de aquisição.",
+     "Atualize as listas pelo menos todo mês."
+    ],
+    "erros": [
+     "Segmentar por dados sensíveis.",
+     "Mesmo anúncio para quem nunca ouviu falar e para quem já está decidindo."
+    ]
+   }
+  }
+ ]
+}

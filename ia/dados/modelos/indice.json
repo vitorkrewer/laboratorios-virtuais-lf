@@ -1,359 +1,395 @@
 {
- "sobre": "Índice da Biblioteca de modelos da Oficina de Prompts.",
- "niveis": [
-  {
-   "id": "iniciante",
-   "rotulo": "Iniciante",
-   "descricao": "Nunca usou ou usa pouco. Modelos curtos, com poucos campos."
-  },
-  {
-   "id": "intermediario",
-   "rotulo": "Intermediário",
-   "descricao": "Já usa no dia a dia. Modelos com estrutura, critérios e formatos."
-  },
-  {
-   "id": "avancado",
-   "rotulo": "Avançado",
-   "descricao": "Técnicas como exemplos, etapas, autocrítica e saídas estruturadas."
-  }
- ],
- "grupos": [
-  {
-   "id": "pessoal",
-   "titulo": "Vida pessoal",
-   "colecoes": [
-    "casa",
-    "familia",
-    "dinheiro",
-    "saude",
-    "cidadania",
-    "primeiros",
-    "viagens",
-    "compras",
-    "cozinha",
-    "bem-estar"
-   ]
-  },
-  {
-   "id": "estudo",
-   "titulo": "Estudo e ensino",
-   "colecoes": [
-    "estudos",
-    "concursos",
-    "idiomas",
-    "aulas",
-    "professores",
-    "pesquisa",
-    "didaticos",
-    "aprender"
-   ]
-  },
-  {
-   "id": "trabalho",
-   "titulo": "Trabalho e negócios",
-   "colecoes": [
-    "trabalho",
-    "escrita",
-    "advocacia",
-    "negocios",
-    "carreira",
-    "decisoes",
-    "criar",
-    "dados",
-    "marketing",
-    "empreender"
-   ]
-  },
-  {
-   "id": "produtividade",
-   "titulo": "Produtividade e pesquisa",
-   "colecoes": [
-    "produtividade",
-    "comunicacao",
-    "reunioes",
-    "planilhas",
-    "pesquisa-web",
-    "automacao"
-   ]
-  },
-  {
-   "id": "criacao",
-   "titulo": "Imagens e conteúdo",
-   "colecoes": [
-    "imagens",
-    "redes",
-    "video-audio"
-   ]
-  },
-  {
-   "id": "saude-psi",
-   "titulo": "Saúde e psicologia",
-   "colecoes": [
-    "saude-pro",
-    "psicologia"
-   ]
-  },
-  {
-   "id": "tecnologia",
-   "titulo": "Técnicas e código",
-   "colecoes": [
-    "tecnicas",
-    "codigo"
-   ]
-  },
-  {
-   "id": "ferramentas",
-   "titulo": "Ferramentas de IA",
-   "colecoes": [
-    "claude-desktop",
-    "notebooklm",
-    "gemini",
-    "cursor",
-    "antigravity"
-   ]
-  }
- ],
- "colecoes": [
-  {
-   "id": "casa",
-   "arquivo": "casa.json",
-   "grupo": "pessoal"
-  },
-  {
-   "id": "familia",
-   "arquivo": "familia.json",
-   "grupo": "pessoal"
-  },
-  {
-   "id": "dinheiro",
-   "arquivo": "dinheiro.json",
-   "grupo": "pessoal"
-  },
-  {
-   "id": "saude",
-   "arquivo": "saude.json",
-   "grupo": "pessoal"
-  },
-  {
-   "id": "cidadania",
-   "arquivo": "cidadania.json",
-   "grupo": "pessoal"
-  },
-  {
-   "id": "primeiros",
-   "arquivo": "primeiros.json",
-   "grupo": "pessoal"
-  },
-  {
-   "id": "estudos",
-   "arquivo": "estudos.json",
-   "grupo": "estudo"
-  },
-  {
-   "id": "concursos",
-   "arquivo": "concursos.json",
-   "grupo": "estudo",
-   "guia": "../ferramentas/#p=concursos"
-  },
-  {
-   "id": "idiomas",
-   "arquivo": "idiomas.json",
-   "grupo": "estudo"
-  },
-  {
-   "id": "aulas",
-   "arquivo": "aulas.json",
-   "grupo": "estudo",
-   "guia": "../ferramentas/#p=professores"
-  },
-  {
-   "id": "professores",
-   "arquivo": "professores.json",
-   "grupo": "estudo",
-   "guia": "../ferramentas/#p=professores"
-  },
-  {
-   "id": "pesquisa",
-   "arquivo": "pesquisa.json",
-   "grupo": "estudo"
-  },
-  {
-   "id": "didaticos",
-   "arquivo": "didaticos.json",
-   "grupo": "estudo"
-  },
-  {
-   "id": "trabalho",
-   "arquivo": "trabalho.json",
-   "grupo": "trabalho"
-  },
-  {
-   "id": "escrita",
-   "arquivo": "escrita.json",
-   "grupo": "trabalho"
-  },
-  {
-   "id": "advocacia",
-   "arquivo": "advocacia.json",
-   "grupo": "trabalho",
-   "guia": "../ferramentas/#p=advocacia"
-  },
-  {
-   "id": "negocios",
-   "arquivo": "negocios.json",
-   "grupo": "trabalho"
-  },
-  {
-   "id": "carreira",
-   "arquivo": "carreira.json",
-   "grupo": "trabalho"
-  },
-  {
-   "id": "decisoes",
-   "arquivo": "decisoes.json",
-   "grupo": "trabalho"
-  },
-  {
-   "id": "criar",
-   "arquivo": "criar.json",
-   "grupo": "trabalho"
-  },
-  {
-   "id": "dados",
-   "arquivo": "dados.json",
-   "grupo": "trabalho"
-  },
-  {
-   "id": "saude-pro",
-   "arquivo": "saude-pro.json",
-   "grupo": "saude-psi",
-   "guia": "../ferramentas/#p=saude"
-  },
-  {
-   "id": "psicologia",
-   "arquivo": "psicologia.json",
-   "grupo": "saude-psi",
-   "guia": "../ferramentas/#p=psicologia"
-  },
-  {
-   "id": "tecnicas",
-   "arquivo": "tecnicas.json",
-   "grupo": "tecnologia"
-  },
-  {
-   "id": "codigo",
-   "arquivo": "codigo.json",
-   "grupo": "tecnologia"
-  },
-  {
-   "id": "claude-desktop",
-   "arquivo": "claude-desktop.json",
-   "grupo": "ferramentas",
-   "guia": "../ferramentas/#claude-desktop"
-  },
-  {
-   "id": "notebooklm",
-   "arquivo": "notebooklm.json",
-   "grupo": "ferramentas",
-   "guia": "../ferramentas/#notebooklm"
-  },
-  {
-   "id": "gemini",
-   "arquivo": "gemini.json",
-   "grupo": "ferramentas",
-   "guia": "../ferramentas/#gemini"
-  },
-  {
-   "id": "cursor",
-   "arquivo": "cursor.json",
-   "grupo": "ferramentas",
-   "guia": "../ferramentas/#cursor"
-  },
-  {
-   "id": "antigravity",
-   "arquivo": "antigravity.json",
-   "grupo": "ferramentas",
-   "guia": "../ferramentas/#antigravity"
-  },
-  {
-   "id": "viagens",
-   "arquivo": "viagens.json",
-   "grupo": "pessoal"
-  },
-  {
-   "id": "compras",
-   "arquivo": "compras.json",
-   "grupo": "pessoal"
-  },
-  {
-   "id": "cozinha",
-   "arquivo": "cozinha.json",
-   "grupo": "pessoal"
-  },
-  {
-   "id": "bem-estar",
-   "arquivo": "bem-estar.json",
-   "grupo": "pessoal"
-  },
-  {
-   "id": "aprender",
-   "arquivo": "aprender.json",
-   "grupo": "estudo"
-  },
-  {
-   "id": "marketing",
-   "arquivo": "marketing.json",
-   "grupo": "trabalho"
-  },
-  {
-   "id": "empreender",
-   "arquivo": "empreender.json",
-   "grupo": "trabalho"
-  },
-  {
-   "id": "produtividade",
-   "arquivo": "produtividade.json",
-   "grupo": "produtividade"
-  },
-  {
-   "id": "comunicacao",
-   "arquivo": "comunicacao.json",
-   "grupo": "produtividade"
-  },
-  {
-   "id": "reunioes",
-   "arquivo": "reunioes.json",
-   "grupo": "produtividade"
-  },
-  {
-   "id": "planilhas",
-   "arquivo": "planilhas.json",
-   "grupo": "produtividade"
-  },
-  {
-   "id": "pesquisa-web",
-   "arquivo": "pesquisa-web.json",
-   "grupo": "produtividade"
-  },
-  {
-   "id": "automacao",
-   "arquivo": "automacao.json",
-   "grupo": "produtividade"
-  },
-  {
-   "id": "imagens",
-   "arquivo": "imagens.json",
-   "grupo": "criacao"
-  },
-  {
-   "id": "redes",
-   "arquivo": "redes.json",
-   "grupo": "criacao"
-  },
-  {
-   "id": "video-audio",
-   "arquivo": "video-audio.json",
-   "grupo": "criacao"
-  }
- ]
+  "sobre": "Índice da Biblioteca de modelos da Oficina de Prompts.",
+  "niveis": [
+    {
+      "id": "iniciante",
+      "rotulo": "Iniciante",
+      "descricao": "Nunca usou ou usa pouco. Modelos curtos, com poucos campos."
+    },
+    {
+      "id": "intermediario",
+      "rotulo": "Intermediário",
+      "descricao": "Já usa no dia a dia. Modelos com estrutura, critérios e formatos."
+    },
+    {
+      "id": "avancado",
+      "rotulo": "Avançado",
+      "descricao": "Técnicas como exemplos, etapas, autocrítica e saídas estruturadas."
+    }
+  ],
+  "grupos": [
+    {
+      "id": "pessoal",
+      "titulo": "Vida pessoal",
+      "colecoes": [
+        "casa",
+        "familia",
+        "dinheiro",
+        "saude",
+        "cidadania",
+        "primeiros",
+        "viagens",
+        "compras",
+        "cozinha",
+        "bem-estar"
+      ]
+    },
+    {
+      "id": "estudo",
+      "titulo": "Estudo e ensino",
+      "colecoes": [
+        "estudos",
+        "concursos",
+        "idiomas",
+        "aulas",
+        "professores",
+        "pesquisa",
+        "didaticos",
+        "aprender"
+      ]
+    },
+    {
+      "id": "trabalho",
+      "titulo": "Trabalho e negócios",
+      "colecoes": [
+        "trabalho",
+        "escrita",
+        "advocacia",
+        "negocios",
+        "carreira",
+        "decisoes",
+        "criar",
+        "dados",
+        "marketing",
+        "empreender"
+      ]
+    },
+    {
+      "id": "produtividade",
+      "titulo": "Produtividade e pesquisa",
+      "colecoes": [
+        "produtividade",
+        "comunicacao",
+        "reunioes",
+        "planilhas",
+        "pesquisa-web",
+        "automacao"
+      ]
+    },
+    {
+      "id": "criacao",
+      "titulo": "Imagens e conteúdo",
+      "colecoes": [
+        "imagens",
+        "redes",
+        "video-audio"
+      ]
+    },
+    {
+      "id": "mkt-produto",
+      "titulo": "Marketing, publicidade e produto",
+      "colecoes": [
+        "mkt-digital",
+        "trafego",
+        "publicidade",
+        "crm-email",
+        "produto"
+      ]
+    },
+    {
+      "id": "saude-psi",
+      "titulo": "Saúde e psicologia",
+      "colecoes": [
+        "saude-pro",
+        "psicologia"
+      ]
+    },
+    {
+      "id": "tecnologia",
+      "titulo": "Técnicas e código",
+      "colecoes": [
+        "tecnicas",
+        "codigo"
+      ]
+    },
+    {
+      "id": "ferramentas",
+      "titulo": "Ferramentas de IA",
+      "colecoes": [
+        "claude-desktop",
+        "notebooklm",
+        "gemini",
+        "cursor",
+        "antigravity"
+      ]
+    }
+  ],
+  "colecoes": [
+    {
+      "id": "casa",
+      "arquivo": "casa.json",
+      "grupo": "pessoal"
+    },
+    {
+      "id": "familia",
+      "arquivo": "familia.json",
+      "grupo": "pessoal"
+    },
+    {
+      "id": "dinheiro",
+      "arquivo": "dinheiro.json",
+      "grupo": "pessoal"
+    },
+    {
+      "id": "saude",
+      "arquivo": "saude.json",
+      "grupo": "pessoal"
+    },
+    {
+      "id": "cidadania",
+      "arquivo": "cidadania.json",
+      "grupo": "pessoal"
+    },
+    {
+      "id": "primeiros",
+      "arquivo": "primeiros.json",
+      "grupo": "pessoal"
+    },
+    {
+      "id": "estudos",
+      "arquivo": "estudos.json",
+      "grupo": "estudo"
+    },
+    {
+      "id": "concursos",
+      "arquivo": "concursos.json",
+      "grupo": "estudo",
+      "guia": "../ferramentas/#p=concursos"
+    },
+    {
+      "id": "idiomas",
+      "arquivo": "idiomas.json",
+      "grupo": "estudo"
+    },
+    {
+      "id": "aulas",
+      "arquivo": "aulas.json",
+      "grupo": "estudo",
+      "guia": "../ferramentas/#p=professores"
+    },
+    {
+      "id": "professores",
+      "arquivo": "professores.json",
+      "grupo": "estudo",
+      "guia": "../ferramentas/#p=professores"
+    },
+    {
+      "id": "pesquisa",
+      "arquivo": "pesquisa.json",
+      "grupo": "estudo"
+    },
+    {
+      "id": "didaticos",
+      "arquivo": "didaticos.json",
+      "grupo": "estudo"
+    },
+    {
+      "id": "trabalho",
+      "arquivo": "trabalho.json",
+      "grupo": "trabalho"
+    },
+    {
+      "id": "escrita",
+      "arquivo": "escrita.json",
+      "grupo": "trabalho"
+    },
+    {
+      "id": "advocacia",
+      "arquivo": "advocacia.json",
+      "grupo": "trabalho",
+      "guia": "../ferramentas/#p=advocacia"
+    },
+    {
+      "id": "negocios",
+      "arquivo": "negocios.json",
+      "grupo": "trabalho"
+    },
+    {
+      "id": "carreira",
+      "arquivo": "carreira.json",
+      "grupo": "trabalho"
+    },
+    {
+      "id": "decisoes",
+      "arquivo": "decisoes.json",
+      "grupo": "trabalho"
+    },
+    {
+      "id": "criar",
+      "arquivo": "criar.json",
+      "grupo": "trabalho"
+    },
+    {
+      "id": "dados",
+      "arquivo": "dados.json",
+      "grupo": "trabalho"
+    },
+    {
+      "id": "saude-pro",
+      "arquivo": "saude-pro.json",
+      "grupo": "saude-psi",
+      "guia": "../ferramentas/#p=saude"
+    },
+    {
+      "id": "psicologia",
+      "arquivo": "psicologia.json",
+      "grupo": "saude-psi",
+      "guia": "../ferramentas/#p=psicologia"
+    },
+    {
+      "id": "tecnicas",
+      "arquivo": "tecnicas.json",
+      "grupo": "tecnologia"
+    },
+    {
+      "id": "codigo",
+      "arquivo": "codigo.json",
+      "grupo": "tecnologia"
+    },
+    {
+      "id": "claude-desktop",
+      "arquivo": "claude-desktop.json",
+      "grupo": "ferramentas",
+      "guia": "../ferramentas/#claude-desktop"
+    },
+    {
+      "id": "notebooklm",
+      "arquivo": "notebooklm.json",
+      "grupo": "ferramentas",
+      "guia": "../ferramentas/#notebooklm"
+    },
+    {
+      "id": "gemini",
+      "arquivo": "gemini.json",
+      "grupo": "ferramentas",
+      "guia": "../ferramentas/#gemini"
+    },
+    {
+      "id": "cursor",
+      "arquivo": "cursor.json",
+      "grupo": "ferramentas",
+      "guia": "../ferramentas/#cursor"
+    },
+    {
+      "id": "antigravity",
+      "arquivo": "antigravity.json",
+      "grupo": "ferramentas",
+      "guia": "../ferramentas/#antigravity"
+    },
+    {
+      "id": "viagens",
+      "arquivo": "viagens.json",
+      "grupo": "pessoal"
+    },
+    {
+      "id": "compras",
+      "arquivo": "compras.json",
+      "grupo": "pessoal"
+    },
+    {
+      "id": "cozinha",
+      "arquivo": "cozinha.json",
+      "grupo": "pessoal"
+    },
+    {
+      "id": "bem-estar",
+      "arquivo": "bem-estar.json",
+      "grupo": "pessoal"
+    },
+    {
+      "id": "aprender",
+      "arquivo": "aprender.json",
+      "grupo": "estudo"
+    },
+    {
+      "id": "marketing",
+      "arquivo": "marketing.json",
+      "grupo": "trabalho"
+    },
+    {
+      "id": "empreender",
+      "arquivo": "empreender.json",
+      "grupo": "trabalho"
+    },
+    {
+      "id": "produtividade",
+      "arquivo": "produtividade.json",
+      "grupo": "produtividade"
+    },
+    {
+      "id": "comunicacao",
+      "arquivo": "comunicacao.json",
+      "grupo": "produtividade"
+    },
+    {
+      "id": "reunioes",
+      "arquivo": "reunioes.json",
+      "grupo": "produtividade"
+    },
+    {
+      "id": "planilhas",
+      "arquivo": "planilhas.json",
+      "grupo": "produtividade"
+    },
+    {
+      "id": "pesquisa-web",
+      "arquivo": "pesquisa-web.json",
+      "grupo": "produtividade"
+    },
+    {
+      "id": "automacao",
+      "arquivo": "automacao.json",
+      "grupo": "produtividade"
+    },
+    {
+      "id": "imagens",
+      "arquivo": "imagens.json",
+      "grupo": "criacao"
+    },
+    {
+      "id": "redes",
+      "arquivo": "redes.json",
+      "grupo": "criacao"
+    },
+    {
+      "id": "video-audio",
+      "arquivo": "video-audio.json",
+      "grupo": "criacao"
+    },
+    {
+      "id": "mkt-digital",
+      "arquivo": "mkt-digital.json",
+      "grupo": "mkt-produto"
+    },
+    {
+      "id": "trafego",
+      "arquivo": "trafego.json",
+      "grupo": "mkt-produto"
+    },
+    {
+      "id": "publicidade",
+      "arquivo": "publicidade.json",
+      "grupo": "mkt-produto"
+    },
+    {
+      "id": "crm-email",
+      "arquivo": "crm-email.json",
+      "grupo": "mkt-produto"
+    },
+    {
+      "id": "produto",
+      "arquivo": "produto.json",
+      "grupo": "mkt-produto"
+    }
+  ]
 }

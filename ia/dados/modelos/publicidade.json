@@ -1,0 +1,924 @@
+{
+ "id": "publicidade",
+ "titulo": "Publicidade e criação",
+ "icone": "fa-lightbulb",
+ "cor": "#facc15",
+ "descricao": "Para agências, redatores, diretores de arte e atendimento: briefing, conceito criativo, títulos, roteiros de vídeo e rádio, key visual, campanha integrada, defesa criativa e checagem ética.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Publicidade precisa ser identificada como tal e não pode enganar. Confira peças sensíveis com o jurídico e as normas do CONAR.",
+ "modelos": [
+  {
+   "id": "pb-briefing",
+   "titulo": "Briefing de campanha",
+   "resumo": "Do pedido solto ao briefing completo",
+   "nivel": "intermediario",
+   "tags": [
+    "briefing",
+    "agência",
+    "campanha",
+    "atendimento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "cliente",
+     "rotulo": "Cliente e produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: cooperativa de crédito regional, conta digital",
+     "obrigatorio": true
+    },
+    {
+     "id": "pedido",
+     "rotulo": "O que o cliente pediu",
+     "tipo": "area",
+     "placeholder": "Cole o e-mail ou as anotações da reunião",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como profissional de atendimento e planejamento de agência."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Transforme este pedido em um briefing de campanha para {{cliente}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Pedido do cliente: {{pedido}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Seções: contexto e problema de negócio, objetivo de comunicação (e como medir), público, insight provável, mensagem única, reason why (provas), tom, mandatórios (marca, legais), entregáveis, canais, verba, prazos e aprovações. Ao final, liste as perguntas para o cliente sobre o que ficou faltando."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "O que não estiver no pedido, escreva [CONFIRMAR] em vez de supor."
+    }
+   ],
+   "exemplo": {
+    "cliente": "cooperativa de crédito regional, conta digital",
+    "pedido": "Queremos uma campanha para a conta digital, o pessoal jovem não conhece a gente. Tem verba para redes e um pouco de rádio. Lançar em maio. A diretoria quer algo que mostre que não somos banco tradicional."
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/resumir",
+    "titulo": "Resumir reuniões, documentos e conversas"
+   },
+   "dica": "Briefing bom tem uma mensagem só. Se aparecerem três, volte ao cliente.",
+   "guia": {
+    "quando": "Depois da reunião com o cliente, antes de passar o job para a criação.",
+    "adaptar": [
+     "Valide o briefing com o cliente por escrito.",
+     "Leve o insight como hipótese, não como verdade."
+    ],
+    "erros": [
+     "Briefing com cinco mensagens principais.",
+     "Passar para a criação sem verba e prazo definidos."
+    ]
+   }
+  },
+  {
+   "id": "pb-conceito",
+   "titulo": "Conceito criativo e grande ideia",
+   "resumo": "Caminhos criativos a partir do briefing",
+   "nivel": "avancado",
+   "tags": [
+    "conceito criativo",
+    "big idea",
+    "campanha",
+    "criação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "briefing",
+     "rotulo": "Resumo do briefing",
+     "tipo": "area",
+     "placeholder": "Problema, público, mensagem única, tom",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "insight",
+     "rotulo": "Insight (se já tiver)",
+     "tipo": "texto",
+     "placeholder": "Ex.: jovens querem controlar o dinheiro, mas odeiam falar com gerente"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como dupla de criação (redação e direção de arte) de uma agência."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Proponha 3 caminhos criativos para este briefing: {{briefing}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Insight: {{insight}}.",
+     "se": "insight"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada caminho: nome, insight, conceito em uma frase, assinatura (slogan) com 3 opções, como a ideia vive em cada canal (vídeo, redes, mídia exterior, ativação), uma peça-exemplo descrita e os riscos. Os caminhos devem ser realmente diferentes entre si (racional, emocional, provocativo)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Respeite o Código de Defesa do Consumidor e o Código de Autorregulamentação Publicitária do CONAR: nada de promessa enganosa, comparação desleal, apelo a medo sem fundamento ou mensagem dirigida a crianças. Não imite campanhas conhecidas nem use o estilo de artistas vivos."
+    }
+   ],
+   "exemplo": {
+    "briefing": "Cooperativa de crédito quer apresentar sua conta digital para jovens de 18 a 30 anos que não a conhecem. Mensagem única: banco que divide resultado com quem é cliente. Tom: próximo e direto.",
+    "insight": "jovens querem controlar o próprio dinheiro, mas sentem que o banco lucra em cima deles"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   },
+   "guia": {
+    "quando": "No início da criação, para abrir caminhos antes de escolher um.",
+    "adaptar": [
+     "Peça mais 10 assinaturas para o caminho escolhido.",
+     "Teste a ideia: ela funciona sem o logo?"
+    ],
+    "erros": [
+     "Escolher o caminho mais seguro sem discutir.",
+     "Ideia que só funciona num canal."
+    ]
+   }
+  },
+  {
+   "id": "pb-titulos",
+   "titulo": "Títulos e chamadas publicitárias",
+   "resumo": "Muitas opções para a mesma mensagem",
+   "nivel": "intermediario",
+   "tags": [
+    "redação publicitária",
+    "títulos",
+    "headline",
+    "copy"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "mensagem",
+     "rotulo": "Mensagem",
+     "tipo": "texto",
+     "placeholder": "Ex.: o seguro do celular agora cobre furto simples",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: universitários"
+    },
+    {
+     "id": "peca",
+     "rotulo": "Peça",
+     "tipo": "texto",
+     "placeholder": "Ex.: outdoor, post, banner"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como redator publicitário."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Escreva 25 títulos para comunicar: {{mensagem}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.{{#peca}} Peça: {{peca}}.{{/peca}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Agrupe por técnica (benefício direto, pergunta, contraste, humor, número, jogo de palavras, frase de efeito), marque as 5 melhores e explique em uma linha por que funcionam."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Respeite o Código de Defesa do Consumidor e o Código de Autorregulamentação Publicitária do CONAR: nada de promessa enganosa, comparação desleal, apelo a medo sem fundamento ou mensagem dirigida a crianças. Para peças de leitura rápida, como outdoor, no máximo 7 palavras."
+    }
+   ],
+   "exemplo": {
+    "mensagem": "o seguro do celular agora cobre furto simples",
+    "publico": "universitários",
+    "peca": "outdoor e post"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/criatividade",
+    "titulo": "Ideias com método"
+   },
+   "guia": {
+    "quando": "Quando você precisa de volume para escolher o melhor título.",
+    "adaptar": [
+     "Leia em voz alta.",
+     "Teste os 3 finalistas com pessoas do público."
+    ],
+    "erros": [
+     "Trocadilho que esconde a mensagem.",
+     "Título que promete mais que a cobertura real."
+    ]
+   }
+  },
+  {
+   "id": "pb-roteiro-video",
+   "titulo": "Roteiro de filme publicitário",
+   "resumo": "Vídeo de 15, 30 ou 60 segundos",
+   "nivel": "avancado",
+   "tags": [
+    "roteiro",
+    "vídeo",
+    "filme publicitário",
+    "comercial"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ideia",
+     "rotulo": "Ideia ou conceito",
+     "tipo": "area",
+     "placeholder": "Ex.: a conta que divide o resultado com quem é dono",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "select",
+     "opcoes": [
+      "15 segundos",
+      "30 segundos",
+      "60 segundos"
+     ],
+     "padrao": "30 segundos"
+    },
+    {
+     "id": "canal",
+     "rotulo": "Onde passa",
+     "tipo": "select",
+     "opcoes": [
+      "TV",
+      "YouTube",
+      "redes sociais (vertical)",
+      "cinema"
+     ],
+     "padrao": "redes sociais (vertical)"
+    },
+    {
+     "id": "mandatorios",
+     "rotulo": "Mandatórios",
+     "tipo": "texto",
+     "placeholder": "Ex.: logo final, assinatura, texto legal"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como redator e diretor de criação."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um roteiro de {{duracao}} para {{canal}} a partir desta ideia: {{ideia}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Mandatórios: {{mandatorios}}.",
+     "se": "mandatorios"
+    },
+    {
+     "parte": "formato",
+     "texto": "Roteiro em duas colunas (imagem e áudio), com tempo de cada cena, locução e falas, trilha e efeitos, letterings e o fechamento com assinatura. Para vídeos de redes, prenda a atenção nos 3 primeiros segundos e funcione sem som (legendas). Depois, uma versão de 6 segundos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Respeite o Código de Defesa do Consumidor e o Código de Autorregulamentação Publicitária do CONAR: nada de promessa enganosa, comparação desleal, apelo a medo sem fundamento ou mensagem dirigida a crianças. Personagens fictícios; nada de pessoas reais ou celebridades sem contrato."
+    }
+   ],
+   "exemplo": {
+    "ideia": "a conta que divide o resultado com quem é dono",
+    "duracao": "30 segundos",
+    "canal": "redes sociais (vertical)",
+    "mandatorios": "logo final, assinatura, texto legal sobre condições"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/estrutura",
+    "titulo": "Estrutura: seções, marcações e ordem"
+   },
+   "dica": "Cronometre lendo em voz alta: locução de 30 segundos tem por volta de 70 a 80 palavras.",
+   "guia": {
+    "quando": "Depois de aprovar o conceito, antes da pré-produção.",
+    "adaptar": [
+     "Leia cronometrando.",
+     "Faça a versão curta desde o início."
+    ],
+    "erros": [
+     "Roteiro com mais cenas do que cabe no tempo.",
+     "Vídeo de rede que depende do som."
+    ]
+   }
+  },
+  {
+   "id": "pb-spot",
+   "titulo": "Spot ou jingle para rádio e áudio",
+   "resumo": "Texto para 30 segundos de áudio",
+   "nivel": "intermediario",
+   "tags": [
+    "rádio",
+    "spot",
+    "jingle",
+    "áudio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "mensagem",
+     "rotulo": "Mensagem e oferta",
+     "tipo": "texto",
+     "placeholder": "Ex.: feirão de móveis com até 40% de desconto neste sábado",
+     "obrigatorio": true
+    },
+    {
+     "id": "local",
+     "rotulo": "Endereço e contato",
+     "tipo": "texto",
+     "placeholder": "Ex.: Av. Brasil, 1200, Centro"
+    },
+    {
+     "id": "formato",
+     "rotulo": "Formato",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "spot",
+       "rotulo": "spot falado",
+       "valor": "spot falado"
+      },
+      {
+       "id": "dialogo",
+       "rotulo": "diálogo",
+       "valor": "diálogo"
+      },
+      {
+       "id": "jingle",
+       "rotulo": "jingle com letra original",
+       "valor": "jingle com letra original"
+      }
+     ],
+     "padrao": "spot"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um {{formato}} de 30 segundos para: {{mensagem}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Endereço e contato: {{local}}.",
+     "se": "local"
+    },
+    {
+     "parte": "formato",
+     "texto": "Indique locutores, trilha e efeitos, repita a marca pelo menos 2 vezes e o contato no final de forma fácil de lembrar. Até 75 palavras de texto falado."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Letra e melodia originais; não use músicas conhecidas nem paródias. Condições da oferta precisam ser reais e completas."
+    }
+   ],
+   "exemplo": {
+    "mensagem": "feirão de móveis com até 40% de desconto neste sábado",
+    "local": "Av. Brasil, 1200, Centro",
+    "formato": "spot"
+   },
+   "guia": {
+    "quando": "Para rádio, podcast ou anúncio em plataformas de áudio.",
+    "adaptar": [
+     "Leia em voz alta com cronômetro.",
+     "Use endereço e contato fáceis de memorizar."
+    ],
+    "erros": [
+     "Texto demais para o tempo.",
+     "Paródia de música sem licença."
+    ]
+   }
+  },
+  {
+   "id": "pb-kv",
+   "titulo": "Key visual descrito para a direção de arte",
+   "resumo": "Composição, referências e prompt de imagem",
+   "nivel": "intermediario",
+   "tags": [
+    "key visual",
+    "direção de arte",
+    "imagem",
+    "campanha"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conceito",
+     "rotulo": "Conceito",
+     "tipo": "texto",
+     "placeholder": "Ex.: o dinheiro que volta para quem é dono",
+     "obrigatorio": true
+    },
+    {
+     "id": "marca",
+     "rotulo": "Cores e elementos da marca",
+     "tipo": "texto",
+     "placeholder": "Ex.: verde e branco, formas arredondadas"
+    },
+    {
+     "id": "peca",
+     "rotulo": "Formatos necessários",
+     "tipo": "texto",
+     "placeholder": "Ex.: post 4:5, story 9:16, outdoor 9x3"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como diretor de arte."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Descreva o key visual da campanha com o conceito: {{conceito}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#marca}}Marca: {{marca}}. {{/marca}}{{#peca}}Formatos: {{peca}}.{{/peca}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Cena e composição, hierarquia (imagem, título, assinatura), paleta, tipografia (estilo, não marca de fonte paga), luz e estilo fotográfico ou de ilustração, como adaptar para cada formato e um prompt de imagem em português para gerar referências."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não imite o estilo de artistas vivos pelo nome, não use rostos de pessoas reais nem marcas de terceiros. Imagens geradas servem de referência; verifique os direitos antes de usar na peça final."
+    }
+   ],
+   "exemplo": {
+    "conceito": "o dinheiro que volta para quem é dono",
+    "marca": "verde e branco, formas arredondadas, fotografia natural",
+    "peca": "post 4:5, story 9:16, outdoor 9x3"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/fotos-voz",
+    "titulo": "Fotos, arquivos e voz"
+   },
+   "guia": {
+    "quando": "Para alinhar criação, cliente e fornecedores de imagem.",
+    "adaptar": [
+     "Gere várias referências e escolha com o cliente.",
+     "Teste o título sobre a imagem no tamanho real."
+    ],
+    "erros": [
+     "Usar a imagem gerada sem checar direitos.",
+     "Key visual que não funciona no formato vertical."
+    ]
+   }
+  },
+  {
+   "id": "pb-manifesto",
+   "titulo": "Manifesto de marca",
+   "resumo": "Texto que expressa propósito e atitude",
+   "nivel": "avancado",
+   "tags": [
+    "manifesto",
+    "branding",
+    "propósito",
+    "marca"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "marca",
+     "rotulo": "Marca",
+     "tipo": "texto",
+     "placeholder": "Ex.: marca de bicicletas urbanas",
+     "obrigatorio": true
+    },
+    {
+     "id": "crencas",
+     "rotulo": "No que a marca acredita (e prova com ações)",
+     "tipo": "area",
+     "placeholder": "Ex.: cidades para pessoas; oficinas gratuitas em escolas",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "tom",
+     "rotulo": "Tom",
+     "tipo": "texto",
+     "placeholder": "Ex.: inspirador sem ser piegas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o manifesto de {{marca}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Crenças e ações reais: {{crencas}}."
+    },
+    {
+     "parte": "tom",
+     "texto": "Tom: {{tom}}.",
+     "se": "tom"
+    },
+    {
+     "parte": "formato",
+     "texto": "Duas versões: uma de 150 palavras para vídeo (frases curtas, ritmo de locução) e uma de 60 palavras para redes. Termine com uma frase que possa virar assinatura."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Só afirme compromissos que a marca cumpre de fato (evite propaganda de causa sem ação, o chamado purpose washing)."
+    }
+   ],
+   "exemplo": {
+    "marca": "marca de bicicletas urbanas",
+    "crencas": "cidades feitas para pessoas; oficinas gratuitas de manutenção em escolas públicas; quadros com garantia vitalícia",
+    "tom": "inspirador sem ser piegas"
+   },
+   "guia": {
+    "quando": "Em reposicionamentos, aniversários de marca ou lançamentos importantes.",
+    "adaptar": [
+     "Teste lendo em voz alta com trilha.",
+     "Liste as provas de cada crença."
+    ],
+    "erros": [
+     "Frases bonitas que qualquer marca assinaria.",
+     "Prometer causa que a empresa não pratica."
+    ]
+   }
+  },
+  {
+   "id": "pb-360",
+   "titulo": "Campanha integrada (360)",
+   "resumo": "Desdobrar a ideia em todos os pontos de contato",
+   "nivel": "avancado",
+   "tags": [
+    "campanha 360",
+    "integrada",
+    "planejamento",
+    "mídia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conceito",
+     "rotulo": "Conceito aprovado",
+     "tipo": "texto",
+     "placeholder": "Ex.: Dono do próprio dinheiro",
+     "obrigatorio": true
+    },
+    {
+     "id": "verba",
+     "rotulo": "Verba e duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 400 mil, 8 semanas"
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 20 mil contas abertas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como diretor de planejamento e criação."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Desdobre o conceito '{{conceito}}' em uma campanha integrada."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#verba}}Verba e duração: {{verba}}. {{/verba}}{{#objetivo}}Objetivo: {{objetivo}}.{{/objetivo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Fases (teaser, lançamento, sustentação), peças por canal (filme, redes, influenciadores, mídia exterior, rádio, ponto de venda, CRM, relações públicas), papel de cada canal no funil, cronograma e como medir cada fase. Inclua uma ação de ativação que gere conversa espontânea."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Respeite o Código de Defesa do Consumidor e o Código de Autorregulamentação Publicitária do CONAR: nada de promessa enganosa, comparação desleal, apelo a medo sem fundamento ou mensagem dirigida a crianças. Ações com influenciadores precisam de identificação publicitária."
+    }
+   ],
+   "exemplo": {
+    "conceito": "Dono do próprio dinheiro",
+    "verba": "R$ 400 mil em 8 semanas",
+    "objetivo": "20 mil contas abertas"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "Depois de aprovar o conceito, para montar o plano completo.",
+    "adaptar": [
+     "Defina o papel de cada canal antes das peças.",
+     "Mantenha uma mesma mensagem em tudo."
+    ],
+    "erros": [
+     "Cada canal com uma ideia diferente.",
+     "Ativação cara sem plano de divulgação."
+    ]
+   }
+  },
+  {
+   "id": "pb-defesa",
+   "titulo": "Apresentação e defesa criativa",
+   "resumo": "Roteiro para apresentar a ideia ao cliente",
+   "nivel": "intermediario",
+   "tags": [
+    "apresentação",
+    "cliente",
+    "criação",
+    "defesa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ideia",
+     "rotulo": "Ideia e peças",
+     "tipo": "area",
+     "placeholder": "Resumo do conceito e das peças principais",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "objecoes",
+     "rotulo": "Objeções que o cliente pode ter",
+     "tipo": "area",
+     "placeholder": "Ex.: 'é ousado demais', 'cadê o produto?'",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o roteiro de apresentação desta campanha para o cliente: {{ideia}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Sequência: retomar o problema e o objetivo, o insight, a ideia em uma frase, as peças (ordem de apresentação), como ela vai ser medida e o próximo passo. Depois, respostas para as objeções, cada uma com argumento de negócio."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Objeções prováveis: {{objecoes}}.",
+     "se": "objecoes"
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Argumentos ligados ao objetivo do briefing, não a gosto pessoal."
+    }
+   ],
+   "exemplo": {
+    "ideia": "Conceito 'Dono do próprio dinheiro': filme mostra jovens decidindo para onde vai o resultado da cooperativa; posts com 'quanto você recebeu de volta'; outdoor com frases diretas.",
+    "objecoes": "'é ousado demais para a diretoria', 'não aparece a taxa'"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   },
+   "guia": {
+    "quando": "Antes da reunião de apresentação.",
+    "adaptar": [
+     "Ensaie com alguém fazendo o papel do cliente.",
+     "Leve o critério de sucesso combinado."
+    ],
+    "erros": [
+     "Mostrar peças antes de lembrar o problema.",
+     "Defender com 'nós gostamos'."
+    ]
+   }
+  },
+  {
+   "id": "pb-checagem",
+   "titulo": "Checagem ética e legal de uma peça",
+   "resumo": "CDC, CONAR, termos de plataforma e acessibilidade",
+   "nivel": "intermediario",
+   "tags": [
+    "conar",
+    "cdc",
+    "conformidade",
+    "revisão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "peca",
+     "rotulo": "Texto da peça",
+     "tipo": "area",
+     "placeholder": "Cole o texto, a locução e descreva a imagem",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "produto",
+     "rotulo": "Produto e público",
+     "tipo": "texto",
+     "placeholder": "Ex.: suplemento alimentar, adultos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como revisor de conformidade publicitária."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Revise esta peça antes da veiculação: {{peca}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Produto e público: {{produto}}.",
+     "se": "produto"
+    },
+    {
+     "parte": "formato",
+     "texto": "Checklist com risco (baixo, médio, alto) para: identificação como publicidade, veracidade das promessas e comprovação, informações obrigatórias (preço, condições, prazo), comparação com concorrentes, apelos a medo ou a crianças, categorias com regras especiais (bebidas, alimentos, saúde, apostas, financeiro), uso de imagem e direitos, acessibilidade (legendas, contraste, texto alternativo). Sugira o texto corrigido."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Cite as normas com [VERIFICAR] e recomende a revisão do jurídico para riscos altos. Não é parecer jurídico."
+    }
+   ],
+   "exemplo": {
+    "peca": "Título: 'Perca 5 kg em 15 dias sem dieta!'\nTexto: 'O único suplemento aprovado por médicos. Últimas unidades!'\nImagem: mulher em antes e depois.",
+    "produto": "suplemento alimentar, adultos"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/revisao-humana",
+    "titulo": "Revisão humana, vieses e responsabilidade"
+   },
+   "dica": "Esta checagem não substitui o jurídico nem a consulta às normas atualizadas.",
+   "guia": {
+    "quando": "Antes de enviar qualquer peça para aprovação final ou veiculação.",
+    "adaptar": [
+     "Guarde as comprovações de cada promessa.",
+     "Crie um checklist fixo da agência a partir deste."
+    ],
+    "erros": [
+     "Achar que 'todo mundo faz assim'.",
+     "Deixar a revisão para depois da veiculação."
+    ]
+   }
+  },
+  {
+   "id": "pb-influenciador",
+   "titulo": "Briefing para influenciador",
+   "resumo": "Mensagem, entregas, regras e identificação #publi",
+   "nivel": "intermediario",
+   "tags": [
+    "influenciador",
+    "publi",
+    "conar",
+    "creator"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "marca",
+     "rotulo": "Marca e produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: marca de protetor solar para pele oleosa",
+     "obrigatorio": true
+    },
+    {
+     "id": "perfil",
+     "rotulo": "Perfil do criador",
+     "tipo": "texto",
+     "placeholder": "Ex.: criadora de conteúdo de skincare, 120 mil seguidores"
+    },
+    {
+     "id": "entregas",
+     "rotulo": "Entregas",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1 vídeo curto, 3 stories, 1 post"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o briefing para um criador de conteúdo divulgar {{marca}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#perfil}}Perfil: {{perfil}}. {{/perfil}}{{#entregas}}Entregas: {{entregas}}.{{/entregas}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivo, mensagem-chave e o que é obrigatório dizer, o que é livre (para manter a voz do criador), o que não pode (promessas, comparações, uso por crianças), entregas e prazos, aprovação, métricas e uso de imagem. Inclua a regra de identificação: #publi ou #publicidade no início do texto e a ferramenta de parceria paga da plataforma."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Seguir o Guia de Marketing e Publicidade por Influenciadores Digitais do CONAR (edição atual) [VERIFICAR]. Não pedir que a publicidade pareça conteúdo espontâneo."
+    }
+   ],
+   "exemplo": {
+    "marca": "marca de protetor solar para pele oleosa",
+    "perfil": "criadora de conteúdo de skincare, 120 mil seguidores",
+    "entregas": "1 vídeo curto, 3 stories, 1 post"
+   },
+   "dica": "O CONAR publicou em maio de 2026 uma nova edição do guia para influenciadores, com regras também para conteúdo feito com IA.",
+   "guia": {
+    "quando": "Antes de contratar ou enviar produtos para criadores de conteúdo.",
+    "adaptar": [
+     "Deixe espaço para a linguagem do criador.",
+     "Combine por escrito o uso de imagem depois da campanha."
+    ],
+    "erros": [
+     "Pedir para esconder que é publicidade.",
+     "Roteiro engessado que soa falso."
+    ]
+   }
+  },
+  {
+   "id": "pb-pesquisa-criativa",
+   "titulo": "Pesquisa para a criação",
+   "resumo": "Repertório, códigos da categoria e tensões culturais",
+   "nivel": "intermediario",
+   "tags": [
+    "pesquisa",
+    "planejamento",
+    "insight",
+    "criação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "categoria",
+     "rotulo": "Categoria e público",
+     "tipo": "texto",
+     "placeholder": "Ex.: cerveja sem álcool para jovens adultos",
+     "obrigatorio": true
+    },
+    {
+     "id": "material",
+     "rotulo": "Material que você reuniu (opcional)",
+     "tipo": "area",
+     "placeholder": "Cole anotações de pesquisa, comentários de redes, relatórios",
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um documento de pesquisa para a equipe de criação sobre {{categoria}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Material reunido: {{material}}.",
+     "se": "material"
+    },
+    {
+     "parte": "formato",
+     "texto": "Códigos da categoria (o que todo mundo faz), clichês a evitar, tensões culturais do público, linguagem e expressões usadas, oportunidades para quebrar o padrão e 10 perguntas para entrevistas rápidas com o público."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Separe o que veio do material do que é hipótese. Dados de mercado: [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "categoria": "cerveja sem álcool para jovens adultos",
+    "material": "Comentários: 'quero beber com a galera sem ficar mal no dia seguinte'; 'tenho vergonha de pedir sem álcool no bar'."
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas, debate e pensamento crítico"
+   },
+   "guia": {
+    "quando": "Antes do brainstorm, para a equipe não partir do zero.",
+    "adaptar": [
+     "Converse com 5 pessoas do público.",
+     "Traga comentários reais, sem identificar quem escreveu."
+    ],
+    "erros": [
+     "Insight tirado só da cabeça da equipe.",
+     "Pesquisa que repete os clichês da categoria."
+    ]
+   }
+  }
+ ]
+}

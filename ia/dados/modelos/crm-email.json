@@ -1,0 +1,720 @@
+{
+ "id": "crm-email",
+ "titulo": "E-mail, CRM e automação de marketing",
+ "icone": "fa-envelope-open-text",
+ "cor": "#a78bfa",
+ "descricao": "Réguas de relacionamento, nutrição de leads, newsletters, segmentação, reativação, mensagens por WhatsApp e cuidados com a LGPD.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Envie comunicação de marketing só para quem tem base legal na LGPD (como consentimento) e ofereça sempre um jeito fácil de sair da lista.",
+ "modelos": [
+  {
+   "id": "ce-regua",
+   "titulo": "Régua de relacionamento",
+   "resumo": "Sequência de mensagens do cadastro à compra",
+   "nivel": "intermediario",
+   "tags": [
+    "régua de relacionamento",
+    "automação",
+    "e-mail marketing",
+    "nutrição"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: assinatura de café especial",
+     "obrigatorio": true
+    },
+    {
+     "id": "entrada",
+     "rotulo": "Como a pessoa entra",
+     "tipo": "texto",
+     "placeholder": "Ex.: baixou o guia 'como fazer café coado'",
+     "obrigatorio": true
+    },
+    {
+     "id": "canais",
+     "rotulo": "Canais",
+     "tipo": "checks",
+     "opcoes": [
+      "E-mail",
+      "WhatsApp",
+      "SMS",
+      "notificação no app"
+     ],
+     "padrao": [
+      "E-mail"
+     ]
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "texto",
+     "placeholder": "Ex.: primeira assinatura em até 21 dias"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma régua de relacionamento para {{produto}}, para quem entra por: {{entrada}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Canais: {{canais|virgula}}.{{#objetivo}} Objetivo: {{objetivo}}.{{/objetivo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com dia, canal, gatilho (tempo ou ação), objetivo da mensagem, assunto ou primeira linha, resumo do conteúdo, chamada para ação e o que acontece se a pessoa abrir, clicar ou comprar (saída da régua). Depois, escreva por completo as 2 primeiras mensagens."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "No máximo uma mensagem por dia; inclua a opção de descadastro."
+    }
+   ],
+   "exemplo": {
+    "produto": "assinatura de café especial",
+    "entrada": "baixou o guia 'como fazer café coado'",
+    "canais": [
+     "E-mail"
+    ],
+    "objetivo": "primeira assinatura em até 21 dias"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "Ao criar um material rico ou uma porta de entrada para leads.",
+    "adaptar": [
+     "Defina a saída da régua: quem compra não recebe mais oferta.",
+     "Revise as taxas de cada mensagem depois de um mês."
+    ],
+    "erros": [
+     "Mandar oferta no primeiro e-mail.",
+     "Régua sem fim que vira spam."
+    ]
+   }
+  },
+  {
+   "id": "ce-assuntos",
+   "titulo": "Assuntos e prévias de e-mail",
+   "resumo": "Opções para testar abertura",
+   "nivel": "iniciante",
+   "tags": [
+    "assunto de e-mail",
+    "e-mail marketing",
+    "taxa de abertura",
+    "teste a/b"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conteudo",
+     "rotulo": "Do que trata o e-mail",
+     "tipo": "area",
+     "placeholder": "Ex.: novidades do mês e cupom de 10% para clientes antigos",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: clientes que não compram há 90 dias"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira 12 linhas de assunto e o texto de prévia para um e-mail sobre: {{conteudo}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Para: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "formato",
+     "texto": "Agrupe por estilo (direto, curiosidade, benefício, pergunta, personalizado), com até 50 caracteres no assunto e até 90 na prévia, e indique as 2 duplas para teste A/B."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem caixa alta, sem 'RE:' falso, sem urgência que não existe e sem palavras que costumam cair no spam."
+    }
+   ],
+   "exemplo": {
+    "conteudo": "novidades do mês e cupom de 10% para clientes antigos",
+    "publico": "clientes que não compram há 90 dias"
+   },
+   "estude": {
+    "href": "../dia-a-dia/#/teoria/formato",
+    "titulo": "Formato, tamanho e tom"
+   },
+   "guia": {
+    "quando": "A cada campanha de e-mail.",
+    "adaptar": [
+     "Teste o assunto numa parte pequena da base.",
+     "Combine assunto e prévia: um completa o outro."
+    ],
+    "erros": [
+     "Assunto enganoso que derruba a confiança.",
+     "Medir só abertura e esquecer cliques."
+    ]
+   }
+  },
+  {
+   "id": "ce-newsletter",
+   "titulo": "Newsletter com conteúdo de valor",
+   "resumo": "Estrutura e texto da edição",
+   "nivel": "iniciante",
+   "tags": [
+    "newsletter",
+    "e-mail",
+    "conteúdo",
+    "relacionamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "marca",
+     "rotulo": "Marca e público",
+     "tipo": "texto",
+     "placeholder": "Ex.: escritório de arquitetura para quem vai reformar",
+     "obrigatorio": true
+    },
+    {
+     "id": "assuntos",
+     "rotulo": "Assuntos desta edição",
+     "tipo": "area",
+     "placeholder": "Ex.: tendências de cozinha; obra do mês; dica de orçamento",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva a newsletter desta edição para {{marca}}."
+    },
+    {
+     "parte": "conteudo",
+     "texto": "Assuntos: {{assuntos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Assunto e prévia, abertura pessoal de 2 frases, 3 blocos curtos com título e link sugerido, uma chamada principal e assinatura. Leitura de até 3 minutos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Dados e tendências citados precisam de fonte: marque [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "marca": "escritório de arquitetura para quem vai reformar",
+    "assuntos": "cozinhas integradas; a obra do mês (apartamento de 60 m²); como montar o orçamento da reforma"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/escrever-revisar",
+    "titulo": "Escrever e revisar sem perder a sua voz"
+   },
+   "guia": {
+    "quando": "Em toda edição de newsletter.",
+    "adaptar": [
+     "Mantenha a mesma estrutura: o leitor se acostuma.",
+     "Responda quem responde o e-mail."
+    ],
+    "erros": [
+     "Newsletter que é só catálogo.",
+     "Edição longa demais para ler no celular."
+    ]
+   }
+  },
+  {
+   "id": "ce-segmentacao",
+   "titulo": "Segmentar a base de clientes",
+   "resumo": "Grupos por comportamento e o que enviar a cada um",
+   "nivel": "intermediario",
+   "tags": [
+    "segmentação",
+    "rfv",
+    "crm",
+    "base de clientes"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "campos",
+     "rotulo": "Dados que você tem de cada cliente",
+     "tipo": "area",
+     "placeholder": "Ex.: data da última compra, número de compras, valor gasto, categoria, cidade",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "negocio",
+     "rotulo": "Negócio",
+     "tipo": "texto",
+     "placeholder": "Ex.: loja on-line de roupas infantis"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha uma segmentação da base de clientes{{#negocio}} de {{negocio}}{{/negocio}} usando os campos: {{campos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Segmentação RFV (recência, frequência e valor) com critérios objetivos de corte, nome de cada segmento, tamanho esperado [ESTIMATIVA], objetivo, mensagem e oferta adequadas e frequência de contato. Inclua as fórmulas ou filtros para criar os segmentos numa planilha ou no CRM."
+    }
+   ],
+   "exemplo": {
+    "campos": "data da última compra, número de compras, valor total gasto, categoria mais comprada, cidade",
+    "negocio": "loja on-line de roupas infantis"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Quando todo mundo recebe a mesma mensagem.",
+    "adaptar": [
+     "Comece com 4 ou 5 segmentos.",
+     "Compare resultados por segmento depois de um mês."
+    ],
+    "erros": [
+     "Segmentos tão pequenos que não valem o esforço.",
+     "Desconto para quem compraria de qualquer jeito."
+    ]
+   }
+  },
+  {
+   "id": "ce-reativacao",
+   "titulo": "Reativar clientes inativos",
+   "resumo": "Sequência para quem parou de comprar",
+   "nivel": "intermediario",
+   "tags": [
+    "reativação",
+    "churn",
+    "crm",
+    "e-mail"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "Negócio",
+     "tipo": "texto",
+     "placeholder": "Ex.: pet shop com delivery",
+     "obrigatorio": true
+    },
+    {
+     "id": "inativo",
+     "rotulo": "O que é inativo para você",
+     "tipo": "texto",
+     "placeholder": "Ex.: sem compra há 120 dias"
+    },
+    {
+     "id": "oferta",
+     "rotulo": "O que pode oferecer",
+     "tipo": "texto",
+     "placeholder": "Ex.: frete grátis na próxima compra"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma sequência de reativação de clientes inativos de {{negocio}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#inativo}}Inativo: {{inativo}}. {{/inativo}}{{#oferta}}Posso oferecer: {{oferta}}.{{/oferta}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "3 a 4 mensagens (canal, dia, assunto, texto completo), começando por perguntar o que aconteceu, depois uma novidade, depois a oferta. Inclua uma pesquisa de 2 perguntas sobre por que parou e o que fazer com quem não reagir (pausar envios)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Tom respeitoso, sem culpa nem pressão. Facilite o descadastro."
+    }
+   ],
+   "exemplo": {
+    "negocio": "pet shop com delivery",
+    "inativo": "sem compra há 120 dias",
+    "oferta": "frete grátis na próxima compra"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/atendimento",
+    "titulo": "Atendimento e comunicação com clientes"
+   },
+   "guia": {
+    "quando": "A cada trimestre, para a base inativa.",
+    "adaptar": [
+     "Leia as respostas da pesquisa: mostram o problema real.",
+     "Pare de enviar para quem não reage."
+    ],
+    "erros": [
+     "Insistir para sempre e virar spam.",
+     "Dar desconto sem entender por que a pessoa saiu."
+    ]
+   }
+  },
+  {
+   "id": "ce-pos-venda",
+   "titulo": "Pós-venda e pedido de avaliação",
+   "resumo": "Mensagens depois da compra",
+   "nivel": "iniciante",
+   "tags": [
+    "pós-venda",
+    "avaliação",
+    "nps",
+    "relacionamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: purificador de água",
+     "obrigatorio": true
+    },
+    {
+     "id": "uso",
+     "rotulo": "Quando o cliente começa a usar",
+     "tipo": "texto",
+     "placeholder": "Ex.: instalação 3 dias após a entrega"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva a sequência de pós-venda de {{produto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Uso: {{uso}}.",
+     "se": "uso"
+    },
+    {
+     "parte": "formato",
+     "texto": "Mensagens de: confirmação com próximos passos, dicas de uso, verificação se está tudo bem (com canal de suporte), pedido de avaliação honesta e convite para indicar. Para cada uma: dia, canal, texto completo."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Peça avaliação sem oferecer prêmio em troca de nota alta e sem pedir só a clientes satisfeitos."
+    }
+   ],
+   "exemplo": {
+    "produto": "purificador de água",
+    "uso": "instalação 3 dias após a entrega"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/atendimento",
+    "titulo": "Atendimento e comunicação com clientes"
+   },
+   "dica": "Comprar avaliações ou pedir só a clientes felizes distorce a nota e pode violar regras das plataformas.",
+   "guia": {
+    "quando": "Para todo produto que precisa de uso correto para agradar.",
+    "adaptar": [
+     "Resolva o problema antes de pedir avaliação.",
+     "Responda avaliações negativas com solução."
+    ],
+    "erros": [
+     "Pedir nota no dia da compra, antes do uso.",
+     "Trocar desconto por avaliação 5 estrelas."
+    ]
+   }
+  },
+  {
+   "id": "ce-whatsapp",
+   "titulo": "Mensagens de WhatsApp para clientes",
+   "resumo": "Modelos curtos e respeitosos",
+   "nivel": "iniciante",
+   "tags": [
+    "whatsapp",
+    "mensagens",
+    "atendimento",
+    "crm"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "Negócio",
+     "tipo": "texto",
+     "placeholder": "Ex.: salão de beleza",
+     "obrigatorio": true
+    },
+    {
+     "id": "tipos",
+     "rotulo": "Tipos de mensagem",
+     "tipo": "checks",
+     "opcoes": [
+      "boas-vindas",
+      "confirmação de agendamento",
+      "lembrete",
+      "pedido enviado",
+      "carrinho abandonado",
+      "aniversário",
+      "pós-atendimento"
+     ],
+     "padrao": [
+      "boas-vindas",
+      "lembrete",
+      "pós-atendimento"
+     ]
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva modelos de mensagem de WhatsApp para {{negocio}}: {{tipos|virgula}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 300 caracteres cada, com variáveis entre chaves, como {nome} e {data}, e um botão ou resposta rápida sugerida. Duas versões de tom (formal e próximo)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "As mensagens vão só para quem pediu para receber; inclua nas promocionais como parar de receber."
+    }
+   ],
+   "exemplo": {
+    "negocio": "salão de beleza",
+    "tipos": [
+     "boas-vindas",
+     "lembrete",
+     "pós-atendimento"
+    ]
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/atendimento",
+    "titulo": "Atendimento e comunicação com clientes"
+   },
+   "guia": {
+    "quando": "Ao organizar o atendimento ou ao usar uma ferramenta de envio.",
+    "adaptar": [
+     "Personalize pelo menos o nome e o serviço.",
+     "Meça respostas e bloqueios."
+    ],
+    "erros": [
+     "Mandar promoção para quem só pediu informação.",
+     "Mensagens longas demais."
+    ]
+   }
+  },
+  {
+   "id": "ce-lead-scoring",
+   "titulo": "Pontuação de leads",
+   "resumo": "Quem está pronto para o comercial",
+   "nivel": "avancado",
+   "tags": [
+    "lead scoring",
+    "crm",
+    "vendas",
+    "automação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto e ticket",
+     "tipo": "texto",
+     "placeholder": "Ex.: software de RH, a partir de R$ 2 mil/mês",
+     "obrigatorio": true
+    },
+    {
+     "id": "sinais",
+     "rotulo": "Dados que você coleta",
+     "tipo": "area",
+     "placeholder": "Ex.: cargo, tamanho da empresa, páginas visitadas, e-mails abertos, pediu demonstração",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como especialista em operações de marketing."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Proponha um modelo de pontuação de leads para {{produto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Dados disponíveis: {{sinais}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Pontos para perfil (quem é) e para engajamento (o que fez), com pontos negativos (concorrente, estudante, e-mail genérico), perda de pontos com o tempo, nota de corte para passar ao comercial e o acordo (SLA) entre marketing e vendas. Tabela pronta para configurar no CRM."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Explique como validar o modelo comparando com os leads que viraram clientes nos últimos meses."
+    }
+   ],
+   "exemplo": {
+    "produto": "software de RH, a partir de R$ 2 mil por mês",
+    "sinais": "cargo, número de funcionários, páginas visitadas (preços, cases), e-mails abertos, webinar assistido, pediu demonstração"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/avaliacao",
+    "titulo": "Avaliar prompts com casos de teste"
+   },
+   "guia": {
+    "quando": "Quando o comercial reclama da qualidade dos leads.",
+    "adaptar": [
+     "Construa junto com vendas.",
+     "Reavalie os pesos a cada trimestre."
+    ],
+    "erros": [
+     "Pontos só por abrir e-mail.",
+     "Nota de corte que ninguém consegue explicar."
+    ]
+   }
+  },
+  {
+   "id": "ce-lgpd",
+   "titulo": "Checar uma ação de marketing pela LGPD",
+   "resumo": "Base legal, transparência e descadastro",
+   "nivel": "intermediario",
+   "tags": [
+    "lgpd",
+    "privacidade",
+    "consentimento",
+    "e-mail marketing"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "acao",
+     "rotulo": "Ação planejada",
+     "tipo": "area",
+     "placeholder": "Ex.: importar lista de participantes de um evento e enviar oferta por e-mail e WhatsApp",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise esta ação de marketing pelos cuidados da LGPD: {{acao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Checklist com: de onde vieram os dados, base legal provável e se ela se sustenta, informação dada ao titular, finalidade compatível, dados mínimos, opção de descadastro, guarda e segurança, compartilhamento com terceiros. Termine com riscos e o que ajustar antes de executar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Indique os artigos da lei com [VERIFICAR] e recomende validar com o encarregado de dados (DPO) ou o jurídico."
+    }
+   ],
+   "exemplo": {
+    "acao": "importar a lista de participantes de um evento gratuito que fizemos com um parceiro e enviar oferta por e-mail e WhatsApp"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/dados-empresa",
+    "titulo": "Dados da empresa, sigilo e LGPD"
+   },
+   "dica": "Esta revisão orienta, mas não substitui o jurídico ou o encarregado de dados da empresa.",
+   "guia": {
+    "quando": "Antes de usar uma lista nova ou um dado pessoal de um jeito diferente.",
+    "adaptar": [
+     "Guarde a prova do consentimento.",
+     "Envolva o DPO desde o planejamento."
+    ],
+    "erros": [
+     "Comprar lista de contatos.",
+     "Usar dados de um parceiro sem saber como foram coletados."
+    ]
+   }
+  },
+  {
+   "id": "ce-nutricao",
+   "titulo": "E-mails de nutrição para B2B",
+   "resumo": "Educar o lead até a demonstração",
+   "nivel": "avancado",
+   "tags": [
+    "nutrição de leads",
+    "b2b",
+    "e-mail",
+    "inbound"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: sistema de gestão de frotas",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Cargo do lead",
+     "tipo": "texto",
+     "placeholder": "Ex.: gerente de logística de transportadoras",
+     "obrigatorio": true
+    },
+    {
+     "id": "objecoes",
+     "rotulo": "Objeções comuns",
+     "tipo": "area",
+     "placeholder": "Ex.: 'já tenho planilha', 'motorista não vai usar', 'é caro'",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma sequência de 5 e-mails de nutrição para {{publico}}, interessados em {{produto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Objeções comuns: {{objecoes}}.",
+     "se": "objecoes"
+    },
+    {
+     "parte": "formato",
+     "texto": "Um e-mail por objeção ou etapa (problema, custo de não agir, como resolver, prova, convite para demonstração), com assunto, texto de até 150 palavras, uma única chamada para ação e o intervalo entre envios."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Números e cases só os que eu der; onde faltar prova, marque [INSERIR]."
+    }
+   ],
+   "exemplo": {
+    "produto": "sistema de gestão de frotas",
+    "publico": "gerentes de logística de transportadoras",
+    "objecoes": "'já tenho planilha', 'o motorista não vai usar', 'é caro'"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   },
+   "guia": {
+    "quando": "Para leads que baixaram material mas não estão prontos para comprar.",
+    "adaptar": [
+     "Responda uma objeção por e-mail.",
+     "Avise o comercial quando o lead clicar na demonstração."
+    ],
+    "erros": [
+     "E-mails longos com várias chamadas.",
+     "Case inventado."
+    ]
+   }
+  }
+ ]
+}

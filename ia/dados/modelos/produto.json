@@ -1,0 +1,1069 @@
+{
+ "id": "produto",
+ "titulo": "Product owner e gestão de produto",
+ "icone": "fa-cubes",
+ "cor": "#34d399",
+ "descricao": "Para POs e PMs: objetivo de produto, histórias de usuário, critérios de aceitação, refinamento, priorização, roadmap, discovery, experimentos, métricas, sprint e comunicação com stakeholders.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "po-objetivo",
+   "titulo": "Visão e objetivo de produto",
+   "resumo": "Product Goal claro e mensurável",
+   "nivel": "intermediario",
+   "tags": [
+    "product goal",
+    "visão de produto",
+    "scrum",
+    "estratégia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: app de agendamento de uma rede de clínicas",
+     "obrigatorio": true
+    },
+    {
+     "id": "contexto",
+     "rotulo": "Contexto e estratégia da empresa",
+     "tipo": "area",
+     "placeholder": "Ex.: queremos reduzir faltas e ligações para a central",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "dados",
+     "rotulo": "Dados atuais",
+     "tipo": "area",
+     "placeholder": "Ex.: 28% de faltas; 60% dos agendamentos por telefone",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como product owner experiente."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Escreva a visão e o objetivo de produto (Product Goal) para {{produto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Contexto: {{contexto}}.{{#dados}} Dados: {{dados}}.{{/dados}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Visão em uma frase; 3 opções de objetivo de produto, cada uma com o resultado esperado para o usuário e para o negócio, métrica de sucesso, prazo e o que fica fora do escopo. Recomende uma e explique."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Objetivo é resultado, não lista de funcionalidades. Metas sem dado de base, marque [PREENCHER]."
+    }
+   ],
+   "exemplo": {
+    "produto": "app de agendamento de uma rede de clínicas",
+    "contexto": "a empresa quer reduzir faltas dos pacientes e o volume de ligações para a central",
+    "dados": "28% de faltas nas consultas; 60% dos agendamentos ainda por telefone"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   },
+   "dica": "No Guia do Scrum de 2020, o objetivo de produto é o compromisso do Product Backlog: o time foca em um por vez.",
+   "guia": {
+    "quando": "No início do produto, de um ciclo ou quando o backlog perdeu direção.",
+    "adaptar": [
+     "Discuta as 3 opções com stakeholders.",
+     "Revise o objetivo quando os dados mudarem."
+    ],
+    "erros": [
+     "Objetivo que é uma lista de funcionalidades.",
+     "Vários objetivos ao mesmo tempo."
+    ]
+   }
+  },
+  {
+   "id": "po-historias",
+   "titulo": "Histórias de usuário a partir de um requisito",
+   "resumo": "Quebrar uma demanda em histórias",
+   "nivel": "intermediario",
+   "tags": [
+    "user story",
+    "história de usuário",
+    "backlog",
+    "requisitos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "requisito",
+     "rotulo": "Requisito ou pedido",
+     "tipo": "area",
+     "placeholder": "Ex.: o cliente quer poder remarcar consulta pelo app",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "usuarios",
+     "rotulo": "Tipos de usuário",
+     "tipo": "texto",
+     "placeholder": "Ex.: paciente, recepcionista, médico"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como product owner."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Transforme este pedido em histórias de usuário: {{requisito}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Usuários envolvidos: {{usuarios}}.",
+     "se": "usuarios"
+    },
+    {
+     "parte": "formato",
+     "texto": "Histórias no formato 'Como (usuário), quero (ação), para (benefício)', fatiadas na vertical (cada uma entrega valor sozinha), cada uma com 3 critérios de aceitação, dúvidas em aberto e dependências. Avalie cada história pelo INVEST (independente, negociável, valiosa, estimável, pequena, testável)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente regra de negócio: marque [CONFIRMAR] e liste a pergunta para o stakeholder."
+    }
+   ],
+   "exemplo": {
+    "requisito": "o paciente quer poder remarcar a consulta pelo app, sem ligar para a clínica",
+    "usuarios": "paciente, recepcionista"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "Ao receber uma demanda nova que ainda não está no backlog.",
+    "adaptar": [
+     "Leve as dúvidas para o refinamento.",
+     "Comece pela menor história que já entrega valor."
+    ],
+    "erros": [
+     "Histórias por camada técnica (front, back) em vez de por valor.",
+     "Critério de aceitação vago como 'funcionar bem'."
+    ]
+   }
+  },
+  {
+   "id": "po-criterios",
+   "titulo": "Critérios de aceitação em Gherkin",
+   "resumo": "Cenários Dado, Quando, Então",
+   "nivel": "intermediario",
+   "tags": [
+    "critérios de aceitação",
+    "gherkin",
+    "bdd",
+    "qualidade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "historia",
+     "rotulo": "História de usuário",
+     "tipo": "area",
+     "placeholder": "Ex.: Como paciente, quero remarcar minha consulta pelo app para não precisar ligar",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "regras",
+     "rotulo": "Regras de negócio conhecidas",
+     "tipo": "area",
+     "placeholder": "Ex.: remarcar até 24 h antes; no máximo 2 remarcações",
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva os critérios de aceitação desta história em formato Gherkin: {{historia}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Regras: {{regras}}.",
+     "se": "regras"
+    },
+    {
+     "parte": "formato",
+     "texto": "Cenários com Dado, Quando, Então, em português, cobrindo: caminho feliz, regras de limite, erros, permissões e casos de borda. Depois, liste os casos que precisam de decisão do PO."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Cada cenário testável e independente; nada de detalhe de implementação técnica."
+    }
+   ],
+   "exemplo": {
+    "historia": "Como paciente, quero remarcar minha consulta pelo app para não precisar ligar",
+    "regras": "remarcar até 24 horas antes; no máximo 2 remarcações por consulta; só horários do mesmo médico"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/saidas-estruturadas",
+    "titulo": "Saídas estruturadas"
+   },
+   "guia": {
+    "quando": "No refinamento, antes de a história entrar na sprint.",
+    "adaptar": [
+     "Revise com quem vai testar.",
+     "Use os cenários como base dos testes automatizados."
+    ],
+    "erros": [
+     "Só o caminho feliz.",
+     "Cenários que dependem uns dos outros."
+    ]
+   }
+  },
+  {
+   "id": "po-refinar",
+   "titulo": "Refinar e quebrar um épico",
+   "resumo": "Fatiar trabalho grande em entregas pequenas",
+   "nivel": "avancado",
+   "tags": [
+    "épico",
+    "story mapping",
+    "refinamento",
+    "mvp"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "epico",
+     "rotulo": "Épico",
+     "tipo": "area",
+     "placeholder": "Ex.: pagamento de consultas pelo app",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Restrições",
+     "tipo": "texto",
+     "placeholder": "Ex.: precisa ir para produção em 6 semanas; equipe de 4 devs"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como product owner e facilitador de refinamento."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Quebre este épico em entregas pequenas: {{epico}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Restrições: {{prazo}}.",
+     "se": "prazo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Mapa de histórias (atividades do usuário na horizontal, histórias abaixo), uma primeira entrega mínima que já gera valor e aprendizado, as fatias seguintes em ordem, técnicas de fatiamento usadas (por regra, por caminho, por dado, por usuário), riscos e o que precisa de spike técnico."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não estime em horas: indique tamanho relativo e deixe a estimativa para o time."
+    }
+   ],
+   "exemplo": {
+    "epico": "pagamento de consultas pelo app (cartão e Pix), com recibo e reembolso em caso de cancelamento",
+    "prazo": "primeira versão em 6 semanas; equipe de 4 desenvolvedores"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "Quando um épico grande trava o planejamento.",
+    "adaptar": [
+     "Valide a primeira fatia com usuários reais.",
+     "Deixe o time propor fatiamentos também."
+    ],
+    "erros": [
+     "Primeira entrega que não entrega valor nenhum.",
+     "PO estimando pelo time."
+    ]
+   }
+  },
+  {
+   "id": "po-priorizar",
+   "titulo": "Priorizar o backlog",
+   "resumo": "RICE, MoSCoW ou custo do atraso",
+   "nivel": "intermediario",
+   "tags": [
+    "priorização",
+    "rice",
+    "moscow",
+    "backlog"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "itens",
+     "rotulo": "Itens do backlog",
+     "tipo": "area",
+     "placeholder": "Liste os itens com o que souber: alcance, impacto, esforço, prazo",
+     "obrigatorio": true,
+     "linhas": 6
+    },
+    {
+     "id": "metodo",
+     "rotulo": "Método",
+     "tipo": "select",
+     "opcoes": [
+      {
+       "id": "rice",
+       "rotulo": "RICE (alcance, impacto, confiança, esforço)",
+       "valor": "RICE"
+      },
+      {
+       "id": "moscow",
+       "rotulo": "MoSCoW (must, should, could, won't)",
+       "valor": "MoSCoW"
+      },
+      {
+       "id": "cod",
+       "rotulo": "custo do atraso",
+       "valor": "custo do atraso (cost of delay)"
+      }
+     ],
+     "padrao": "rice"
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo de produto atual",
+     "tipo": "texto",
+     "placeholder": "Ex.: reduzir faltas em 30%"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Priorize estes itens do backlog usando {{metodo}}: {{itens}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Objetivo de produto: {{objetivo}}.",
+     "se": "objetivo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com a pontuação e a conta de cada item, ordem final, o que fica de fora agora e por quê, e as premissas que mais mudam o resultado."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente valores de alcance ou esforço: use os que dei e marque [ESTIMATIVA] o que faltar. A ordem final é recomendação; a decisão é do PO."
+    }
+   ],
+   "exemplo": {
+    "itens": "Lembrete por WhatsApp 24 h antes | alcance 8.000 pacientes/mês | impacto alto | esforço 2 semanas\nRemarcar pelo app | 3.000/mês | médio | 3 semanas\nModo escuro | 8.000 | baixo | 1 semana\nPagamento pelo app | 2.000 | alto | 6 semanas",
+    "metodo": "rice",
+    "objetivo": "reduzir faltas em 30%"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas, debate e pensamento crítico"
+   },
+   "guia": {
+    "quando": "Antes da revisão do backlog ou quando todo mundo diz que o seu item é urgente.",
+    "adaptar": [
+     "Mostre a conta aos stakeholders: tira a discussão do gosto.",
+     "Reavalie quando os dados mudarem."
+    ],
+    "erros": [
+     "Fingir precisão com números inventados.",
+     "Priorizar sem olhar o objetivo do produto."
+    ]
+   }
+  },
+  {
+   "id": "po-roadmap",
+   "titulo": "Roadmap por resultados",
+   "resumo": "Agora, próximo e depois",
+   "nivel": "avancado",
+   "tags": [
+    "roadmap",
+    "planejamento",
+    "outcomes",
+    "produto"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: plataforma de cursos corporativos",
+     "obrigatorio": true
+    },
+    {
+     "id": "objetivos",
+     "rotulo": "Objetivos do ano ou do semestre",
+     "tipo": "area",
+     "placeholder": "Ex.: aumentar conclusão de cursos; vender para empresas médias",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "iniciativas",
+     "rotulo": "Iniciativas candidatas",
+     "tipo": "area",
+     "placeholder": "Liste ideias e pedidos que existem hoje",
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um roadmap orientado a resultados para {{produto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Objetivos: {{objetivos}}.{{#iniciativas}} Iniciativas candidatas: {{iniciativas}}.{{/iniciativas}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Três colunas (agora, próximo, depois) organizadas por problema a resolver, não por funcionalidade; para cada problema: resultado esperado, métrica, hipóteses de solução e grau de confiança. Inclua o que decidimos não fazer e uma versão de uma página para a diretoria."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem datas exatas para o que ainda é incerto."
+    }
+   ],
+   "exemplo": {
+    "produto": "plataforma de cursos corporativos",
+    "objetivos": "aumentar a taxa de conclusão dos cursos; começar a vender para empresas médias",
+    "iniciativas": "trilhas personalizadas; lembretes; integração com sistemas de RH; certificado com QR code; app para celular"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   },
+   "guia": {
+    "quando": "No planejamento semestral ou ao alinhar expectativas com a diretoria.",
+    "adaptar": [
+     "Revise o roadmap todo mês.",
+     "Comunique o 'não vamos fazer' com a mesma clareza."
+    ],
+    "erros": [
+     "Roadmap que é lista de entregas com data.",
+     "Prometer datas para o que nem foi descoberto."
+    ]
+   }
+  },
+  {
+   "id": "po-entrevista",
+   "titulo": "Roteiro de entrevista de discovery",
+   "resumo": "Entender o problema antes da solução",
+   "nivel": "intermediario",
+   "tags": [
+    "discovery",
+    "entrevista",
+    "pesquisa com usuário",
+    "produto"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: como pequenas clínicas lidam com faltas de pacientes",
+     "obrigatorio": true
+    },
+    {
+     "id": "perfil",
+     "rotulo": "Quem entrevistar",
+     "tipo": "texto",
+     "placeholder": "Ex.: recepcionistas e donos de clínicas pequenas"
+    },
+    {
+     "id": "hipotese",
+     "rotulo": "Hipótese que quer testar",
+     "tipo": "texto",
+     "placeholder": "Ex.: lembretes resolvem a maior parte das faltas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um roteiro de entrevista de descoberta sobre: {{tema}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Entrevistados: {{perfil}}.",
+     "se": "perfil"
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Hipótese: {{hipotese}}.",
+     "se": "hipotese"
+    },
+    {
+     "parte": "formato",
+     "texto": "Abertura, 10 a 12 perguntas sobre comportamentos passados ('conte a última vez que...'), perguntas de aprofundamento, o que observar, como encerrar e uma folha de anotações. Liste também as perguntas que NÃO devem ser feitas e por quê."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Nada de perguntas sobre o futuro ('você usaria?'), perguntas que induzem resposta ou apresentação da solução no meio da entrevista."
+    }
+   ],
+   "exemplo": {
+    "tema": "como pequenas clínicas lidam com faltas de pacientes",
+    "perfil": "recepcionistas e donos de clínicas com até 5 profissionais",
+    "hipotese": "lembretes automáticos resolvem a maior parte das faltas"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas, debate e pensamento crítico"
+   },
+   "guia": {
+    "quando": "Antes de construir algo novo ou quando o time está dividido sobre o problema.",
+    "adaptar": [
+     "Entreviste de 5 a 8 pessoas por perfil.",
+     "Grave só com autorização e anonimize as notas."
+    ],
+    "erros": [
+     "Perguntar 'você usaria?'.",
+     "Vender a solução durante a entrevista."
+    ]
+   }
+  },
+  {
+   "id": "po-sintese",
+   "titulo": "Síntese de entrevistas e feedbacks",
+   "resumo": "Padrões, dores e oportunidades",
+   "nivel": "avancado",
+   "tags": [
+    "síntese",
+    "pesquisa",
+    "jobs to be done",
+    "discovery"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "notas",
+     "rotulo": "Anotações ou transcrições (anonimizadas)",
+     "tipo": "area",
+     "placeholder": "Cole as notas de várias entrevistas, avaliações ou tickets",
+     "obrigatorio": true,
+     "linhas": 8
+    },
+    {
+     "id": "pergunta",
+     "rotulo": "Pergunta de pesquisa",
+     "tipo": "texto",
+     "placeholder": "Ex.: por que os pacientes faltam?"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Faça a síntese destas anotações de pesquisa."
+    },
+    {
+     "parte": "material",
+     "texto": "Anotações: {{notas}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Pergunta de pesquisa: {{pergunta}}.",
+     "se": "pergunta"
+    },
+    {
+     "parte": "formato",
+     "texto": "Temas com quantas fontes citaram cada um e uma citação curta de exemplo, dores ordenadas por frequência e intensidade, jobs to be done, oportunidades em formato 'como poderíamos...', surpresas e o que ainda não sabemos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só o que está nas anotações. Não generalize a partir de uma fonte só: indique quando um tema tem pouca evidência."
+    }
+   ],
+   "exemplo": {
+    "notas": "E1 (recepcionista): 'O paciente esquece, a gente liga mas ninguém atende.'\nE2 (dono): 'Falta mais na segunda de manhã.'\nE3 (recepcionista): 'Muitos não conseguem remarcar porque a linha está ocupada.'\nE4 (paciente): 'Desisti porque não achei como avisar que não ia.'",
+    "pergunta": "por que os pacientes faltam?"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/busca-documentos",
+    "titulo": "Buscar em documentos (RAG) sem programar"
+   },
+   "guia": {
+    "quando": "Depois de uma rodada de entrevistas ou de juntar feedbacks.",
+    "adaptar": [
+     "Confira os temas relendo 2 entrevistas inteiras.",
+     "Leve as oportunidades para a priorização."
+    ],
+    "erros": [
+     "Ver o que queria ver.",
+     "Colar dados que identificam pacientes ou clientes."
+    ]
+   }
+  },
+  {
+   "id": "po-experimento",
+   "titulo": "Hipótese e experimento",
+   "resumo": "Testar antes de construir",
+   "nivel": "avancado",
+   "tags": [
+    "hipótese",
+    "experimento",
+    "mvp",
+    "lean"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "ideia",
+     "rotulo": "Ideia ou aposta",
+     "tipo": "area",
+     "placeholder": "Ex.: oferecer remarcação pelo WhatsApp reduz faltas",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "dados",
+     "rotulo": "Números atuais",
+     "tipo": "texto",
+     "placeholder": "Ex.: 28% de faltas; 9 mil consultas por mês"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme esta ideia em hipótese testável e desenhe um experimento: {{ideia}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Números atuais: {{dados}}.",
+     "se": "dados"
+    },
+    {
+     "parte": "formato",
+     "texto": "Hipótese no formato 'acreditamos que (mudança) para (usuários) vai gerar (resultado); saberemos quando (métrica) mudar de X para Y em Z semanas'. Depois: 3 formas de testar da mais barata à mais cara (protótipo, teste manual, piloto), a escolhida, amostra, critério de sucesso e de parada, riscos e o que decidir em cada resultado."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Mostre a conta do efeito mínimo que vale a pena detectar e marque [ESTIMATIVA]."
+    }
+   ],
+   "exemplo": {
+    "ideia": "oferecer remarcação pelo WhatsApp reduz faltas",
+    "dados": "28% de faltas; 9 mil consultas por mês em 12 clínicas"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/avaliacao",
+    "titulo": "Avaliar prompts com casos de teste"
+   },
+   "guia": {
+    "quando": "Antes de colocar uma ideia cara no backlog.",
+    "adaptar": [
+     "Defina o critério de sucesso antes de começar.",
+     "Prefira o teste mais barato que responde a pergunta."
+    ],
+    "erros": [
+     "Mudar o critério depois de ver o resultado.",
+     "Piloto sem grupo de comparação."
+    ]
+   }
+  },
+  {
+   "id": "po-prd",
+   "titulo": "Documento de produto em uma página",
+   "resumo": "Problema, objetivo, escopo e métricas",
+   "nivel": "intermediario",
+   "tags": [
+    "prd",
+    "one-pager",
+    "documentação",
+    "produto"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "iniciativa",
+     "rotulo": "Iniciativa",
+     "tipo": "texto",
+     "placeholder": "Ex.: lembrete e confirmação de consulta pelo WhatsApp",
+     "obrigatorio": true
+    },
+    {
+     "id": "contexto",
+     "rotulo": "O que já se sabe",
+     "tipo": "area",
+     "placeholder": "Problema, dados, pesquisas, restrições",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um documento de produto de uma página para: {{iniciativa}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "O que já se sabe: {{contexto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Seções: problema (com evidência), para quem, objetivo e métricas de sucesso, o que está dentro e fora do escopo, principais fluxos, requisitos não funcionais (privacidade, acessibilidade, desempenho), riscos e dependências, perguntas em aberto e plano de lançamento."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Problema antes de solução. O que não estiver no contexto, marque [CONFIRMAR]."
+    }
+   ],
+   "exemplo": {
+    "iniciativa": "lembrete e confirmação de consulta pelo WhatsApp",
+    "contexto": "28% de faltas; entrevistas mostram que pacientes esquecem e não conseguem avisar; a central recebe 400 ligações por dia; precisa respeitar a LGPD com dados de saúde"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/relatorios",
+    "titulo": "Relatórios e apresentações"
+   },
+   "guia": {
+    "quando": "Antes de levar uma iniciativa para o time e os stakeholders.",
+    "adaptar": [
+     "Compartilhe cedo e colete comentários.",
+     "Atualize o documento quando o escopo mudar."
+    ],
+    "erros": [
+     "Documento de 20 páginas que ninguém lê.",
+     "Esquecer requisitos de privacidade em dados de saúde."
+    ]
+   }
+  },
+  {
+   "id": "po-sprint",
+   "titulo": "Objetivo da sprint e revisão",
+   "resumo": "Sprint goal, pauta da review e comunicado",
+   "nivel": "iniciante",
+   "tags": [
+    "sprint",
+    "sprint goal",
+    "review",
+    "scrum"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "itens",
+     "rotulo": "Itens candidatos ou entregues",
+     "tipo": "area",
+     "placeholder": "Liste os itens da sprint",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "objetivo_prod",
+     "rotulo": "Objetivo de produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: reduzir faltas em 30%"
+    },
+    {
+     "id": "momento",
+     "rotulo": "Momento",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "planning",
+       "rotulo": "planejamento da sprint",
+       "valor": "planejamento da sprint"
+      },
+      {
+       "id": "review",
+       "rotulo": "revisão da sprint",
+       "valor": "revisão da sprint"
+      }
+     ],
+     "padrao": "planning"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude no {{momento}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Itens: {{itens}}.{{#objetivo_prod}} Objetivo de produto: {{objetivo_prod}}.{{/objetivo_prod}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Proponha 3 opções de objetivo da sprint em uma frase cada, ligadas ao objetivo de produto, e diga quais itens sustentam cada uma e o que pode sair da sprint se o tempo apertar.",
+     "se": "momento=planning"
+    },
+    {
+     "parte": "formato",
+     "texto": "Monte a pauta de 45 minutos da revisão com demonstração, resultado nas métricas, perguntas para os stakeholders e ajustes no backlog, mais um comunicado curto para quem não foi.",
+     "se": "momento=review"
+    }
+   ],
+   "exemplo": {
+    "itens": "lembrete por WhatsApp (pronto); confirmação com resposta SIM/NÃO; painel de faltas para a recepção",
+    "objetivo_prod": "reduzir faltas em 30%",
+    "momento": "planning"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   },
+   "guia": {
+    "quando": "No planejamento e na revisão de cada sprint.",
+    "adaptar": [
+     "Escreva o objetivo para o usuário entender.",
+     "Na revisão, mostre funcionando, não slides."
+    ],
+    "erros": [
+     "Objetivo de sprint que é a lista de tarefas.",
+     "Revisão sem stakeholders."
+    ]
+   }
+  },
+  {
+   "id": "po-stakeholders",
+   "titulo": "Comunicar com stakeholders",
+   "resumo": "Atualização, notícia ruim ou recusa de pedido",
+   "nivel": "intermediario",
+   "tags": [
+    "stakeholders",
+    "comunicação",
+    "priorização",
+    "produto"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tipo",
+     "rotulo": "Tipo",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "status",
+       "rotulo": "atualização de andamento",
+       "valor": "atualização de andamento"
+      },
+      {
+       "id": "atraso",
+       "rotulo": "atraso ou mudança de escopo",
+       "valor": "atraso ou mudança de escopo"
+      },
+      {
+       "id": "nao",
+       "rotulo": "dizer não a um pedido",
+       "valor": "dizer não a um pedido"
+      }
+     ],
+     "padrao": "status"
+    },
+    {
+     "id": "situacao",
+     "rotulo": "Situação",
+     "tipo": "area",
+     "placeholder": "Ex.: o diretor comercial quer a integração com o CRM nesta sprint",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "leitor",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: diretoria comercial"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma mensagem de {{tipo}} sobre: {{situacao}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Para: {{leitor}}.",
+     "se": "leitor"
+    },
+    {
+     "parte": "formato",
+     "texto": "Resumo na primeira frase, contexto em até 3 frases, impacto no objetivo de produto, opções com prós e contras (quando houver decisão) e o próximo passo com data."
+    },
+    {
+     "parte": "tom",
+     "texto": "Transparente e respeitoso; dizer não ao pedido sem dizer não à pessoa, mostrando o critério de priorização."
+    }
+   ],
+   "exemplo": {
+    "tipo": "nao",
+    "situacao": "o diretor comercial quer a integração com o CRM nesta sprint, mas o objetivo atual é reduzir faltas e a integração tem esforço de 4 semanas",
+    "leitor": "diretoria comercial"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/emails",
+    "titulo": "E-mails e mensagens: tom, clareza e ação"
+   },
+   "guia": {
+    "quando": "Sempre que algo muda no plano ou alguém pede prioridade.",
+    "adaptar": [
+     "Mostre o critério de priorização, não só a decisão.",
+     "Ofereça uma alternativa quando der."
+    ],
+    "erros": [
+     "Esconder o atraso até a véspera.",
+     "Dizer sim a tudo e não entregar nada."
+    ]
+   }
+  },
+  {
+   "id": "po-metricas",
+   "titulo": "Métricas de produto",
+   "resumo": "North Star, funil e indicadores de saúde",
+   "nivel": "avancado",
+   "tags": [
+    "métricas",
+    "north star",
+    "aarrr",
+    "analytics"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto e modelo de negócio",
+     "tipo": "texto",
+     "placeholder": "Ex.: app de agendamento B2B2C, cobrado por clínica",
+     "obrigatorio": true
+    },
+    {
+     "id": "eventos",
+     "rotulo": "Eventos que vocês registram",
+     "tipo": "area",
+     "placeholder": "Ex.: cadastro, agendamento, confirmação, comparecimento, remarcação",
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha o conjunto de métricas de {{produto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Eventos registrados: {{eventos}}.",
+     "se": "eventos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Métrica North Star com justificativa, métricas de entrada que a movem, funil (aquisição, ativação, retenção, receita, indicação) com a definição exata e a fórmula de cada uma, métricas de saúde (o que não pode piorar), frequência de acompanhamento e os eventos que faltam registrar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Evite métricas de vaidade; para cada métrica, diga que decisão ela ajuda a tomar."
+    }
+   ],
+   "exemplo": {
+    "produto": "app de agendamento vendido para clínicas e usado pelos pacientes",
+    "eventos": "cadastro, agendamento, lembrete enviado, confirmação, comparecimento, remarcação, cancelamento"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/medir-ganho",
+    "titulo": "Medir o ganho"
+   },
+   "guia": {
+    "quando": "Ao estruturar o acompanhamento do produto ou um painel novo.",
+    "adaptar": [
+     "Escreva a fórmula exata de cada métrica.",
+     "Revise as métricas a cada trimestre."
+    ],
+    "erros": [
+     "Medir downloads em vez de uso.",
+     "Métrica que ninguém usa para decidir nada."
+    ]
+   }
+  },
+  {
+   "id": "po-release",
+   "titulo": "Notas de versão para usuários",
+   "resumo": "O que mudou, em linguagem de gente",
+   "nivel": "iniciante",
+   "tags": [
+    "release notes",
+    "notas de versão",
+    "comunicação",
+    "produto"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "mudancas",
+     "rotulo": "Mudanças técnicas desta versão",
+     "tipo": "area",
+     "placeholder": "Cole a lista de itens ou commits",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: recepcionistas das clínicas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme estas mudanças em notas de versão para usuários: {{mudancas}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Leitor: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "formato",
+     "texto": "Título curto, novidades com o benefício para o usuário, melhorias, correções e, se houver, o que muda no jeito de usar. Uma versão curta para notificação no app (até 140 caracteres)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem jargão técnico; não prometa o que ainda não está liberado para todos."
+    }
+   ],
+   "exemplo": {
+    "mudancas": "feat: confirmação de consulta por WhatsApp\nfix: horário duplicado na agenda da recepção\nperf: carregamento da agenda 40% mais rápido\nchore: atualização de dependências",
+    "publico": "recepcionistas das clínicas"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/escrever-revisar",
+    "titulo": "Escrever e revisar sem perder a sua voz"
+   },
+   "guia": {
+    "quando": "A cada versão publicada.",
+    "adaptar": [
+     "Comece pelo benefício mais relevante.",
+     "Inclua um print ou vídeo curto da novidade."
+    ],
+    "erros": [
+     "Copiar mensagens de commit para o usuário.",
+     "Anunciar algo que está só para parte dos usuários."
+    ]
+   }
+  }
+ ]
+}

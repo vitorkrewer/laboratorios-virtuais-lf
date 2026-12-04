@@ -1,0 +1,1000 @@
+{
+ "id": "mkt-digital",
+ "titulo": "Marketing digital: estratégia e conteúdo",
+ "icone": "fa-chart-line",
+ "cor": "#f472b6",
+ "descricao": "Para profissionais de marketing: persona, jornada, posicionamento, plano de marketing, calendário editorial, SEO, landing pages e lançamentos. Os prompts separam o que é hipótese do que é dado.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "md-persona",
+   "titulo": "Persona a partir de dados reais",
+   "resumo": "Perfil de cliente baseado no que você já sabe",
+   "nivel": "intermediario",
+   "tags": [
+    "persona",
+    "público-alvo",
+    "marketing",
+    "b2b"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto ou serviço",
+     "tipo": "texto",
+     "placeholder": "Ex.: software de agendamento para clínicas de estética",
+     "obrigatorio": true
+    },
+    {
+     "id": "dados",
+     "rotulo": "O que você já sabe dos clientes",
+     "tipo": "area",
+     "placeholder": "Ex.: respostas de pesquisa, perguntas frequentes do comercial, motivos de cancelamento (sem nomes)",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Mercado",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "b2b",
+       "rotulo": "B2B (empresas)",
+       "valor": "B2B"
+      },
+      {
+       "id": "b2c",
+       "rotulo": "B2C (consumidor)",
+       "valor": "B2C"
+      }
+     ],
+     "padrao": "b2b"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como estrategista de marketing {{tipo}}."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Monte 2 personas para {{produto}} a partir destes dados: {{dados}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada persona: contexto e cargo ou momento de vida, objetivos, dores, gatilhos de compra, objeções, onde se informa, quem influencia a decisão e frases típicas. Ao lado de cada item, indique se veio dos dados (DADO) ou é suposição (HIPÓTESE)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente números de mercado, estatísticas nem cases: o que depender de dado externo, marque [VERIFICAR]; o que eu precisar medir, marque [PREENCHER]. Não use estereótipos de gênero, idade ou região."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Termine com 5 perguntas para validar as hipóteses em entrevistas com clientes."
+    }
+   ],
+   "exemplo": {
+    "produto": "software de agendamento para clínicas de estética",
+    "dados": "Pesquisa com 40 clientes: maior dor é falta de cliente no horário marcado (no-show). Comercial ouve muito: 'meu sistema atual é caro e difícil'. Cancelamentos: dona da clínica não teve tempo de configurar.",
+    "tipo": "b2b"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/ia-no-trabalho",
+    "titulo": "IA no trabalho: onde ajuda e onde atrapalha"
+   },
+   "dica": "Persona sem dado é ficção: comece pelo que o comercial e o suporte ouvem.",
+   "guia": {
+    "quando": "No começo de um planejamento ou quando o time discorda sobre quem é o cliente.",
+    "adaptar": [
+     "Cole dados reais: pesquisas, tickets de suporte, motivos de perda.",
+     "Revise as HIPÓTESES com 5 entrevistas."
+    ],
+    "erros": [
+     "Persona inventada, com nome e foto, sem nenhum dado.",
+     "Tratar a persona como verdade e não atualizar."
+    ]
+   }
+  },
+  {
+   "id": "md-jornada",
+   "titulo": "Jornada do cliente e conteúdos por etapa",
+   "resumo": "Da descoberta à recompra",
+   "nivel": "intermediario",
+   "tags": [
+    "jornada do cliente",
+    "funil",
+    "conteúdo",
+    "marketing"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto ou serviço",
+     "tipo": "texto",
+     "placeholder": "Ex.: curso online de Excel para analistas",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: analistas júnior de finanças"
+    },
+    {
+     "id": "ticket",
+     "rotulo": "Preço e ciclo de compra",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 497, decisão em até 2 semanas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Mapeie a jornada de compra de {{produto}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Preço e ciclo: {{ticket}}.",
+     "se": "ticket"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com as etapas (descoberta, consideração, decisão, uso, recompra e indicação) e, em cada uma: o que a pessoa pensa e sente, perguntas que faz, pontos de contato, conteúdos e ofertas adequados, métrica para acompanhar e um risco de abandono."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Marque com [VERIFICAR] o que for suposição sobre o comportamento do público."
+    }
+   ],
+   "exemplo": {
+    "produto": "curso online de Excel para analistas",
+    "publico": "analistas júnior de finanças",
+    "ticket": "R$ 497, decisão em até 2 semanas"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "Para organizar conteúdos e campanhas que hoje estão soltos.",
+    "adaptar": [
+     "Valide com o time de vendas onde os clientes travam.",
+     "Escolha uma etapa para atacar primeiro."
+    ],
+    "erros": [
+     "Fazer só conteúdo de topo de funil.",
+     "Esquecer o pós-venda e a indicação."
+    ]
+   }
+  },
+  {
+   "id": "md-posicionamento",
+   "titulo": "Posicionamento e mensagens-chave",
+   "resumo": "Declaração de posicionamento e pilares de mensagem",
+   "nivel": "avancado",
+   "tags": [
+    "posicionamento",
+    "marca",
+    "mensagem",
+    "tom de voz"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "marca",
+     "rotulo": "Marca e produto",
+     "tipo": "texto",
+     "placeholder": "Ex.: Verdi, marmitas congeladas sem conservantes",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: profissionais de 25 a 40 anos sem tempo de cozinhar",
+     "obrigatorio": true
+    },
+    {
+     "id": "concorrentes",
+     "rotulo": "Alternativas que o cliente considera",
+     "tipo": "area",
+     "placeholder": "Ex.: delivery de aplicativo, marmita caseira, congelados de supermercado",
+     "linhas": 2
+    },
+    {
+     "id": "provas",
+     "rotulo": "Provas que você tem",
+     "tipo": "area",
+     "placeholder": "Ex.: nutricionista própria, 4,8 de nota em 1.200 avaliações reais",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como estrategista de marca."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o posicionamento de {{marca}} para {{publico}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Alternativas do cliente: {{concorrentes}}.",
+     "se": "concorrentes"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Provas disponíveis: {{provas}}.",
+     "se": "provas"
+    },
+    {
+     "parte": "formato",
+     "texto": "1) Declaração no formato: para (público) que (necessidade), (marca) é (categoria) que (benefício principal), diferente de (alternativa), porque (prova). 2) Três pilares de mensagem com argumento e prova de cada. 3) Tom de voz em 4 atributos, com o que é e o que não é. 4) 5 frases que a marca diria e 5 que nunca diria."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só as provas informadas; benefício sem prova vira promessa, marque [VALIDAR]. Não use superlativos (o melhor, o único) sem comprovação."
+    }
+   ],
+   "exemplo": {
+    "marca": "Verdi, marmitas congeladas sem conservantes",
+    "publico": "profissionais de 25 a 40 anos sem tempo de cozinhar",
+    "concorrentes": "delivery de aplicativo, marmita caseira, congelados de supermercado",
+    "provas": "cardápio feito por nutricionista própria; nota 4,8 em 1.200 avaliações reais no site"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas, debate e pensamento crítico"
+   },
+   "dica": "Superlativos como 'o melhor' precisam de comprovação para não virar publicidade enganosa.",
+   "guia": {
+    "quando": "Antes de campanhas, de um site novo ou quando cada área fala da marca de um jeito.",
+    "adaptar": [
+     "Teste a declaração com clientes: eles se reconhecem?",
+     "Transforme os pilares em briefing para conteúdo e mídia."
+    ],
+    "erros": [
+     "Diferencial que qualquer concorrente poderia dizer.",
+     "Prometer o que o produto não entrega."
+    ]
+   }
+  },
+  {
+   "id": "md-plano",
+   "titulo": "Plano de marketing do trimestre",
+   "resumo": "Objetivos, estratégias, ações, orçamento e métricas",
+   "nivel": "avancado",
+   "tags": [
+    "plano de marketing",
+    "okr",
+    "orçamento",
+    "estratégia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "negocio",
+     "rotulo": "Negócio",
+     "tipo": "texto",
+     "placeholder": "Ex.: escola de inglês on-line para adultos",
+     "obrigatorio": true
+    },
+    {
+     "id": "situacao",
+     "rotulo": "Situação atual (números)",
+     "tipo": "area",
+     "placeholder": "Ex.: 120 alunos ativos, CAC R$ 180, 60% dos leads vêm do Instagram",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "meta",
+     "rotulo": "Meta do trimestre",
+     "tipo": "texto",
+     "placeholder": "Ex.: chegar a 170 alunos ativos",
+     "obrigatorio": true
+    },
+    {
+     "id": "verba",
+     "rotulo": "Verba e equipe",
+     "tipo": "texto",
+     "placeholder": "Ex.: R$ 15 mil por mês; 1 analista e 1 designer"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como gerente de marketing."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Monte o plano de marketing do trimestre para {{negocio}}, com a meta: {{meta}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação: {{situacao}}.{{#verba}} Recursos: {{verba}}.{{/verba}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "1) Diagnóstico em 5 tópicos. 2) Objetivos em formato OKR (objetivo e 3 resultados-chave mensuráveis). 3) Estratégias por canal. 4) Plano de ações por mês com responsável. 5) Divisão da verba com justificativa. 6) Painel de métricas semanais. 7) Riscos e plano B."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente números de mercado, estatísticas nem cases: o que depender de dado externo, marque [VERIFICAR]; o que eu precisar medir, marque [PREENCHER]. Mostre a conta que liga a meta ao número de leads e de vendas necessário, usando as taxas que eu informei ou marcando [PREENCHER]."
+    }
+   ],
+   "exemplo": {
+    "negocio": "escola de inglês on-line para adultos",
+    "situacao": "120 alunos ativos; 35 matrículas por mês; CAC R$ 180; 60% dos leads vêm do Instagram; taxa de conversão de aula experimental 25%",
+    "meta": "chegar a 170 alunos ativos",
+    "verba": "R$ 15 mil por mês; 1 analista e 1 designer"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   },
+   "guia": {
+    "quando": "No planejamento trimestral ou ao assumir uma área de marketing.",
+    "adaptar": [
+     "Inclua o churn: meta de base ativa depende de quem sai.",
+     "Revise o plano a cada mês com os números reais."
+    ],
+    "erros": [
+     "Meta sem a conta de leads e conversão por trás.",
+     "Plano com ações demais para a equipe que existe."
+    ]
+   }
+  },
+  {
+   "id": "md-calendario",
+   "titulo": "Calendário editorial do mês",
+   "resumo": "Pautas por canal, formato e objetivo",
+   "nivel": "iniciante",
+   "tags": [
+    "calendário editorial",
+    "conteúdo",
+    "redes sociais",
+    "planejamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "marca",
+     "rotulo": "Marca e público",
+     "tipo": "texto",
+     "placeholder": "Ex.: loja de cafés especiais para quem faz café em casa",
+     "obrigatorio": true
+    },
+    {
+     "id": "canais",
+     "rotulo": "Canais",
+     "tipo": "checks",
+     "opcoes": [
+      "Instagram",
+      "TikTok",
+      "YouTube",
+      "LinkedIn",
+      "Google (pesquisa)",
+      "Blog e SEO",
+      "E-mail",
+      "WhatsApp"
+     ],
+     "padrao": [
+      "Instagram",
+      "Blog e SEO",
+      "E-mail"
+     ]
+    },
+    {
+     "id": "freq",
+     "rotulo": "Frequência possível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3 posts por semana, 1 artigo e 1 e-mail"
+    },
+    {
+     "id": "datas",
+     "rotulo": "Datas e lançamentos do mês",
+     "tipo": "texto",
+     "placeholder": "Ex.: Dia do Café (14/4), lançamento do café da Mantiqueira"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o calendário editorial do próximo mês para {{marca}}, nos canais: {{canais|virgula}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Frequência possível: {{freq}}.",
+     "se": "freq"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Datas e lançamentos: {{datas}}.",
+     "se": "datas"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com data, canal, formato, tema, objetivo (alcance, relacionamento, conversão), gancho em uma frase e chamada para ação. Distribua: 40% educar, 30% relacionamento, 20% prova e 10% oferta, e explique se mudar essa proporção."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Confira datas comemorativas antes de publicar: marque [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "marca": "loja de cafés especiais para quem faz café em casa",
+    "canais": [
+     "Instagram",
+     "Blog e SEO",
+     "E-mail"
+    ],
+    "freq": "3 posts por semana, 1 artigo e 1 e-mail por semana",
+    "datas": "Dia do Café; lançamento do café da Mantiqueira na 3ª semana"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/reunioes-projetos",
+    "titulo": "Reuniões, projetos e planejamento"
+   },
+   "guia": {
+    "quando": "No fechamento do mês, para a equipe não decidir pauta no dia.",
+    "adaptar": [
+     "Reaproveite um tema em vários formatos.",
+     "Deixe 20% do calendário livre para assuntos do momento."
+    ],
+    "erros": [
+     "Calendário só com ofertas.",
+     "Mais posts do que a equipe consegue produzir."
+    ]
+   }
+  },
+  {
+   "id": "md-seo-palavras",
+   "titulo": "Pesquisa de palavras-chave e clusters",
+   "resumo": "Organizar temas de SEO por intenção de busca",
+   "nivel": "intermediario",
+   "tags": [
+    "seo",
+    "palavras-chave",
+    "conteúdo",
+    "blog"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema do site",
+     "tipo": "texto",
+     "placeholder": "Ex.: energia solar residencial em Minas Gerais",
+     "obrigatorio": true
+    },
+    {
+     "id": "lista",
+     "rotulo": "Palavras que você já tem (com volume, se tiver)",
+     "tipo": "area",
+     "placeholder": "Cole a exportação da sua ferramenta de SEO ou uma lista",
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como especialista em SEO."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Organize uma estratégia de palavras-chave para um site sobre {{tema}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Palavras e dados da minha ferramenta: {{lista}}.",
+     "se": "lista"
+    },
+    {
+     "parte": "formato",
+     "texto": "1) Agrupe em clusters (página pilar e artigos de apoio). 2) Classifique a intenção de cada termo: informacional, comercial, transacional ou navegacional. 3) Sugira o tipo de página ideal para cada cluster. 4) Priorize em tabela (potencial, dificuldade estimada, aderência ao negócio). 5) Proponha a ligação interna entre as páginas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente volumes de busca: use só os que eu colei; os demais, marque [PESQUISAR] para eu conferir na ferramenta."
+    }
+   ],
+   "exemplo": {
+    "tema": "energia solar residencial em Minas Gerais",
+    "lista": "energia solar residencial (2.400)\nquanto custa energia solar (1.900)\nplaca solar vale a pena (880)\nfinanciamento energia solar (720)\nenergia solar BH (390)"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/estrutura",
+    "titulo": "Estrutura: seções, marcações e ordem"
+   },
+   "dica": "Os volumes de busca mudam; confira sempre na sua ferramenta de SEO.",
+   "guia": {
+    "quando": "Ao planejar um blog ou reorganizar o conteúdo de um site.",
+    "adaptar": [
+     "Comece pelos clusters mais próximos da venda.",
+     "Revise o que já ranqueia antes de criar páginas novas."
+    ],
+    "erros": [
+     "Deixar a IA inventar volume de busca.",
+     "Duas páginas brigando pela mesma palavra."
+    ]
+   }
+  },
+  {
+   "id": "md-briefing-seo",
+   "titulo": "Briefing de artigo otimizado para SEO",
+   "resumo": "Estrutura, perguntas e diferenciais do texto",
+   "nivel": "intermediario",
+   "tags": [
+    "seo",
+    "briefing",
+    "artigo",
+    "redação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "palavra",
+     "rotulo": "Palavra-chave principal",
+     "tipo": "texto",
+     "placeholder": "Ex.: quanto custa energia solar",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Leitor",
+     "tipo": "texto",
+     "placeholder": "Ex.: dono de casa com conta de luz acima de R$ 400"
+    },
+    {
+     "id": "serp",
+     "rotulo": "O que os primeiros resultados abordam (opcional)",
+     "tipo": "area",
+     "placeholder": "Cole tópicos ou títulos dos concorrentes",
+     "linhas": 3
+    },
+    {
+     "id": "cta",
+     "rotulo": "Ação desejada",
+     "tipo": "texto",
+     "placeholder": "Ex.: pedir simulação gratuita"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o briefing de um artigo para a palavra-chave: {{palavra}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Leitor: {{publico}}.",
+     "se": "publico"
+    },
+    {
+     "parte": "material",
+     "texto": "Conteúdo dos primeiros resultados: {{serp}}.",
+     "se": "serp"
+    },
+    {
+     "parte": "formato",
+     "texto": "Título (até 60 caracteres) e 3 alternativas; meta description (até 155 caracteres); intenção de busca; estrutura de H2 e H3; perguntas que o texto precisa responder; o que acrescentar que os concorrentes não têm (experiência, dado próprio, exemplo); links internos sugeridos; chamada para ação{{#cta}}: {{cta}}{{/cta}}; tamanho sugerido."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Dados e preços citados no artigo precisam de fonte: marque [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "palavra": "quanto custa energia solar",
+    "publico": "dono de casa com conta de luz acima de R$ 400",
+    "cta": "pedir simulação gratuita"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/escrever-revisar",
+    "titulo": "Escrever e revisar sem perder a sua voz"
+   },
+   "guia": {
+    "quando": "Antes de encomendar um texto a um redator ou de escrever você mesmo.",
+    "adaptar": [
+     "Acrescente a experiência real da empresa: é o que diferencia.",
+     "Atualize o artigo quando os preços mudarem."
+    ],
+    "erros": [
+     "Copiar a estrutura dos concorrentes sem acrescentar nada.",
+     "Texto escrito só para robô, difícil de ler."
+    ]
+   }
+  },
+  {
+   "id": "md-onpage",
+   "titulo": "Revisar SEO de uma página",
+   "resumo": "Título, descrição, títulos internos e clareza",
+   "nivel": "intermediario",
+   "tags": [
+    "seo",
+    "on-page",
+    "meta description",
+    "site"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "palavra",
+     "rotulo": "Palavra-chave da página",
+     "tipo": "texto",
+     "placeholder": "Ex.: consultoria tributária para clínicas",
+     "obrigatorio": true
+    },
+    {
+     "id": "pagina",
+     "rotulo": "Conteúdo da página",
+     "tipo": "area",
+     "placeholder": "Cole o título, a meta description e o texto",
+     "obrigatorio": true,
+     "linhas": 6
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise o SEO on-page desta página para a palavra-chave: {{palavra}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Página: {{pagina}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Checklist com status (ok, ajustar, falta) para: título, meta description, H1, H2, uso natural da palavra e variações, intenção de busca atendida, clareza do primeiro parágrafo, links internos, chamada para ação e perguntas sem resposta. Depois, proponha o novo título, a meta description e as 3 mudanças mais importantes no texto."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não sugira repetir a palavra-chave de forma artificial."
+    }
+   ],
+   "exemplo": {
+    "palavra": "consultoria tributária para clínicas",
+    "pagina": "Título: Home | Contábil Prime\nMeta description: (vazia)\nH1: Bem-vindo!\nTexto: Somos uma empresa com 20 anos de mercado que atende diversos segmentos com excelência..."
+   },
+   "guia": {
+    "quando": "Quando uma página importante não aparece no Google ou não converte.",
+    "adaptar": [
+     "Faça primeiro nas páginas que vendem.",
+     "Meça cliques e posição 4 semanas depois."
+    ],
+    "erros": [
+     "Encher o texto com a palavra-chave.",
+     "Mudar todas as páginas ao mesmo tempo e não saber o que funcionou."
+    ]
+   }
+  },
+  {
+   "id": "md-landing",
+   "titulo": "Estrutura de landing page",
+   "resumo": "Seções, textos e provas de uma página de conversão",
+   "nivel": "intermediario",
+   "tags": [
+    "landing page",
+    "conversão",
+    "cro",
+    "copywriting"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "oferta",
+     "rotulo": "Oferta",
+     "tipo": "texto",
+     "placeholder": "Ex.: avaliação gratuita de 30 minutos para escritórios de contabilidade",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: donos de escritórios com 5 a 20 funcionários"
+    },
+    {
+     "id": "provas",
+     "rotulo": "Provas reais",
+     "tipo": "area",
+     "placeholder": "Ex.: 140 escritórios atendidos; depoimento autorizado de cliente",
+     "linhas": 2
+    },
+    {
+     "id": "origem",
+     "rotulo": "De onde vem o tráfego",
+     "tipo": "texto",
+     "placeholder": "Ex.: anúncio no LinkedIn"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como especialista em conversão (CRO)."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Proponha a estrutura e os textos de uma landing page para: {{oferta}}."
+    },
+    {
+     "parte": "publico",
+     "texto": "Público: {{publico}}.{{#origem}} Tráfego vindo de: {{origem}}, mantenha a mesma promessa do anúncio.{{/origem}}"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Provas disponíveis: {{provas}}.",
+     "se": "provas"
+    },
+    {
+     "parte": "formato",
+     "texto": "Seção por seção: título e subtítulo (3 opções), benefícios, como funciona em 3 passos, provas, objeções com respostas, perguntas frequentes, chamada para ação e campos do formulário (só os necessários). Para cada seção, diga o objetivo."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não crie depoimentos, números ou selos: use só as provas informadas e deixe [INSERIR] onde faltar prova real."
+    }
+   ],
+   "exemplo": {
+    "oferta": "avaliação gratuita de 30 minutos para escritórios de contabilidade",
+    "publico": "donos de escritórios com 5 a 20 funcionários",
+    "provas": "140 escritórios atendidos; depoimento autorizado da Contabilidade Silva",
+    "origem": "anúncio no LinkedIn"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/estrutura",
+    "titulo": "Estrutura: seções, marcações e ordem"
+   },
+   "dica": "Depoimento inventado é publicidade enganosa. Use só os reais e autorizados.",
+   "guia": {
+    "quando": "Ao criar uma página para campanha ou quando a página atual converte pouco.",
+    "adaptar": [
+     "Repita a promessa do anúncio no título.",
+     "Teste uma mudança por vez."
+    ],
+    "erros": [
+     "Formulário com campos demais.",
+     "Prova social inventada."
+    ]
+   }
+  },
+  {
+   "id": "md-auditoria",
+   "titulo": "Auditoria de conteúdo",
+   "resumo": "O que manter, atualizar, juntar ou apagar",
+   "nivel": "avancado",
+   "tags": [
+    "auditoria",
+    "conteúdo",
+    "seo",
+    "blog"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "dados",
+     "rotulo": "Lista de conteúdos com métricas",
+     "tipo": "area",
+     "placeholder": "Cole: URL ou título, data, visitas, conversões, posição média",
+     "obrigatorio": true,
+     "linhas": 6
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo do site",
+     "tipo": "texto",
+     "placeholder": "Ex.: gerar pedidos de orçamento"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Faça uma auditoria destes conteúdos."
+    },
+    {
+     "parte": "material",
+     "texto": "Dados: {{dados}}."
+    },
+    {
+     "parte": "objetivo",
+     "texto": "Objetivo do site: {{objetivo}}.",
+     "se": "objetivo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com a decisão para cada conteúdo (manter, atualizar, juntar com outro, redirecionar ou remover), o motivo e a prioridade. Depois: os 5 conteúdos com mais potencial de ganho rápido, temas que faltam e um plano de 4 semanas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Baseie as decisões só nos dados colados. Antes de remover qualquer página, lembre de redirecionar a URL."
+    }
+   ],
+   "exemplo": {
+    "dados": "Guia de financiamento solar | 2022 | 3.100 visitas | 41 orçamentos | posição 4\nO que é energia fotovoltaica | 2021 | 2.400 visitas | 3 orçamentos | posição 9\nNovidades da empresa 2020 | 2020 | 12 visitas | 0 | -\nEnergia solar vale a pena? | 2023 | 900 visitas | 12 orçamentos | posição 7",
+    "objetivo": "gerar pedidos de orçamento"
+   },
+   "estude": {
+    "href": "../trabalho/#/teoria/planilhas",
+    "titulo": "Planilhas e números"
+   },
+   "guia": {
+    "quando": "Uma ou duas vezes por ano, ou quando o blog cresceu sem estratégia.",
+    "adaptar": [
+     "Exporte os dados do Search Console e do analytics.",
+     "Atualize antes de criar conteúdo novo."
+    ],
+    "erros": [
+     "Apagar páginas sem redirecionar.",
+     "Julgar só por visitas, sem olhar conversões."
+    ]
+   }
+  },
+  {
+   "id": "md-concorrencia",
+   "titulo": "Análise da presença digital dos concorrentes",
+   "resumo": "Mensagens, canais, ofertas e lacunas",
+   "nivel": "intermediario",
+   "tags": [
+    "concorrência",
+    "benchmark",
+    "posicionamento",
+    "marketing"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "mercado",
+     "rotulo": "Mercado",
+     "tipo": "texto",
+     "placeholder": "Ex.: academias de bairro em Curitiba",
+     "obrigatorio": true
+    },
+    {
+     "id": "observacoes",
+     "rotulo": "O que você observou de cada concorrente",
+     "tipo": "area",
+     "placeholder": "Cole anotações: site, redes, anúncios, preços, avaliações",
+     "obrigatorio": true,
+     "linhas": 6
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise a presença digital dos concorrentes no mercado de {{mercado}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Minhas observações: {{observacoes}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela comparando: promessa principal, público, canais, tipo de conteúdo, ofertas e preços, provas, pontos fortes e fracos. Depois: padrões do mercado, lacunas que ninguém ocupa e 3 oportunidades de diferenciação para mim."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só as observações; o que não foi observado, escreva 'não observado'. Não sugira copiar textos ou criativos."
+    }
+   ],
+   "exemplo": {
+    "mercado": "academias de bairro em Curitiba",
+    "observacoes": "Academia A: Instagram com treinos, preço R$ 99, muitas avaliações sobre lotação.\nAcademia B: anúncios de 'primeira semana grátis', site lento, foco em musculação.\nAcademia C: aulas coletivas, conteúdo sobre comunidade, não divulga preço."
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/perspectivas",
+    "titulo": "Perspectivas, debate e pensamento crítico"
+   },
+   "guia": {
+    "quando": "No planejamento ou antes de reposicionar a marca.",
+    "adaptar": [
+     "Leia avaliações dos concorrentes: mostram dores não atendidas.",
+     "Repita a análise a cada semestre."
+    ],
+    "erros": [
+     "Copiar o concorrente em vez de se diferenciar.",
+     "Concluir sobre dados que você não observou."
+    ]
+   }
+  },
+  {
+   "id": "md-lancamento",
+   "titulo": "Plano de lançamento digital",
+   "resumo": "Antes, durante e depois do lançamento",
+   "nivel": "avancado",
+   "tags": [
+    "lançamento",
+    "plano",
+    "marketing digital",
+    "campanha"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "O que vai lançar",
+     "tipo": "texto",
+     "placeholder": "Ex.: nova linha de cosméticos veganos",
+     "obrigatorio": true
+    },
+    {
+     "id": "data",
+     "rotulo": "Data e duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 10 de março, carrinho aberto por 7 dias"
+    },
+    {
+     "id": "base",
+     "rotulo": "Ativos que você tem",
+     "tipo": "texto",
+     "placeholder": "Ex.: 18 mil seguidores, lista de 6 mil e-mails, verba de R$ 8 mil"
+    },
+    {
+     "id": "meta",
+     "rotulo": "Meta",
+     "tipo": "texto",
+     "placeholder": "Ex.: 600 vendas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como gerente de lançamentos."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Monte o plano de lançamento de {{produto}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "{{#data}}Data: {{data}}. {{/data}}{{#base}}Ativos: {{base}}. {{/base}}{{#meta}}Meta: {{meta}}.{{/meta}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Cronograma em 3 fases (pré-lançamento, lançamento e pós) com ações por dia ou semana, canal, peça, responsável e métrica. Inclua: aquecimento da base, sequência de e-mails, conteúdos, mídia paga, comunicação com clientes atuais, plano para quem não comprou e checklist técnico (página, pagamento, estoque, atendimento)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem escassez falsa: prazos e estoques anunciados precisam ser reais. Não invente números de mercado, estatísticas nem cases: o que depender de dado externo, marque [VERIFICAR]; o que eu precisar medir, marque [PREENCHER]."
+    }
+   ],
+   "exemplo": {
+    "produto": "nova linha de cosméticos veganos",
+    "data": "10 de março, com 7 dias de condição especial",
+    "base": "18 mil seguidores, 6 mil e-mails, verba de R$ 8 mil",
+    "meta": "600 vendas"
+   },
+   "estude": {
+    "href": "../avancado/#/teoria/decompor",
+    "titulo": "Decompor tarefas e encadear prompts"
+   },
+   "guia": {
+    "quando": "De 4 a 8 semanas antes de um lançamento.",
+    "adaptar": [
+     "Faça a conta da meta: alcance, cliques, conversão.",
+     "Teste página e pagamento antes do dia."
+    ],
+    "erros": [
+     "Contador regressivo que reinicia: é enganoso.",
+     "Esquecer o atendimento no dia do pico."
+    ]
+   }
+  }
+ ]
+}
