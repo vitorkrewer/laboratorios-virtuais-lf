@@ -1,0 +1,529 @@
+{
+ "id": "re-rotina",
+ "titulo": "Rotina e produtividade do professor",
+ "icone": "fa-clock",
+ "cor": "#fbbf24",
+ "descricao": "Organizar a semana, e-mails, reuniões, correção em lote, registros e biblioteca pessoal de prompts.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "rt-semana",
+   "titulo": "Planejar a semana",
+   "resumo": "Aulas, correções e prazos num quadro só",
+   "nivel": "iniciante",
+   "tags": [
+    "semana",
+    "organização",
+    "produtividade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "compromissos",
+     "rotulo": "Compromissos da semana",
+     "tipo": "area",
+     "placeholder": "Ex.: 22 aulas em 3 escolas; entregar notas sexta; reunião quarta",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize minha semana com estes compromissos: {{compromissos}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Quadro por dia com blocos de aula, planejamento e correção; tarefas por prioridade; o que dá para agrupar; e o que pode ficar para a próxima semana."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Inclua pausas e um limite de horário para trabalho em casa."
+    }
+   ],
+   "exemplo": {
+    "compromissos": "22 aulas em 3 escolas; entregar notas na sexta; reunião pedagógica na quarta; corrigir 90 redações"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rotina",
+    "titulo": "Sua rotina com IA: kit, tempo ganho e mitos"
+   },
+   "guia": {
+    "quando": "No domingo ou na segunda cedo.",
+    "adaptar": [
+     "Agrupe tarefas parecidas.",
+     "Proteja um bloco de planejamento."
+    ],
+    "erros": [
+     "Planejar sem pausas.",
+     "Tudo como urgente."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rt-email",
+   "titulo": "E-mails e mensagens profissionais",
+   "resumo": "Coordenação, colegas e instituição",
+   "nivel": "iniciante",
+   "tags": [
+    "e-mail",
+    "comunicação",
+    "mensagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "O que precisa comunicar",
+     "tipo": "area",
+     "placeholder": "Ex.: pedir troca de horário à coordenação",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "tom",
+     "rotulo": "Tom",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "cordial",
+       "rotulo": "cordial",
+       "valor": "cordial e objetivo"
+      },
+      {
+       "id": "formal",
+       "rotulo": "formal",
+       "valor": "formal"
+      },
+      {
+       "id": "firme",
+       "rotulo": "firme",
+       "valor": "firme e respeitoso"
+      }
+     ],
+     "padrao": "cordial"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma mensagem com tom {{tom}} para: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Assunto, mensagem curta com pedido claro e prazo, e uma versão ainda mais curta para aplicativo de mensagens."
+    }
+   ],
+   "exemplo": {
+    "situacao": "pedir à coordenação a troca do horário de quinta para participar de uma formação",
+    "tom": "cordial"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rotina",
+    "titulo": "Sua rotina com IA: kit, tempo ganho e mitos"
+   },
+   "guia": {
+    "quando": "Para mensagens que tomam tempo.",
+    "adaptar": [
+     "Revise o tom antes de enviar.",
+     "Um pedido por mensagem."
+    ],
+    "erros": [
+     "Mensagem longa.",
+     "Dados de alunos no corpo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rt-correcao-lote",
+   "titulo": "Correção em lote",
+   "resumo": "Banco de comentários reutilizáveis",
+   "nivel": "intermediario",
+   "tags": [
+    "correção",
+    "comentários",
+    "banco"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "atividade",
+     "rotulo": "Atividade",
+     "tipo": "texto",
+     "placeholder": "Ex.: redação dissertativa",
+     "obrigatorio": true
+    },
+    {
+     "id": "criterios",
+     "rotulo": "Critérios de correção",
+     "tipo": "area",
+     "placeholder": "Liste os critérios",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um banco de comentários para corrigir {{atividade}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Critérios: {{criterios}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada critério: 3 comentários por nível (avançado, adequado, em desenvolvimento), curtos, específicos e com próximo passo. Inclua atalhos de código para colar rapidamente."
+    }
+   ],
+   "exemplo": {
+    "atividade": "redação dissertativa",
+    "criterios": "tese clara; argumentos com repertório; coesão; proposta de intervenção"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Antes de corrigir muitas atividades iguais.",
+    "adaptar": [
+     "Personalize uma frase por aluno.",
+     "Revise o banco a cada uso."
+    ],
+    "erros": [
+     "Comentário idêntico para todos.",
+     "Colar textos de alunos com nome."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rt-ata",
+   "titulo": "Ata de reunião",
+   "resumo": "Das anotações ao registro",
+   "nivel": "iniciante",
+   "tags": [
+    "ata",
+    "reunião",
+    "registro"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "notas",
+     "rotulo": "Anotações (sem dados sensíveis)",
+     "tipo": "area",
+     "placeholder": "Cole suas anotações da reunião",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme estas anotações em ata: {{notas}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Data e participantes como [INSERIR], pauta, discussões resumidas, decisões, encaminhamentos com responsável e prazo."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente decisões; marque [CONFIRMAR] onde as notas forem ambíguas."
+    }
+   ],
+   "exemplo": {
+    "notas": "reunião área de exatas; falamos da recuperação; prova única dia 20? Ana vê sala; Carlos manda questões até 15; simulado em outubro talvez"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rotina",
+    "titulo": "Sua rotina com IA: kit, tempo ganho e mitos"
+   },
+   "guia": {
+    "quando": "Logo depois da reunião.",
+    "adaptar": [
+     "Envie para conferência.",
+     "Destaque prazos."
+    ],
+    "erros": [
+     "Ata com o que não foi decidido.",
+     "Informações sensíveis de alunos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rt-diario",
+   "titulo": "Registro de aula",
+   "resumo": "Diário de classe e reflexão",
+   "nivel": "iniciante",
+   "tags": [
+    "diário",
+    "registro",
+    "reflexão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "aula",
+     "rotulo": "O que aconteceu na aula",
+     "tipo": "area",
+     "placeholder": "Ex.: conteúdo, atividade, como a turma reagiu",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme este relato em registro de aula: {{aula}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Versão curta para o diário oficial (conteúdo e atividade) e versão reflexiva (o que funcionou, o que mudar, quem precisa de retomada, sem nomes)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem nomes de alunos."
+    }
+   ],
+   "exemplo": {
+    "aula": "Frações na reta numérica. Usei régua de papel. Metade da turma confundiu numerador e denominador. Grupo do fundo terminou rápido."
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rotina",
+    "titulo": "Sua rotina com IA: kit, tempo ganho e mitos"
+   },
+   "guia": {
+    "quando": "No fim do dia.",
+    "adaptar": [
+     "Registre logo.",
+     "Use a reflexão no planejamento."
+    ],
+    "erros": [
+     "Registro só burocrático.",
+     "Nomes de alunos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rt-biblioteca",
+   "titulo": "Minha biblioteca de prompts",
+   "resumo": "Transformar pedidos bons em modelos",
+   "nivel": "intermediario",
+   "tags": [
+    "biblioteca",
+    "modelos",
+    "reuso"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pedido",
+     "rotulo": "Um pedido que deu certo",
+     "tipo": "area",
+     "placeholder": "Cole o prompt que funcionou",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme este pedido em modelo reutilizável: {{pedido}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Modelo com as partes variáveis marcadas entre colchetes, com nomes curtos como turma e tema, instruções de uso, exemplo preenchido e duas variações (mais curta e mais detalhada)."
+    }
+   ],
+   "exemplo": {
+    "pedido": "Crie 10 questões de múltipla escolha sobre fotossíntese para o 7º ano, com gabarito comentado e uma questão de nível difícil."
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "dica": "Use o botão Guardar desta biblioteca para salvar os prompts preenchidos.",
+   "guia": {
+    "quando": "Sempre que um pedido funcionar bem.",
+    "adaptar": [
+     "Guarde com nome claro.",
+     "Revise o modelo depois de usar."
+    ],
+    "erros": [
+     "Guardar prompt com dados de alunos.",
+     "Modelo sem exemplo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rt-formacao",
+   "titulo": "Plano de formação pessoal",
+   "resumo": "Aprender algo novo em poucas semanas",
+   "nivel": "iniciante",
+   "tags": [
+    "formação",
+    "desenvolvimento",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "O que quer aprender",
+     "tipo": "texto",
+     "placeholder": "Ex.: usar IA para criar rubricas",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo por semana",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1 hora"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de formação para eu aprender a {{objetivo}}{{#tempo}} com {{tempo}} por semana{{/tempo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "4 semanas com objetivo, atividade prática ligada às minhas aulas, produto da semana e como saber que aprendi."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente autores, obras, dados ou referências; marque com [VERIFICAR] o que precisar de conferência."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "usar IA para criar rubricas",
+    "tempo": "1 hora"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/ferramentas",
+    "titulo": "Que ferramenta usar para quê"
+   },
+   "guia": {
+    "quando": "Quando quiser aprender uma prática nova.",
+    "adaptar": [
+     "Aplique na mesma semana.",
+     "Compartilhe com colegas."
+    ],
+    "erros": [
+     "Estudar sem aplicar.",
+     "Metas grandes demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rt-limites",
+   "titulo": "Limites de trabalho",
+   "resumo": "Combinar horários e reduzir sobrecarga",
+   "nivel": "iniciante",
+   "tags": [
+    "limites",
+    "bem-estar",
+    "sobrecarga"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Situação",
+     "tipo": "area",
+     "placeholder": "Ex.: recebo mensagens de famílias à noite e no fim de semana",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a organizar limites de trabalho nesta situação: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mensagem respeitosa para comunicar horários, resposta automática, 3 hábitos para reduzir trabalho fora do horário e o que levar para a gestão da escola."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Respeite as regras da instituição; casos urgentes seguem o canal oficial."
+    }
+   ],
+   "exemplo": {
+    "situacao": "recebo mensagens de famílias à noite e no fim de semana pelo celular pessoal"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rotina",
+    "titulo": "Sua rotina com IA: kit, tempo ganho e mitos"
+   },
+   "guia": {
+    "quando": "Quando o trabalho invade o descanso.",
+    "adaptar": [
+     "Comunique antes de precisar.",
+     "Use canais oficiais."
+    ],
+    "erros": [
+     "Responder tudo na hora.",
+     "Mensagem ríspida."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,838 @@
+{
+ "id": "en-materiais",
+ "titulo": "Materiais e textos",
+ "icone": "fa-file-lines",
+ "cor": "#fbbf24",
+ "descricao": "Textos didáticos, resumos, apostilas, roteiros de estudo, fichas, infográficos e adaptação de textos de leitura.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "mt-texto",
+   "titulo": "Texto didático original",
+   "resumo": "Texto de apoio no nível da turma",
+   "nivel": "iniciante",
+   "tags": [
+    "texto didático",
+    "material de apoio",
+    "leitura"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "tamanho",
+     "rotulo": "Tamanho",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1 página"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um texto didático original sobre {{tema}} para {{turma}}{{#tamanho}}, com {{tamanho}}{{/tamanho}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Título, introdução que desperte interesse, subtítulos, um boxe 'você sabia?', palavras-chave em negrito e 5 perguntas de compreensão no fim (literal, inferencial e crítica)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Fatos e dados: marque [VERIFICAR]. Linguagem adequada à idade."
+    }
+   ],
+   "exemplo": {
+    "tema": "o sistema solar",
+    "turma": "5º ano",
+    "tamanho": "1 página"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/adaptar-textos",
+    "titulo": "Adaptar textos: leitura acessível e dislexia"
+   },
+   "guia": {
+    "quando": "Quando o livro não tem o texto de que você precisa.",
+    "adaptar": [
+     "Confira os fatos.",
+     "Ajuste o vocabulário à turma."
+    ],
+    "erros": [
+     "Texto sem revisão de conteúdo.",
+     "Texto longo demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "mt-resumo",
+   "titulo": "Resumo para estudo",
+   "resumo": "Síntese do conteúdo para os alunos",
+   "nivel": "iniciante",
+   "tags": [
+    "resumo",
+    "estudo",
+    "síntese"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conteudo",
+     "rotulo": "Conteúdo",
+     "tipo": "area",
+     "placeholder": "Cole o texto ou descreva o conteúdo",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Faça um resumo para estudo{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Conteúdo: {{conteudo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tópicos curtos com os conceitos principais, um quadro comparativo quando couber, 3 exemplos e um checklist 'você precisa saber'. Use só o conteúdo fornecido."
+    }
+   ],
+   "exemplo": {
+    "conteudo": "Texto do livro sobre a Revolução Francesa: causas (crise financeira, desigualdade dos estados), fases (Assembleia, Convenção, Diretório), consequências (fim do absolutismo, Declaração dos Direitos do Homem).",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/adaptar-textos",
+    "titulo": "Adaptar textos: leitura acessível e dislexia"
+   },
+   "guia": {
+    "quando": "Para revisão e para alunos que faltaram.",
+    "adaptar": [
+     "Peça que os alunos completem o resumo.",
+     "Confira com o livro."
+    ],
+    "erros": [
+     "Resumo que acrescenta fatos não trabalhados.",
+     "Resumo tão longo quanto o texto."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "mt-apostila",
+   "titulo": "Capítulo de apostila",
+   "resumo": "Teoria, exemplos e exercícios",
+   "nivel": "avancado",
+   "tags": [
+    "apostila",
+    "material didático",
+    "capítulo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "paginas",
+     "rotulo": "Tamanho",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 páginas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como autor de material didático."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um capítulo de apostila de {{disciplina}} sobre {{tema}} para {{turma}}{{#paginas}} com cerca de {{paginas}}{{/paginas}}."
+    },
+    {
+     "parte": "processo",
+     "texto": "Primeiro me mostre o sumário e espere minha aprovação; depois escreva seção por seção."
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivos, abertura com situação-problema, teoria em seções curtas, exemplos resolvidos, boxes, exercícios graduados com gabarito no fim e síntese."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Conteúdo original; fatos e dados marcados com [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Química",
+    "tema": "ligações químicas",
+    "turma": "1º ano do Ensino Médio",
+    "paginas": "6 páginas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "dica": "Para materiais longos, o Gerador de prompts didáticos da Oficina tem um modelo de apostila completo.",
+   "guia": {
+    "quando": "Para produzir material próprio.",
+    "adaptar": [
+     "Aprove o sumário antes.",
+     "Revise o conteúdo como autor."
+    ],
+    "erros": [
+     "Pedir tudo de uma vez.",
+     "Publicar sem revisão."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "mt-roteiro-estudo",
+   "titulo": "Roteiro de estudo",
+   "resumo": "Guia para o aluno estudar sozinho",
+   "nivel": "iniciante",
+   "tags": [
+    "roteiro de estudo",
+    "autonomia",
+    "estudo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Prazo",
+     "tipo": "texto",
+     "placeholder": "Ex.: até a prova de sexta"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um roteiro de estudo sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}{{#prazo}}, {{prazo}}{{/prazo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Passos numerados: o que ler (páginas ou temas), o que fazer (exercícios), como se testar (perguntas), checklist de autoavaliação e sinais de que precisa pedir ajuda."
+    }
+   ],
+   "exemplo": {
+    "tema": "genética: leis de Mendel",
+    "turma": "3º ano do Ensino Médio",
+    "prazo": "até a prova de sexta"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/trilhas-aprendizagem",
+    "titulo": "Trilhas de aprendizagem"
+   },
+   "guia": {
+    "quando": "Para estudo em casa, faltas e recuperação.",
+    "adaptar": [
+     "Inclua a autoavaliação.",
+     "Diga quanto tempo cada passo leva."
+    ],
+    "erros": [
+     "Roteiro que só diz 'estude o capítulo'.",
+     "Sem forma de o aluno se testar."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "mt-ficha",
+   "titulo": "Ficha de atividade de uma página",
+   "resumo": "Pronta para imprimir",
+   "nivel": "iniciante",
+   "tags": [
+    "ficha",
+    "atividade",
+    "imprimir"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma ficha de atividade de uma página sobre {{tema}} para {{turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Cabeçalho com nome e data, instrução curta, 5 atividades variadas (completar, ligar, desenhar, responder, desafio), espaço para resposta indicado e gabarito separado."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Instruções com frases curtas, adequadas à idade."
+    }
+   ],
+   "exemplo": {
+    "tema": "substantivos próprios e comuns",
+    "turma": "3º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "dica": "Leve o texto para o Canva ou o editor de texto para diagramar.",
+   "guia": {
+    "quando": "Para atividades rápidas impressas.",
+    "adaptar": [
+     "Diagrame com letra grande.",
+     "Confira o gabarito."
+    ],
+    "erros": [
+     "Ficha cheia demais.",
+     "Instruções longas."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2"
+   ]
+  },
+  {
+   "id": "mt-adaptar-leitura",
+   "titulo": "Adaptar um texto para leitura acessível",
+   "resumo": "Mesma ideia, leitura mais fácil",
+   "nivel": "intermediario",
+   "tags": [
+    "leitura acessível",
+    "adaptação",
+    "inclusão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "texto",
+     "rotulo": "Texto original",
+     "tipo": "area",
+     "placeholder": "Cole o texto",
+     "obrigatorio": true,
+     "linhas": 6
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Nível de adaptação",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "leve",
+       "rotulo": "leve",
+       "valor": "adaptação leve: frases mais curtas e vocabulário explicado"
+      },
+      {
+       "id": "forte",
+       "rotulo": "forte",
+       "valor": "adaptação forte: linguagem simples, frases curtas, um assunto por parágrafo"
+      }
+     ],
+     "padrao": "leve"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Faça uma {{nivel}} deste texto{{#turma}} para {{turma}}{{/turma}}, sem perder os conceitos importantes."
+    },
+    {
+     "parte": "material",
+     "texto": "Texto: {{texto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Texto adaptado, glossário das palavras difíceis e 3 perguntas de compreensão. Depois, liste o que mudou e se algum conceito ficou de fora."
+    }
+   ],
+   "exemplo": {
+    "texto": "A fotossíntese é o processo pelo qual organismos clorofilados convertem energia luminosa em energia química, sintetizando glicose a partir de dióxido de carbono e água, com liberação de oxigênio.",
+    "turma": "6º ano, alguns alunos com dificuldade de leitura",
+    "nivel": "forte"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/adaptar-textos",
+    "titulo": "Adaptar textos: leitura acessível e dislexia"
+   },
+   "guia": {
+    "quando": "Para alunos com dificuldade de leitura ou turmas heterogêneas.",
+    "adaptar": [
+     "Ofereça as duas versões a todos.",
+     "Confira se o conceito continua certo."
+    ],
+    "erros": [
+     "Infantilizar o texto.",
+     "Tirar o conteúdo essencial."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "mt-infografico",
+   "titulo": "Roteiro de infográfico",
+   "resumo": "Conteúdo organizado para virar imagem",
+   "nivel": "iniciante",
+   "tags": [
+    "infográfico",
+    "visual",
+    "canva"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o conteúdo de um infográfico sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Título, 5 a 7 blocos com texto de até 20 palavras cada, ícone sugerido para cada bloco, ordem de leitura e um dado de destaque com fonte [VERIFICAR]. Termine com instruções para montar no Canva."
+    }
+   ],
+   "exemplo": {
+    "tema": "como a vacina age no corpo",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "Para cartazes, murais e materiais visuais.",
+    "adaptar": [
+     "Peça que os alunos façam os deles.",
+     "Confira os dados."
+    ],
+    "erros": [
+     "Texto demais em cada bloco.",
+     "Dados sem fonte."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "mt-cartaz",
+   "titulo": "Cartaz ou mural da sala",
+   "resumo": "Conteúdo de referência para afixar",
+   "nivel": "iniciante",
+   "tags": [
+    "cartaz",
+    "mural",
+    "referência"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie o conteúdo de um cartaz de referência sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Título curto, até 6 itens com exemplos, uma ilustração sugerida e uma pergunta para os alunos pensarem. Texto grande, poucas palavras."
+    }
+   ],
+   "exemplo": {
+    "tema": "uso do porquê, por quê, porque e porquê",
+    "turma": "6º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "Para conteúdos que os alunos consultam muitas vezes.",
+    "adaptar": [
+     "Construa com a turma.",
+     "Troque quando não for mais útil."
+    ],
+    "erros": [
+     "Cartaz com texto pequeno.",
+     "Mural que ninguém usa."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2"
+   ]
+  },
+  {
+   "id": "mt-leitura-complementar",
+   "titulo": "Leitura complementar com questões",
+   "resumo": "Texto curto atual e perguntas",
+   "nivel": "intermediario",
+   "tags": [
+    "leitura complementar",
+    "atualidades",
+    "interpretação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma leitura complementar original sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}, ligando o conteúdo a uma questão atual."
+    },
+    {
+     "parte": "formato",
+     "texto": "Texto de até 500 palavras, 5 questões (compreensão, inferência, posicionamento) e uma proposta de debate."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Dados atuais, notícias e pesquisas: marque [VERIFICAR] e indique onde conferir."
+    }
+   ],
+   "exemplo": {
+    "tema": "energias renováveis no Brasil",
+    "turma": "1º ano do Ensino Médio"
+   },
+   "guia": {
+    "quando": "Para trazer atualidade ao conteúdo.",
+    "adaptar": [
+     "Confira os dados antes.",
+     "Peça posicionamento com argumentos."
+    ],
+    "erros": [
+     "Dados desatualizados.",
+     "Texto opinativo sem dizer que é opinião."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "mt-mapa-mental",
+   "titulo": "Mapa mental da unidade",
+   "resumo": "Visão geral do conteúdo",
+   "nivel": "iniciante",
+   "tags": [
+    "mapa mental",
+    "síntese",
+    "organização"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Unidade",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um mapa mental em texto da unidade {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tema central, 4 a 6 ramos principais e sub-ramos com palavras-chave, conexões entre ramos e uma versão incompleta para os alunos completarem."
+    }
+   ],
+   "exemplo": {
+    "tema": "Brasil colonial",
+    "turma": "7º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "No início ou no fim de uma unidade.",
+    "adaptar": [
+     "Dê a versão incompleta.",
+     "Peça que façam à mão."
+    ],
+    "erros": [
+     "Mapa com frases longas.",
+     "Só copiar o mapa pronto."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "mt-material-superior",
+   "titulo": "Material de apoio para a graduação",
+   "resumo": "Notas de aula e estudo dirigido",
+   "nivel": "intermediario",
+   "tags": [
+    "notas de aula",
+    "ensino superior",
+    "estudo dirigido"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "curso",
+     "rotulo": "Curso e semestre",
+     "tipo": "texto",
+     "placeholder": "Ex.: Enfermagem, 2º semestre"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva notas de aula de {{disciplina}} sobre {{tema}}{{#curso}} para {{curso}}{{/curso}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Conceitos-chave, aplicações na prática profissional, um caso para discussão, estudo dirigido com 8 questões e sugestões de leitura (tipo de fonte, sem inventar títulos)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Normas, protocolos e dados: marque [VERIFICAR] e indique a fonte oficial a consultar."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Fundamentos de Enfermagem",
+    "tema": "sinais vitais",
+    "curso": "Enfermagem, 2º semestre"
+   },
+   "guia": {
+    "quando": "Para apoiar aulas da graduação.",
+    "adaptar": [
+     "Confira normas e protocolos vigentes.",
+     "Indique a bibliografia real da disciplina."
+    ],
+    "erros": [
+     "Protocolo desatualizado.",
+     "Referência inventada."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "mt-acessivel",
+   "titulo": "Material acessível",
+   "resumo": "Fonte, contraste, estrutura e texto alternativo",
+   "nivel": "intermediario",
+   "tags": [
+    "acessibilidade",
+    "inclusão",
+    "material"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "material",
+     "rotulo": "Material",
+     "tipo": "area",
+     "placeholder": "Cole o texto do material ou descreva",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise este material para ficar mais acessível: {{material}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Sugestões de estrutura (títulos, listas, frases curtas), formatação (fonte, tamanho, contraste, espaçamento), texto alternativo para as imagens descritas, versão para leitor de tela e o material reescrito."
+    }
+   ],
+   "exemplo": {
+    "material": "Atividade: Observe a imagem do ciclo da água e responda as questões abaixo sobre evaporação, condensação e precipitação. (Há uma imagem do ciclo da água, sem descrição.)"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/dua",
+    "titulo": "Desenho Universal para a Aprendizagem"
+   },
+   "guia": {
+    "quando": "Para alunos com baixa visão, dislexia ou que usam leitor de tela.",
+    "adaptar": [
+     "Teste com um leitor de tela.",
+     "Ofereça a todos."
+    ],
+    "erros": [
+     "Informação só em imagem.",
+     "Cor como única forma de destacar."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  }
+ ]
+}

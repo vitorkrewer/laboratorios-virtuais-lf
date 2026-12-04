@@ -1,0 +1,792 @@
+{
+ "id": "en-explicar",
+ "titulo": "Explicar conteúdos",
+ "icone": "fa-person-chalkboard",
+ "cor": "#34d399",
+ "descricao": "Explicações por nível, analogias, exemplos do cotidiano, erros comuns, perguntas para a turma e roteiros de exposição.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "ex-nivel",
+   "titulo": "Explicar um conceito no nível da turma",
+   "resumo": "Três versões, do simples ao aprofundado",
+   "nivel": "iniciante",
+   "tags": [
+    "explicação",
+    "conceito",
+    "níveis"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Conceito",
+     "tipo": "texto",
+     "placeholder": "Ex.: fotossíntese",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5º ano",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique {{tema}} para {{turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Três versões: simples (com analogia), padrão e aprofundada. Para cada uma, um exemplo do cotidiano dos alunos e uma pergunta para verificar a compreensão. Termine com os 3 erros conceituais mais comuns."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Nada de simplificações erradas: se precisar simplificar, avise o que ficou de fora."
+    }
+   ],
+   "exemplo": {
+    "tema": "fotossíntese",
+    "turma": "5º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "guia": {
+    "quando": "Ao preparar a explicação de um conceito difícil.",
+    "adaptar": [
+     "Use a versão da sua turma e guarde as outras.",
+     "Teste a pergunta de verificação."
+    ],
+    "erros": [
+     "Simplificar a ponto de ficar errado.",
+     "Exemplos fora da realidade dos alunos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ex-analogias",
+   "titulo": "Analogias e metáforas",
+   "resumo": "Comparações que ajudam a entender",
+   "nivel": "iniciante",
+   "tags": [
+    "analogia",
+    "metáfora",
+    "explicação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Conceito",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie 5 analogias para explicar {{tema}}{{#turma}} a {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada uma: a analogia, o que ela explica bem e onde ela falha (limite da comparação), para eu avisar os alunos."
+    }
+   ],
+   "exemplo": {
+    "tema": "corrente elétrica",
+    "turma": "8º ano"
+   },
+   "guia": {
+    "quando": "Quando a explicação direta não funciona.",
+    "adaptar": [
+     "Sempre mostre o limite da analogia.",
+     "Peça que os alunos criem as deles."
+    ],
+    "erros": [
+     "Analogia que vira concepção errada.",
+     "Usar só uma analogia."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ex-cotidiano",
+   "titulo": "Conteúdo ligado ao cotidiano",
+   "resumo": "Situações reais para dar sentido",
+   "nivel": "iniciante",
+   "tags": [
+    "cotidiano",
+    "contextualização",
+    "significado"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "contexto",
+     "rotulo": "Contexto dos alunos",
+     "tipo": "texto",
+     "placeholder": "Ex.: escola rural; periferia urbana; litoral"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira 10 situações do cotidiano em que {{tema}} aparece{{#turma}}, para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Contexto dos alunos: {{contexto}}.",
+     "se": "contexto"
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada situação: descrição curta, pergunta para a turma e como ligar ao conteúdo. Marque as mais adequadas ao contexto informado."
+    }
+   ],
+   "exemplo": {
+    "tema": "porcentagem",
+    "turma": "7º ano",
+    "contexto": "escola em bairro com muito comércio informal"
+   },
+   "guia": {
+    "quando": "Quando a turma pergunta 'para que serve isso?'.",
+    "adaptar": [
+     "Use situações da comunidade.",
+     "Peça exemplos aos alunos."
+    ],
+    "erros": [
+     "Exemplos artificiais.",
+     "Contexto que estereotipa a comunidade."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "ex-erros",
+   "titulo": "Erros comuns e como corrigir",
+   "resumo": "Concepções alternativas dos alunos",
+   "nivel": "intermediario",
+   "tags": [
+    "erros comuns",
+    "concepções alternativas",
+    "aprendizagem"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Liste os erros e concepções alternativas mais comuns de alunos sobre {{tema}}{{#turma}} em {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada erro: como aparece (exemplo de resposta errada), por que o aluno pensa assim, uma pergunta ou atividade que provoque o conflito e a explicação correta."
+    }
+   ],
+   "exemplo": {
+    "tema": "estações do ano",
+    "turma": "6º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/cerebro",
+    "titulo": "Como o cérebro aprende (e os neuromitos)"
+   },
+   "guia": {
+    "quando": "Antes de ensinar ou ao corrigir provas.",
+    "adaptar": [
+     "Faça a pergunta diagnóstica no início.",
+     "Volte ao erro no fim da aula."
+    ],
+    "erros": [
+     "Só dizer a resposta certa.",
+     "Tratar o erro como falta de atenção."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ex-perguntas",
+   "titulo": "Perguntas para a turma",
+   "resumo": "Do lembrar ao criar, para discussão",
+   "nivel": "iniciante",
+   "tags": [
+    "perguntas",
+    "bloom",
+    "discussão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie perguntas para discutir {{tema}} em aula{{#turma}} com {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "12 perguntas em ordem crescente de complexidade (lembrar, entender, aplicar, analisar, avaliar, criar), marcando quais são boas para pensar em dupla e 3 perguntas sem resposta única."
+    }
+   ],
+   "exemplo": {
+    "tema": "independência do Brasil",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Para aulas mais dialogadas.",
+    "adaptar": [
+     "Dê tempo de pensar antes de responder.",
+     "Use 'pense, converse, compartilhe'."
+    ],
+    "erros": [
+     "Só perguntas de sim ou não.",
+     "Responder a própria pergunta rápido demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ex-roteiro",
+   "titulo": "Roteiro de explicação para o quadro",
+   "resumo": "Sequência, exemplos e registro",
+   "nivel": "iniciante",
+   "tags": [
+    "quadro",
+    "explicação",
+    "exemplo resolvido"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 15 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um roteiro para eu explicar {{tema}} no quadro{{#turma}} para {{turma}}{{/turma}}{{#tempo}} em {{tempo}}{{/tempo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "O que escrever no quadro (organizado em colunas), em que ordem, exemplos resolvidos passo a passo, perguntas a fazer durante e o resumo que os alunos copiam."
+    }
+   ],
+   "exemplo": {
+    "tema": "regra de três simples",
+    "turma": "7º ano",
+    "tempo": "15 minutos"
+   },
+   "guia": {
+    "quando": "Para explicações expositivas curtas e organizadas.",
+    "adaptar": [
+     "Planeje o quadro antes.",
+     "Faça um exemplo com a turma."
+    ],
+    "erros": [
+     "Quadro desorganizado.",
+     "Exemplos sem passo a passo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "ex-exemplo-resolvido",
+   "titulo": "Exemplos resolvidos comentados",
+   "resumo": "Passo a passo com o porquê",
+   "nivel": "iniciante",
+   "tags": [
+    "exemplos resolvidos",
+    "passo a passo",
+    "matemática"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tipo de problema",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantos exemplos",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie {{qtd}} exemplos resolvidos de {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Do mais simples ao mais difícil, cada passo com a justificativa, um erro comum em destaque e, depois de cada exemplo, um exercício parecido para o aluno tentar."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Confira todas as contas e indique a resposta final de cada exemplo."
+    }
+   ],
+   "exemplo": {
+    "tema": "equações do 2º grau por fórmula",
+    "turma": "9º ano",
+    "qtd": "3"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "dica": "Refaça as contas antes de mostrar aos alunos.",
+   "guia": {
+    "quando": "Para ensinar procedimentos.",
+    "adaptar": [
+     "Retire passos gradualmente nos exemplos seguintes.",
+     "Peça que o aluno explique um passo."
+    ],
+    "erros": [
+     "Mostrar só a resposta.",
+     "Exemplos todos do mesmo nível."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ex-historia",
+   "titulo": "Explicar com uma história",
+   "resumo": "Narrativa que ensina",
+   "nivel": "iniciante",
+   "tags": [
+    "história",
+    "narrativa",
+    "anos iniciais"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Conceito",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3º ano"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma história curta e original que ensine {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 400 palavras, personagens originais, o conceito aparecendo na trama, 3 perguntas para depois da leitura e uma atividade."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Conteúdo científico correto, sem personagens de marcas ou desenhos conhecidos."
+    }
+   ],
+   "exemplo": {
+    "tema": "ciclo da água",
+    "turma": "3º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/adaptar-textos",
+    "titulo": "Adaptar textos: leitura acessível e dislexia"
+   },
+   "guia": {
+    "quando": "Para crianças dos anos iniciais e conceitos abstratos.",
+    "adaptar": [
+     "Leia em voz alta com entonação.",
+     "Peça que recontem."
+    ],
+    "erros": [
+     "História bonita com conceito errado.",
+     "Usar personagens de marcas."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2"
+   ]
+  },
+  {
+   "id": "ex-visual",
+   "titulo": "Explicação visual",
+   "resumo": "Esquema, mapa conceitual ou desenho para o quadro",
+   "nivel": "intermediario",
+   "tags": [
+    "mapa conceitual",
+    "visual",
+    "esquema"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha 3 representações visuais para explicar {{tema}}{{#turma}} a {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mapa conceitual (em texto, com conceitos e ligações), esquema ou fluxograma, e um desenho simples para o quadro descrito passo a passo. Diga qual funciona melhor para cada tipo de aluno."
+    }
+   ],
+   "exemplo": {
+    "tema": "sistema circulatório",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "Para conteúdos com muitas relações.",
+    "adaptar": [
+     "Construa o mapa com a turma.",
+     "Use cores com significado."
+    ],
+    "erros": [
+     "Mapa com texto demais.",
+     "Só o professor desenha."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ex-duvidas",
+   "titulo": "Responder dúvidas difíceis dos alunos",
+   "resumo": "Perguntas que surpreendem em aula",
+   "nivel": "iniciante",
+   "tags": [
+    "dúvidas",
+    "curiosidade",
+    "resposta"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "duvida",
+     "rotulo": "Dúvida do aluno",
+     "tipo": "area",
+     "placeholder": "Ex.: 'professora, por que o céu é azul?'",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Um aluno{{#turma}} de {{turma}}{{/turma}} perguntou: {{duvida}}. Me ajude a responder."
+    },
+    {
+     "parte": "formato",
+     "texto": "Resposta correta para mim (professor), versão para o aluno na linguagem dele, uma pergunta para devolver à turma e onde aprofundar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se a resposta for incerta ou debatida, diga."
+    }
+   ],
+   "exemplo": {
+    "duvida": "'professora, se a Terra gira, por que a gente não sente?'",
+    "turma": "5º ano"
+   },
+   "guia": {
+    "quando": "Depois de uma pergunta que você não soube responder na hora.",
+    "adaptar": [
+     "Traga a resposta na aula seguinte.",
+     "Valorize a pergunta."
+    ],
+    "erros": [
+     "Responder errado para não admitir que não sabe.",
+     "Resposta técnica demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ex-superior",
+   "titulo": "Exposição dialogada no ensino superior",
+   "resumo": "Aula expositiva com participação",
+   "nivel": "intermediario",
+   "tags": [
+    "aula expositiva",
+    "ensino superior",
+    "participação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "perfil",
+     "rotulo": "Perfil da turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5º semestre de Direito, 60 alunos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma exposição dialogada de {{disciplina}} sobre {{tema}}{{#perfil}} para {{perfil}}{{/perfil}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Blocos de 15 minutos com pergunta-problema, conceito, caso real ou hipotético, pergunta para pares e síntese; slides sugeridos (título e conteúdo de cada um) e uma atividade de 5 minutos no fim para checar a aprendizagem."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Leis, dados e autores: marque [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Direito Civil",
+    "tema": "responsabilidade civil objetiva",
+    "perfil": "5º semestre de Direito, 60 alunos"
+   },
+   "guia": {
+    "quando": "Para turmas grandes do superior.",
+    "adaptar": [
+     "Use instrução por pares.",
+     "Comece pelo caso."
+    ],
+    "erros": [
+     "Ler slides.",
+     "Uma hora sem interação."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "ex-glossario",
+   "titulo": "Glossário da unidade",
+   "resumo": "Termos com definição simples e exemplo",
+   "nivel": "iniciante",
+   "tags": [
+    "glossário",
+    "vocabulário",
+    "termos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Unidade ou tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um glossário dos termos essenciais de {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "15 a 20 termos em ordem alfabética: definição em linguagem simples, exemplo e um termo relacionado. Destaque os termos que costumam ser confundidos."
+    }
+   ],
+   "exemplo": {
+    "tema": "ecologia",
+    "turma": "7º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/adaptar-textos",
+    "titulo": "Adaptar textos: leitura acessível e dislexia"
+   },
+   "guia": {
+    "quando": "No início de uma unidade com muitos termos novos.",
+    "adaptar": [
+     "Construa com a turma ao longo das aulas.",
+     "Afixe na sala."
+    ],
+    "erros": [
+     "Definições copiadas de dicionário técnico.",
+     "Termos demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  }
+ ]
+}

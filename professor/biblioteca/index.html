@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca de prompts do professor | Laboratório do Professor | Learning Fly</title>
+    <meta name="description" content="Modelos de prompt para professores e educadores, do ensino fundamental ao superior: planejamento, BNCC, materiais, atividades, provas, rubricas, devolutivas, inclusão e DUA, famílias, ensino superior e Canva. Preencha, copie e use no assistente de IA.">
+    <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/engine/engine.css">
+    <script src="../../shared/engine/theme.js"></script>
+    <link rel="stylesheet" href="../../ia/oficina/oficina.css">
+</head>
+<body class="gp-page">
+    <header class="topbar">
+        <a class="hub-link" href="../" title="Voltar ao Laboratório do Professor"><i class="fa-solid fa-arrow-left"></i><span>Professor</span></a>
+        <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Biblioteca do professor</strong><span>Laboratório do Professor</span></div></a>
+        <nav class="main-nav" aria-label="Seções">
+            <a href="./" class="on" title="Biblioteca"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
+            <a href="../1001/" title="1001 prompts"><i class="fa-solid fa-bolt"></i><span>1001 prompts</span></a>
+            <a href="../fluxos/" title="Fluxos"><i class="fa-solid fa-diagram-next"></i><span>Fluxos</span></a>
+            <a href="../ferramentas/" title="Ferramentas de IA"><i class="fa-solid fa-toolbox"></i><span>Ferramentas de IA</span></a>
+            <a href="../teoria/" title="Teoria"><i class="fa-solid fa-book-open"></i><span>Teoria</span></a>
+            <a href="../../ia/minha-area/" title="Minha área"><i class="fa-solid fa-user"></i><span>Minha área</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div id="blList">
+                <div class="page-head gp-head">
+                    <span class="eyebrow"><i class="fa-solid fa-chalkboard-user"></i> Laboratório do Professor</span>
+                    <h1>Biblioteca de prompts do professor</h1>
+                    <p>Modelos para planejar, ensinar, avaliar, incluir e se comunicar, do Fundamental I ao Ensino Superior. Escolha a sua etapa, preencha os campos e copie. Cada prompt aparece <strong>anotado</strong> e cada modelo tem um guia de uso. Use descrições da turma, nunca nomes ou dados pessoais dos alunos.</p>
+                </div>
+                <div class="bl-filters">
+                    <label class="bl-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="blQ" placeholder="Buscar: plano de aula, rubrica, BNCC, prova, PEI, família, Canva..." autocomplete="off"></label>
+                    <div class="gp-seg" id="blLevel" role="radiogroup" aria-label="Nível"></div>
+                </div>
+                <div class="gp-seg bl-etapas" id="blEtapa" role="radiogroup" aria-label="Etapa de ensino" hidden></div>
+                <div class="gp-seg bl-groups" id="blGroups" role="radiogroup" aria-label="Grupos"></div>
+                <div class="bl-chips" id="blCols" role="group" aria-label="Coleções"></div>
+                <p class="bl-coldesc" id="blColDesc" hidden></p>
+                <p class="bl-count" id="blCount" aria-live="polite"></p>
+                <div class="bl-grid" id="blGrid"></div>
+                <nav class="bl-pager" id="blPager" aria-label="Páginas de modelos" hidden></nav>
+            </div>
+
+            <div id="blModel" hidden>
+                <a class="bl-back" href="#"><i class="fa-solid fa-arrow-left"></i> Todos os modelos</a>
+                <div class="bl-mhead" id="blMHead"></div>
+                <div class="gp-layout">
+                    <div class="gp-left">
+                        <div class="bl-perfil" id="blPerfil" hidden></div>
+                        <form id="gpForm" autocomplete="off" onsubmit="return false"></form>
+                        <div class="gp-card" id="gpOpts"></div>
+                    </div>
+                    <aside class="gp-right">
+                        <div class="gp-preview">
+                            <div class="gp-pv-head">
+                                <span class="kicker">Seu prompt</span>
+                                <div class="gp-tabs" role="tablist">
+                                    <button type="button" class="on" data-view="ann"><i class="fa-solid fa-tags"></i> Anotado</button>
+                                    <button type="button" data-view="txt"><i class="fa-solid fa-align-left"></i> Texto</button>
+                                </div>
+                            </div>
+                            <div class="gp-stats" id="gpStats"></div>
+                            <div class="gp-out" id="gpOut" aria-live="polite"></div>
+                            <ul class="gp-warn" id="gpWarn"></ul>
+                            <div class="gp-actions">
+                                <button type="button" class="btn primary" id="gpCopy"><i class="fa-regular fa-copy"></i> Copiar prompt</button>
+                                <button type="button" class="btn small" id="gpSave" hidden><i class="fa-solid fa-bookmark"></i> Guardar</button>
+                                <button type="button" class="btn small" id="gpDown"><i class="fa-solid fa-download"></i> Baixar .md</button>
+                                <button type="button" class="btn small ghost" id="gpEx"><i class="fa-solid fa-flask"></i> Exemplo</button>
+                                <button type="button" class="btn small ghost" id="gpClear"><i class="fa-solid fa-eraser"></i> Limpar</button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+                <div class="block" id="blRelated"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>Biblioteca do professor · <a href="../">Laboratório do Professor</a> · <a href="../../">Learning Fly</a></span>
+        <span>Não use nomes ou dados reais de alunos nos prompts. Favoritos e campos ficam só neste navegador.</span>
+        <span class="foot-dev">Desenvolvido por <a href="https://aleatorioehipersensivel.com.br/" target="_blank" rel="noopener">Vitor Krewer</a></span>
+    </footer>
+
+    <script src="../../ia/oficina/kit.js"></script>
+    <script src="../../ia/oficina/meus-dados.js"></script>
+    <script>window.BL_CONFIG = { data: '../dados/modelos/', meta: '../../ia/dados/modelos/', metaRoot: '../../ia/', store: 'prof.biblioteca.v1', guias: false, comoUsar: '../../ia/como-usar/', title: 'Biblioteca do professor', emptyHtml: 'Nenhum modelo encontrado nesta etapa. Tente outra palavra, troque a etapa ou veja os <a href="../1001/">1001 prompts para professores</a>.' };</script>
+    <script src="../../ia/biblioteca/biblioteca.js"></script>
+</body>
+</html>

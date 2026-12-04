@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Validação automática da Oficina de Prompts (ia/) e da Biblioteca de peças (juridico/pecas/).
+"""Validação automática da Oficina de Prompts (ia/), da Biblioteca de peças (juridico/pecas/)
+e dos prompts do Laboratório do Professor (professor/).
 
 Roda no GitHub Actions a cada push (.github/workflows/validar-oficina.yml) e também localmente:
     python3 scripts/validar_oficina.py
@@ -12,7 +13,9 @@ Confere, sem instalar nada além do Python 3:
   - links "Estude" e links para capítulos (../livro/#/teoria/capitulo) e para modelos (#m=colecao/modelo);
   - guia de cada modelo da Biblioteca principal (no modelo ou em guias.json);
   - 1001 prompts: quantidade, ids, seções, colchetes e textos repetidos;
-  - fluxos: modelos existentes e títulos iguais aos da Biblioteca.
+  - fluxos: modelos existentes e títulos iguais aos da Biblioteca;
+  - Laboratório do Professor: guia e etapas de ensino em cada modelo, 1001 prompts com etapas
+    válidas, fluxos ligados à Biblioteca do professor e links #m= das páginas de professor/.
 Sai com código 1 se encontrar erro.
 """
 import json, re, sys
@@ -113,6 +116,7 @@ def validar_biblioteca(dados_dir, nome, partes, marcadores, praticas, exigir_gui
     idx = ler_json(idx_p)
     if not idx: return {}
     niveis = {n['id'] for n in idx.get('niveis', [])}
+    etapas = {e['id'] for e in idx.get('etapas', [])}
     cols_idx = idx.get('colecoes', [])
     ids_col = [c['id'] for c in cols_idx]
     for d in {x for x in ids_col if ids_col.count(x) > 1}: erro(rel(idx_p), f'coleção repetida: {d}')
@@ -145,6 +149,11 @@ def validar_biblioteca(dados_dir, nome, partes, marcadores, praticas, exigir_gui
             vistos.add(m.get('id'))
             modelos[f'{ci["id"]}/{m["id"]}'] = m
             if niveis and m.get('nivel') not in niveis: erro(onde, f'nível inválido "{m.get("nivel")}"')
+            if etapas:
+                me = m.get('etapas') or col.get('etapas') or []
+                if not me: erro(onde, 'modelo sem etapas de ensino')
+                for x in me:
+                    if x not in etapas: erro(onde, f'etapa inválida "{x}"')
             F, ids, sem_def = preparar(m, col)
             for i in sem_def: erro(onde, f'campo "{i}" sem definição')
             for i in F:
@@ -211,9 +220,46 @@ def checar_link(onde, href, titulo=None):
     elif cap not in LIVROS[livro]: erro(onde, f'link para capítulo inexistente: {href}')
     elif titulo and titulo != LIVROS[livro][cap].replace("\\'", "'"): erro(onde, f'título "{titulo}" diferente do capítulo "{LIVROS[livro][cap]}"')
 
+def validar_1001(p, nome):
+    d = ler_json(p) if p.exists() else None
+    if not d: return
+    sec = {s['id']: s for s in d.get('secoes', [])}
+    etapas = {e['id'] for e in d.get('etapas', [])}
+    ps = d.get('prompts', [])
+    if len(ps) != 1001: erro(rel(p), f'são {len(ps)} prompts, e não 1001')
+    ids, txts = set(), set()
+    for x in ps:
+        if x['id'] in ids: erro(rel(p), f'id repetido {x["id"]}')
+        ids.add(x['id'])
+        if x['s'] not in sec: erro(rel(p), f'{x["id"]}: seção inexistente "{x["s"]}"')
+        if x['p'].count('[') != x['p'].count(']') or re.search(r'\[[^\]]*\[', x['p']): erro(rel(p), f'{x["id"]}: colchetes desbalanceados')
+        if x['p'] in txts: erro(rel(p), f'{x["id"]}: texto repetido')
+        txts.add(x['p'])
+        if etapas:
+            if not x.get('e'): erro(rel(p), f'{x["id"]}: sem etapas de ensino')
+            for e in x.get('e') or []:
+                if e not in etapas: erro(rel(p), f'{x["id"]}: etapa inválida "{e}"')
+    for s in sec.values():
+        n = sum(1 for x in ps if x['s'] == s['id'])
+        if n != s.get('n'): erro(rel(p), f'seção "{s["id"]}": contagem {s.get("n")} diferente de {n}')
+    print(f'  {nome}: {len(ps)} em {len(sec)} seções' + (f', {len(etapas)} etapas' if etapas else ''))
+
+def validar_fluxos(p, mods, nome):
+    d = ler_json(p) if p.exists() else None
+    if not d: return
+    vistos = set()
+    for f in d.get('fluxos', []):
+        if f['id'] in vistos: erro(rel(p), f'fluxo repetido {f["id"]}')
+        vistos.add(f['id'])
+        for e in f.get('etapas', []):
+            m = mods.get(e['modelo'])
+            if not m: erro(rel(p), f'{f["id"]}: modelo inexistente "{e["modelo"]}"')
+            elif m.get('titulo') != e.get('titulo'): erro(rel(p), f'{f["id"]}: título da etapa "{e.get("titulo")}" diferente do modelo "{m.get("titulo")}"')
+    print(f'  {nome}: {len(vistos)}')
+
 def main():
     print('Validando a Oficina de Prompts…')
-    for p in list(RAIZ.glob('ia/**/*.json')) + list(RAIZ.glob('juridico/**/*.json')): ler_json(p)
+    for p in list(RAIZ.glob('ia/**/*.json')) + list(RAIZ.glob('juridico/**/*.json')) + list(RAIZ.glob('professor/dados/**/*.json')): ler_json(p)
     meta = ler_json(RAIZ / 'ia/dados/modelos/partes.json') or {}
     partes, marcadores = set((meta.get('partes') or {}).keys()), meta.get('marcadores') or []
     praticas = (ler_json(RAIZ / 'ia/dados/modelos/praticas.json') or {}).get('praticas', [])
@@ -226,45 +272,26 @@ def main():
     if (RAIZ / 'juridico/dados/pecas/indice.json').exists():
         validar_biblioteca(RAIZ / 'juridico/dados/pecas', 'Biblioteca de peças', partes, marcadores, praticas, False, {})
 
-    # 1001 prompts
-    p = RAIZ / 'ia/dados/1001/prompts.json'; d = ler_json(p)
-    if d:
-        sec = {s['id']: s for s in d.get('secoes', [])}
-        ps = d.get('prompts', [])
-        if len(ps) != 1001: erro(rel(p), f'são {len(ps)} prompts, e não 1001')
-        ids, txts = set(), set()
-        for x in ps:
-            if x['id'] in ids: erro(rel(p), f'id repetido {x["id"]}')
-            ids.add(x['id'])
-            if x['s'] not in sec: erro(rel(p), f'{x["id"]}: seção inexistente "{x["s"]}"')
-            if x['p'].count('[') != x['p'].count(']') or re.search(r'\[[^\]]*\[', x['p']): erro(rel(p), f'{x["id"]}: colchetes desbalanceados')
-            if x['p'] in txts: erro(rel(p), f'{x["id"]}: texto repetido')
-            txts.add(x['p'])
-        for s in sec.values():
-            n = sum(1 for x in ps if x['s'] == s['id'])
-            if n != s.get('n'): erro(rel(p), f'seção "{s["id"]}": contagem {s.get("n")} diferente de {n}')
-        print(f'  1001 prompts: {len(ps)} em {len(sec)} seções')
+    validar_1001(RAIZ / 'ia/dados/1001/prompts.json', '1001 prompts')
+    validar_fluxos(RAIZ / 'ia/dados/fluxos.json', mods, 'Fluxos')
 
-    # fluxos
-    p = RAIZ / 'ia/dados/fluxos.json'; d = ler_json(p)
-    if d:
-        vistos = set()
-        for f in d.get('fluxos', []):
-            if f['id'] in vistos: erro(rel(p), f'fluxo repetido {f["id"]}')
-            vistos.add(f['id'])
-            for e in f.get('etapas', []):
-                m = mods.get(e['modelo'])
-                if not m: erro(rel(p), f'{f["id"]}: modelo inexistente "{e["modelo"]}"')
-                elif m.get('titulo') != e.get('titulo'): erro(rel(p), f'{f["id"]}: título da etapa "{e.get("titulo")}" diferente do modelo "{m.get("titulo")}"')
-        print(f'  Fluxos: {len(vistos)}')
+    # Laboratório do Professor
+    pmods = {}
+    if (RAIZ / 'professor/dados/modelos/indice.json').exists():
+        pmods = validar_biblioteca(RAIZ / 'professor/dados/modelos', 'Biblioteca do professor', partes, marcadores, praticas, True, {})
+        validar_1001(RAIZ / 'professor/dados/1001.json', '1001 prompts do professor')
+        validar_fluxos(RAIZ / 'professor/dados/fluxos.json', pmods, 'Fluxos do professor')
 
     # links em páginas e scripts
     n = 0
-    for arq in list(RAIZ.glob('ia/**/*.html')) + list(RAIZ.glob('ia/**/*.js')) + list(RAIZ.glob('ia/dados/**/*.json')):
+    arqs = [(a, mods) for a in list(RAIZ.glob('ia/**/*.html')) + list(RAIZ.glob('ia/**/*.js')) + list(RAIZ.glob('ia/dados/**/*.json'))]
+    arqs += [(a, pmods) for a in list(RAIZ.glob('professor/**/*.html')) + list(RAIZ.glob('professor/*/*.js')) + list(RAIZ.glob('professor/dados/**/*.json'))]
+    for arq, base in arqs:
         t = arq.read_text(encoding='utf-8')
         for mm in LINK_CAP.finditer(t): checar_link(rel(arq), mm.group(0)); n += 1
-        for mm in re.finditer(r'biblioteca/#m=([\w-]+/[\w-]+)', t):
-            if mm.group(1) not in mods: erro(rel(arq), f'link para modelo inexistente #m={mm.group(1)}')
+        for mm in re.finditer(r'((?:\.\./)*(?:ia/|professor/)?)biblioteca/#m=([\w-]+/[\w-]+)', t):
+            alvo = mods if 'ia/' in mm.group(1) else pmods if 'professor/' in mm.group(1) else base
+            if mm.group(2) not in alvo: erro(rel(arq), f'link para modelo inexistente #m={mm.group(2)}')
             n += 1
     print(f'  Links conferidos: {n}')
 

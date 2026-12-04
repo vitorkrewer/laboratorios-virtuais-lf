@@ -1,0 +1,1006 @@
+{
+ "id": "av-provas",
+ "titulo": "Provas e questões",
+ "icone": "fa-file-circle-check",
+ "cor": "#f87171",
+ "descricao": "Questões objetivas e discursivas, Taxonomia de Bloom, estilo ENEM e vestibular, simulados, provas orais, avaliação diagnóstica e banco de questões.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Resolva você mesmo as questões e confira o gabarito antes de aplicar.",
+ "modelos": [
+  {
+   "id": "pv-prova",
+   "titulo": "Prova completa com gabarito",
+   "resumo": "Questões variadas, pontuação e gabarito comentado",
+   "nivel": "iniciante",
+   "tags": [
+    "prova",
+    "avaliação",
+    "gabarito"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "conteudos",
+     "rotulo": "Conteúdos",
+     "tipo": "area",
+     "placeholder": "Ex.: equações, inequações, sistemas",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "questoes",
+     "rotulo": "Número de questões",
+     "tipo": "texto",
+     "placeholder": "Ex.: 10"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 50 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como professor experiente de {{disciplina}} e elaborador de avaliações."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma prova de {{disciplina}} para {{turma}} sobre: {{conteudos}}.{{#questoes}} {{questoes}} questões.{{/questoes}}{{#tempo}} Tempo: {{tempo}}.{{/tempo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Questões objetivas e discursivas, do fácil ao difícil, com nível de Bloom e pontuação de cada uma (total conferido), enunciados claros e gabarito comentado separado, com critérios para as discursivas."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Resolva cada questão antes de escrever o gabarito e aponte qualquer ambiguidade."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Matemática",
+    "conteudos": "equações do 1º grau, inequações e sistemas simples",
+    "turma": "8º ano",
+    "questoes": "10",
+    "tempo": "50 minutos"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "dica": "Confira se a prova cabe no tempo resolvendo-a você mesmo.",
+   "guia": {
+    "quando": "Para provas bimestrais e avaliações.",
+    "adaptar": [
+     "Monte a matriz antes.",
+     "Peça a versão adaptada em seguida."
+    ],
+    "erros": [
+     "Gabarito sem conferir.",
+     "Prova longa demais para o tempo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pv-multipla",
+   "titulo": "Questões de múltipla escolha de qualidade",
+   "resumo": "Distratores baseados em erros reais",
+   "nivel": "intermediario",
+   "tags": [
+    "múltipla escolha",
+    "distratores",
+    "questões"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantidade",
+     "tipo": "texto",
+     "placeholder": "Ex.: 10",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie {{qtd}} questões de múltipla escolha sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Enunciado com contexto e comando claro, 4 ou 5 alternativas com tamanhos parecidos, uma correta, distratores baseados em erros comuns (diga qual erro cada um representa), nível de Bloom e gabarito."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Evite 'todas as anteriores', negativas duplas e pegadinhas."
+    }
+   ],
+   "exemplo": {
+    "tema": "ciclo do nitrogênio",
+    "turma": "1º ano do Ensino Médio",
+    "qtd": "10"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Para avaliações objetivas que informam o erro do aluno.",
+    "adaptar": [
+     "Analise as alternativas mais marcadas.",
+     "Revise questões com acerto muito baixo."
+    ],
+    "erros": [
+     "Alternativa certa sempre a mais longa.",
+     "Pegadinhas."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pv-discursiva",
+   "titulo": "Questões discursivas com critérios",
+   "resumo": "Respostas esperadas e correção justa",
+   "nivel": "intermediario",
+   "tags": [
+    "discursiva",
+    "critérios",
+    "correção"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantidade",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie {{qtd}} questões discursivas sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Comando claro (explique, compare, justifique), tamanho esperado de resposta, resposta esperada, critérios de correção por níveis (completa, parcial, insuficiente) com pontuação e exemplos de respostas parciais."
+    }
+   ],
+   "exemplo": {
+    "tema": "causas da Revolução Industrial",
+    "turma": "8º ano",
+    "qtd": "4"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Para avaliar argumentação e explicação.",
+    "adaptar": [
+     "Mostre os critérios aos alunos.",
+     "Corrija questão por questão, não prova por prova."
+    ],
+    "erros": [
+     "Comandos vagos como 'fale sobre'.",
+     "Critérios definidos só depois."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pv-bloom",
+   "titulo": "Questões por nível de Bloom",
+   "resumo": "Do lembrar ao criar sobre o mesmo tema",
+   "nivel": "intermediario",
+   "tags": [
+    "bloom",
+    "taxonomia",
+    "questões"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie 12 questões sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}, duas para cada nível da taxonomia de Bloom revisada."
+    },
+    {
+     "parte": "formato",
+     "texto": "Agrupe por nível (lembrar, entender, aplicar, analisar, avaliar, criar), com verbo de comando, tipo de questão e resposta esperada."
+    }
+   ],
+   "exemplo": {
+    "tema": "sistema digestório",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Para equilibrar a prova entre memorização e pensamento.",
+    "adaptar": [
+     "Monte a prova misturando níveis.",
+     "Ensine os verbos aos alunos."
+    ],
+    "erros": [
+     "Prova só de lembrar.",
+     "Verbos que não batem com a tarefa."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pv-enem",
+   "titulo": "Questões no estilo ENEM",
+   "resumo": "Texto-base, situação-problema e competências",
+   "nivel": "avancado",
+   "tags": [
+    "enem",
+    "vestibular",
+    "ensino médio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "area",
+     "rotulo": "Área",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências da Natureza"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantidade",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie {{qtd}} questões originais no estilo ENEM sobre {{tema}}{{#area}}, área de {{area}}{{/area}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Texto-base (texto, gráfico ou situação descrita), comando que exige análise e não memorização, 5 alternativas com distratores plausíveis, gabarito, competência e habilidade da matriz [VERIFICAR] e comentário da resolução."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Questões originais: não reproduza provas reais. Dados e gráficos descritos com fonte fictícia ou [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "tema": "eutrofização de lagos",
+    "area": "Ciências da Natureza",
+    "qtd": "5"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Para preparar alunos do Ensino Médio.",
+    "adaptar": [
+     "Discuta a resolução em sala.",
+     "Confira a matriz oficial do INEP."
+    ],
+    "erros": [
+     "Copiar questões de provas anteriores.",
+     "Questão que só cobra memória."
+    ]
+   },
+   "etapas": [
+    "medio"
+   ]
+  },
+  {
+   "id": "pv-simulado",
+   "titulo": "Simulado com análise de resultados",
+   "resumo": "Montagem e leitura dos acertos",
+   "nivel": "avancado",
+   "tags": [
+    "simulado",
+    "análise de resultados",
+    "planilha"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conteudos",
+     "rotulo": "Conteúdos por componente",
+     "tipo": "area",
+     "placeholder": "Ex.: Matemática: funções; Português: interpretação",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "questoes",
+     "rotulo": "Total de questões",
+     "tipo": "texto",
+     "placeholder": "Ex.: 40"
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um simulado{{#turma}} para {{turma}}{{/turma}}{{#questoes}} com {{questoes}} questões{{/questoes}}: {{conteudos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Distribuição de questões por componente e habilidade, tempo, folha de respostas, planilha para lançar resultados (colunas e fórmulas) e como analisar: acerto por questão, por habilidade e por aluno, e o que fazer com cada resultado."
+    }
+   ],
+   "exemplo": {
+    "conteudos": "Matemática: funções e porcentagem; Língua Portuguesa: interpretação e gramática; Ciências: ecologia",
+    "questoes": "40",
+    "turma": "9º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Antes de avaliações externas ou provas importantes.",
+    "adaptar": [
+     "Analise por habilidade, não só a nota.",
+     "Planeje a revisão a partir dos erros."
+    ],
+    "erros": [
+     "Aplicar e não devolver.",
+     "Ranking público dos alunos."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "pv-diagnostica",
+   "titulo": "Avaliação diagnóstica",
+   "resumo": "O que a turma já sabe no início",
+   "nivel": "iniciante",
+   "tags": [
+    "diagnóstica",
+    "início do ano",
+    "pré-requisitos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "prerequisitos",
+     "rotulo": "Pré-requisitos a verificar",
+     "tipo": "area",
+     "placeholder": "Ex.: operações com frações; leitura de gráficos",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma avaliação diagnóstica de {{disciplina}} para {{turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Pré-requisitos a verificar: {{prerequisitos}}.",
+     "se": "prerequisitos"
+    },
+    {
+     "parte": "formato",
+     "texto": "10 a 12 questões curtas por habilidade, sem caráter de nota, instrução acolhedora para os alunos, tabela para registrar acertos por habilidade e como agrupar a turma a partir dos resultados."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Matemática",
+    "turma": "6º ano, início do ano",
+    "prerequisitos": "quatro operações, frações simples, leitura de tabelas"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/diagnostico",
+    "titulo": "Diagnóstico no início do semestre"
+   },
+   "guia": {
+    "quando": "No início do ano ou de uma unidade.",
+    "adaptar": [
+     "Diga aos alunos que não vale nota.",
+     "Use os resultados para agrupar."
+    ],
+    "erros": [
+     "Tratar como prova.",
+     "Aplicar e não usar os resultados."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pv-versoes",
+   "titulo": "Versões A e B da prova",
+   "resumo": "Mesmo nível, questões diferentes",
+   "nivel": "intermediario",
+   "tags": [
+    "versões",
+    "prova",
+    "equivalência"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "prova",
+     "rotulo": "Prova original",
+     "tipo": "area",
+     "placeholder": "Cole a prova",
+     "obrigatorio": true,
+     "linhas": 6
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma versão B equivalente desta prova: {{prova}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mesmas habilidades, mesmo nível de dificuldade e mesma pontuação, com dados, contextos e ordem diferentes; gabarito da versão B; tabela mostrando a correspondência entre as questões."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Confira que nenhuma questão ficou mais fácil ou mais difícil."
+    }
+   ],
+   "exemplo": {
+    "prova": "1) Resolva 2x + 5 = 17. 2) Um número somado ao seu dobro dá 36. Qual é? 3) Resolva o sistema x + y = 10 e x - y = 2."
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Para salas cheias ou segunda chamada.",
+    "adaptar": [
+     "Resolva as duas versões.",
+     "Mantenha o mesmo número de linhas."
+    ],
+    "erros": [
+     "Versão B mais fácil.",
+     "Gabarito trocado."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pv-oral",
+   "titulo": "Avaliação oral",
+   "resumo": "Roteiro de perguntas e critérios",
+   "nivel": "intermediario",
+   "tags": [
+    "avaliação oral",
+    "oralidade",
+    "critérios"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo por aluno",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma avaliação oral sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}{{#tempo}}, com {{tempo}} por aluno{{/tempo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Banco de 15 perguntas em três níveis, perguntas de aprofundamento, ficha de registro com critérios (domínio do conteúdo, clareza, uso de exemplos) e cuidados para reduzir a ansiedade."
+    }
+   ],
+   "exemplo": {
+    "tema": "o sistema solar",
+    "turma": "6º ano",
+    "tempo": "5 minutos"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Para alunos com dificuldade na escrita ou como avaliação complementar.",
+    "adaptar": [
+     "Explique o formato antes.",
+     "Registre durante, não depois."
+    ],
+    "erros": [
+     "Perguntas diferentes de nível para cada aluno.",
+     "Ambiente que intimida."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pv-autoral",
+   "titulo": "Avaliação autoral e de projeto",
+   "resumo": "Produto, processo e reflexão",
+   "nivel": "intermediario",
+   "tags": [
+    "avaliação de projeto",
+    "processo",
+    "rubrica"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "produto",
+     "rotulo": "Produto ou projeto",
+     "tipo": "texto",
+     "placeholder": "Ex.: podcast sobre a história do bairro",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte a avaliação do projeto: {{produto}}{{#turma}}, para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Critérios do produto, do processo (diário de bordo, entregas parciais), da apresentação e autoavaliação, com rubrica, pesos e como avaliar o individual dentro do grupo."
+    }
+   ],
+   "exemplo": {
+    "produto": "podcast sobre a história do bairro",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Para projetos e produções.",
+    "adaptar": [
+     "Combine os critérios no início.",
+     "Avalie entregas parciais."
+    ],
+    "erros": [
+     "Avaliar só o produto final.",
+     "Nota igual para todo o grupo sem critério."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pv-adaptada",
+   "titulo": "Prova adaptada",
+   "resumo": "Mesmos objetivos, acesso diferente",
+   "nivel": "intermediario",
+   "tags": [
+    "prova adaptada",
+    "inclusão",
+    "avaliação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "prova",
+     "rotulo": "Prova original",
+     "tipo": "area",
+     "placeholder": "Cole a prova",
+     "obrigatorio": true,
+     "linhas": 6
+    },
+    {
+     "id": "necessidade",
+     "rotulo": "Necessidade do aluno (sem identificar)",
+     "tipo": "area",
+     "placeholder": "Ex.: dificuldade de leitura; atenção curta; baixa visão",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Adapte esta prova para um aluno com esta necessidade: {{necessidade}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Prova: {{prova}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Prova adaptada mantendo os objetivos essenciais (enunciados curtos, uma questão por bloco, apoio visual, menos itens se preciso), lista do que mudou e por quê, e orientações de aplicação (tempo extra, leitura em voz alta, ambiente)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não identifique o aluno. A adaptação deve seguir o PEI ou o plano de atendimento, se houver."
+    }
+   ],
+   "exemplo": {
+    "prova": "1) Leia o texto de duas páginas sobre a Amazônia e responda as 5 questões abaixo. 2) Explique com suas palavras o que é desmatamento. 3) Compare os biomas Amazônia e Cerrado em um parágrafo.",
+    "necessidade": "dificuldade de leitura e atenção curta"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/adaptar-atividades",
+    "titulo": "Atividades e avaliações adaptadas: TDAH e TEA"
+   },
+   "guia": {
+    "quando": "Para alunos com necessidades de acesso à avaliação.",
+    "adaptar": [
+     "Combine com o AEE.",
+     "Mantenha os objetivos de aprendizagem."
+    ],
+    "erros": [
+     "Prova infantilizada.",
+     "Adaptar só reduzindo questões."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "pv-revisar",
+   "titulo": "Revisar uma prova pronta",
+   "resumo": "Clareza, nível e equilíbrio",
+   "nivel": "intermediario",
+   "tags": [
+    "revisar prova",
+    "qualidade",
+    "avaliação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "prova",
+     "rotulo": "Sua prova",
+     "tipo": "area",
+     "placeholder": "Cole a prova",
+     "obrigatorio": true,
+     "linhas": 6
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como especialista em avaliação educacional."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Revise esta prova{{#turma}} para {{turma}}{{/turma}}: {{prova}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Problemas de enunciado (ambiguidade, pegadinha, comando vago), equilíbrio entre níveis de Bloom, tempo estimado, questões que se respondem umas às outras, pontuação e sugestões de reescrita."
+    }
+   ],
+   "exemplo": {
+    "prova": "1) Fale sobre a fotossíntese. 2) Qual NÃO é uma função da raiz? a) absorver b) fixar c) não armazenar d) todas. 3) A planta respira? Explique.",
+    "turma": "7º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Antes de imprimir uma prova.",
+    "adaptar": [
+     "Peça a um colega para resolver também.",
+     "Corrija o que for ambíguo."
+    ],
+    "erros": [
+     "Manter questões com dupla interpretação.",
+     "Prova sem tempo estimado."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pv-banco",
+   "titulo": "Banco de questões organizado",
+   "resumo": "Questões por habilidade e nível para reutilizar",
+   "nivel": "avancado",
+   "tags": [
+    "banco de questões",
+    "planilha",
+    "reutilizar"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Unidade",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Questões por nível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um banco de questões da unidade {{tema}}{{#turma}} para {{turma}}{{/turma}}{{#qtd}} com {{qtd}} questões por nível{{/qtd}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com código, habilidade, nível (fácil, médio, difícil), tipo, enunciado, alternativas, gabarito e comentário, pronta para colar numa planilha."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Resolva cada questão antes de registrar o gabarito."
+    }
+   ],
+   "exemplo": {
+    "tema": "funções do 1º grau",
+    "turma": "1º ano do Ensino Médio",
+    "qtd": "5"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Para montar provas e listas rapidamente no futuro.",
+    "adaptar": [
+     "Guarde numa planilha com filtros.",
+     "Registre o índice de acerto de cada questão."
+    ],
+    "erros": [
+     "Banco sem gabarito conferido.",
+     "Questões sem habilidade marcada."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pv-superior",
+   "titulo": "Avaliação no ensino superior",
+   "resumo": "Provas, casos e trabalhos com rubrica",
+   "nivel": "avancado",
+   "tags": [
+    "avaliação",
+    "ensino superior",
+    "rubrica"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "resultados",
+     "rotulo": "Resultados de aprendizagem",
+     "tipo": "area",
+     "placeholder": "Ex.: analisar demonstrações financeiras; propor indicadores",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "formato",
+     "rotulo": "Formato",
+     "tipo": "texto",
+     "placeholder": "Ex.: prova com estudo de caso; trabalho em grupo"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma avaliação de {{disciplina}} para estes resultados de aprendizagem: {{resultados}}.{{#formato}} Formato: {{formato}}.{{/formato}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Instrumento completo (questões ou enunciado do trabalho), alinhamento com cada resultado, rubrica analítica, pesos e orientações sobre uso de IA pelos estudantes e integridade acadêmica."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Contabilidade Gerencial",
+    "resultados": "analisar demonstrações financeiras; propor indicadores para decisão",
+    "formato": "prova com estudo de caso"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Para avaliações de graduação e pós.",
+    "adaptar": [
+     "Deixe claro o que é permitido com IA.",
+     "Alinhe cada questão a um resultado."
+    ],
+    "erros": [
+     "Avaliar só memorização.",
+     "Regras de IA ambíguas."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  }
+ ]
+}

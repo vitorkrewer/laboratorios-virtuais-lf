@@ -1,0 +1,848 @@
+{
+ "id": "av-correcao",
+ "titulo": "Correção, rubricas e devolutivas",
+ "icone": "fa-marker",
+ "cor": "#a3e635",
+ "descricao": "Rubricas, feedback formativo, correção de redação, autoavaliação, avaliação entre pares e registro de desempenho.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Para corrigir com IA, remova nomes e qualquer dado pessoal das produções. A nota final é decisão sua.",
+ "modelos": [
+  {
+   "id": "cr-rubrica",
+   "titulo": "Rubrica analítica",
+   "resumo": "Critérios e níveis descritos",
+   "nivel": "intermediario",
+   "tags": [
+    "rubrica",
+    "critérios",
+    "avaliação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "atividade",
+     "rotulo": "Atividade avaliada",
+     "tipo": "texto",
+     "placeholder": "Ex.: seminário sobre biomas",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "criterios",
+     "rotulo": "Critérios (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: conteúdo, organização, oralidade"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma rubrica analítica para avaliar: {{atividade}}{{#turma}}, em {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Critérios desejados: {{criterios}}.",
+     "se": "criterios"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com 4 a 5 critérios e 4 níveis (iniciante, em desenvolvimento, proficiente, avançado), descritores observáveis em cada célula, pontuação e uma versão em linguagem do aluno para autoavaliação."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem palavras vagas como 'bom' ou 'adequado' sem descrever o que se observa."
+    }
+   ],
+   "exemplo": {
+    "atividade": "seminário sobre biomas brasileiros",
+    "turma": "7º ano",
+    "criterios": "conteúdo, organização, oralidade, recursos visuais"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "dica": "O livro Professor + IA tem um montador de rubrica com alerta de palavras vagas.",
+   "guia": {
+    "quando": "Para trabalhos, seminários, produções e projetos.",
+    "adaptar": [
+     "Entregue a rubrica antes da atividade.",
+     "Use a versão do aluno na autoavaliação."
+    ],
+    "erros": [
+     "Descritores vagos.",
+     "Rubrica entregue só com a nota."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cr-feedback",
+   "titulo": "Feedback formativo para uma produção",
+   "resumo": "Comentários que ajudam a melhorar",
+   "nivel": "iniciante",
+   "tags": [
+    "feedback",
+    "devolutiva",
+    "formativa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "producao",
+     "rotulo": "Produção do aluno (sem nome)",
+     "tipo": "area",
+     "placeholder": "Cole o texto ou a resposta",
+     "obrigatorio": true,
+     "linhas": 6
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "O que foi pedido",
+     "tipo": "texto",
+     "placeholder": "Ex.: resposta argumentativa com 2 argumentos"
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um feedback formativo para esta produção{{#turma}} de um aluno de {{turma}}{{/turma}}.{{#objetivo}} O pedido era: {{objetivo}}.{{/objetivo}}"
+    },
+    {
+     "parte": "material",
+     "texto": "Produção: {{producao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Um ponto forte específico, dois pontos a melhorar com exemplo do próprio texto, uma pergunta que faça o aluno pensar e um próximo passo concreto. No máximo 120 palavras, falando com o aluno."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não dê nota; tom respeitoso e encorajador, sem elogios genéricos."
+    }
+   ],
+   "exemplo": {
+    "producao": "Eu acho que o celular deveria ser proibido porque atrapalha. Também tem gente que usa para colar. Então tem que proibir.",
+    "objetivo": "parágrafo argumentativo com 2 argumentos e conclusão",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Para devolutivas que fazem o aluno melhorar.",
+    "adaptar": [
+     "Peça a reescrita depois do feedback.",
+     "Revise o tom antes de entregar."
+    ],
+    "erros": [
+     "Elogios genéricos.",
+     "Corrigir tudo de uma vez."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cr-redacao",
+   "titulo": "Correção de redação por competências",
+   "resumo": "Critérios do ENEM ou da sua rubrica",
+   "nivel": "avancado",
+   "tags": [
+    "redação",
+    "enem",
+    "competências"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "redacao",
+     "rotulo": "Redação (sem nome)",
+     "tipo": "area",
+     "placeholder": "Cole o texto",
+     "obrigatorio": true,
+     "linhas": 8
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema proposto",
+     "tipo": "texto",
+     "placeholder": "Ex.: desafios da mobilidade urbana no Brasil"
+    },
+    {
+     "id": "criterio",
+     "rotulo": "Critério",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "enem",
+       "rotulo": "5 competências do ENEM",
+       "valor": "as 5 competências do ENEM"
+      },
+      {
+       "id": "rubrica",
+       "rotulo": "minha rubrica",
+       "valor": "a rubrica que vou colar abaixo"
+      }
+     ],
+     "padrao": "enem"
+    },
+    {
+     "id": "rubrica",
+     "rotulo": "Sua rubrica (se escolheu)",
+     "tipo": "area",
+     "placeholder": "",
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise esta redação{{#tema}} sobre o tema {{tema}}{{/tema}} usando {{criterio}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Rubrica: {{rubrica}}.",
+     "se": "criterio=rubrica"
+    },
+    {
+     "parte": "material",
+     "texto": "Redação: {{redacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada competência ou critério: nível estimado, justificativa com trechos do texto e uma orientação de melhoria. Depois, os 3 pontos mais importantes para a reescrita."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "A pontuação é estimativa para apoiar a correção do professor; marque [ESTIMATIVA] e não substitua a correção humana."
+    }
+   ],
+   "exemplo": {
+    "redacao": "Nas grandes cidades brasileiras, o trânsito é um problema que afeta milhões de pessoas todos os dias...",
+    "tema": "desafios da mobilidade urbana no Brasil",
+    "criterio": "enem"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Para dar devolutivas detalhadas em redações.",
+    "adaptar": [
+     "Leia antes você mesmo.",
+     "Use para apoiar, não para decidir a nota."
+    ],
+    "erros": [
+     "Copiar a nota da IA.",
+     "Colar redação com nome do aluno."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cr-autoavaliacao",
+   "titulo": "Autoavaliação do aluno",
+   "resumo": "Ficha para refletir sobre a própria aprendizagem",
+   "nivel": "iniciante",
+   "tags": [
+    "autoavaliação",
+    "metacognição",
+    "reflexão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Unidade ou atividade",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma ficha de autoavaliação sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Afirmações 'Eu consigo...' com escala (ainda não, quase, sim), perguntas abertas sobre o que ajudou e o que atrapalhou, um objetivo pessoal para a próxima unidade e versão com ícones para os anos iniciais."
+    }
+   ],
+   "exemplo": {
+    "tema": "unidade de frações",
+    "turma": "5º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "No fim de unidades e projetos.",
+    "adaptar": [
+     "Converse sobre as respostas.",
+     "Compare com a sua avaliação."
+    ],
+    "erros": [
+     "Ficha sem uso depois.",
+     "Usar para nota."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cr-pares",
+   "titulo": "Avaliação entre pares",
+   "resumo": "Colegas dão feedback com critério",
+   "nivel": "intermediario",
+   "tags": [
+    "avaliação entre pares",
+    "feedback",
+    "colaboração"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "atividade",
+     "rotulo": "Atividade",
+     "tipo": "texto",
+     "placeholder": "Ex.: primeira versão do conto",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma avaliação entre pares para: {{atividade}}{{#turma}}, em {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Ficha com 3 critérios simples, frases de apoio para elogiar, perguntar e sugerir, regras de respeito, como formar as duplas e como o autor usa o feedback."
+    }
+   ],
+   "exemplo": {
+    "atividade": "primeira versão de um conto de mistério",
+    "turma": "7º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Para produções com reescrita.",
+    "adaptar": [
+     "Modele um feedback antes.",
+     "Peça que o autor diga o que vai mudar."
+    ],
+    "erros": [
+     "Feedback ofensivo.",
+     "Critérios demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cr-comentarios",
+   "titulo": "Banco de comentários de correção",
+   "resumo": "Frases prontas por tipo de erro",
+   "nivel": "iniciante",
+   "tags": [
+    "comentários",
+    "correção",
+    "produtividade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "atividade",
+     "rotulo": "Tipo de atividade",
+     "tipo": "texto",
+     "placeholder": "Ex.: resolução de problemas; texto argumentativo",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um banco de comentários de correção para {{atividade}}{{#turma}} em {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "30 comentários curtos agrupados por tipo (acerto, erro conceitual, erro de procedimento, organização, próximos passos), cada um com uma variação para personalizar."
+    }
+   ],
+   "exemplo": {
+    "atividade": "resolução de problemas de matemática",
+    "turma": "6º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Para corrigir muitas produções com qualidade.",
+    "adaptar": [
+     "Personalize ao menos uma palavra.",
+     "Use códigos na margem e a legenda."
+    ],
+    "erros": [
+     "Comentários idênticos para todos.",
+     "Só apontar erros."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cr-analise-turma",
+   "titulo": "Analisar os resultados da turma",
+   "resumo": "Padrões de erro e próximos passos",
+   "nivel": "intermediario",
+   "tags": [
+    "análise de resultados",
+    "dados",
+    "retomada"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "resultados",
+     "rotulo": "Resultados (sem nomes)",
+     "tipo": "area",
+     "placeholder": "Ex.: questão 1: 80% de acerto; questão 2: 30%...",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "questoes",
+     "rotulo": "Questões da prova (opcional)",
+     "tipo": "area",
+     "placeholder": "Cole as questões",
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Analise os resultados da turma."
+    },
+    {
+     "parte": "material",
+     "texto": "Resultados: {{resultados}}.{{#questoes}}\n\nQuestões: {{questoes}}.{{/questoes}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Habilidades consolidadas e frágeis, hipóteses para os erros mais frequentes, grupos de necessidade e um plano de retomada de 2 semanas."
+    }
+   ],
+   "exemplo": {
+    "resultados": "Q1 (operações com inteiros): 85%. Q2 (problema com inteiros): 40%. Q3 (reta numérica): 70%. Q4 (expressões): 35%.",
+    "questoes": ""
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Depois de cada avaliação.",
+    "adaptar": [
+     "Olhe por questão, não só a média.",
+     "Planeje a retomada com base nos dados."
+    ],
+    "erros": [
+     "Colar notas com nomes.",
+     "Concluir com poucos dados."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cr-boletim",
+   "titulo": "Comentários para boletim ou parecer",
+   "resumo": "Texto descritivo do desenvolvimento",
+   "nivel": "intermediario",
+   "tags": [
+    "parecer",
+    "boletim",
+    "relatório descritivo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "observacoes",
+     "rotulo": "Suas observações (sem nome)",
+     "tipo": "area",
+     "placeholder": "Ex.: participa, avançou em leitura, dificuldade em problemas",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um parecer descritivo{{#turma}} de um aluno de {{turma}}{{/turma}} a partir destas observações: {{observacoes}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Parágrafo de 80 a 120 palavras: avanços com evidência, desafios descritos como próximos passos, como a família pode apoiar. Linguagem clara, sem rótulos nem diagnósticos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só as observações dadas; não invente comportamentos."
+    }
+   ],
+   "exemplo": {
+    "observacoes": "participa das discussões; avançou na leitura de textos curtos; tem dificuldade em problemas com duas etapas; às vezes não termina as atividades",
+    "turma": "4º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/observar",
+    "titulo": "Observar e registrar sem rotular"
+   },
+   "guia": {
+    "quando": "No fechamento do bimestre.",
+    "adaptar": [
+     "Base em registros reais.",
+     "Leia em voz alta antes de enviar."
+    ],
+    "erros": [
+     "Rótulos como 'preguiçoso'.",
+     "Parecer copiado para vários alunos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cr-portfolio",
+   "titulo": "Portfólio de aprendizagem",
+   "resumo": "Organizar evidências ao longo do tempo",
+   "nivel": "intermediario",
+   "tags": [
+    "portfólio",
+    "evidências",
+    "reflexão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "periodo",
+     "rotulo": "Período",
+     "tipo": "texto",
+     "placeholder": "Ex.: semestre"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um portfólio de aprendizagem{{#turma}} para {{turma}}{{/turma}}{{#periodo}} no {{periodo}}{{/periodo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "O que entra (evidências), como selecionar, ficha de reflexão para cada peça, momentos de revisão, critérios de avaliação e versão digital simples."
+    }
+   ],
+   "exemplo": {
+    "turma": "9º ano",
+    "periodo": "semestre"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Para acompanhar o progresso e não só o resultado.",
+    "adaptar": [
+     "Reserve aula para organizar.",
+     "Peça escolhas justificadas."
+    ],
+    "erros": [
+     "Portfólio que é pasta de tudo.",
+     "Sem reflexão do aluno."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cr-recurso",
+   "titulo": "Responder a pedido de revisão de nota",
+   "resumo": "Explicação justa e transparente",
+   "nivel": "iniciante",
+   "tags": [
+    "revisão de nota",
+    "transparência",
+    "comunicação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pedido",
+     "rotulo": "Pedido do aluno ou da família",
+     "tipo": "area",
+     "placeholder": "Resuma o pedido",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "criterios",
+     "rotulo": "Critérios usados",
+     "tipo": "area",
+     "placeholder": "Ex.: rubrica ou gabarito",
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Ajude a responder este pedido de revisão de nota: {{pedido}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Critérios usados: {{criterios}}.",
+     "se": "criterios"
+    },
+    {
+     "parte": "formato",
+     "texto": "Resposta respeitosa que retoma os critérios, mostra onde a produção atendeu ou não, abre espaço para rever se houver erro e indica o próximo passo. Tom profissional."
+    }
+   ],
+   "exemplo": {
+    "pedido": "O aluno acha que a questão 3 deveria valer metade dos pontos porque escreveu a fórmula certa, mesmo errando a conta.",
+    "criterios": "Questão 3 (2 pontos): 1 ponto pelo raciocínio correto e 1 ponto pelo resultado."
+   },
+   "guia": {
+    "quando": "Quando alguém questiona uma correção.",
+    "adaptar": [
+     "Releia a produção antes de responder.",
+     "Reconheça se errou."
+    ],
+    "erros": [
+     "Responder na defensiva.",
+     "Mudar critério só para um aluno."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cr-registro",
+   "titulo": "Registro de observação em aula",
+   "resumo": "Ficha para acompanhar o desenvolvimento",
+   "nivel": "iniciante",
+   "tags": [
+    "registro",
+    "observação",
+    "acompanhamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "foco",
+     "rotulo": "O que observar",
+     "tipo": "texto",
+     "placeholder": "Ex.: participação em grupo; leitura em voz alta",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma ficha de registro de observação sobre {{foco}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Critérios observáveis, escala, espaço para evidências curtas, frequência de registro e como transformar os registros em devolutiva."
+    }
+   ],
+   "exemplo": {
+    "foco": "participação em trabalhos em grupo",
+    "turma": "6º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/observar",
+    "titulo": "Observar e registrar sem rotular"
+   },
+   "guia": {
+    "quando": "Para avaliação contínua.",
+    "adaptar": [
+     "Observe poucos alunos por aula.",
+     "Registre fatos, não julgamentos."
+    ],
+    "erros": [
+     "Registros vagos.",
+     "Observar todos ao mesmo tempo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cr-correcao-rapida",
+   "titulo": "Correção rápida de muitas produções",
+   "resumo": "Estratégias para ganhar tempo",
+   "nivel": "iniciante",
+   "tags": [
+    "correção",
+    "produtividade",
+    "tempo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "atividade",
+     "rotulo": "Atividade",
+     "tipo": "texto",
+     "placeholder": "Ex.: 120 redações de 3 turmas",
+     "obrigatorio": true
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Prazo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1 semana"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a planejar a correção de {{atividade}}{{#prazo}} em {{prazo}}{{/prazo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Estratégias (correção por critério, amostragem, códigos de correção, feedback coletivo, autocorreção guiada), um cronograma realista e um modelo de feedback coletivo para a turma."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se usar IA para apoiar, sem dados pessoais e com a decisão final do professor."
+    }
+   ],
+   "exemplo": {
+    "atividade": "120 redações de 3 turmas",
+    "prazo": "1 semana"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rotina",
+    "titulo": "Sua rotina com IA: kit, tempo ganho e mitos"
+   },
+   "guia": {
+    "quando": "Quando a pilha de correção está grande.",
+    "adaptar": [
+     "Corrija por critério.",
+     "Faça devolutiva coletiva dos erros comuns."
+    ],
+    "erros": [
+     "Corrigir tudo sozinho em uma noite.",
+     "Colar produções com nomes na IA."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  }
+ ]
+}

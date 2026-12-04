@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDR87M4T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1001 prompts para professores | Laboratório do Professor | Learning Fly</title>
+    <meta name="description" content="1001 prompts prontos para professores e educadores, do ensino fundamental ao superior, em 20 seções: planejamento, BNCC, atividades, avaliação, correção, inclusão, alfabetização, famílias, ensino superior, Canva e IA em sala. Troque os trechos entre colchetes e use.">
+    <link rel="icon" href="../../assets/img/logo-learning-fly-simple.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../shared/engine/engine.css">
+    <script src="../../shared/engine/theme.js"></script>
+    <link rel="stylesheet" href="../../ia/oficina/oficina.css">
+</head>
+<body class="gp-page">
+    <header class="topbar">
+        <a class="hub-link" href="../" title="Voltar ao Laboratório do Professor"><i class="fa-solid fa-arrow-left"></i><span>Professor</span></a>
+        <a class="brand" href="./"><img src="../../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>1001 prompts</strong><span>Laboratório do Professor</span></div></a>
+        <nav class="main-nav" aria-label="Seções">
+            <a href="../biblioteca/" title="Biblioteca"><i class="fa-solid fa-book-open-reader"></i><span>Biblioteca</span></a>
+            <a href="./" class="on" title="1001 prompts"><i class="fa-solid fa-bolt"></i><span>1001 prompts</span></a>
+            <a href="../fluxos/" title="Fluxos"><i class="fa-solid fa-diagram-next"></i><span>Fluxos</span></a>
+            <a href="../ferramentas/" title="Ferramentas de IA"><i class="fa-solid fa-toolbox"></i><span>Ferramentas de IA</span></a>
+            <a href="../teoria/" title="Teoria"><i class="fa-solid fa-book-open"></i><span>Teoria</span></a>
+            <a href="../../ia/minha-area/" title="Minha área"><i class="fa-solid fa-user"></i><span>Minha área</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="view">
+            <div class="page-head gp-head">
+                <span class="eyebrow"><i class="fa-solid fa-chalkboard-user"></i> Laboratório do Professor</span>
+                <h1>1001 prompts para professores</h1>
+                <p>Pedidos prontos para copiar e colar no assistente de IA que você já usa, do Fundamental I ao Ensino Superior. Escolha a etapa, troque os <span class="mp-ex">[trechos entre colchetes]</span> e toque em <strong>Preencher</strong> para fazer isso num formulário. Descreva a turma sem nomes nem dados pessoais dos alunos e confira tudo antes de levar para a sala.</p>
+                <div class="of-stats" id="mpStats" aria-live="polite"></div>
+            </div>
+            <div class="bl-filters">
+                <label class="bl-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="mpQ" placeholder="Buscar: plano de aula, rubrica, BNCC, quiz, família, Canva..." autocomplete="off" aria-label="Buscar prompts"></label>
+            </div>
+            <div class="gp-seg bl-etapas" id="mpEtapa" role="radiogroup" aria-label="Etapa de ensino" hidden></div>
+            <div class="bl-chips mp-secs" id="mpSecs" role="group" aria-label="Seções"></div>
+            <p class="bl-coldesc" id="mpDesc" hidden></p>
+            <p class="bl-count" id="mpCount" aria-live="polite"></p>
+            <div class="mp-grid" id="mpGrid"></div>
+            <div class="mp-more"><button type="button" class="btn ghost" id="mpMore" hidden><i class="fa-solid fa-chevron-down"></i> Mostrar mais</button></div>
+        </section>
+    </main>
+
+    <div class="mp-modal" id="mpModal" hidden>
+        <div class="mp-dlg" role="dialog" aria-modal="true" aria-labelledby="mpMT">
+            <div class="mp-dh"><h2 id="mpMT"></h2><button type="button" class="mp-x" id="mpClose" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div>
+            <p class="mp-dsub">Preencha os campos. O que ficar em branco continua entre colchetes para você completar depois.</p>
+            <div class="mp-fields" id="mpFields"></div>
+            <div class="mp-prev" id="mpPrev" aria-live="polite"></div>
+            <div class="mp-dact">
+                <button type="button" class="btn primary" id="mpMCopy"><i class="fa-regular fa-copy"></i> Copiar prompt</button>
+                <button type="button" class="btn ghost" id="mpMSave" hidden><i class="fa-solid fa-bookmark"></i> Guardar</button>
+                <button type="button" class="btn ghost" id="mpMClear"><i class="fa-solid fa-eraser"></i> Limpar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="foot">
+        <span>1001 prompts · <a href="../">Laboratório do Professor</a> · <a href="../../">Learning Fly</a></span>
+        <span>Não use nomes ou dados reais de alunos nos prompts. Favoritos e campos ficam só neste navegador.</span>
+        <span class="foot-dev">Desenvolvido por <a href="https://aleatorioehipersensivel.com.br/" target="_blank" rel="noopener">Vitor Krewer</a></span>
+    </footer>
+    <script src="../../ia/oficina/kit.js"></script>
+    <script src="../../ia/oficina/meus-dados.js"></script>
+    <script>window.MIL_CONFIG = { data: '../dados/1001.json', store: 'prof.1001.v1', iaRoot: '../../ia/', biblioteca: '../biblioteca/' };</script>
+    <script src="../../ia/1001/mil.js"></script>
+</body>
+</html>

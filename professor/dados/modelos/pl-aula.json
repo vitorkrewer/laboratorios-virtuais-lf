@@ -1,0 +1,948 @@
+{
+ "id": "pl-aula",
+ "titulo": "Plano de aula",
+ "icone": "fa-clipboard-list",
+ "cor": "#818cf8",
+ "descricao": "Planos de aula completos, rápidos, por objetivo, para aula dupla, aula prática, substituição e ensino remoto.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Descreva a turma sem nomes nem dados pessoais. Confira códigos da BNCC no documento oficial.",
+ "modelos": [
+  {
+   "id": "pa-completo",
+   "titulo": "Plano de aula completo",
+   "resumo": "Objetivos, desenvolvimento, avaliação e adaptações",
+   "nivel": "iniciante",
+   "tags": [
+    "plano de aula",
+    "bncc",
+    "planejamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2 aulas de 50 minutos"
+    },
+    {
+     "id": "recursos",
+     "rotulo": "Recursos disponíveis",
+     "tipo": "area",
+     "placeholder": "Ex.: projetor, quadro, sem internet",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como professor experiente de {{disciplina}} e coordenador pedagógico."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de aula sobre {{tema}} para: {{turma}}.{{#tempo}} Tempo: {{tempo}}.{{/tempo}}"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Recursos disponíveis: {{recursos}}.",
+     "se": "recursos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Seções: objetivos de aprendizagem (verbos observáveis), habilidade da BNCC relacionada, conhecimentos prévios, sequência com tempo de cada momento (abertura, desenvolvimento, sistematização, fechamento), atividade principal, como avaliar durante a aula, tarefa de casa opcional e uma adaptação para quem tem dificuldade e outra para quem termina antes."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se citar códigos da BNCC, use o formato oficial e marque [VERIFICAR]: confiro no documento oficial antes de usar."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Matemática",
+    "turma": "6º ano, 30 alunos, metade com dificuldade em multiplicação",
+    "tema": "frações equivalentes",
+    "tempo": "2 aulas de 50 minutos",
+    "recursos": "quadro, folhas coloridas, sem projetor"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/plano-bncc",
+    "titulo": "Planos de aula alinhados à BNCC"
+   },
+   "dica": "Peça na mesma conversa: 'agora, a lista de exercícios desta aula'.",
+   "guia": {
+    "quando": "Ao preparar uma aula nova ou refazer uma que não funcionou.",
+    "adaptar": [
+     "Diga o que a turma já sabe.",
+     "Peça só a parte que falta, se já tem um plano."
+    ],
+    "erros": [
+     "Aceitar código da BNCC sem conferir.",
+     "Plano que não cabe no tempo real da aula."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "pa-rapido",
+   "titulo": "Plano de aula em 5 minutos",
+   "resumo": "Roteiro enxuto para hoje",
+   "nivel": "iniciante",
+   "tags": [
+    "plano de aula",
+    "rápido",
+    "improviso"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 8º ano",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 45 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Preciso dar uma aula de {{disciplina}} sobre {{tema}} para {{turma}} hoje.{{#tempo}} Tempo: {{tempo}}.{{/tempo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Roteiro em tópicos curtos: objetivo em uma frase, pergunta de abertura, explicação em 3 passos, uma atividade que não precise de material e uma pergunta de saída para conferir o que aprenderam."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Geografia",
+    "turma": "8º ano",
+    "tema": "fusos horários",
+    "tempo": "45 minutos"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "guia": {
+    "quando": "Quando a aula precisa sair agora.",
+    "adaptar": [
+     "Imprima ou deixe no celular.",
+     "Depois da aula, anote o que ajustar."
+    ],
+    "erros": [
+     "Roteiro com material que você não tem.",
+     "Pular a pergunta de saída."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "pa-objetivos",
+   "titulo": "Objetivos de aprendizagem bem escritos",
+   "resumo": "Verbos observáveis e critérios de sucesso",
+   "nivel": "intermediario",
+   "tags": [
+    "objetivos",
+    "bloom",
+    "critérios de sucesso"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1º ano do Ensino Médio"
+    },
+    {
+     "id": "rascunho",
+     "rotulo": "Seus objetivos atuais (opcional)",
+     "tipo": "area",
+     "placeholder": "Ex.: entender a fotossíntese",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva objetivos de aprendizagem para o tema {{tema}}{{#turma}}, turma {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Objetivos que escrevi: {{rascunho}}. Reescreva-os.",
+     "se": "rascunho"
+    },
+    {
+     "parte": "formato",
+     "texto": "3 a 5 objetivos com verbos observáveis da taxonomia de Bloom (do lembrar ao criar), cada um com um critério de sucesso que o aluno entenda ('Eu consigo...') e uma evidência de como verificar."
+    }
+   ],
+   "exemplo": {
+    "tema": "fotossíntese",
+    "turma": "1º ano do Ensino Médio",
+    "rascunho": "entender a fotossíntese; saber a importância das plantas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "No início do planejamento, antes das atividades.",
+    "adaptar": [
+     "Mostre os critérios de sucesso aos alunos.",
+     "Use os mesmos verbos na avaliação."
+    ],
+    "erros": [
+     "Verbos vagos como 'entender' e 'conhecer'.",
+     "Objetivos demais para uma aula."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pa-abertura",
+   "titulo": "Aberturas que prendem a atenção",
+   "resumo": "Ganchos para os primeiros 5 minutos",
+   "nivel": "iniciante",
+   "tags": [
+    "abertura",
+    "engajamento",
+    "motivação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 9º ano"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira 8 aberturas de aula para o tema {{tema}}{{#turma}}, para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tipos variados: pergunta intrigante, situação do cotidiano, objeto ou imagem misteriosa, desafio rápido, notícia, mini-história, erro para corrigir e enquete. Cada uma com o que dizer e como ligar ao conteúdo."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Notícias e dados citados: marque [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "tema": "densidade",
+    "turma": "9º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/quizzes",
+    "titulo": "Quizzes e gamificação que ensinam"
+   },
+   "guia": {
+    "quando": "Quando a turma chega dispersa ou o tema parece distante.",
+    "adaptar": [
+     "Teste uma por semana.",
+     "Volte à pergunta da abertura no final."
+    ],
+    "erros": [
+     "Abertura que vira a aula inteira.",
+     "Curiosidade sem ligação com o conteúdo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "pa-dupla",
+   "titulo": "Aula dupla sem cansaço",
+   "resumo": "Dividir 100 minutos em blocos ativos",
+   "nivel": "intermediario",
+   "tags": [
+    "aula dupla",
+    "gestão do tempo",
+    "plano de aula"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências"
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 7º ano agitado após o recreio"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma aula dupla (cerca de 100 minutos){{#disciplina}} de {{disciplina}}{{/disciplina}} sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Blocos de no máximo 15 a 20 minutos alternando exposição, trabalho em dupla, movimento e registro; tempo de cada bloco; transições; uma pausa ativa e o fechamento."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "História",
+    "tema": "Revolução Industrial",
+    "turma": "8º ano, agitado depois do recreio"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Para aulas geminadas ou de 90 a 100 minutos.",
+    "adaptar": [
+     "Cronometre a primeira vez.",
+     "Deixe um bloco opcional para cortar."
+    ],
+    "erros": [
+     "Exposição de 50 minutos seguidos.",
+     "Transições sem instrução clara."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "pa-pratica",
+   "titulo": "Aula prática ou de laboratório",
+   "resumo": "Roteiro, segurança e registro",
+   "nivel": "intermediario",
+   "tags": [
+    "aula prática",
+    "laboratório",
+    "experimento",
+    "investigação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: separação de misturas",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano"
+    },
+    {
+     "id": "materiais",
+     "rotulo": "Materiais disponíveis",
+     "tipo": "texto",
+     "placeholder": "Ex.: copos, filtro de café, sal, areia"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma aula prática de {{disciplina}} sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Materiais disponíveis: {{materiais}}.",
+     "se": "materiais"
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivo, pergunta investigativa, hipótese dos alunos, materiais por grupo, passo a passo para o aluno, cuidados de segurança, tabela de registro, perguntas de análise e uma variação sem laboratório."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Só procedimentos seguros para a idade; indique o que o professor deve fazer, e não os alunos."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Ciências",
+    "tema": "separação de misturas",
+    "turma": "6º ano",
+    "materiais": "copos plásticos, filtro de café, sal, areia, água"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/plano-bncc",
+    "titulo": "Planos de aula alinhados à BNCC"
+   },
+   "dica": "Teste o experimento antes da aula.",
+   "guia": {
+    "quando": "Quando quer que os alunos investiguem em vez de só ouvir.",
+    "adaptar": [
+     "Teste antes.",
+     "Comece pela pergunta, não pelo procedimento."
+    ],
+    "erros": [
+     "Experimento perigoso para a idade.",
+     "Roteiro de receita sem pergunta para investigar."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "pa-substituicao",
+   "titulo": "Aula para professor substituto",
+   "resumo": "Plano que outra pessoa consegue aplicar",
+   "nivel": "iniciante",
+   "tags": [
+    "substituição",
+    "falta",
+    "plano de aula"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Onde a turma parou",
+     "tipo": "texto",
+     "placeholder": "Ex.: revisão de verbos",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2 aulas de 50 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um plano de aula de {{disciplina}} para um professor substituto aplicar na turma {{turma}}, a partir de onde paramos: {{tema}}.{{#tempo}} Tempo: {{tempo}}.{{/tempo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Linguagem clara para quem não conhece a turma: o que fazer minuto a minuto, atividade autônoma com instruções para os alunos, gabarito, o que recolher e combinados da turma. Inclua um plano B se algo der errado."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Língua Portuguesa",
+    "turma": "7º ano B, turma participativa",
+    "tema": "revisão de tempos verbais",
+    "tempo": "50 minutos"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rotina",
+    "titulo": "Sua rotina com IA: kit, tempo ganho e mitos"
+   },
+   "guia": {
+    "quando": "Quando você vai faltar ou deixar a turma com outra pessoa.",
+    "adaptar": [
+     "Deixe o gabarito junto.",
+     "Inclua os combinados da turma."
+    ],
+    "erros": [
+     "Instruções que só você entende.",
+     "Atividade que depende de material que o substituto não tem."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "pa-remoto",
+   "titulo": "Aula remota ou híbrida",
+   "resumo": "Síncrona, assíncrona e engajamento a distância",
+   "nivel": "intermediario",
+   "tags": [
+    "ensino remoto",
+    "híbrido",
+    "ead"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2º ano do Ensino Médio"
+    },
+    {
+     "id": "modo",
+     "rotulo": "Modo",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "sincrono",
+       "rotulo": "ao vivo",
+       "valor": "aula ao vivo por videoconferência"
+      },
+      {
+       "id": "assincrono",
+       "rotulo": "assíncrono",
+       "valor": "atividade assíncrona, sem encontro ao vivo"
+      },
+      {
+       "id": "hibrido",
+       "rotulo": "híbrido",
+       "valor": "aula híbrida, parte da turma presente e parte a distância"
+      }
+     ],
+     "padrao": "sincrono"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma {{modo}} sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Roteiro com tempo, momentos de interação (enquete, chat, quadro colaborativo), atividade para fazer em casa, como saber quem participou e alternativa para quem tem internet ruim."
+    }
+   ],
+   "exemplo": {
+    "tema": "funções do 1º grau",
+    "turma": "1º ano do Ensino Médio",
+    "modo": "sincrono"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/ferramentas",
+    "titulo": "Que ferramenta usar para quê"
+   },
+   "guia": {
+    "quando": "Em aulas a distância, reposições ou turmas híbridas.",
+    "adaptar": [
+     "Interação a cada 10 minutos.",
+     "Grave só com autorização."
+    ],
+    "erros": [
+     "Transmitir aula expositiva longa.",
+     "Esquecer quem não tem boa conexão."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pa-revisao",
+   "titulo": "Aula de revisão antes da prova",
+   "resumo": "Revisar o essencial com prática",
+   "nivel": "iniciante",
+   "tags": [
+    "revisão",
+    "prova",
+    "plano de aula"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conteudos",
+     "rotulo": "Conteúdos que caem",
+     "tipo": "area",
+     "placeholder": "Ex.: equações do 1º grau, problemas, sistemas",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 8º ano"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1 aula"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma aula de revisão{{#turma}} para {{turma}}{{/turma}} sobre: {{conteudos}}.{{#tempo}} Tempo: {{tempo}}.{{/tempo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Diagnóstico rápido de 5 questões, mapa do conteúdo, erros comuns com exemplos, estações ou rodadas de exercícios por nível e uma autoavaliação para o aluno saber o que estudar."
+    }
+   ],
+   "exemplo": {
+    "conteudos": "equações do 1º grau, problemas com equações, sistemas simples",
+    "turma": "8º ano",
+    "tempo": "1 aula de 50 minutos"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Uma ou duas aulas antes da avaliação.",
+    "adaptar": [
+     "Comece pelo diagnóstico.",
+     "Dê a autoavaliação para levar para casa."
+    ],
+    "erros": [
+     "Revisar tudo do mesmo jeito.",
+     "Fazer só exposição na revisão."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "pa-tematica",
+   "titulo": "Aula temática ou de data comemorativa",
+   "resumo": "Datas e temas com conteúdo de verdade",
+   "nivel": "iniciante",
+   "tags": [
+    "datas comemorativas",
+    "temas transversais",
+    "projeto"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "data",
+     "rotulo": "Data ou tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: Dia da Consciência Negra; Semana do Meio Ambiente",
+     "obrigatorio": true
+    },
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências"
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma aula sobre {{data}}{{#disciplina}} ligada a {{disciplina}}{{/disciplina}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivo de aprendizagem real (além da data), atividade, materiais, ligação com o currículo e cuidados para não cair em estereótipos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Fatos históricos e dados: marque [VERIFICAR] e prefira fontes oficiais."
+    }
+   ],
+   "exemplo": {
+    "data": "Dia da Consciência Negra",
+    "disciplina": "História",
+    "turma": "7º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/plano-bncc",
+    "titulo": "Planos de aula alinhados à BNCC"
+   },
+   "guia": {
+    "quando": "Em datas do calendário escolar.",
+    "adaptar": [
+     "Ligue ao conteúdo que já está ensinando.",
+     "Ouça a turma antes."
+    ],
+    "erros": [
+     "Atividade só decorativa.",
+     "Estereótipos sobre grupos sociais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "pa-melhorar",
+   "titulo": "Melhorar um plano que já tenho",
+   "resumo": "Revisão crítica do seu plano",
+   "nivel": "intermediario",
+   "tags": [
+    "revisar plano",
+    "coordenação",
+    "feedback"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "plano",
+     "rotulo": "Seu plano",
+     "tipo": "area",
+     "placeholder": "Cole o seu plano de aula",
+     "obrigatorio": true,
+     "linhas": 6
+    },
+    {
+     "id": "problema",
+     "rotulo": "O que não funcionou (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: a turma se dispersou na atividade em grupo"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como coordenador pedagógico experiente e respeitoso."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Revise este plano de aula: {{plano}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Problema observado: {{problema}}.",
+     "se": "problema"
+    },
+    {
+     "parte": "formato",
+     "texto": "Pontos fortes, 5 melhorias em ordem de impacto (alinhamento entre objetivo, atividade e avaliação, tempo, participação, diferenciação, fechamento) e o plano revisado."
+    }
+   ],
+   "exemplo": {
+    "plano": "Objetivo: entender a fotossíntese. 1) Explicação no quadro (30 min). 2) Exercício do livro (15 min). 3) Correção (5 min).",
+    "problema": "metade da turma não fez o exercício"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "guia": {
+    "quando": "Quando um plano antigo precisa melhorar ou não deu certo.",
+    "adaptar": [
+     "Diga o que aconteceu de fato.",
+     "Aplique uma melhoria por vez."
+    ],
+    "erros": [
+     "Aceitar todas as sugestões sem pensar na sua turma.",
+     "Revisar sem dizer o problema."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "pa-superior",
+   "titulo": "Plano de aula no ensino superior",
+   "resumo": "Aula com participação para adultos",
+   "nivel": "intermediario",
+   "tags": [
+    "ensino superior",
+    "plano de aula",
+    "graduação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Farmacologia",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: farmacocinética",
+     "obrigatorio": true
+    },
+    {
+     "id": "perfil",
+     "rotulo": "Perfil da turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3º semestre noturno, alunos que trabalham"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3 horas-aula"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como docente universitário com formação em didática do ensino superior."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma aula de {{disciplina}} sobre {{tema}}.{{#perfil}} Turma: {{perfil}}.{{/perfil}}{{#tempo}} Duração: {{tempo}}.{{/tempo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Resultados de aprendizagem, atividade prévia (leitura ou vídeo), roteiro com exposição dialogada curta, caso ou problema aplicado, discussão em grupos, síntese, avaliação formativa e referências para aprofundar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Referências bibliográficas: não invente; sugira tipos de fonte e marque [VERIFICAR] em títulos."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Farmacologia",
+    "tema": "farmacocinética",
+    "perfil": "3º semestre noturno, maioria trabalha durante o dia",
+    "tempo": "3 horas-aula"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/plano-bncc",
+    "titulo": "Planos de aula alinhados à BNCC"
+   },
+   "guia": {
+    "quando": "Para aulas de graduação e pós.",
+    "adaptar": [
+     "Use casos da prática profissional.",
+     "Peça a leitura antes da aula."
+    ],
+    "erros": [
+     "Aula expositiva de 3 horas.",
+     "Referências inventadas."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  }
+ ]
+}

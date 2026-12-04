@@ -1,0 +1,773 @@
+{
+ "id": "re-canva",
+ "titulo": "Canva e criação visual",
+ "icone": "fa-palette",
+ "cor": "#f472b6",
+ "descricao": "Slides, infográficos, cartazes, mapas mentais, prompts de imagem e materiais visuais acessíveis para a aula.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Não use fotos de alunos sem autorização dos responsáveis. Confira direitos de imagens e fontes.",
+ "modelos": [
+  {
+   "id": "cn-slides",
+   "titulo": "Roteiro de slides para a aula",
+   "resumo": "Um slide, uma ideia",
+   "nivel": "iniciante",
+   "tags": [
+    "slides",
+    "apresentação",
+    "canva"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "slides",
+     "rotulo": "Quantidade de slides",
+     "tipo": "texto",
+     "placeholder": "Ex.: 10",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o roteiro de {{slides}} slides sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada slide: título, até 15 palavras de texto, sugestão de imagem ou esquema, e nota do professor com o que falar. Inclua um slide de pergunta para a turma a cada 3 ou 4 slides."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Descreva elementos visuais genéricos; não imite artistas vivos, marcas ou personagens conhecidos. Imagens de pessoas devem ser fictícias."
+    }
+   ],
+   "exemplo": {
+    "tema": "cadeia alimentar",
+    "turma": "4º ano",
+    "slides": "10"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "dica": "O livro Professor + IA tem um capítulo sobre Canva.",
+   "guia": {
+    "quando": "Antes de abrir o Canva, para chegar com o conteúdo pronto.",
+    "adaptar": [
+     "Cole o roteiro no gerador de apresentações do Canva ou monte slide a slide.",
+     "Corte texto."
+    ],
+    "erros": [
+     "Slides com parágrafos.",
+     "Imagem decorativa sem função."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cn-infografico",
+   "titulo": "Infográfico",
+   "resumo": "Dados e processos em uma página",
+   "nivel": "intermediario",
+   "tags": [
+    "infográfico",
+    "visual",
+    "canva"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: o caminho da água tratada",
+     "obrigatorio": true
+    },
+    {
+     "id": "dados",
+     "rotulo": "Dados ou etapas",
+     "tipo": "area",
+     "placeholder": "Cole dados com fonte, se houver",
+     "linhas": 3
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um infográfico sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Use estes dados: {{dados}}",
+     "se": "dados"
+    },
+    {
+     "parte": "formato",
+     "texto": "Título, hierarquia de leitura (o que se vê primeiro), blocos com texto curto, tipo de gráfico ou ícone de cada bloco, paleta com bom contraste e fonte dos dados."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem dados inventados: marque [INSERIR] onde faltar dado com fonte."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Descreva elementos visuais genéricos; não imite artistas vivos, marcas ou personagens conhecidos. Imagens de pessoas devem ser fictícias."
+    }
+   ],
+   "exemplo": {
+    "tema": "o caminho da água tratada",
+    "turma": "6º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "Para resumir um processo ou dados em uma página.",
+    "adaptar": [
+     "Uma mensagem principal.",
+     "Cite a fonte no rodapé."
+    ],
+    "erros": [
+     "Texto demais.",
+     "Gráfico enganoso."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cn-cartaz",
+   "titulo": "Cartaz ou mural",
+   "resumo": "Para sala, corredor ou evento",
+   "nivel": "iniciante",
+   "tags": [
+    "cartaz",
+    "mural",
+    "divulgação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo do cartaz",
+     "tipo": "texto",
+     "placeholder": "Ex.: divulgar a feira de ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: estudantes e famílias"
+    },
+    {
+     "id": "info",
+     "rotulo": "Informações obrigatórias",
+     "tipo": "texto",
+     "placeholder": "Ex.: data, horário, local"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um cartaz para {{objetivo}}{{#publico}}, voltado a {{publico}}{{/publico}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Informações que devem aparecer: {{info}}.",
+     "se": "info"
+    },
+    {
+     "parte": "formato",
+     "texto": "3 opções de título curto, texto de apoio com até 25 palavras, hierarquia visual, sugestão de imagem, paleta e checklist de legibilidade a 3 metros."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Descreva elementos visuais genéricos; não imite artistas vivos, marcas ou personagens conhecidos. Imagens de pessoas devem ser fictícias."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "divulgar a feira de ciências",
+    "publico": "estudantes e famílias",
+    "info": "data, horário, local"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "Para comunicação visual na escola.",
+    "adaptar": [
+     "Teste de longe.",
+     "Uma informação principal."
+    ],
+    "erros": [
+     "Fonte pequena.",
+     "Muitas cores sem contraste."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cn-mapa-mental",
+   "titulo": "Mapa mental ou conceitual",
+   "resumo": "Estrutura pronta para desenhar",
+   "nivel": "iniciante",
+   "tags": [
+    "mapa mental",
+    "mapa conceitual",
+    "síntese"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Tipo",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "mental",
+       "rotulo": "mental",
+       "valor": "mapa mental com ramos a partir do tema central"
+      },
+      {
+       "id": "conceitual",
+       "rotulo": "conceitual",
+       "valor": "mapa conceitual com conceitos ligados por frases de ligação"
+      }
+     ],
+     "padrao": "mental"
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um {{tipo}} sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Estrutura em lista indentada (pronta para montar no Canva ou em outra ferramenta), no máximo 4 níveis, palavras-chave curtas e sugestão de ícone por ramo. No conceitual, inclua as frases de ligação."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Descreva elementos visuais genéricos; não imite artistas vivos, marcas ou personagens conhecidos. Imagens de pessoas devem ser fictícias."
+    }
+   ],
+   "exemplo": {
+    "tema": "Revolução Industrial",
+    "tipo": "conceitual",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "Para sínteses de conteúdo e revisão.",
+    "adaptar": [
+     "Peça aos alunos para completar ramos.",
+     "Use como avaliação."
+    ],
+    "erros": [
+     "Mapa com frases longas.",
+     "Entregar pronto sempre."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cn-imagem",
+   "titulo": "Prompt de imagem para material didático",
+   "resumo": "Ilustração original e adequada",
+   "nivel": "intermediario",
+   "tags": [
+    "imagem",
+    "prompt de imagem",
+    "ilustração"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "cena",
+     "rotulo": "O que a imagem deve mostrar",
+     "tipo": "texto",
+     "placeholder": "Ex.: corte de um vulcão com as camadas",
+     "obrigatorio": true
+    },
+    {
+     "id": "estilo",
+     "rotulo": "Estilo",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "ilustracao",
+       "rotulo": "ilustração plana",
+       "valor": "ilustração vetorial plana, cores suaves"
+      },
+      {
+       "id": "esquema",
+       "rotulo": "esquema didático",
+       "valor": "esquema didático limpo, fundo branco, rótulos legíveis"
+      },
+      {
+       "id": "aquarela",
+       "rotulo": "aquarela",
+       "valor": "ilustração em aquarela, traços suaves"
+      }
+     ],
+     "padrao": "esquema"
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um prompt para gerar uma imagem de: {{cena}}{{#turma}}, para material de {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Prompt em português e em inglês com sujeito, composição, estilo ({{estilo}}), cores, enquadramento e o que evitar; texto alternativo da imagem para acessibilidade."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Confira a precisão científica da imagem gerada antes de usar [VERIFICAR]. Textos dentro da imagem costumam sair errados: acrescente rótulos depois, no editor."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Descreva elementos visuais genéricos; não imite artistas vivos, marcas ou personagens conhecidos. Imagens de pessoas devem ser fictícias."
+    }
+   ],
+   "exemplo": {
+    "cena": "corte de um vulcão mostrando câmara magmática, chaminé e cratera",
+    "estilo": "esquema",
+    "turma": "6º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "Quando não há imagem livre adequada.",
+    "adaptar": [
+     "Gere sem texto e rotule no editor.",
+     "Confira os detalhes científicos."
+    ],
+    "erros": [
+     "Usar imagem com erro conceitual.",
+     "Imitar estilo de artista ou personagem."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cn-acessivel",
+   "titulo": "Material visual acessível",
+   "resumo": "Contraste, fonte e texto alternativo",
+   "nivel": "intermediario",
+   "tags": [
+    "acessibilidade",
+    "contraste",
+    "texto alternativo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "material",
+     "rotulo": "Material",
+     "tipo": "area",
+     "placeholder": "Descreva o slide, cartaz ou atividade",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise a acessibilidade deste material visual: {{material}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Checklist aplicado (contraste, tamanho e tipo de fonte, cor como única informação, ordem de leitura, texto alternativo, legendas), problemas encontrados e correções."
+    }
+   ],
+   "exemplo": {
+    "material": "Slide com fundo laranja, texto amarelo em fonte cursiva de 14 pt, gráfico em que as categorias são diferenciadas só por cor."
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/dua",
+    "titulo": "Desenho Universal para a Aprendizagem"
+   },
+   "guia": {
+    "quando": "Antes de projetar ou imprimir.",
+    "adaptar": [
+     "Teste em preto e branco.",
+     "Escreva o texto alternativo."
+    ],
+    "erros": [
+     "Informação só por cor.",
+     "Fonte decorativa no corpo do texto."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cn-video",
+   "titulo": "Roteiro de vídeo curto",
+   "resumo": "Explicação de 1 a 3 minutos",
+   "nivel": "intermediario",
+   "tags": [
+    "vídeo",
+    "roteiro",
+    "explicação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2 minutos"
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o roteiro de um vídeo curto{{#duracao}} de {{duracao}}{{/duracao}} explicando {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com tempo, fala (narração), o que aparece na tela e texto na tela. Gancho nos primeiros 10 segundos, uma ideia por cena e pergunta final."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Descreva elementos visuais genéricos; não imite artistas vivos, marcas ou personagens conhecidos. Imagens de pessoas devem ser fictícias."
+    }
+   ],
+   "exemplo": {
+    "tema": "como funciona a vacina",
+    "duracao": "2 minutos",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "Para aulas invertidas ou revisão.",
+    "adaptar": [
+     "Grave em partes.",
+     "Coloque legendas."
+    ],
+    "erros": [
+     "Vídeo longo demais.",
+     "Ler slides em voz alta."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cn-jogo",
+   "titulo": "Jogo de tabuleiro ou cartas",
+   "resumo": "Regras, cartas e versão para imprimir",
+   "nivel": "intermediario",
+   "tags": [
+    "jogo",
+    "gamificação",
+    "cartas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo de jogo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 30 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um jogo de tabuleiro ou cartas sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}{{#tempo}}, partida de {{tempo}}{{/tempo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivo de aprendizagem, componentes, regras numeradas, 20 cartas com conteúdo e resposta, layout sugerido para montar no Canva e como avaliar a aprendizagem depois."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Descreva elementos visuais genéricos; não imite artistas vivos, marcas ou personagens conhecidos. Imagens de pessoas devem ser fictícias."
+    }
+   ],
+   "exemplo": {
+    "tema": "frações",
+    "turma": "5º ano",
+    "tempo": "30 minutos"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/quizzes",
+    "titulo": "Quizzes e gamificação que ensinam"
+   },
+   "guia": {
+    "quando": "Para revisão e fixação.",
+    "adaptar": [
+     "Teste com poucos alunos.",
+     "Feche com uma conversa sobre o conteúdo."
+    ],
+    "erros": [
+     "Jogo só de sorte.",
+     "Regras longas."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cn-certificado",
+   "titulo": "Certificados e convites",
+   "resumo": "Textos e layout para eventos escolares",
+   "nivel": "iniciante",
+   "tags": [
+    "certificado",
+    "convite",
+    "evento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "evento",
+     "rotulo": "Evento",
+     "tipo": "texto",
+     "placeholder": "Ex.: mostra cultural do 9º ano",
+     "obrigatorio": true
+    },
+    {
+     "id": "peca",
+     "rotulo": "Peça",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "certificado",
+       "rotulo": "certificado",
+       "valor": "certificado de participação"
+      },
+      {
+       "id": "convite",
+       "rotulo": "convite",
+       "valor": "convite para as famílias"
+      }
+     ],
+     "padrao": "convite"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva o texto e a sugestão de layout de um {{peca}} para {{evento}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Texto principal, campos variáveis entre colchetes como [NOME] e [DATA], hierarquia visual, sugestão de paleta e de fonte. Para muitos certificados, explique como usar a criação em lote do Canva com uma planilha."
+    },
+    {
+     "parte": "estilo",
+     "texto": "Descreva elementos visuais genéricos; não imite artistas vivos, marcas ou personagens conhecidos. Imagens de pessoas devem ser fictícias."
+    }
+   ],
+   "exemplo": {
+    "evento": "mostra cultural do 9º ano",
+    "peca": "convite"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "Em eventos e projetos.",
+    "adaptar": [
+     "Revise nomes com cuidado.",
+     "Use criação em lote."
+    ],
+    "erros": [
+     "Erros de digitação em nomes.",
+     "Logotipos sem autorização."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cn-quadro",
+   "titulo": "Quadro de sala organizado",
+   "resumo": "Planejar o que vai na lousa",
+   "nivel": "iniciante",
+   "tags": [
+    "quadro",
+    "lousa",
+    "organização visual"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2 aulas de 50 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje o uso do quadro numa aula sobre {{tema}}{{#tempo}} ({{tempo}}){{/tempo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Divisão do quadro em áreas (agenda, conceito, exemplos, tarefa), o que escrever em cada uma e em que momento, cores com função e o que os alunos devem copiar."
+    }
+   ],
+   "exemplo": {
+    "tema": "orações coordenadas",
+    "tempo": "50 minutos"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "Para aulas expositivas.",
+    "adaptar": [
+     "Mantenha a agenda visível.",
+     "Use cor com significado."
+    ],
+    "erros": [
+     "Quadro cheio sem ordem.",
+     "Apagar antes de os alunos copiarem."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-# Confere os dados da Oficina de Prompts (ia/) e da Biblioteca de peças (juridico/) a cada push e pull request.
+# Confere os dados da Oficina de Prompts (ia/), da Biblioteca de peças (juridico/) e dos prompts do professor (professor/) a cada push e pull request.
 # Se houver erro, o GitHub marca o commit com um X vermelho e mostra a lista no log do job.
 name: Validar Oficina de Prompts
 
@@ -7,12 +7,14 @@ on:
     paths:
       - 'ia/**'
       - 'juridico/**'
+      - 'professor/**'
       - 'scripts/validar_oficina.py'
       - '.github/workflows/validar-oficina.yml'
   pull_request:
     paths:
       - 'ia/**'
       - 'juridico/**'
+      - 'professor/**'
       - 'scripts/validar_oficina.py'
   workflow_dispatch:
 

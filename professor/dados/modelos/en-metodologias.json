@@ -1,0 +1,765 @@
+{
+ "id": "en-metodologias",
+ "titulo": "Metodologias ativas",
+ "icone": "fa-people-group",
+ "cor": "#22d3ee",
+ "descricao": "Instrução por pares, júri simulado, aprendizagem cooperativa, gamificação, design thinking, cultura maker, ensino por investigação e mais.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "me-escolher",
+   "titulo": "Escolher a metodologia certa",
+   "resumo": "Qual combina com o objetivo e a turma",
+   "nivel": "iniciante",
+   "tags": [
+    "metodologias ativas",
+    "escolha",
+    "planejamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo da aula",
+     "tipo": "area",
+     "placeholder": "Ex.: que os alunos comparem fontes históricas",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "restricoes",
+     "rotulo": "Restrições",
+     "tipo": "texto",
+     "placeholder": "Ex.: sala com 40 alunos, sem internet"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira metodologias ativas para este objetivo: {{objetivo}}.{{#turma}} Turma: {{turma}}.{{/turma}}"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Restrições: {{restricoes}}.",
+     "se": "restricoes"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com 4 metodologias: como funciona, por que serve para o objetivo, tempo e preparo, riscos. Recomende uma e descreva a aula."
+    }
+   ],
+   "exemplo": {
+    "objetivo": "que os alunos comparem fontes históricas sobre o mesmo fato",
+    "turma": "8º ano",
+    "restricoes": "40 alunos, sem internet"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/trilhas-aprendizagem",
+    "titulo": "Trilhas de aprendizagem"
+   },
+   "guia": {
+    "quando": "Quando quer variar sem saber por onde começar.",
+    "adaptar": [
+     "Comece pelo objetivo.",
+     "Teste com uma turma."
+    ],
+    "erros": [
+     "Metodologia da moda sem objetivo.",
+     "Mudar tudo de uma vez."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "me-pares",
+   "titulo": "Instrução por pares",
+   "resumo": "Perguntas conceituais e discussão em dupla",
+   "nivel": "intermediario",
+   "tags": [
+    "peer instruction",
+    "instrução por pares",
+    "conceitos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma aula com instrução por pares sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "5 perguntas conceituais de múltipla escolha com distratores baseados em erros comuns, roteiro (votação individual, discussão em pares, nova votação), o que fazer conforme a porcentagem de acertos e explicação de cada resposta."
+    }
+   ],
+   "exemplo": {
+    "tema": "flutuação e densidade",
+    "turma": "9º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/quizzes",
+    "titulo": "Quizzes e gamificação que ensinam"
+   },
+   "guia": {
+    "quando": "Para conceitos com muitos erros comuns.",
+    "adaptar": [
+     "Use cartões coloridos ou mãos para votar.",
+     "Não diga a resposta antes da discussão."
+    ],
+    "erros": [
+     "Perguntas de memorização.",
+     "Pular a segunda votação."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "me-juri",
+   "titulo": "Júri simulado",
+   "resumo": "Julgar um caso com papéis e argumentos",
+   "nivel": "intermediario",
+   "tags": [
+    "júri simulado",
+    "argumentação",
+    "cidadania"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "caso",
+     "rotulo": "Caso ou tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: a construção de uma usina hidrelétrica numa área indígena",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize um júri simulado sobre: {{caso}}{{#turma}}, para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Acusação, defesa, testemunhas, jurados e juiz; ficha de cada papel; fontes para preparar argumentos; tempo de cada fase; regras; e avaliação dos argumentos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Caso tratado com respeito a todos os grupos envolvidos; informações factuais com [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "caso": "a construção de uma usina hidrelétrica numa região habitada por povos indígenas",
+    "turma": "2º ano do Ensino Médio"
+   },
+   "guia": {
+    "quando": "Para temas controversos com múltiplas perspectivas.",
+    "adaptar": [
+     "Sorteie os papéis.",
+     "Dê tempo de preparação."
+    ],
+    "erros": [
+     "Expor posições pessoais de alunos.",
+     "Caso com um lado claramente certo."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "me-gamificacao",
+   "titulo": "Gamificar uma unidade",
+   "resumo": "Pontos, missões e progresso",
+   "nivel": "intermediario",
+   "tags": [
+    "gamificação",
+    "missões",
+    "engajamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Unidade",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4 semanas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Gamifique a unidade {{tema}}{{#turma}} para {{turma}}{{/turma}}{{#duracao}}, durante {{duracao}}{{/duracao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Narrativa original, missões ligadas aos objetivos, pontos e níveis, conquistas por esforço e cooperação, quadro de progresso sem expor quem está atrás e como a gamificação se liga à nota (se ligar)."
+    }
+   ],
+   "exemplo": {
+    "tema": "Brasil Império",
+    "turma": "8º ano",
+    "duracao": "4 semanas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/quizzes",
+    "titulo": "Quizzes e gamificação que ensinam"
+   },
+   "guia": {
+    "quando": "Para engajar ao longo de várias aulas.",
+    "adaptar": [
+     "Recompense esforço e cooperação.",
+     "Mantenha simples."
+    ],
+    "erros": [
+     "Ranking que humilha.",
+     "Jogo que esconde a aprendizagem."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "me-investigacao",
+   "titulo": "Ensino por investigação",
+   "resumo": "Pergunta, hipótese, teste e conclusão",
+   "nivel": "intermediario",
+   "tags": [
+    "investigação",
+    "ciências",
+    "hipótese"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma atividade de ensino por investigação sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Problema inicial, levantamento de hipóteses, como testar (experimento, pesquisa ou observação), registro, discussão dos resultados, sistematização do conceito e o papel do professor em cada etapa."
+    }
+   ],
+   "exemplo": {
+    "tema": "por que alguns objetos afundam e outros flutuam",
+    "turma": "4º ano"
+   },
+   "guia": {
+    "quando": "Em Ciências e em qualquer componente com perguntas abertas.",
+    "adaptar": [
+     "Valorize hipóteses erradas.",
+     "Sistematize no final."
+    ],
+    "erros": [
+     "Professor que dá a resposta cedo.",
+     "Experimento sem pergunta."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "me-design-thinking",
+   "titulo": "Design thinking na escola",
+   "resumo": "Empatia, ideação, protótipo e teste",
+   "nivel": "intermediario",
+   "tags": [
+    "design thinking",
+    "projeto",
+    "empatia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "desafio",
+     "rotulo": "Desafio",
+     "tipo": "texto",
+     "placeholder": "Ex.: tornar o intervalo mais inclusivo",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 aulas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um projeto de design thinking com o desafio: {{desafio}}{{#turma}}, para {{turma}}{{/turma}}{{#duracao}}, em {{duracao}}{{/duracao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Atividades de cada fase (empatia, definição, ideação, protótipo, teste), ferramentas simples (entrevista, mapa de empatia, brainstorm), produtos esperados e avaliação."
+    }
+   ],
+   "exemplo": {
+    "desafio": "tornar o intervalo mais inclusivo para todos os alunos",
+    "turma": "8º ano",
+    "duracao": "6 aulas"
+   },
+   "guia": {
+    "quando": "Para problemas da escola ou da comunidade.",
+    "adaptar": [
+     "Entrevistas reais com os usuários.",
+     "Protótipos simples."
+    ],
+    "erros": [
+     "Pular a empatia.",
+     "Protótipo caro."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "me-maker",
+   "titulo": "Atividade maker",
+   "resumo": "Construir para aprender",
+   "nivel": "intermediario",
+   "tags": [
+    "maker",
+    "mão na massa",
+    "construção"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "materiais",
+     "rotulo": "Materiais",
+     "tipo": "texto",
+     "placeholder": "Ex.: sucata, papelão, fita, tesoura"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma atividade maker sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Materiais disponíveis: {{materiais}}.",
+     "se": "materiais"
+    },
+    {
+     "parte": "formato",
+     "texto": "Desafio de construção, conceito que ele ensina, passo a passo com espaço para criar, cuidados de segurança, perguntas de reflexão e critérios de avaliação."
+    }
+   ],
+   "exemplo": {
+    "tema": "alavancas e máquinas simples",
+    "turma": "5º ano",
+    "materiais": "palitos de picolé, elásticos, tampinhas, cola"
+   },
+   "dica": "Teste o protótipo antes; ferramentas cortantes só com supervisão.",
+   "guia": {
+    "quando": "Para aprender fazendo.",
+    "adaptar": [
+     "Deixe errar e refazer.",
+     "Discuta o conceito depois de construir."
+    ],
+    "erros": [
+     "Receita para copiar.",
+     "Material perigoso."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "me-cooperativa",
+   "titulo": "Aprendizagem cooperativa (quebra-cabeça)",
+   "resumo": "Grupos de especialistas",
+   "nivel": "intermediario",
+   "tags": [
+    "jigsaw",
+    "quebra-cabeça",
+    "cooperação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma atividade de quebra-cabeça (jigsaw) sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Divisão do tema em 4 partes, texto curto para cada grupo de especialistas, perguntas-guia, como os grupos de base se formam, tarefa final que exige todas as partes e avaliação individual."
+    }
+   ],
+   "exemplo": {
+    "tema": "os quatro biomas mais extensos do Brasil",
+    "turma": "7º ano"
+   },
+   "guia": {
+    "quando": "Para conteúdos que se dividem em partes.",
+    "adaptar": [
+     "Textos curtos e do mesmo tamanho.",
+     "Avalie todos individualmente."
+    ],
+    "erros": [
+     "Parte difícil demais para um grupo.",
+     "Sem tarefa que una as partes."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "me-gallery",
+   "titulo": "Galeria (gallery walk)",
+   "resumo": "Circular pela sala comentando produções",
+   "nivel": "iniciante",
+   "tags": [
+    "gallery walk",
+    "galeria",
+    "feedback entre pares"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma atividade de galeria sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "O que cada grupo produz, como expor, roteiro de visita com perguntas, regras de comentário (elogio, pergunta, sugestão), tempo por estação e fechamento."
+    }
+   ],
+   "exemplo": {
+    "tema": "propostas para reduzir o desperdício de alimentos na escola",
+    "turma": "6º ano"
+   },
+   "guia": {
+    "quando": "Para compartilhar produções e dar feedback entre colegas.",
+    "adaptar": [
+     "Ensine a comentar com respeito.",
+     "Use post-its."
+    ],
+    "erros": [
+     "Comentários genéricos.",
+     "Tempo curto demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "me-socratico",
+   "titulo": "Seminário socrático",
+   "resumo": "Discussão profunda a partir de um texto",
+   "nivel": "avancado",
+   "tags": [
+    "seminário socrático",
+    "filosofia",
+    "discussão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "texto",
+     "rotulo": "Texto ou tema",
+     "tipo": "area",
+     "placeholder": "Ex.: trecho de um texto filosófico; artigo de opinião",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Prepare um seminário socrático sobre: {{texto}}{{#turma}}, para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Perguntas de abertura, aprofundamento e encerramento, regras da conversa, papel do mediador, formato de círculos (interno e externo), como preparar os alunos e rubrica de participação."
+    }
+   ],
+   "exemplo": {
+    "texto": "O mito da caverna, de Platão (trecho da República)",
+    "turma": "1º ano do Ensino Médio"
+   },
+   "guia": {
+    "quando": "Para leituras densas e pensamento crítico.",
+    "adaptar": [
+     "Exija leitura prévia.",
+     "O professor fala pouco."
+    ],
+    "erros": [
+     "Professor que responde tudo.",
+     "Texto longo sem preparação."
+    ]
+   },
+   "etapas": [
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "me-aprender-ensinando",
+   "titulo": "Alunos ensinam alunos",
+   "resumo": "Microaulas e tutoria entre pares",
+   "nivel": "intermediario",
+   "tags": [
+    "ensinar para aprender",
+    "microaula",
+    "tutoria"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Unidade",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize uma atividade em que os alunos ensinam partes de {{tema}} aos colegas{{#turma}}, para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Divisão dos temas, roteiro de preparação de microaula (5 minutos), critérios de qualidade, como o professor apoia, avaliação entre pares e autoavaliação."
+    }
+   ],
+   "exemplo": {
+    "tema": "figuras de linguagem",
+    "turma": "9º ano"
+   },
+   "guia": {
+    "quando": "Para consolidar conteúdos e desenvolver oralidade.",
+    "adaptar": [
+     "Revise as microaulas antes.",
+     "Tempo curto e definido."
+    ],
+    "erros": [
+     "Aulas com erro conceitual sem correção.",
+     "Expor quem tem dificuldade de falar em público."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "me-roteiro-ativo",
+   "titulo": "Transformar uma aula expositiva em ativa",
+   "resumo": "Mesma matéria, mais participação",
+   "nivel": "intermediario",
+   "tags": [
+    "aula ativa",
+    "transformar aula",
+    "participação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "aula",
+     "rotulo": "Sua aula atual",
+     "tipo": "area",
+     "placeholder": "Descreva como costuma dar essa aula",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme esta aula expositiva numa aula mais ativa{{#turma}} para {{turma}}{{/turma}}, sem perder o conteúdo: {{aula}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mesma sequência de conteúdos com pausas ativas a cada 10 minutos, uma atividade central, perguntas, registro e fechamento. Mostre o antes e depois em tabela."
+    }
+   ],
+   "exemplo": {
+    "aula": "Explico as causas da Primeira Guerra Mundial no quadro por 40 minutos e os alunos copiam; no fim passo exercícios do livro.",
+    "turma": "9º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/trilhas-aprendizagem",
+    "titulo": "Trilhas de aprendizagem"
+   },
+   "guia": {
+    "quando": "Para dar mais vida a uma aula que você já tem.",
+    "adaptar": [
+     "Mude uma parte por vez.",
+     "Observe a participação."
+    ],
+    "erros": [
+     "Atividade que come o tempo do conteúdo.",
+     "Mudar tudo de uma vez."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  }
+ ]
+}

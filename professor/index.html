@@ -11,7 +11,7 @@
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laboratório do Professor | Learning Fly</title>
-    <meta name="description" content="Laboratório do Professor: inteligência artificial para planejar aulas alinhadas à BNCC, criar provas com gabarito comentado, rubricas e materiais adaptados, e educação inclusiva na prática: manejo de comportamento e crises, PEI, neurociência aplicada à alfabetização e recomposição da aprendizagem. Livros interativos com trilhas, simuladores e ferramentas que rodam no navegador.">
+    <meta name="description" content="Laboratório do Professor: inteligência artificial para planejar aulas alinhadas à BNCC, criar provas com gabarito comentado, rubricas e materiais adaptados, e educação inclusiva na prática: manejo de comportamento e crises, PEI, neurociência aplicada à alfabetização e recomposição da aprendizagem. Livros interativos com trilhas, simuladores e ferramentas que rodam no navegador. Biblioteca com 216 modelos de prompts, 1001 prompts prontos do Fundamental ao Ensino Superior, fluxos de trabalho e guia de ferramentas de IA.">
     <link rel="icon" href="../assets/img/logo-learning-fly-simple.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +34,8 @@
         .pf-tool i { color: var(--c); font-size: 1.2rem; }
         .pf-tool b { font-family: var(--head); }
         .pf-tool span { font-size: .86rem; color: var(--muted); }
+        .pf-big { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+        .pf-big .pf-tool { padding: 20px; gap: 8px; } .pf-big .pf-tool b { font-size: 1.15rem; }
         @media (max-width: 900px) { .hub-hero.pf-hero { grid-template-columns: 1fr; } .pf-hero .hero-art { height: 220px; order: -1; } .pf-how { grid-template-columns: 1fr; } }
     </style>
 </head>
@@ -43,6 +45,7 @@
         <a class="brand" href="./"><img src="../assets/img/logo-learning-fly-simple.png" alt="Learning Fly"><div><strong>Laboratório do Professor</strong><span>IA e educação inclusiva</span></div></a>
         <nav class="main-nav" aria-label="Seções">
             <a href="#comecar"><i class="fa-solid fa-signs-post"></i><span>Por onde começar</span></a>
+            <a href="#prompts"><i class="fa-solid fa-bolt"></i><span>Prompts</span></a>
             <a href="#livros"><i class="fa-solid fa-book"></i><span>Livros</span></a>
             <a href="teoria/"><i class="fa-solid fa-book-open"></i><span>Teoria</span></a>
             <a href="#ferramentas"><i class="fa-solid fa-screwdriver-wrench"></i><span>Ferramentas</span></a>
@@ -56,10 +59,10 @@
                 <div class="hero-copy">
                     <span class="eyebrow"><i class="fa-solid fa-chalkboard-user"></i> Laboratório do Professor</span>
                     <h1>Menos tempo com papel, <em>mais tempo com os alunos.</em></h1>
-                    <p>Dois livros interativos para quem está na sala de aula. No primeiro, você aprende a usar inteligência artificial para planejar, avaliar, adaptar e engajar sem perder qualidade pedagógica. No segundo, ganha segurança prática na educação inclusiva: comportamento e crises, PEI, alfabetização e recomposição. Tudo em linguagem simples, com exemplos para copiar e ferramentas que rodam no navegador. Seu progresso fica salvo neste aparelho.</p>
+                    <p>Dois livros interativos para quem está na sala de aula. No primeiro, você aprende a usar inteligência artificial para planejar, avaliar, adaptar e engajar sem perder qualidade pedagógica. No segundo, ganha segurança prática na educação inclusiva: comportamento e crises, PEI, alfabetização e recomposição. E uma área de prompts prontos, do Fundamental ao Ensino Superior. Tudo em linguagem simples, com exemplos para copiar e ferramentas que rodam no navegador. Seu progresso fica salvo neste aparelho.</p>
                     <div class="cta-row">
                         <a class="btn primary" href="#comecar"><i class="fa-solid fa-signs-post"></i> Por onde começar</a>
-                        <a class="btn ghost" href="#ferramentas"><i class="fa-solid fa-screwdriver-wrench"></i> Usar uma ferramenta</a>
+                        <a class="btn ghost" href="#prompts"><i class="fa-solid fa-bolt"></i> Prompts prontos</a>
                     </div>
                     <div class="stats" id="hubStats"></div>
                 </div>
@@ -71,6 +74,17 @@
                     <div><b>1</b><h3>Escolha o seu objetivo</h3><p>Abaixo, cada rota leva direto ao que resolve o seu problema desta semana.</p></div>
                     <div><b>2</b><h3>Leia um capítulo curto</h3><p>Cada capítulo explica em linguagem simples, mostra exemplos e traz um pedido pronto para copiar.</p></div>
                     <div><b>3</b><h3>Use a ferramenta</h3><p>Monte, adapte ou registre na hora, no navegador. Nada do que você digita sai do seu aparelho.</p></div>
+                </div>
+            </section>
+
+            <section class="block" id="prompts">
+                <div class="block-head"><span class="kicker">Prompts para professores</span><h2>Do Fundamental ao Ensino Superior</h2>
+                    <p class="muted-p">Pedidos prontos para planejar, ensinar, avaliar, incluir e se comunicar. Filtre pela sua etapa, preencha e copie para o assistente de IA que você usa. Nunca use nomes ou dados pessoais de alunos.</p></div>
+                <div class="pf-tools pf-big">
+                    <a class="pf-tool" href="biblioteca/" style="--c:#818cf8"><i class="fa-solid fa-book-open-reader"></i><b>Biblioteca do professor</b><span>216 modelos com campos, prompt anotado e guia de uso, em 7 grupos: planejar, ensinar, avaliar, incluir, escola e famílias, ensino superior, recursos e IA.</span></a>
+                    <a class="pf-tool" href="1001/" style="--c:#fbbf24"><i class="fa-solid fa-bolt"></i><b>1001 prompts</b><span>Pedidos curtos em 20 seções, do plano de aula à coordenação. Troque os trechos entre colchetes e copie.</span></a>
+                    <a class="pf-tool" href="fluxos/" style="--c:#2dd4bf"><i class="fa-solid fa-diagram-next"></i><b>Fluxos do professor</b><span>Tarefas grandes em etapas encadeadas: bimestre, avaliação completa, recomposição, PEI, projeto, disciplina, conselho de classe.</span></a>
+                    <a class="pf-tool" href="ferramentas/" style="--c:#f472b6"><i class="fa-solid fa-toolbox"></i><b>Ferramentas de IA</b><span>ChatGPT, Claude, Gemini, Copilot e Canva Educação: primeiros passos, dados dos alunos e quem pode usar em sala.</span></a>
                 </div>
             </section>
 

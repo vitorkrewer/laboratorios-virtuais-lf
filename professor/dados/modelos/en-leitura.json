@@ -1,0 +1,622 @@
+{
+ "id": "en-leitura",
+ "titulo": "Alfabetização e leitura",
+ "icone": "fa-book-open",
+ "cor": "#fb923c",
+ "descricao": "Consciência fonológica, alfabetização, fluência, compreensão leitora, produção de texto e leitura literária.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Atividades de alfabetização devem seguir a proposta da sua rede. Descreva os alunos pelo desempenho, nunca pelo nome.",
+ "modelos": [
+  {
+   "id": "al-fonologica",
+   "titulo": "Consciência fonológica",
+   "resumo": "Rimas, sílabas e fonemas em jogos",
+   "nivel": "iniciante",
+   "tags": [
+    "consciência fonológica",
+    "alfabetização",
+    "anos iniciais"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "foco",
+     "rotulo": "Foco",
+     "tipo": "texto",
+     "placeholder": "Ex.: rimas; segmentação silábica; fonema inicial",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1º ano"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie 8 atividades de consciência fonológica com foco em {{foco}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Atividades orais e com movimento, palavras usadas (familiares às crianças), como fazer em 10 minutos, variação para quem já domina e para quem precisa de mais apoio."
+    }
+   ],
+   "exemplo": {
+    "foco": "fonema inicial",
+    "turma": "1º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/leitura-cerebro",
+    "titulo": "Como o cérebro aprende a ler"
+   },
+   "guia": {
+    "quando": "Na rotina diária de alfabetização.",
+    "adaptar": [
+     "Faça todos os dias, pouco tempo.",
+     "Observe quem precisa de mais apoio."
+    ],
+    "erros": [
+     "Só atividades escritas.",
+     "Palavras desconhecidas das crianças."
+    ]
+   },
+   "etapas": [
+    "fund1"
+   ]
+  },
+  {
+   "id": "al-sondagem",
+   "titulo": "Sondagem de escrita",
+   "resumo": "Ditado diagnóstico e leitura das hipóteses",
+   "nivel": "intermediario",
+   "tags": [
+    "sondagem",
+    "hipóteses de escrita",
+    "alfabetização"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1º ano, início do ano"
+    },
+    {
+     "id": "tema",
+     "rotulo": "Campo semântico",
+     "tipo": "texto",
+     "placeholder": "Ex.: animais; frutas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma sondagem de escrita{{#turma}} para {{turma}}{{/turma}}{{#tema}} com palavras do campo {{tema}}{{/tema}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Lista de 4 palavras (polissílaba, trissílaba, dissílaba, monossílaba) e uma frase, como aplicar, como registrar e uma tabela para ler as hipóteses de escrita com exemplos de cada nível e o que fazer em sala para cada grupo."
+    }
+   ],
+   "exemplo": {
+    "turma": "1º ano, início do ano",
+    "tema": "animais"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/diagnostico",
+    "titulo": "Diagnóstico no início do semestre"
+   },
+   "guia": {
+    "quando": "No início do ano e a cada bimestre.",
+    "adaptar": [
+     "Aplique individualmente.",
+     "Registre sem comparar crianças."
+    ],
+    "erros": [
+     "Usar a sondagem para nota.",
+     "Interferir durante o ditado."
+    ]
+   },
+   "etapas": [
+    "fund1"
+   ]
+  },
+  {
+   "id": "al-fluencia",
+   "titulo": "Fluência leitora",
+   "resumo": "Textos curtos e treino de leitura em voz alta",
+   "nivel": "iniciante",
+   "tags": [
+    "fluência",
+    "leitura em voz alta",
+    "PCPM"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3º ano"
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema do texto",
+     "tipo": "texto",
+     "placeholder": "Ex.: animais do Pantanal"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva 3 textos curtos para treino de fluência{{#turma}} para {{turma}}{{/turma}}{{#tema}} sobre {{tema}}{{/tema}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Textos de 60, 90 e 120 palavras, com contagem de palavras, sugestões de leitura repetida, leitura em dupla e teatro de leitores, e como medir palavras por minuto."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Textos originais e adequados à idade."
+    }
+   ],
+   "exemplo": {
+    "turma": "3º ano",
+    "tema": "animais do Pantanal"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/leitura-cerebro",
+    "titulo": "Como o cérebro aprende a ler"
+   },
+   "dica": "O livro de Educação inclusiva tem um cronômetro de fluência com histórico.",
+   "guia": {
+    "quando": "Para alunos que leem com esforço.",
+    "adaptar": [
+     "Leitura repetida do mesmo texto.",
+     "Registre o progresso de cada um."
+    ],
+    "erros": [
+     "Expor quem lê devagar.",
+     "Textos difíceis demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2"
+   ]
+  },
+  {
+   "id": "al-compreensao",
+   "titulo": "Estratégias de compreensão leitora",
+   "resumo": "Antes, durante e depois da leitura",
+   "nivel": "intermediario",
+   "tags": [
+    "compreensão leitora",
+    "leitura guiada",
+    "estratégias"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "texto",
+     "rotulo": "Texto",
+     "tipo": "area",
+     "placeholder": "Cole o texto ou o título e um resumo",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma leitura guiada deste texto{{#turma}} com {{turma}}{{/turma}}: {{texto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Antes (ativar conhecimento, antecipar), durante (pausas com perguntas, inferências, vocabulário) e depois (reconto, resumo, posicionamento), com as perguntas prontas."
+    }
+   ],
+   "exemplo": {
+    "texto": "Conto 'A galinha ruiva' (reconto em domínio público)",
+    "turma": "2º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/leitura-cerebro",
+    "titulo": "Como o cérebro aprende a ler"
+   },
+   "guia": {
+    "quando": "Para ensinar a compreender, não só a decodificar.",
+    "adaptar": [
+     "Modele o pensamento em voz alta.",
+     "Releia trechos."
+    ],
+    "erros": [
+     "Só perguntas literais.",
+     "Leitura sem objetivo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "al-producao",
+   "titulo": "Produção de texto com etapas",
+   "resumo": "Planejar, escrever, revisar e reescrever",
+   "nivel": "intermediario",
+   "tags": [
+    "produção de texto",
+    "gêneros",
+    "reescrita"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "genero",
+     "rotulo": "Gênero",
+     "tipo": "texto",
+     "placeholder": "Ex.: carta de reclamação; conto; relato",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma proposta de produção do gênero {{genero}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Situação de comunicação real (para quem e para quê), estudo de um exemplo, planejamento, primeira versão, revisão com checklist do aluno, reescrita e publicação."
+    }
+   ],
+   "exemplo": {
+    "genero": "carta de reclamação",
+    "turma": "5º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Para produções com propósito e reescrita.",
+    "adaptar": [
+     "Leitor real para o texto.",
+     "Checklist simples para revisão."
+    ],
+    "erros": [
+     "Escrever só para o professor corrigir.",
+     "Pular a reescrita."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "al-literaria",
+   "titulo": "Leitura literária e roda de conversa",
+   "resumo": "Mediação de leitura de livros",
+   "nivel": "iniciante",
+   "tags": [
+    "leitura literária",
+    "roda de leitura",
+    "mediação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "livro",
+     "rotulo": "Livro ou texto",
+     "tipo": "texto",
+     "placeholder": "Ex.: título e autor",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje a mediação de leitura de {{livro}}{{#turma}} com {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Apresentação do livro, perguntas abertas para a roda (sem respostas certas), atividades criativas pós-leitura e conexões com outros livros."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não resuma nem reproduza trechos do livro; trabalhe com perguntas. Se não conhecer a obra, diga."
+    }
+   ],
+   "exemplo": {
+    "livro": "Menina bonita do laço de fita, de Ana Maria Machado",
+    "turma": "2º ano"
+   },
+   "guia": {
+    "quando": "Para formar leitores.",
+    "adaptar": [
+     "Leia o livro antes.",
+     "Acolha interpretações diferentes."
+    ],
+    "erros": [
+     "Transformar a leitura em ficha de perguntas.",
+     "Pedir à IA o texto do livro."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "al-reforco",
+   "titulo": "Plano de intervenção em leitura",
+   "resumo": "Grupos por necessidade",
+   "nivel": "intermediario",
+   "tags": [
+    "intervenção",
+    "leitura",
+    "recomposição"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "perfis",
+     "rotulo": "Como a turma está",
+     "tipo": "area",
+     "placeholder": "Ex.: 5 alunos não leem palavras simples; 10 leem com esforço; 15 leem com fluência",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 30 minutos, 3 vezes por semana"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de intervenção em leitura para estes grupos: {{perfis}}.{{#tempo}} Tempo: {{tempo}}.{{/tempo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivo por grupo, atividades por semana durante 6 semanas, como o professor se divide, atividades autônomas para os outros grupos e como medir o avanço."
+    }
+   ],
+   "exemplo": {
+    "perfis": "5 alunos não leem palavras simples; 10 leem com esforço, sílaba por sílaba; 15 leem com fluência",
+    "tempo": "30 minutos, 3 vezes por semana"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/recompor",
+    "titulo": "Recomposição em seis semanas"
+   },
+   "guia": {
+    "quando": "Depois de uma sondagem que mostra grupos diferentes.",
+    "adaptar": [
+     "Reagrupe a cada avaliação.",
+     "Atividades autônomas bem explicadas."
+    ],
+    "erros": [
+     "Grupos fixos o ano todo.",
+     "Mesma atividade para todos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2"
+   ]
+  },
+  {
+   "id": "al-vocabulario",
+   "titulo": "Ensino de vocabulário",
+   "resumo": "Palavras novas com uso e revisão",
+   "nivel": "iniciante",
+   "tags": [
+    "vocabulário",
+    "leitura",
+    "palavras"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "palavras",
+     "rotulo": "Palavras",
+     "tipo": "area",
+     "placeholder": "Ex.: palavras de um texto que a turma vai ler",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie atividades para ensinar estas palavras{{#turma}} a {{turma}}{{/turma}}: {{palavras}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada palavra: definição amigável, exemplo em frase do cotidiano, uma palavra parecida e uma diferente; depois, 4 atividades de uso e uma revisão para a semana seguinte."
+    }
+   ],
+   "exemplo": {
+    "palavras": "árido, migração, escassez, abundância, vegetação",
+    "turma": "4º ano"
+   },
+   "guia": {
+    "quando": "Antes de textos com palavras novas.",
+    "adaptar": [
+     "Revise nas semanas seguintes.",
+     "Peça que usem em frases próprias."
+    ],
+    "erros": [
+     "Copiar definições de dicionário.",
+     "Ensinar palavras soltas sem texto."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "al-ortografia",
+   "titulo": "Ortografia reflexiva",
+   "resumo": "Descobrir a regra em vez de decorar",
+   "nivel": "intermediario",
+   "tags": [
+    "ortografia",
+    "regra",
+    "reflexão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "regra",
+     "rotulo": "Dificuldade ortográfica",
+     "tipo": "texto",
+     "placeholder": "Ex.: uso de R e RR; S com som de Z",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma atividade de ortografia reflexiva sobre {{regra}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Corpus de palavras para os alunos agruparem, perguntas que levam à descoberta da regularidade, sistematização, exercícios e ditado interativo. Indique se é regular ou irregular."
+    }
+   ],
+   "exemplo": {
+    "regra": "uso de R e RR",
+    "turma": "3º ano"
+   },
+   "guia": {
+    "quando": "Para erros ortográficos frequentes.",
+    "adaptar": [
+     "Deixe os alunos formularem a regra.",
+     "Afixe a regra descoberta."
+    ],
+    "erros": [
+     "Só cópia repetida.",
+     "Ensinar exceção antes da regra."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2"
+   ]
+  },
+  {
+   "id": "al-familia",
+   "titulo": "Leitura em casa com a família",
+   "resumo": "Orientações simples para os responsáveis",
+   "nivel": "iniciante",
+   "tags": [
+    "família",
+    "leitura em casa",
+    "alfabetização"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1º ano"
+    },
+    {
+     "id": "objetivo",
+     "rotulo": "Objetivo",
+     "tipo": "texto",
+     "placeholder": "Ex.: ler juntos 10 minutos por dia"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva orientações para as famílias apoiarem a leitura em casa{{#turma}}, para crianças do {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Objetivo: {{objetivo}}.",
+     "se": "objetivo"
+    },
+    {
+     "parte": "formato",
+     "texto": "Bilhete curto e acolhedor, 5 atividades simples que não precisam de livros caros, o que fazer se a criança errar e um calendário de leitura para marcar."
+    },
+    {
+     "parte": "tom",
+     "texto": "Linguagem simples, sem jargão e sem culpar as famílias."
+    }
+   ],
+   "exemplo": {
+    "turma": "1º ano",
+    "objetivo": "ler juntos 10 minutos por dia"
+   },
+   "guia": {
+    "quando": "Para envolver as famílias na alfabetização.",
+    "adaptar": [
+     "Considere famílias com pouca escolaridade.",
+     "Ofereça empréstimo de livros."
+    ],
+    "erros": [
+     "Orientação longa e técnica.",
+     "Pressupor que todos têm livros em casa."
+    ]
+   },
+   "etapas": [
+    "fund1"
+   ]
+  }
+ ]
+}

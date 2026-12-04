@@ -1,0 +1,547 @@
+{
+ "id": "av-recuperacao",
+ "titulo": "Recuperação e recomposição",
+ "icone": "fa-arrows-rotate",
+ "cor": "#2dd4bf",
+ "descricao": "Recuperação contínua e paralela, recomposição da aprendizagem, reforço, monitoria e plano para quem faltou.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "rc-plano",
+   "titulo": "Plano de recuperação",
+   "resumo": "Retomar habilidades, não repetir a prova",
+   "nivel": "intermediario",
+   "tags": [
+    "recuperação",
+    "retomada",
+    "habilidades"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "habilidades",
+     "rotulo": "Habilidades não consolidadas",
+     "tipo": "area",
+     "placeholder": "Ex.: interpretar gráficos; resolver problemas com frações",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 3 aulas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de recuperação{{#turma}} para {{turma}}{{/turma}}{{#tempo}} em {{tempo}}{{/tempo}}, focado em: {{habilidades}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Diagnóstico rápido, atividades com outra abordagem (não a mesma explicação), prática guiada e autônoma, nova avaliação alinhada e como registrar a evolução."
+    }
+   ],
+   "exemplo": {
+    "habilidades": "interpretar gráficos de barras e de linhas; calcular porcentagem simples",
+    "turma": "7º ano",
+    "tempo": "3 aulas"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/recompor",
+    "titulo": "Recomposição em seis semanas"
+   },
+   "guia": {
+    "quando": "Depois de avaliações com resultados baixos.",
+    "adaptar": [
+     "Ensine de outro jeito.",
+     "Avalie a mesma habilidade com outra questão."
+    ],
+    "erros": [
+     "Repetir a prova.",
+     "Recuperação só no fim do ano."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rc-recomposicao",
+   "titulo": "Recomposição em seis semanas",
+   "resumo": "Plano para defasagens grandes",
+   "nivel": "avancado",
+   "tags": [
+    "recomposição",
+    "defasagem",
+    "agrupamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "diagnostico",
+     "rotulo": "Resultado do diagnóstico",
+     "tipo": "area",
+     "placeholder": "Ex.: 40% não dominam leitura de textos curtos",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "aulas",
+     "rotulo": "Aulas por semana disponíveis",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de recomposição da aprendizagem de 6 semanas{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Diagnóstico: {{diagnostico}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Aulas por semana: {{aulas}}.",
+     "se": "aulas"
+    },
+    {
+     "parte": "formato",
+     "texto": "Habilidades prioritárias (pré-requisitos), agrupamentos, sequência semanal, atividades por grupo, avaliações curtas a cada 2 semanas e critérios para mudar de grupo."
+    }
+   ],
+   "exemplo": {
+    "diagnostico": "40% não leem com fluência textos curtos; 30% não resolvem problemas com uma operação; 30% estão no esperado",
+    "turma": "5º ano",
+    "aulas": "2"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/recompor",
+    "titulo": "Recomposição em seis semanas"
+   },
+   "guia": {
+    "quando": "Para turmas com defasagens grandes.",
+    "adaptar": [
+     "Priorize pré-requisitos.",
+     "Reavalie a cada duas semanas."
+    ],
+    "erros": [
+     "Tentar recompor tudo.",
+     "Grupos fixos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "rc-reforco",
+   "titulo": "Aula de reforço em pequeno grupo",
+   "resumo": "Atividades focadas e curtas",
+   "nivel": "iniciante",
+   "tags": [
+    "reforço",
+    "pequeno grupo",
+    "apoio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "dificuldade",
+     "rotulo": "Dificuldade do grupo",
+     "tipo": "texto",
+     "placeholder": "Ex.: divisão com resto",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "alunos",
+     "rotulo": "Número de alunos",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma aula de reforço sobre {{dificuldade}}{{#turma}} para alunos de {{turma}}{{/turma}}{{#alunos}}, grupo de {{alunos}}{{/alunos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Retomada com material concreto ou visual, exemplos guiados, prática com apoio decrescente, verificação individual e uma atividade para casa."
+    }
+   ],
+   "exemplo": {
+    "dificuldade": "divisão com resto",
+    "turma": "5º ano",
+    "alunos": "5"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/recompor",
+    "titulo": "Recomposição em seis semanas"
+   },
+   "guia": {
+    "quando": "Para apoio em contraturno ou durante a aula.",
+    "adaptar": [
+     "Use material concreto.",
+     "Comemore os avanços."
+    ],
+    "erros": [
+     "Mais do mesmo da aula regular.",
+     "Grupo grande demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "rc-monitoria",
+   "titulo": "Monitoria entre alunos",
+   "resumo": "Alunos que ajudam colegas com método",
+   "nivel": "intermediario",
+   "tags": [
+    "monitoria",
+    "tutoria",
+    "pares"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize uma monitoria entre alunos sobre {{tema}}{{#turma}} em {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Como escolher monitores, roteiro de formação de 20 minutos (perguntar em vez de dar resposta), ficha de atendimento, combinados e como o professor acompanha."
+    }
+   ],
+   "exemplo": {
+    "tema": "equações do 1º grau",
+    "turma": "8º ano"
+   },
+   "guia": {
+    "quando": "Para ampliar o apoio individual.",
+    "adaptar": [
+     "Forme os monitores.",
+     "Reconheça o trabalho deles."
+    ],
+    "erros": [
+     "Monitor que faz pelo colega.",
+     "Monitoria sem acompanhamento."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rc-faltou",
+   "titulo": "Plano para quem faltou",
+   "resumo": "Retomar o conteúdo perdido sozinho",
+   "nivel": "iniciante",
+   "tags": [
+    "faltas",
+    "reposição",
+    "autonomia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conteudo",
+     "rotulo": "O que foi trabalhado",
+     "tipo": "area",
+     "placeholder": "Ex.: aulas de 10 a 14 de março: verbos regulares",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de reposição para um aluno{{#turma}} de {{turma}}{{/turma}} que faltou estas aulas: {{conteudo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Resumo do que foi visto, atividades essenciais (não todas), material de apoio, prazo, como tirar dúvidas e como será avaliado."
+    }
+   ],
+   "exemplo": {
+    "conteudo": "aulas de 10 a 14 de março: verbos regulares no presente e no pretérito perfeito, com exercícios do livro páginas 30 a 35",
+    "turma": "6º ano"
+   },
+   "guia": {
+    "quando": "Para alunos afastados ou com muitas faltas.",
+    "adaptar": [
+     "Priorize o essencial.",
+     "Combine prazos realistas."
+    ],
+    "erros": [
+     "Exigir todas as atividades.",
+     "Deixar o aluno sem retorno."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rc-continua",
+   "titulo": "Recuperação contínua na rotina",
+   "resumo": "Pequenas retomadas toda semana",
+   "nivel": "intermediario",
+   "tags": [
+    "recuperação contínua",
+    "rotina",
+    "avaliação formativa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha um sistema de recuperação contínua para {{disciplina}}{{#turma}} em {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Rotina semanal (diagnóstico rápido, retomada em grupos, nova chance de avaliação), registros simples, como comunicar aos alunos e às famílias e como isso entra na nota segundo as regras da escola [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Matemática",
+    "turma": "9º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/recompor",
+    "titulo": "Recomposição em seis semanas"
+   },
+   "guia": {
+    "quando": "Para não deixar a recuperação acumular.",
+    "adaptar": [
+     "Pequenas retomadas semanais.",
+     "Siga o regimento da escola."
+    ],
+    "erros": [
+     "Recuperação só no fim do bimestre.",
+     "Nota que não reflete a nova aprendizagem."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rc-motivacao",
+   "titulo": "Recuperar a motivação de quem desistiu",
+   "resumo": "Conversa, metas curtas e vitórias rápidas",
+   "nivel": "intermediario",
+   "tags": [
+    "motivação",
+    "engajamento",
+    "evasão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Situação (sem identificar)",
+     "tipo": "area",
+     "placeholder": "Ex.: aluno do 9º ano que não entrega atividades há um mês",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a planejar como reengajar um estudante nesta situação: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Roteiro de conversa individual (escuta primeiro), hipóteses do que pode estar acontecendo, metas de curto prazo, ajustes possíveis nas atividades, quando envolver família, coordenação ou rede de proteção."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Sem diagnósticos. Se houver sinais de risco ou violação de direitos, indique o encaminhamento conforme o protocolo da escola."
+    }
+   ],
+   "exemplo": {
+    "situacao": "estudante do 9º ano que não entrega atividades há um mês e passa as aulas calado"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/observar",
+    "titulo": "Observar e registrar sem rotular"
+   },
+   "guia": {
+    "quando": "Quando um aluno se desconecta.",
+    "adaptar": [
+     "Escute antes de propor.",
+     "Registre e envolva a equipe."
+    ],
+    "erros": [
+     "Conversa em público.",
+     "Ignorar sinais de risco."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "rc-trilha",
+   "titulo": "Trilha de estudos personalizada",
+   "resumo": "Caminhos diferentes para o mesmo objetivo",
+   "nivel": "avancado",
+   "tags": [
+    "trilha",
+    "personalização",
+    "níveis"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "niveis",
+     "rotulo": "Níveis da turma",
+     "tipo": "area",
+     "placeholder": "Ex.: 3 grupos: base, intermediário, avançado",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma trilha de aprendizagem sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Níveis: {{niveis}}.",
+     "se": "niveis"
+    },
+    {
+     "parte": "formato",
+     "texto": "Ponto de partida por diagnóstico, 3 caminhos com atividades e recursos, pontos de checagem, como o aluno avança ou volta e a atividade final comum."
+    }
+   ],
+   "exemplo": {
+    "tema": "frações",
+    "turma": "6º ano",
+    "niveis": "base (não compreende parte-todo), intermediário (compara frações), avançado (opera com frações)"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/trilhas-aprendizagem",
+    "titulo": "Trilhas de aprendizagem"
+   },
+   "dica": "O livro Professor + IA tem um montador de trilha gamificada.",
+   "guia": {
+    "quando": "Para turmas muito heterogêneas.",
+    "adaptar": [
+     "Comece com poucas trilhas.",
+     "Deixe o aluno ver o próprio progresso."
+    ],
+    "erros": [
+     "Trilhas que viram rótulos fixos.",
+     "Trabalho demais para manter."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  }
+ ]
+}

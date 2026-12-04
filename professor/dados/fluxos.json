@@ -1,0 +1,334 @@
+{
+  "sobre": "Fluxos do professor: cada etapa abre um modelo da Biblioteca do professor; a resposta da IA colada numa etapa vira contexto das seguintes.",
+  "fluxos": [
+    {
+      "id": "bimestre",
+      "area": "Planejar",
+      "icone": "fa-calendar-days",
+      "cor": "#60a5fa",
+      "titulo": "Planejar o bimestre",
+      "descricao": "Do currículo às aulas: habilidades do período, distribuição nas semanas, sequência da primeira unidade, plano de aula e avaliação.",
+      "resultado": "Mapa do bimestre, sequência didática, primeira aula planejada e avaliação alinhada às habilidades.",
+      "etapas": [
+        {
+          "modelo": "pl-curriculo/cu-mapa-bncc",
+          "titulo": "Relacionar aulas às habilidades",
+          "objetivo": "Levantar as habilidades do período e conferir na fonte oficial."
+        },
+        {
+          "modelo": "pl-curriculo/cu-bimestre",
+          "titulo": "Planejamento do bimestre",
+          "objetivo": "Distribuir conteúdos e avaliações nas semanas."
+        },
+        {
+          "modelo": "pl-sequencia/sq-sequencia",
+          "titulo": "Sequência didática",
+          "objetivo": "Planejar a sequência da primeira unidade."
+        },
+        {
+          "modelo": "pl-aula/pa-completo",
+          "titulo": "Plano de aula completo",
+          "objetivo": "Detalhar a primeira aula da sequência."
+        },
+        {
+          "modelo": "av-provas/pv-prova",
+          "titulo": "Prova completa com gabarito",
+          "objetivo": "Montar a avaliação da unidade alinhada às habilidades."
+        }
+      ]
+    },
+    {
+      "id": "avaliacao",
+      "area": "Avaliar",
+      "icone": "fa-clipboard-check",
+      "cor": "#f87171",
+      "titulo": "Avaliação completa",
+      "descricao": "Matriz, questões, gabarito, rubrica, revisão da prova e devolutiva à turma depois da correção.",
+      "resultado": "Prova com matriz e gabarito, rubrica das discursivas, prova revisada e devolutiva da turma.",
+      "etapas": [
+        {
+          "modelo": "pl-curriculo/cu-matriz",
+          "titulo": "Matriz de referência de uma avaliação",
+          "objetivo": "Definir o que cada questão vai avaliar."
+        },
+        {
+          "modelo": "av-provas/pv-multipla",
+          "titulo": "Questões de múltipla escolha de qualidade",
+          "objetivo": "Criar as questões objetivas a partir da matriz."
+        },
+        {
+          "modelo": "av-provas/pv-discursiva",
+          "titulo": "Questões discursivas com critérios",
+          "objetivo": "Criar as questões discursivas com padrão de resposta."
+        },
+        {
+          "modelo": "av-correcao/cr-rubrica",
+          "titulo": "Rubrica analítica",
+          "objetivo": "Montar a rubrica das questões abertas."
+        },
+        {
+          "modelo": "av-provas/pv-revisar",
+          "titulo": "Revisar uma prova pronta",
+          "objetivo": "Revisar a prova inteira antes de aplicar."
+        },
+        {
+          "modelo": "av-correcao/cr-analise-turma",
+          "titulo": "Analisar os resultados da turma",
+          "objetivo": "Depois da correção, analisar o resultado da turma."
+        }
+      ]
+    },
+    {
+      "id": "aula-ativa",
+      "area": "Ensinar",
+      "icone": "fa-people-group",
+      "cor": "#2dd4bf",
+      "titulo": "Aula com metodologia ativa",
+      "descricao": "Escolher a metodologia certa para o objetivo, roteirizar a aula, preparar o material de apoio e a saída de verificação.",
+      "resultado": "Metodologia escolhida, roteiro da aula, material de apoio e bilhete de saída.",
+      "etapas": [
+        {
+          "modelo": "en-metodologias/me-escolher",
+          "titulo": "Escolher a metodologia certa",
+          "objetivo": "Escolher a metodologia que combina com o objetivo e a turma."
+        },
+        {
+          "modelo": "en-metodologias/me-roteiro-ativo",
+          "titulo": "Transformar uma aula expositiva em ativa",
+          "objetivo": "Roteirizar a aula com tempos e papéis."
+        },
+        {
+          "modelo": "en-materiais/mt-ficha",
+          "titulo": "Ficha de atividade de uma página",
+          "objetivo": "Preparar a ficha de apoio que os grupos vão usar."
+        },
+        {
+          "modelo": "en-atividades/at-saida",
+          "titulo": "Bilhetes de saída",
+          "objetivo": "Fechar com uma verificação rápida da aprendizagem."
+        }
+      ]
+    },
+    {
+      "id": "recomposicao",
+      "area": "Avaliar",
+      "icone": "fa-arrow-trend-up",
+      "cor": "#4ade80",
+      "titulo": "Do diagnóstico à recomposição",
+      "descricao": "Diagnóstico de entrada, análise dos resultados, plano de recomposição, atividades por nível e acompanhamento.",
+      "resultado": "Diagnóstico aplicado e analisado, plano de recomposição, atividades por nível e registro de acompanhamento.",
+      "etapas": [
+        {
+          "modelo": "av-provas/pv-diagnostica",
+          "titulo": "Avaliação diagnóstica",
+          "objetivo": "Criar o diagnóstico dos pré-requisitos."
+        },
+        {
+          "modelo": "av-correcao/cr-analise-turma",
+          "titulo": "Analisar os resultados da turma",
+          "objetivo": "Analisar os resultados por habilidade, sem nomes."
+        },
+        {
+          "modelo": "av-recuperacao/rc-recomposicao",
+          "titulo": "Recomposição em seis semanas",
+          "objetivo": "Montar o plano de recomposição."
+        },
+        {
+          "modelo": "in-inclusao/ic-sala-heterogenea",
+          "titulo": "Uma aula para níveis diferentes",
+          "objetivo": "Criar a atividade em camadas para os diferentes níveis."
+        },
+        {
+          "modelo": "av-correcao/cr-registro",
+          "titulo": "Registro de observação em aula",
+          "objetivo": "Organizar o registro de acompanhamento."
+        }
+      ]
+    },
+    {
+      "id": "pei",
+      "area": "Incluir",
+      "icone": "fa-universal-access",
+      "cor": "#818cf8",
+      "titulo": "Do estudo de caso ao PEI",
+      "descricao": "Planejar com DUA, preparar a conversa com o AEE, escrever metas observáveis, rascunhar o PEI e adaptar a avaliação.",
+      "resultado": "Aula replanejada pelo DUA, pauta com o AEE, metas observáveis, rascunho de PEI e avaliação acessível.",
+      "etapas": [
+        {
+          "modelo": "in-inclusao/ic-dua",
+          "titulo": "Planejar com o DUA",
+          "objetivo": "Replanejar a aula pelo DUA para toda a turma."
+        },
+        {
+          "modelo": "in-inclusao/ic-aee",
+          "titulo": "Parceria com o AEE",
+          "objetivo": "Preparar a reunião com o AEE."
+        },
+        {
+          "modelo": "in-inclusao/ic-metas",
+          "titulo": "Metas observáveis para o PEI",
+          "objetivo": "Transformar desejos vagos em metas observáveis."
+        },
+        {
+          "modelo": "in-inclusao/ic-pei",
+          "titulo": "Rascunho de PEI",
+          "objetivo": "Montar o rascunho do PEI para revisar com a equipe e a família."
+        },
+        {
+          "modelo": "in-inclusao/ic-avaliacao",
+          "titulo": "Avaliação acessível",
+          "objetivo": "Planejar formas acessíveis de avaliar."
+        }
+      ]
+    },
+    {
+      "id": "projeto",
+      "area": "Ensinar",
+      "icone": "fa-diagram-project",
+      "cor": "#c084fc",
+      "titulo": "Projeto interdisciplinar ou feira",
+      "descricao": "Pergunta motriz, integração das áreas, cronograma da feira, materiais visuais e critérios de avaliação.",
+      "resultado": "Projeto com pergunta motriz, plano interdisciplinar, organização da feira, cartaz e rubrica.",
+      "etapas": [
+        {
+          "modelo": "pl-sequencia/sq-projeto",
+          "titulo": "Projeto com produto final",
+          "objetivo": "Definir pergunta motriz, etapas e produto do projeto."
+        },
+        {
+          "modelo": "pl-sequencia/sq-interdisciplinar",
+          "titulo": "Projeto interdisciplinar",
+          "objetivo": "Integrar as contribuições de cada componente."
+        },
+        {
+          "modelo": "pl-sequencia/sq-feira",
+          "titulo": "Feira de ciências ou mostra",
+          "objetivo": "Organizar a feira ou mostra."
+        },
+        {
+          "modelo": "re-canva/cn-cartaz",
+          "titulo": "Cartaz ou mural",
+          "objetivo": "Planejar o cartaz de divulgação."
+        },
+        {
+          "modelo": "av-correcao/cr-rubrica",
+          "titulo": "Rubrica analítica",
+          "objetivo": "Criar a rubrica de avaliação do projeto."
+        }
+      ]
+    },
+    {
+      "id": "disciplina",
+      "area": "Ensino superior",
+      "icone": "fa-building-columns",
+      "cor": "#3b82f6",
+      "titulo": "Disciplina no ensino superior",
+      "descricao": "Ementa e objetivos, plano de ensino, aula ativa, estudo de caso, avaliação discursiva e rubrica.",
+      "resultado": "Ementa, plano de ensino do semestre, aula invertida, caso para discussão, prova e rubrica.",
+      "etapas": [
+        {
+          "modelo": "su-disciplina/su-ementa",
+          "titulo": "Ementa e objetivos da disciplina",
+          "objetivo": "Escrever a ementa e objetivos verificáveis."
+        },
+        {
+          "modelo": "su-disciplina/su-plano",
+          "titulo": "Plano de ensino semestral",
+          "objetivo": "Montar o plano de ensino aula a aula."
+        },
+        {
+          "modelo": "su-disciplina/su-aula-invertida",
+          "titulo": "Aula invertida no ensino superior",
+          "objetivo": "Planejar um encontro em sala invertida."
+        },
+        {
+          "modelo": "su-disciplina/su-caso",
+          "titulo": "Estudo de caso para a disciplina",
+          "objetivo": "Escrever o estudo de caso da unidade."
+        },
+        {
+          "modelo": "su-disciplina/su-prova-discursiva",
+          "titulo": "Prova discursiva com padrão de resposta",
+          "objetivo": "Elaborar a prova discursiva com padrão de resposta."
+        },
+        {
+          "modelo": "su-disciplina/su-rubrica-projeto",
+          "titulo": "Rubrica de projeto ou relatório",
+          "objetivo": "Criar a rubrica do trabalho final."
+        }
+      ]
+    },
+    {
+      "id": "conselho",
+      "area": "Escola e famílias",
+      "icone": "fa-people-roof",
+      "cor": "#fb7185",
+      "titulo": "Conselho de classe e reunião com famílias",
+      "descricao": "Analisar a turma, preparar o conselho, registrar a ata, escrever devolutivas e conduzir a reunião com as famílias.",
+      "resultado": "Análise da turma, roteiro do conselho, ata, devolutivas e pauta da reunião de famílias.",
+      "etapas": [
+        {
+          "modelo": "av-correcao/cr-analise-turma",
+          "titulo": "Analisar os resultados da turma",
+          "objetivo": "Analisar os resultados da turma no bimestre."
+        },
+        {
+          "modelo": "es-gestao/gs-conselho",
+          "titulo": "Preparar o conselho de classe",
+          "objetivo": "Preparar o roteiro do conselho de classe."
+        },
+        {
+          "modelo": "es-gestao/gs-ata",
+          "titulo": "Ata de reunião pedagógica",
+          "objetivo": "Registrar decisões e encaminhamentos."
+        },
+        {
+          "modelo": "av-correcao/cr-boletim",
+          "titulo": "Comentários para boletim ou parecer",
+          "objetivo": "Escrever os comentários do boletim."
+        },
+        {
+          "modelo": "es-familias/fm-reuniao",
+          "titulo": "Reunião de pais e responsáveis",
+          "objetivo": "Preparar a reunião com as famílias."
+        }
+      ]
+    },
+    {
+      "id": "ia-turma",
+      "area": "Recursos e IA",
+      "icone": "fa-robot",
+      "cor": "#22d3ee",
+      "titulo": "Levar a IA para a turma com segurança",
+      "descricao": "Aula de letramento, política da turma, declaração de uso, atividade de verificação e comunicado às famílias.",
+      "resultado": "Aula de introdução, política e declaração de uso, atividade de checagem e comunicado às famílias.",
+      "etapas": [
+        {
+          "modelo": "re-ia-sala/ia-letramento",
+          "titulo": "Aula de letramento em IA",
+          "objetivo": "Planejar a aula de introdução à IA."
+        },
+        {
+          "modelo": "re-ia-sala/ia-politica",
+          "titulo": "Política de IA da turma",
+          "objetivo": "Escrever a política de uso da turma."
+        },
+        {
+          "modelo": "re-ia-sala/ia-declaracao",
+          "titulo": "Declaração de uso de IA nos trabalhos",
+          "objetivo": "Criar a declaração de uso para os trabalhos."
+        },
+        {
+          "modelo": "re-ia-sala/ia-verificar",
+          "titulo": "Checar o que a IA disse",
+          "objetivo": "Planejar a atividade de checagem de respostas."
+        },
+        {
+          "modelo": "re-ia-sala/ia-conversa-pais",
+          "titulo": "Explicar o uso de IA às famílias",
+          "objetivo": "Comunicar às famílias como a IA será usada."
+        }
+      ]
+    }
+  ]
+}

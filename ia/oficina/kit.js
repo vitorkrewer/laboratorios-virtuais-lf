@@ -160,7 +160,7 @@
         const help = f.ajuda ? '<span class="help">' + esc(f.ajuda) + '</span>' : '';
         const fid = 'f-' + model.id + '-' + id;
         let ctl = '';
-        if (f.tipo === 'texto') ctl = '<input type="text" id="' + fid + '" data-f="' + id + '" value="' + esc(value) + '" placeholder="' + esc(f.placeholder || '') + '">';
+        if (f.tipo === 'texto') ctl = '<textarea class="gp-grow" rows="1" id="' + fid + '" data-f="' + id + '" placeholder="' + esc(f.placeholder || '') + '">' + esc(value) + '</textarea>';
         else if (f.tipo === 'area') ctl = '<textarea id="' + fid + '" data-f="' + id + '" rows="' + (f.linhas || 3) + '" placeholder="' + esc(f.placeholder || '') + '">' + esc(value) + '</textarea>';
         else if (f.tipo === 'select') ctl = '<select id="' + fid + '" data-f="' + id + '">' + f.opcoes.map(o => '<option value="' + esc(o.id) + '"' + (o.id === value ? ' selected' : '') + '>' + esc(o.rotulo) + '</option>').join('') + '</select>';
         else if (f.tipo === 'seg') ctl = '<div class="gp-seg" role="radiogroup">' + f.opcoes.map(o => '<label class="' + (o.id === value ? 'on' : '') + '"><input type="radio" name="' + fid + '" data-f="' + id + '" value="' + esc(o.id) + '"' + (o.id === value ? ' checked' : '') + '>' + esc(o.rotulo) + '</label>').join('') + '</div>';
@@ -213,6 +213,14 @@
     function partesGrid(order) {
         return order.filter(k => PARTES[k]).map(k => { const P = PARTES[k]; return '<a href="' + (P.estude ? P.estude.href : '#') + '" style="--c:' + P.cor + '"><b><i class="fa-solid ' + P.icone + '"></i>' + esc(P.rotulo) + '</b><span>' + esc(P.porque) + '</span>' + (P.estude ? '<small>Estude: ' + esc(P.estude.titulo) + ' <i class="fa-solid fa-arrow-right"></i></small>' : '') + '</a>'; }).join('');
     }
+
+    /* campos de texto curtos são textareas de uma linha que crescem com o conteúdo (Enter não quebra linha) */
+    function grow(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 240) + 'px'; }
+    function growAll(root) { $$('textarea.gp-grow', root || document).forEach(grow); }
+    document.addEventListener('input', e => { if (e.target.matches && e.target.matches('textarea.gp-grow')) grow(e.target); });
+    document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('textarea.gp-grow')) e.preventDefault(); });
+    if (window.MutationObserver) new MutationObserver(ms => { if (ms.some(m => m.addedNodes.length)) requestAnimationFrame(() => growAll()); }).observe(document.documentElement, { childList: true, subtree: true });
+    window.addEventListener('resize', () => growAll());
 
     /* ---------- ligação com a página ---------- */
     function readField(form, model, el, vals) {

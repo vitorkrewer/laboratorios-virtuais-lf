@@ -1,0 +1,603 @@
+{
+ "id": "es-familias",
+ "titulo": "Famílias e comunicação",
+ "icone": "fa-people-roof",
+ "cor": "#fb923c",
+ "descricao": "Bilhetes, mensagens, reuniões de pais, conversas difíceis, comunicados, devolutivas e convites.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Não coloque nomes de alunos ou familiares nos prompts; complete depois. Use os canais oficiais da escola.",
+ "modelos": [
+  {
+   "id": "fm-bilhete",
+   "titulo": "Bilhete ou comunicado às famílias",
+   "resumo": "Claro, curto e acolhedor",
+   "nivel": "iniciante",
+   "tags": [
+    "comunicado",
+    "bilhete",
+    "famílias"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "area",
+     "placeholder": "Ex.: passeio ao museu dia 12, autorização e lanche",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um comunicado às famílias{{#turma}} dos alunos de {{turma}}{{/turma}} sobre: {{assunto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 120 palavras: o que, quando, onde, o que a família precisa fazer e até quando, contato para dúvidas. Versão curta para aplicativo de mensagens."
+    },
+    {
+     "parte": "tom",
+     "texto": "Acolhedor e claro, sem jargão pedagógico."
+    }
+   ],
+   "exemplo": {
+    "assunto": "passeio ao museu dia 12, autorização assinada até o dia 8 e lanche",
+    "turma": "4º ano"
+   },
+   "guia": {
+    "quando": "Para avisos às famílias.",
+    "adaptar": [
+     "Destaque datas e prazos.",
+     "Pense em famílias com pouca leitura."
+    ],
+    "erros": [
+     "Texto longo.",
+     "Prazo escondido no meio."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "fm-dificil",
+   "titulo": "Conversa difícil com a família",
+   "resumo": "Preocupação com aprendizagem ou comportamento",
+   "nivel": "intermediario",
+   "tags": [
+    "família",
+    "conversa difícil",
+    "parceria"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Situação (sem nomes)",
+     "tipo": "area",
+     "placeholder": "Ex.: o aluno não entrega atividades e anda isolado",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a preparar uma conversa com a família sobre: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Roteiro: acolhimento, pontos positivos do estudante, fatos observados (sem julgamento), perguntas para ouvir a família, proposta de ações conjuntas e registro. Inclua frases a evitar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "situacao": "o estudante do 7º ano parou de entregar atividades no último mês e tem ficado isolado no intervalo"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/observar",
+    "titulo": "Observar e registrar sem rotular"
+   },
+   "guia": {
+    "quando": "Antes de reuniões individuais com responsáveis.",
+    "adaptar": [
+     "Comece pelo que o aluno faz bem.",
+     "Leve registros."
+    ],
+    "erros": [
+     "Culpar a família.",
+     "Dar diagnóstico."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "fm-reuniao",
+   "titulo": "Reunião de pais e responsáveis",
+   "resumo": "Pauta, apresentação e participação",
+   "nivel": "iniciante",
+   "tags": [
+    "reunião de pais",
+    "pauta",
+    "família"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "pontos",
+     "rotulo": "Pontos a tratar",
+     "tipo": "area",
+     "placeholder": "Ex.: projeto do bimestre, avaliações, uso do celular",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 40 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte a pauta da reunião com as famílias de {{turma}}: {{pontos}}.{{#tempo}} Tempo: {{tempo}}.{{/tempo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Pauta com tempos, roteiro de fala, 5 slides (título e conteúdo), uma atividade para as famílias participarem, perguntas frequentes e um formulário de retorno."
+    }
+   ],
+   "exemplo": {
+    "turma": "6º ano",
+    "pontos": "como funciona o 6º ano, projeto do bimestre, avaliações, uso do celular",
+    "tempo": "40 minutos"
+   },
+   "guia": {
+    "quando": "Para reuniões coletivas com as famílias.",
+    "adaptar": [
+     "Reserve tempo para perguntas.",
+     "Envie um resumo depois."
+    ],
+    "erros": [
+     "Reunião só de avisos.",
+     "Expor alunos ou notas."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "fm-elogio",
+   "titulo": "Mensagem de reconhecimento à família",
+   "resumo": "Contar uma boa notícia",
+   "nivel": "iniciante",
+   "tags": [
+    "elogio",
+    "reconhecimento",
+    "família"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "conquista",
+     "rotulo": "Conquista (sem nome)",
+     "tipo": "area",
+     "placeholder": "Ex.: avançou muito na leitura; ajudou um colega",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma mensagem curta para a família contando esta conquista do estudante: {{conquista}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 60 palavras, específica (o que fez), com um convite para a família comemorar em casa."
+    }
+   ],
+   "exemplo": {
+    "conquista": "leu sozinho um livro inteiro pela primeira vez e contou a história para a turma"
+   },
+   "dica": "Uma boa notícia por semana para algumas famílias muda a relação com a escola.",
+   "guia": {
+    "quando": "Para fortalecer o vínculo com as famílias.",
+    "adaptar": [
+     "Seja específico.",
+     "Distribua ao longo do ano para todas as famílias."
+    ],
+    "erros": [
+     "Mensagem genérica.",
+     "Só procurar a família quando há problema."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "fm-responder",
+   "titulo": "Responder mensagem de família irritada",
+   "resumo": "Calma, escuta e encaminhamento",
+   "nivel": "intermediario",
+   "tags": [
+    "mensagem",
+    "conflito",
+    "família"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "mensagem",
+     "rotulo": "Mensagem recebida (sem nomes)",
+     "tipo": "area",
+     "placeholder": "Cole a mensagem",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a responder esta mensagem de um responsável: {{mensagem}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Resposta curta que reconhece a preocupação, esclarece os fatos sem confronto, propõe uma conversa presencial ou com a coordenação e evita discutir por mensagem. Inclua o que não escrever."
+    },
+    {
+     "parte": "tom",
+     "texto": "Profissional, respeitoso e firme."
+    }
+   ],
+   "exemplo": {
+    "mensagem": "Professora, meu filho tirou nota baixa de novo e ele disse que você não explicou a matéria. Isso é um absurdo, quero uma explicação."
+   },
+   "guia": {
+    "quando": "Quando chega uma mensagem tensa.",
+    "adaptar": [
+     "Espere antes de responder.",
+     "Leve para conversa presencial."
+    ],
+    "erros": [
+     "Discutir pelo aplicativo.",
+     "Responder no calor do momento."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "fm-traduzir",
+   "titulo": "Comunicação acessível para famílias",
+   "resumo": "Linguagem simples e outros idiomas",
+   "nivel": "iniciante",
+   "tags": [
+    "linguagem simples",
+    "tradução",
+    "imigrantes"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "texto",
+     "rotulo": "Comunicado",
+     "tipo": "area",
+     "placeholder": "Cole o comunicado",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "idioma",
+     "rotulo": "Idioma (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: espanhol; inglês"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Reescreva este comunicado em linguagem simples{{#idioma}} e traduza para {{idioma}}{{/idioma}}: {{texto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Frases curtas, informação mais importante primeiro, datas destacadas e uma versão em áudio (roteiro para gravar)."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Traduções para documentos oficiais devem ser conferidas por um falante do idioma."
+    }
+   ],
+   "exemplo": {
+    "texto": "Prezados responsáveis, informamos que, em virtude da formação pedagógica docente, as atividades letivas serão suspensas no dia 15, retornando à normalidade no dia subsequente.",
+    "idioma": "espanhol"
+   },
+   "guia": {
+    "quando": "Para famílias com pouca leitura ou que falam outro idioma.",
+    "adaptar": [
+     "Ofereça áudio.",
+     "Peça revisão de um falante nativo."
+    ],
+    "erros": [
+     "Comunicado cheio de jargão.",
+     "Tradução sem revisão."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "fm-orientacao",
+   "titulo": "Orientações para apoiar em casa",
+   "resumo": "Como a família pode ajudar nos estudos",
+   "nivel": "iniciante",
+   "tags": [
+    "família",
+    "estudos em casa",
+    "rotina"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Conteúdo ou hábito",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva orientações para as famílias apoiarem {{tema}} em casa{{#turma}}, para estudantes de {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "5 dicas práticas que não exigem saber o conteúdo, o que evitar (fazer pelo filho, comparar) e um quadro de rotina de estudos para imprimir."
+    }
+   ],
+   "exemplo": {
+    "tema": "organização da rotina de estudos",
+    "turma": "6º ano"
+   },
+   "guia": {
+    "quando": "Para famílias que querem ajudar e não sabem como.",
+    "adaptar": [
+     "Considere famílias que trabalham muito.",
+     "Dicas simples."
+    ],
+    "erros": [
+     "Exigir que a família ensine o conteúdo.",
+     "Culpar a família."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "fm-convite",
+   "titulo": "Convite para evento da escola",
+   "resumo": "Mostra, feira, festa ou apresentação",
+   "nivel": "iniciante",
+   "tags": [
+    "convite",
+    "evento",
+    "comunidade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "evento",
+     "rotulo": "Evento",
+     "tipo": "area",
+     "placeholder": "Ex.: mostra cultural dia 20, das 9h às 12h, no pátio",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um convite às famílias para: {{evento}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Convite curto e caloroso, programação, o que as crianças vão apresentar, informações práticas e versão para aplicativo de mensagens com um texto para cartaz."
+    }
+   ],
+   "exemplo": {
+    "evento": "mostra cultural dia 20 de outubro, das 9h às 12h, no pátio, com apresentações das turmas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/canva",
+    "titulo": "Canva Educação com IA"
+   },
+   "guia": {
+    "quando": "Para eventos abertos às famílias.",
+    "adaptar": [
+     "Envie com antecedência e lembre no dia anterior.",
+     "Faça o cartaz no Canva."
+    ],
+    "erros": [
+     "Convite sem horário ou local.",
+     "Texto formal demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "fm-devolutiva",
+   "titulo": "Devolutiva individual do bimestre",
+   "resumo": "Avanços, desafios e próximos passos",
+   "nivel": "intermediario",
+   "tags": [
+    "devolutiva",
+    "boletim",
+    "família"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "observacoes",
+     "rotulo": "Observações e resultados (sem nome)",
+     "tipo": "area",
+     "placeholder": "Ex.: notas, participação, avanços, dificuldades",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma devolutiva do bimestre para a família a partir destas observações: {{observacoes}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Até 150 palavras: avanços com exemplos, desafios como próximos passos, o que a escola vai fazer, como a família pode ajudar e convite para conversar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só as informações dadas. Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "observacoes": "notas: 7 em Português, 5 em Matemática; participa bem das discussões; melhorou a organização do caderno; ainda tem dificuldade com problemas de várias etapas"
+   },
+   "guia": {
+    "quando": "No fim do bimestre ou em plantões pedagógicos.",
+    "adaptar": [
+     "Comece pelos avanços.",
+     "Combine uma ação conjunta."
+    ],
+    "erros": [
+     "Lista só de problemas.",
+     "Comparar com colegas."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "fm-superior",
+   "titulo": "Comunicação com estudantes no ensino superior",
+   "resumo": "Avisos, regras e mensagens à turma",
+   "nivel": "iniciante",
+   "tags": [
+    "comunicação",
+    "ensino superior",
+    "ambiente virtual"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "assunto",
+     "rotulo": "Assunto",
+     "tipo": "area",
+     "placeholder": "Ex.: mudança na data da prova; regras de uso de IA nos trabalhos",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "disciplina",
+     "rotulo": "Disciplina e turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: Cálculo I, turma noturna"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma mensagem para os estudantes{{#disciplina}} de {{disciplina}}{{/disciplina}} sobre: {{assunto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Mensagem clara para o ambiente virtual ou e-mail: o que muda, por quê, o que fazer e até quando, e onde tirar dúvidas."
+    },
+    {
+     "parte": "tom",
+     "texto": "Profissional e próximo."
+    }
+   ],
+   "exemplo": {
+    "assunto": "regras para o uso de ferramentas de IA no trabalho final: o que é permitido e como declarar",
+    "disciplina": "Metodologia Científica, turma noturna"
+   },
+   "guia": {
+    "quando": "Para avisos importantes à turma.",
+    "adaptar": [
+     "Publique também no ambiente virtual.",
+     "Destaque prazos."
+    ],
+    "erros": [
+     "Mensagem ambígua.",
+     "Mudar regras sem explicar."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  }
+ ]
+}

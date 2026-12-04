@@ -1,0 +1,786 @@
+{
+ "id": "en-atividades",
+ "titulo": "Atividades e exercícios",
+ "icone": "fa-pencil",
+ "cor": "#f472b6",
+ "descricao": "Listas graduadas, problemas contextualizados, atividades em grupo, desafios, tarefas de casa, jogos e atividades sem material.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "at-lista",
+   "titulo": "Lista de exercícios graduada",
+   "resumo": "Do básico ao desafio, com gabarito",
+   "nivel": "iniciante",
+   "tags": [
+    "lista de exercícios",
+    "gabarito",
+    "prática"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "qtd",
+     "rotulo": "Quantidade",
+     "tipo": "texto",
+     "placeholder": "Ex.: 12 exercícios"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma lista de exercícios sobre {{tema}} para {{turma}}{{#qtd}} com {{qtd}}{{/qtd}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Três blocos (praticar, aplicar, desafiar), enunciados claros, espaço indicado para resposta e gabarito comentado no fim."
+    },
+    {
+     "parte": "verificacao",
+     "texto": "Resolva cada exercício antes de dar o gabarito e confira as contas."
+    }
+   ],
+   "exemplo": {
+    "tema": "porcentagem",
+    "turma": "7º ano",
+    "qtd": "12 exercícios"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "dica": "Resolva o gabarito você também: a IA erra contas.",
+   "guia": {
+    "quando": "Para prática em aula ou em casa.",
+    "adaptar": [
+     "Indique quais são obrigatórios e quais são desafio.",
+     "Corrija um de cada bloco com a turma."
+    ],
+    "erros": [
+     "Lista só com exercícios repetitivos.",
+     "Gabarito sem conferir."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "at-problemas",
+   "titulo": "Problemas contextualizados",
+   "resumo": "Situações reais que pedem o conteúdo",
+   "nivel": "intermediario",
+   "tags": [
+    "problemas",
+    "contextualização",
+    "resolução de problemas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "contexto",
+     "rotulo": "Contexto dos alunos",
+     "tipo": "texto",
+     "placeholder": "Ex.: cidade agrícola; bairro urbano"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie 8 problemas contextualizados de {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Contexto: {{contexto}}.",
+     "se": "contexto"
+    },
+    {
+     "parte": "formato",
+     "texto": "Situações verossímeis, dados plausíveis, perguntas em etapas, um problema aberto (mais de uma resposta) e um em que falta informação para o aluno identificar. Resolução comentada no fim."
+    }
+   ],
+   "exemplo": {
+    "tema": "proporcionalidade",
+    "turma": "7º ano",
+    "contexto": "cidade agrícola, muitas famílias trabalham na colheita"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Para dar sentido ao conteúdo e treinar interpretação.",
+    "adaptar": [
+     "Use dados da comunidade.",
+     "Peça que criem um problema parecido."
+    ],
+    "erros": [
+     "Contexto só de enfeite.",
+     "Dados irreais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "at-grupo",
+   "titulo": "Atividade em grupo com papéis",
+   "resumo": "Cooperação de verdade",
+   "nivel": "intermediario",
+   "tags": [
+    "trabalho em grupo",
+    "cooperação",
+    "papéis"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "grupos",
+     "rotulo": "Tamanho dos grupos",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4 alunos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma atividade em grupo sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}{{#grupos}}, grupos de {{grupos}}{{/grupos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tarefa que exige todos, papéis rotativos (coordenador, relator, guardião do tempo, verificador), instruções para o aluno, produto do grupo, avaliação individual e do grupo e como o professor circula."
+    }
+   ],
+   "exemplo": {
+    "tema": "biomas brasileiros",
+    "turma": "6º ano",
+    "grupos": "4 alunos"
+   },
+   "guia": {
+    "quando": "Para trabalhos em grupo em que todos participam.",
+    "adaptar": [
+     "Escolha os grupos você.",
+     "Avalie também individualmente."
+    ],
+    "erros": [
+     "Um aluno faz tudo.",
+     "Sem papéis definidos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "at-desafio",
+   "titulo": "Desafios para quem termina antes",
+   "resumo": "Atividades de aprofundamento",
+   "nivel": "iniciante",
+   "tags": [
+    "desafio",
+    "altas habilidades",
+    "aprofundamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie 6 desafios de aprofundamento sobre {{tema}}{{#turma}} para alunos de {{turma}} que terminam antes{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Desafios que pedem pensar mais, não fazer mais do mesmo: criar, explicar, encontrar o erro, generalizar. Instruções autônomas e resposta esperada."
+    }
+   ],
+   "exemplo": {
+    "tema": "números primos",
+    "turma": "6º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/dua",
+    "titulo": "Desenho Universal para a Aprendizagem"
+   },
+   "guia": {
+    "quando": "Para alunos que terminam rápido ou demonstram facilidade.",
+    "adaptar": [
+     "Deixe uma caixa de desafios na sala.",
+     "Varie o tipo."
+    ],
+    "erros": [
+     "Dar mais exercícios iguais como prêmio.",
+     "Desafio sem orientação."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "at-casa",
+   "titulo": "Tarefa de casa que faz sentido",
+   "resumo": "Curta, autônoma e útil",
+   "nivel": "iniciante",
+   "tags": [
+    "tarefa de casa",
+    "dever de casa",
+    "autonomia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo máximo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 20 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma tarefa de casa sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}{{#tempo}} que caiba em {{tempo}}{{/tempo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivo da tarefa, instruções para fazer sem ajuda, 3 a 5 atividades, uma pergunta de reflexão e como será usada na próxima aula. Alternativa para quem não tem internet ou impressora."
+    }
+   ],
+   "exemplo": {
+    "tema": "leitura de gráficos",
+    "turma": "6º ano",
+    "tempo": "20 minutos"
+   },
+   "guia": {
+    "quando": "Para tarefas que reforçam o que foi visto.",
+    "adaptar": [
+     "Use a tarefa na aula seguinte.",
+     "Pense em quem não tem apoio em casa."
+    ],
+    "erros": [
+     "Tarefa longa demais.",
+     "Tarefa que depende dos pais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "at-sem-material",
+   "titulo": "Atividades sem material",
+   "resumo": "Só quadro, voz e corpo",
+   "nivel": "iniciante",
+   "tags": [
+    "sem material",
+    "atividade oral",
+    "escola sem recursos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Sugira 8 atividades sobre {{tema}}{{#turma}} para {{turma}}{{/turma}} que não precisam de material, internet nem cópias."
+    },
+    {
+     "parte": "formato",
+     "texto": "Nome, como fazer em até 5 linhas, tempo e o que observar. Misture oral, movimento, quadro e caderno."
+    }
+   ],
+   "exemplo": {
+    "tema": "adjetivos",
+    "turma": "4º ano"
+   },
+   "guia": {
+    "quando": "Em escolas com poucos recursos ou imprevistos.",
+    "adaptar": [
+     "Tenha uma no bolso para emergências.",
+     "Adapte para a turma."
+    ],
+    "erros": [
+     "Atividade que vira bagunça sem regras claras.",
+     "Só brincadeira, sem objetivo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "at-jogo",
+   "titulo": "Jogo de tabuleiro ou cartas pedagógico",
+   "resumo": "Regras e cartas prontas",
+   "nivel": "intermediario",
+   "tags": [
+    "jogo",
+    "gamificação",
+    "cartas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um jogo de tabuleiro ou cartas sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivo, número de jogadores, materiais (feitos com papel), regras passo a passo, 30 cartas de perguntas ou desafios com respostas e variações para níveis diferentes."
+    }
+   ],
+   "exemplo": {
+    "tema": "frações",
+    "turma": "5º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/quizzes",
+    "titulo": "Quizzes e gamificação que ensinam"
+   },
+   "guia": {
+    "quando": "Para praticar com motivação.",
+    "adaptar": [
+     "Teste o jogo antes.",
+     "Deixe os alunos criarem cartas novas."
+    ],
+    "erros": [
+     "Jogo com regras confusas.",
+     "Sorte demais e pouco conteúdo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2"
+   ]
+  },
+  {
+   "id": "at-interpretacao",
+   "titulo": "Interpretação de texto ou imagem",
+   "resumo": "Perguntas de compreensão em níveis",
+   "nivel": "iniciante",
+   "tags": [
+    "interpretação",
+    "leitura",
+    "compreensão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "texto",
+     "rotulo": "Texto ou descrição da imagem",
+     "tipo": "area",
+     "placeholder": "Cole o texto ou descreva a imagem, charge ou gráfico",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie perguntas de interpretação{{#turma}} para {{turma}}{{/turma}} sobre este material: {{texto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "8 perguntas: 3 de localizar informação, 3 de inferência e 2 de posicionamento crítico, com respostas esperadas e critérios para aceitar respostas pessoais."
+    }
+   ],
+   "exemplo": {
+    "texto": "Charge: um homem segurando um guarda-chuva dentro de casa, com goteiras por todo o teto, enquanto lê um jornal com a manchete 'Obras de infraestrutura concluídas'.",
+    "turma": "9º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/adaptar-textos",
+    "titulo": "Adaptar textos: leitura acessível e dislexia"
+   },
+   "guia": {
+    "quando": "Para trabalhar leitura em qualquer componente.",
+    "adaptar": [
+     "Varie os tipos de texto.",
+     "Discuta as respostas pessoais."
+    ],
+    "erros": [
+     "Só perguntas de copiar do texto.",
+     "Uma única resposta aceita para opinião."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "at-debate",
+   "titulo": "Debate regrado",
+   "resumo": "Tema, papéis, regras e avaliação",
+   "nivel": "intermediario",
+   "tags": [
+    "debate",
+    "argumentação",
+    "oralidade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema do debate",
+     "tipo": "texto",
+     "placeholder": "Ex.: celulares devem ser proibidos na escola?",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize um debate regrado sobre: {{tema}}{{#turma}}, para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Formato (tempos, ordem das falas), papéis (debatedores, mediador, plateia, avaliadores), fontes que os alunos devem pesquisar, roteiro de preparação, regras de respeito e rubrica de argumentação."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Tema apresentado com pelo menos dois lados legítimos; sem atacar pessoas ou grupos."
+    }
+   ],
+   "exemplo": {
+    "tema": "o uso de celulares deve ser proibido na escola?",
+    "turma": "1º ano do Ensino Médio"
+   },
+   "guia": {
+    "quando": "Para desenvolver argumentação e escuta.",
+    "adaptar": [
+     "Sorteie os lados.",
+     "Avalie os argumentos, não a opinião."
+    ],
+    "erros": [
+     "Debate que vira briga.",
+     "Temas que expõem alunos."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "at-saida",
+   "titulo": "Bilhetes de saída",
+   "resumo": "Perguntas rápidas no fim da aula",
+   "nivel": "iniciante",
+   "tags": [
+    "bilhete de saída",
+    "avaliação formativa",
+    "fechamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie 6 bilhetes de saída para uma aula sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Perguntas que respondem em 2 minutos: uma de conteúdo, uma de aplicação, uma de autoavaliação ('o que ainda não entendi'). Diga como analisar as respostas em 5 minutos e o que fazer na próxima aula."
+    }
+   ],
+   "exemplo": {
+    "tema": "verbos no pretérito",
+    "turma": "5º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "No fim de qualquer aula.",
+    "adaptar": [
+     "Separe as respostas em três pilhas.",
+     "Comece a próxima aula pelas dúvidas."
+    ],
+    "erros": [
+     "Recolher e não ler.",
+     "Pergunta longa demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "at-estudo-caso",
+   "titulo": "Estudo de caso",
+   "resumo": "Caso realista para analisar e decidir",
+   "nivel": "avancado",
+   "tags": [
+    "estudo de caso",
+    "ensino superior",
+    "tomada de decisão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "area",
+     "rotulo": "Área ou curso",
+     "tipo": "texto",
+     "placeholder": "Ex.: Administração; Enfermagem; Direito"
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Nível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4º semestre"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um estudo de caso sobre {{tema}}{{#area}} para {{area}}{{/area}}{{#nivel}}, {{nivel}}{{/nivel}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Contexto, personagens fictícios, dados e documentos do caso, dilema central, 5 perguntas de análise, o que uma boa resposta considera e rubrica."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Caso fictício, sem empresas ou pessoas reais identificáveis; normas e dados técnicos: [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "tema": "gestão de estoque em pequena farmácia",
+    "area": "Administração",
+    "nivel": "4º semestre"
+   },
+   "guia": {
+    "quando": "Para aplicar teoria a situações profissionais.",
+    "adaptar": [
+     "Discuta em grupos antes da plenária.",
+     "Traga a decisão real de casos parecidos."
+    ],
+    "erros": [
+     "Caso com resposta óbvia.",
+     "Usar dados de empresa real sem autorização."
+    ]
+   },
+   "etapas": [
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "at-autocorrecao",
+   "titulo": "Atividade com autocorreção",
+   "resumo": "O aluno confere e aprende com o erro",
+   "nivel": "intermediario",
+   "tags": [
+    "autocorreção",
+    "metacognição",
+    "autonomia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma atividade sobre {{tema}}{{#turma}} para {{turma}}{{/turma}} em que o aluno corrige a si mesmo."
+    },
+    {
+     "parte": "formato",
+     "texto": "8 questões, gabarito com explicação de cada erro provável ('se você respondeu X, provavelmente...'), ficha de registro dos erros e próximos passos para cada tipo de erro."
+    }
+   ],
+   "exemplo": {
+    "tema": "concordância verbal",
+    "turma": "1º ano do Ensino Médio"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Para aumentar a autonomia e liberar tempo de correção.",
+    "adaptar": [
+     "Converse sobre os erros mais frequentes.",
+     "Peça a ficha de erros de volta."
+    ],
+    "erros": [
+     "Gabarito sem explicação.",
+     "Usar para nota sem conferir."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  }
+ ]
+}

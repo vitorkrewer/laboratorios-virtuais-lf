@@ -1,0 +1,788 @@
+{
+ "id": "pl-sequencia",
+ "titulo": "Sequências e projetos",
+ "icone": "fa-diagram-project",
+ "cor": "#a78bfa",
+ "descricao": "Sequências didáticas, projetos, aprendizagem baseada em problemas, interdisciplinaridade, feiras e saídas de campo.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "sq-sequencia",
+   "titulo": "Sequência didática",
+   "resumo": "Várias aulas encadeadas com avaliação",
+   "nivel": "intermediario",
+   "tags": [
+    "sequência didática",
+    "planejamento",
+    "bncc"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "aulas",
+     "rotulo": "Número de aulas",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 aulas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como especialista em planejamento didático."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma sequência didática de {{disciplina}} sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}{{#aulas}} em {{aulas}}{{/aulas}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela por aula: objetivo, atividade principal, produção do aluno, avaliação formativa. Depois: diagnóstico inicial, produto final, critérios de avaliação e habilidades da BNCC relacionadas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se citar códigos da BNCC, use o formato oficial e marque [VERIFICAR]: confiro no documento oficial antes de usar."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Língua Portuguesa",
+    "tema": "gênero notícia",
+    "turma": "6º ano",
+    "aulas": "6 aulas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Para conteúdos que pedem várias aulas e um produto final.",
+    "adaptar": [
+     "Comece pelo produto final.",
+     "Ajuste após o diagnóstico."
+    ],
+    "erros": [
+     "Aulas soltas sem progressão.",
+     "Avaliar só no final."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "sq-projeto",
+   "titulo": "Projeto com produto final",
+   "resumo": "Pergunta motriz, etapas e apresentação",
+   "nivel": "intermediario",
+   "tags": [
+    "projeto",
+    "aprendizagem baseada em projetos",
+    "produto final"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: o lixo da escola",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4 semanas"
+    },
+    {
+     "id": "componentes",
+     "rotulo": "Componentes envolvidos",
+     "tipo": "checks",
+     "opcoes": [
+      "Língua Portuguesa",
+      "Matemática",
+      "Ciências",
+      "História",
+      "Geografia",
+      "Arte",
+      "Educação Física",
+      "Inglês"
+     ],
+     "padrao": []
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um projeto sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}{{#duracao}} com duração de {{duracao}}{{/duracao}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Componentes envolvidos: {{componentes|virgula}}.",
+     "se": "componentes"
+    },
+    {
+     "parte": "formato",
+     "texto": "Pergunta motriz, produto final e público, etapas semanais, papéis nos grupos, aprendizagens de cada componente, avaliação do processo e do produto (rubrica) e como apresentar à comunidade."
+    }
+   ],
+   "exemplo": {
+    "tema": "o lixo produzido na escola",
+    "turma": "7º ano",
+    "duracao": "4 semanas",
+    "componentes": [
+     "Ciências",
+     "Matemática",
+     "Língua Portuguesa"
+    ]
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Para dar sentido ao conteúdo com um problema real.",
+    "adaptar": [
+     "Deixe os alunos escolherem parte do caminho.",
+     "Combine os prazos no início."
+    ],
+    "erros": [
+     "Projeto que é só cartaz no fim.",
+     "Sem avaliação do processo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "sq-pbl",
+   "titulo": "Aprendizagem baseada em problemas",
+   "resumo": "Um problema real que guia o estudo",
+   "nivel": "avancado",
+   "tags": [
+    "pbl",
+    "problema",
+    "metodologia ativa"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2º ano do Ensino Médio ou 4º semestre"
+    },
+    {
+     "id": "contexto_local",
+     "rotulo": "Contexto local",
+     "tipo": "texto",
+     "placeholder": "Ex.: bairro com alagamentos frequentes"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um problema para aprendizagem baseada em problemas sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Contexto local: {{contexto_local}}.",
+     "se": "contexto_local"
+    },
+    {
+     "parte": "formato",
+     "texto": "Texto do problema (aberto e realista), o que os alunos precisarão aprender, perguntas-guia, etapas (análise, pesquisa, solução, apresentação), papel do professor tutor e rubrica de avaliação."
+    }
+   ],
+   "exemplo": {
+    "tema": "escoamento de água e impermeabilização do solo",
+    "turma": "2º ano do Ensino Médio",
+    "contexto_local": "bairro com alagamentos frequentes"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/trilhas-aprendizagem",
+    "titulo": "Trilhas de aprendizagem"
+   },
+   "guia": {
+    "quando": "Quando quer que os alunos aprendam o conteúdo para resolver algo.",
+    "adaptar": [
+     "Use problemas da comunidade.",
+     "Defina o que é solução aceitável."
+    ],
+    "erros": [
+     "Problema fechado com uma resposta só.",
+     "Professor que entrega a solução cedo demais."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "sq-interdisciplinar",
+   "titulo": "Projeto interdisciplinar",
+   "resumo": "Juntar componentes num mesmo tema",
+   "nivel": "intermediario",
+   "tags": [
+    "interdisciplinar",
+    "projeto",
+    "integração"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: água",
+     "obrigatorio": true
+    },
+    {
+     "id": "componentes",
+     "rotulo": "Componentes",
+     "tipo": "checks",
+     "opcoes": [
+      "Língua Portuguesa",
+      "Matemática",
+      "Ciências",
+      "História",
+      "Geografia",
+      "Arte",
+      "Educação Física",
+      "Inglês"
+     ],
+     "padrao": [
+      "Ciências",
+      "Geografia",
+      "Matemática"
+     ],
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um projeto interdisciplinar sobre {{tema}} envolvendo {{componentes|virgula}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com a contribuição de cada componente, conteúdos e habilidades, atividades que se conectam, cronograma comum, reuniões de alinhamento entre professores e um produto final integrado."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se citar códigos da BNCC, use o formato oficial e marque [VERIFICAR]: confiro no documento oficial antes de usar."
+    }
+   ],
+   "exemplo": {
+    "tema": "água",
+    "componentes": [
+     "Ciências",
+     "Geografia",
+     "Matemática"
+    ],
+    "turma": "6º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Quando mais de um professor quer trabalhar o mesmo tema.",
+    "adaptar": [
+     "Marque reuniões curtas entre os professores.",
+     "Um produto final comum."
+    ],
+    "erros": [
+     "Cada um fazendo uma coisa sem ligação.",
+     "Cronograma que não cabe no bimestre."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "sq-feira",
+   "titulo": "Feira de ciências ou mostra",
+   "resumo": "Do tema à apresentação",
+   "nivel": "iniciante",
+   "tags": [
+    "feira de ciências",
+    "mostra",
+    "método científico"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "tema_geral",
+     "rotulo": "Tema geral (opcional)",
+     "tipo": "texto",
+     "placeholder": "Ex.: sustentabilidade"
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Prazo",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 semanas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize a participação da turma{{#turma}} {{turma}}{{/turma}} numa feira de ciências{{#tema_geral}} com o tema {{tema_geral}}{{/tema_geral}}{{#prazo}}, com prazo de {{prazo}}{{/prazo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Cronograma por semana, 15 ideias de investigação viáveis para a idade, roteiro do método científico para os grupos, modelo de pôster, critérios de avaliação e dicas de apresentação oral."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Só ideias seguras para a idade, sem fogo, produtos tóxicos ou eletricidade de tomada."
+    }
+   ],
+   "exemplo": {
+    "turma": "8º ano",
+    "tema_geral": "sustentabilidade",
+    "prazo": "6 semanas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Semanas antes de uma feira ou mostra.",
+    "adaptar": [
+     "Aprove os projetos antes de começar.",
+     "Treine as apresentações."
+    ],
+    "erros": [
+     "Projeto que é só maquete.",
+     "Experimentos perigosos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "sq-saida",
+   "titulo": "Saída de campo ou visita",
+   "resumo": "Antes, durante e depois",
+   "nivel": "intermediario",
+   "tags": [
+    "saída de campo",
+    "visita",
+    "estudo do meio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "local",
+     "rotulo": "Local",
+     "tipo": "texto",
+     "placeholder": "Ex.: museu de ciências; feira livre; mata da cidade",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma saída de campo para {{local}}{{#turma}} com a turma {{turma}}{{/turma}}{{#disciplina}}, ligada a {{disciplina}}{{/disciplina}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivos, preparação em sala, roteiro de observação para os alunos, perguntas para fazer no local, cuidados e autorizações, registro (fotos sem rosto de alunos, anotações) e atividade de retorno."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Lembre das autorizações das famílias e das regras da escola para saídas."
+    }
+   ],
+   "exemplo": {
+    "local": "museu de ciências da cidade",
+    "turma": "5º ano",
+    "disciplina": "Ciências"
+   },
+   "guia": {
+    "quando": "Ao planejar visitas e estudos do meio.",
+    "adaptar": [
+     "Visite o local antes, se puder.",
+     "Dê uma tarefa de observação."
+    ],
+    "erros": [
+     "Passeio sem objetivo.",
+     "Esquecer autorizações."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "sq-estacoes",
+   "titulo": "Rotação por estações",
+   "resumo": "Grupos passando por atividades diferentes",
+   "nivel": "intermediario",
+   "tags": [
+    "rotação por estações",
+    "ensino híbrido",
+    "grupos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "estacoes",
+     "rotulo": "Número de estações",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma rotação por estações sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}{{#estacoes}} com {{estacoes}} estações{{/estacoes}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada estação: objetivo, tarefa, material, instrução para o aluno em até 5 linhas e tempo. Inclua uma estação com o professor, uma autônoma, uma colaborativa e uma digital (com alternativa sem internet), mais o fechamento."
+    }
+   ],
+   "exemplo": {
+    "tema": "ciclo da água",
+    "turma": "4º ano",
+    "estacoes": "4"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/trilhas-aprendizagem",
+    "titulo": "Trilhas de aprendizagem"
+   },
+   "guia": {
+    "quando": "Para turmas grandes e níveis diferentes.",
+    "adaptar": [
+     "Use um cronômetro visível.",
+     "Deixe as instruções impressas em cada estação."
+    ],
+    "erros": [
+     "Estações que dependem do professor ao mesmo tempo.",
+     "Tempo curto demais."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "sq-unidade",
+   "titulo": "Unidade didática completa",
+   "resumo": "Bloco de semanas com avaliação",
+   "nivel": "avancado",
+   "tags": [
+    "unidade didática",
+    "planejamento reverso",
+    "backward design"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Unidade",
+     "tipo": "texto",
+     "placeholder": "Ex.: termodinâmica",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "semanas",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5 semanas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje a unidade {{tema}} de {{disciplina}}{{#turma}} para {{turma}}{{/turma}}{{#semanas}} em {{semanas}}{{/semanas}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Grande ideia e pergunta essencial, objetivos, evidências de aprendizagem (planejamento reverso), sequência semanal, avaliações formativas e somativa, recursos e diferenciação."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se citar códigos da BNCC, use o formato oficial e marque [VERIFICAR]: confiro no documento oficial antes de usar."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Física",
+    "tema": "termodinâmica",
+    "turma": "2º ano do Ensino Médio",
+    "semanas": "5 semanas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Para planejar o bimestre por unidades com começo e fim claros.",
+    "adaptar": [
+     "Comece pelas evidências de aprendizagem.",
+     "Revise ao fim de cada semana."
+    ],
+    "erros": [
+     "Lista de conteúdos sem objetivo.",
+     "Prova que não avalia o que foi trabalhado."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "sq-sala-invertida",
+   "titulo": "Sala de aula invertida",
+   "resumo": "O que fazer antes e durante a aula",
+   "nivel": "intermediario",
+   "tags": [
+    "sala invertida",
+    "metodologia ativa",
+    "ensino híbrido"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "material",
+     "rotulo": "Material prévio",
+     "tipo": "texto",
+     "placeholder": "Ex.: vídeo de 8 minutos; texto do livro"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma aula invertida sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Material prévio: {{material}}.",
+     "se": "material"
+    },
+    {
+     "parte": "formato",
+     "texto": "Atividade prévia (com 3 perguntas de verificação), como saber quem fez, atividades em sala que aprofundam (problemas, debate, laboratório), plano para quem não fez a preparação e fechamento."
+    }
+   ],
+   "exemplo": {
+    "tema": "leis de Newton",
+    "turma": "1º ano do Ensino Médio",
+    "material": "vídeo de 8 minutos e leitura do livro, páginas 40 a 45"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/trilhas-aprendizagem",
+    "titulo": "Trilhas de aprendizagem"
+   },
+   "guia": {
+    "quando": "Quando quer usar a aula para praticar, não para expor.",
+    "adaptar": [
+     "Material prévio curto.",
+     "Tenha plano para quem não fez."
+    ],
+    "erros": [
+     "Vídeo longo demais.",
+     "Repetir em sala o que estava no vídeo."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "sq-gincana",
+   "titulo": "Gincana ou jogo pedagógico",
+   "resumo": "Competição saudável com aprendizagem",
+   "nivel": "iniciante",
+   "tags": [
+    "gincana",
+    "jogo",
+    "gamificação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "espaco",
+     "rotulo": "Espaço",
+     "tipo": "texto",
+     "placeholder": "Ex.: sala de aula; quadra"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma gincana pedagógica sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}{{#espaco}} no espaço: {{espaco}}{{/espaco}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Regras, equipes, 6 provas variadas (perguntas, desafio prático, charada, movimento), pontuação que valoriza cooperação, materiais e como incluir quem tem dificuldade."
+    }
+   ],
+   "exemplo": {
+    "tema": "tabuada e cálculo mental",
+    "turma": "4º ano",
+    "espaco": "quadra"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/quizzes",
+    "titulo": "Quizzes e gamificação que ensinam"
+   },
+   "guia": {
+    "quando": "Para revisar com movimento e motivação.",
+    "adaptar": [
+     "Equipes misturadas.",
+     "Termine reconhecendo todas as equipes."
+    ],
+    "erros": [
+     "Competição que humilha quem erra.",
+     "Jogo sem ligação com o conteúdo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2"
+   ]
+  }
+ ]
+}

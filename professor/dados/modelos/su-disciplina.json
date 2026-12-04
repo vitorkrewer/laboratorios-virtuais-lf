@@ -1,0 +1,841 @@
+{
+ "id": "su-disciplina",
+ "titulo": "Ensino superior: disciplina",
+ "icone": "fa-building-columns",
+ "cor": "#60a5fa",
+ "descricao": "Ementa, plano de ensino, aulas, estudos de caso, aprendizagem baseada em problemas, avaliação e feedback na graduação e na pós.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Não cole dados identificáveis de estudantes. Confira normas da instituição e o projeto pedagógico do curso.",
+ "modelos": [
+  {
+   "id": "su-ementa",
+   "titulo": "Ementa e objetivos da disciplina",
+   "resumo": "Ementa enxuta e objetivos verificáveis",
+   "nivel": "intermediario",
+   "tags": [
+    "ementa",
+    "objetivos",
+    "ensino superior"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Bioestatística",
+     "obrigatorio": true
+    },
+    {
+     "id": "curso",
+     "rotulo": "Curso e período",
+     "tipo": "texto",
+     "placeholder": "Ex.: Enfermagem, 3º período",
+     "obrigatorio": true
+    },
+    {
+     "id": "carga",
+     "rotulo": "Carga horária",
+     "tipo": "texto",
+     "placeholder": "Ex.: 60 h"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como docente experiente em desenho curricular no ensino superior."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Escreva a ementa e os objetivos de aprendizagem de {{disciplina}} para {{curso}}{{#carga}}, carga de {{carga}}{{/carga}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Ementa em um parágrafo; 5 a 7 objetivos com verbos observáveis (taxonomia de Bloom revisada); competências do perfil do egresso relacionadas; pré-requisitos sugeridos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Confira o alinhamento com as Diretrizes Curriculares Nacionais do curso e o PPC [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Bioestatística",
+    "curso": "Enfermagem, 3º período",
+    "carga": "60 h"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/plano-bncc",
+    "titulo": "Planos de aula alinhados à BNCC"
+   },
+   "guia": {
+    "quando": "Ao criar ou revisar uma disciplina.",
+    "adaptar": [
+     "Comece pelos objetivos e só depois pelos conteúdos.",
+     "Use o perfil do egresso do PPC."
+    ],
+    "erros": [
+     "Ementa como lista de tópicos sem verbo.",
+     "Objetivos impossíveis de avaliar."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "su-plano",
+   "titulo": "Plano de ensino semestral",
+   "resumo": "Cronograma aula a aula com avaliação",
+   "nivel": "intermediario",
+   "tags": [
+    "plano de ensino",
+    "cronograma",
+    "ensino superior"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Microeconomia I",
+     "obrigatorio": true
+    },
+    {
+     "id": "ementa",
+     "rotulo": "Ementa e objetivos",
+     "tipo": "area",
+     "placeholder": "Cole a ementa",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "encontros",
+     "rotulo": "Número de encontros",
+     "tipo": "texto",
+     "placeholder": "Ex.: 18 encontros de 4 h",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o plano de ensino de {{disciplina}} em {{encontros}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Ementa e objetivos: {{ementa}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela por encontro: tema, objetivo, estratégia, leitura prévia, atividade. Depois: avaliações com pesos e datas, critérios, política de faltas e reposição [CONFIRMAR com o regimento] e bibliografia básica e complementar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente autores, obras, dados ou referências; marque com [VERIFICAR] o que precisar de conferência."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Microeconomia I",
+    "ementa": "Teoria do consumidor, teoria da firma, estruturas de mercado e falhas de mercado. Objetivos: analisar decisões de agentes e avaliar políticas.",
+    "encontros": "18 encontros de 4 h"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Antes do semestre, para publicar no ambiente virtual.",
+    "adaptar": [
+     "Deixe semanas de folga.",
+     "Distribua a avaliação ao longo do semestre."
+    ],
+    "erros": [
+     "Bibliografia inventada.",
+     "Avaliações concentradas no fim."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "su-aula-invertida",
+   "titulo": "Aula invertida no ensino superior",
+   "resumo": "Estudo prévio e encontro ativo",
+   "nivel": "intermediario",
+   "tags": [
+    "sala invertida",
+    "metodologia ativa",
+    "ensino superior"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: equilíbrio de Nash",
+     "obrigatorio": true
+    },
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências"
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração do encontro",
+     "tipo": "texto",
+     "placeholder": "Ex.: 100 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma aula invertida sobre {{tema}}{{#disciplina}} em {{disciplina}}{{/disciplina}}{{#duracao}}, encontro de {{duracao}}{{/duracao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Material prévio (leitura ou vídeo curto) com 3 perguntas de verificação; plano do encontro em blocos de tempo com atividade de aplicação, discussão e síntese; o que fazer com quem não estudou antes."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente autores, obras, dados ou referências; marque com [VERIFICAR] o que precisar de conferência."
+    }
+   ],
+   "exemplo": {
+    "tema": "equilíbrio de Nash",
+    "disciplina": "Teoria dos Jogos",
+    "duracao": "100 minutos"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Para trocar exposição por aplicação no encontro.",
+    "adaptar": [
+     "Material prévio curto.",
+     "Verifique o estudo prévio no início."
+    ],
+    "erros": [
+     "Repetir em aula o que estava no vídeo.",
+     "Material prévio de 50 páginas."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "su-caso",
+   "titulo": "Estudo de caso para a disciplina",
+   "resumo": "Caso realista com perguntas e nota de ensino",
+   "nivel": "intermediario",
+   "tags": [
+    "estudo de caso",
+    "pbl",
+    "ensino superior"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: gestão de crise em hospital",
+     "obrigatorio": true
+    },
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências"
+    },
+    {
+     "id": "area",
+     "rotulo": "Área profissional",
+     "tipo": "texto",
+     "placeholder": "Ex.: administração hospitalar"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um estudo de caso fictício sobre {{tema}}{{#disciplina}} para {{disciplina}}{{/disciplina}}{{#area}}, no contexto de {{area}}{{/area}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Narrativa de 500 a 700 palavras com dilema real, dados de apoio em tabela, 5 perguntas para discussão (da análise à decisão) e nota de ensino para o docente com pontos-chave e possíveis respostas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Pessoas e organizações fictícias. Dados numéricos marcados como [ESTIMATIVA] quando não vierem de fonte."
+    }
+   ],
+   "exemplo": {
+    "tema": "gestão de crise com falta de leitos",
+    "disciplina": "Gestão em Saúde",
+    "area": "administração hospitalar"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Para levar a teoria a uma decisão profissional.",
+    "adaptar": [
+     "Deixe o dilema aberto.",
+     "Use a nota de ensino para conduzir."
+    ],
+    "erros": [
+     "Caso com resposta óbvia.",
+     "Dados irreais sem aviso."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "su-pbl",
+   "titulo": "Problema para ABP (PBL)",
+   "resumo": "Problema mal estruturado e roteiro tutorial",
+   "nivel": "avancado",
+   "tags": [
+    "pbl",
+    "abp",
+    "problema"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: hipertensão na atenção básica",
+     "obrigatorio": true
+    },
+    {
+     "id": "objetivos",
+     "rotulo": "Objetivos de aprendizagem",
+     "tipo": "area",
+     "placeholder": "O que os estudantes devem aprender com o problema",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Elabore um problema para Aprendizagem Baseada em Problemas sobre {{tema}}."
+    },
+    {
+     "parte": "objetivos",
+     "texto": "Objetivos: {{objetivos}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Texto do problema (curto e aberto), questões que se espera que o grupo levante, objetivos ligados a cada questão, roteiro do tutor em sete passos, fontes sugeridas por tipo e critérios de avaliação do grupo e individual."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente autores, obras, dados ou referências; marque com [VERIFICAR] o que precisar de conferência."
+    }
+   ],
+   "exemplo": {
+    "tema": "hipertensão na atenção básica",
+    "objetivos": "compreender fisiopatologia, fatores de risco e o papel da equipe multiprofissional na adesão ao tratamento"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Em cursos que usam ABP ou para uma unidade com problema.",
+    "adaptar": [
+     "Problema sem a resposta no enunciado.",
+     "Ligue cada questão a um objetivo."
+    ],
+    "erros": [
+     "Problema que é só exercício disfarçado.",
+     "Tutor que dá a resposta."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "su-seminario",
+   "titulo": "Seminário que funciona",
+   "resumo": "Roteiro, papéis e avaliação",
+   "nivel": "iniciante",
+   "tags": [
+    "seminário",
+    "apresentação",
+    "rubrica"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: correntes da sociologia clássica",
+     "obrigatorio": true
+    },
+    {
+     "id": "grupos",
+     "rotulo": "Grupos",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6 grupos de 5"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize seminários sobre {{tema}}{{#grupos}} para {{grupos}}{{/grupos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Divisão de subtemas, roteiro obrigatório da apresentação, papéis (apresentador, debatedor, relator), perguntas para a plateia, cronograma e rubrica com avaliação individual e do grupo."
+    }
+   ],
+   "exemplo": {
+    "tema": "correntes da sociologia clássica",
+    "grupos": "6 grupos de 5"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Quando a turma precisa apresentar e debater.",
+    "adaptar": [
+     "Plateia com tarefa.",
+     "Avalie também o indivíduo."
+    ],
+    "erros": [
+     "Leitura de slides.",
+     "Só o grupo que apresenta presta atenção."
+    ]
+   },
+   "etapas": [
+    "superior",
+    "medio"
+   ]
+  },
+  {
+   "id": "su-prova-discursiva",
+   "titulo": "Prova discursiva com padrão de resposta",
+   "resumo": "Questões que pedem análise",
+   "nivel": "intermediario",
+   "tags": [
+    "prova discursiva",
+    "padrão de resposta",
+    "avaliação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: controle de constitucionalidade",
+     "obrigatorio": true
+    },
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências"
+    },
+    {
+     "id": "questoes",
+     "rotulo": "Quantidade de questões",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Elabore {{questoes}} questões discursivas sobre {{tema}}{{#disciplina}} em {{disciplina}}{{/disciplina}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada questão: enunciado contextualizado, comando claro (analise, compare, justifique), padrão de resposta com os elementos esperados, pontuação por elemento e erros comuns."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente autores, obras, dados ou referências; marque com [VERIFICAR] o que precisar de conferência."
+    }
+   ],
+   "exemplo": {
+    "tema": "controle de constitucionalidade",
+    "disciplina": "Direito Constitucional II",
+    "questoes": "4"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Para avaliar raciocínio, não memória.",
+    "adaptar": [
+     "Publique o padrão depois.",
+     "Corrija questão por questão, não prova por prova."
+    ],
+    "erros": [
+     "Comando vago como 'comente'.",
+     "Padrão sem pontuação."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "su-objetivas-enade",
+   "titulo": "Questões objetivas no estilo de exames nacionais",
+   "resumo": "Situação-problema e distratores",
+   "nivel": "intermediario",
+   "tags": [
+    "enade",
+    "múltipla escolha",
+    "distratores"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: farmacocinética",
+     "obrigatorio": true
+    },
+    {
+     "id": "curso",
+     "rotulo": "Curso",
+     "tipo": "texto",
+     "placeholder": "Ex.: Farmácia"
+    },
+    {
+     "id": "questoes",
+     "rotulo": "Quantidade",
+     "tipo": "texto",
+     "placeholder": "Ex.: 5",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Elabore {{questoes}} questões de múltipla escolha sobre {{tema}}{{#curso}} para {{curso}}{{/curso}}, no formato de exames nacionais de avaliação de cursos."
+    },
+    {
+     "parte": "formato",
+     "texto": "Texto-base com situação-problema, enunciado, 5 alternativas com um único gabarito, justificativa da correta e do erro de cada distrator, e a habilidade avaliada."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Questões originais, sem copiar provas anteriores. Não invente autores, obras, dados ou referências; marque com [VERIFICAR] o que precisar de conferência."
+    }
+   ],
+   "exemplo": {
+    "tema": "farmacocinética",
+    "curso": "Farmácia",
+    "questoes": "5"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Para treinar estudantes para avaliações externas.",
+    "adaptar": [
+     "Distratores com erros comuns reais.",
+     "Revise o gabarito."
+    ],
+    "erros": [
+     "Pegadinha de linguagem.",
+     "Duas alternativas corretas."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "su-feedback-trabalhos",
+   "titulo": "Devolutiva de trabalhos escritos",
+   "resumo": "Comentários que ensinam a reescrever",
+   "nivel": "iniciante",
+   "tags": [
+    "feedback",
+    "devolutiva",
+    "escrita acadêmica"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "trecho",
+     "rotulo": "Trecho do trabalho (sem nome)",
+     "tipo": "area",
+     "placeholder": "Cole o trecho ou descreva os problemas",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "criterios",
+     "rotulo": "Critérios",
+     "tipo": "area",
+     "placeholder": "Ex.: argumentação, uso de fontes, normas",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma devolutiva para este trabalho: {{trecho}}"
+    },
+    {
+     "parte": "contexto",
+     "texto": "Critérios: {{criterios}}",
+     "se": "criterios"
+    },
+    {
+     "parte": "formato",
+     "texto": "Um ponto forte específico, até três prioridades de melhoria com exemplo do próprio texto e sugestão de reescrita, e uma pergunta para o estudante pensar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "A nota é decisão do docente; a devolutiva não atribui nota."
+    }
+   ],
+   "exemplo": {
+    "trecho": "A pesquisa mostra que as redes sociais prejudicam os jovens. Isso é um fato. Muitos autores falam disso e por isso é verdade.",
+    "criterios": "argumentação, uso de fontes, normas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "guia": {
+    "quando": "Ao devolver trabalhos com possibilidade de reescrita.",
+    "adaptar": [
+     "Priorize poucos pontos.",
+     "Mostre um exemplo de reescrita."
+    ],
+    "erros": [
+     "Comentar todos os erros.",
+     "Elogio genérico."
+    ]
+   },
+   "etapas": [
+    "superior",
+    "medio"
+   ]
+  },
+  {
+   "id": "su-rubrica-projeto",
+   "titulo": "Rubrica de projeto ou relatório",
+   "resumo": "Critérios e níveis descritos",
+   "nivel": "intermediario",
+   "tags": [
+    "rubrica",
+    "relatório",
+    "avaliação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "trabalho",
+     "rotulo": "Trabalho",
+     "tipo": "texto",
+     "placeholder": "Ex.: relatório de estágio",
+     "obrigatorio": true
+    },
+    {
+     "id": "objetivos",
+     "rotulo": "O que deve ser demonstrado",
+     "tipo": "area",
+     "placeholder": "Ex.: análise crítica, base teórica, proposta de intervenção",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma rubrica analítica para {{trabalho}}."
+    },
+    {
+     "parte": "objetivos",
+     "texto": "O trabalho deve demonstrar: {{objetivos}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com 4 a 6 critérios, 4 níveis descritos em comportamento observável, pesos e versão resumida para os estudantes."
+    }
+   ],
+   "exemplo": {
+    "trabalho": "relatório de estágio",
+    "objetivos": "análise crítica da prática, base teórica, proposta de intervenção, escrita acadêmica"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rubricas",
+    "titulo": "Rubricas e correção com feedback"
+   },
+   "dica": "O livro Professor + IA tem um montador de rubricas.",
+   "guia": {
+    "quando": "Antes de pedir o trabalho, para entregar junto com a proposta.",
+    "adaptar": [
+     "Mostre a rubrica com antecedência.",
+     "Teste com um trabalho antigo."
+    ],
+    "erros": [
+     "Níveis como 'bom' e 'ótimo' sem descrição.",
+     "Critérios demais."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "su-monitoria",
+   "titulo": "Plano de monitoria",
+   "resumo": "Atividades do monitor e acompanhamento",
+   "nivel": "iniciante",
+   "tags": [
+    "monitoria",
+    "apoio",
+    "ensino superior"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Cálculo I",
+     "obrigatorio": true
+    },
+    {
+     "id": "dificuldades",
+     "rotulo": "Dificuldades da turma",
+     "tipo": "area",
+     "placeholder": "Ex.: limites, notação, organização do estudo",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de monitoria para {{disciplina}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Dificuldades observadas: {{dificuldades}}",
+     "se": "dificuldades"
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivos da monitoria, atividades semanais do monitor, roteiro de atendimento, lista de exercícios por tema, registro de frequência e como o docente acompanha."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Cálculo I",
+    "dificuldades": "limites, notação, organização do estudo"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/trilhas-aprendizagem",
+    "titulo": "Trilhas de aprendizagem"
+   },
+   "guia": {
+    "quando": "No início do semestre, com o monitor.",
+    "adaptar": [
+     "Defina o que o monitor não faz.",
+     "Acompanhe os temas mais procurados."
+    ],
+    "erros": [
+     "Monitor que resolve a lista pelo estudante.",
+     "Monitoria sem registro."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "su-evasao",
+   "titulo": "Estudantes em risco de evasão",
+   "resumo": "Sinais, contato e plano de apoio",
+   "nivel": "intermediario",
+   "tags": [
+    "evasão",
+    "permanência",
+    "acompanhamento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Situação da turma (sem nomes)",
+     "tipo": "area",
+     "placeholder": "Ex.: 8 estudantes com 3 faltas seguidas e sem entregar a atividade 2",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha um plano de acompanhamento para esta situação: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Sinais a observar, mensagem de contato acolhedora, conversa em 5 perguntas, apoios institucionais a indicar [VERIFICAR quais existem], ajustes possíveis de prazo e registro do acompanhamento."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Respeite a privacidade; nada de exposição na turma."
+    }
+   ],
+   "exemplo": {
+    "situacao": "8 estudantes com 3 faltas seguidas e sem entregar a atividade 2 em uma turma noturna"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rotina",
+    "titulo": "Sua rotina com IA: kit, tempo ganho e mitos"
+   },
+   "guia": {
+    "quando": "Ao notar faltas e atrasos acumulados.",
+    "adaptar": [
+     "Contato cedo.",
+     "Encaminhe para os serviços da instituição."
+    ],
+    "erros": [
+     "Esperar a reprovação.",
+     "Mensagem de cobrança."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  }
+ ]
+}

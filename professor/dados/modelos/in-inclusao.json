@@ -1,0 +1,860 @@
+{
+ "id": "in-inclusao",
+ "titulo": "Inclusão e DUA",
+ "icone": "fa-universal-access",
+ "cor": "#818cf8",
+ "descricao": "Desenho Universal para a Aprendizagem, adaptações para TEA, TDAH, dislexia, deficiência visual e auditiva, altas habilidades, PEI e trabalho com o AEE.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Nada de nomes, laudos ou dados de saúde de alunos nos prompts. Adaptações e PEI são decisões da equipe escolar com a família.",
+ "modelos": [
+  {
+   "id": "ic-dua",
+   "titulo": "Planejar com o DUA",
+   "resumo": "Múltiplas formas de engajar, representar e expressar",
+   "nivel": "intermediario",
+   "tags": [
+    "dua",
+    "inclusão",
+    "acessibilidade"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "aula",
+     "rotulo": "Aula ou atividade",
+     "tipo": "area",
+     "placeholder": "Descreva a aula que quer tornar acessível",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 32 alunos, perfis variados"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como especialista em Desenho Universal para a Aprendizagem."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Replaneje esta aula pelo DUA{{#turma}} para {{turma}}{{/turma}}: {{aula}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com os três princípios (engajamento, representação, ação e expressão), barreiras previstas, opções oferecidas a todos e materiais. Termine com o plano revisado."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "aula": "Leitura individual de um texto de duas páginas sobre biomas e resposta escrita a 5 perguntas.",
+    "turma": "6º ano, 32 alunos, perfis variados de leitura e atenção"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/dua",
+    "titulo": "Desenho Universal para a Aprendizagem"
+   },
+   "dica": "O livro Educação inclusiva tem um planejador DUA.",
+   "guia": {
+    "quando": "No planejamento de qualquer aula, antes de pensar em adaptações individuais.",
+    "adaptar": [
+     "Ofereça as opções a todos.",
+     "Comece por uma barreira de cada vez."
+    ],
+    "erros": [
+     "DUA como lista de adaptações para um aluno.",
+     "Opções demais que confundem."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ic-tea",
+   "titulo": "Atividade acessível para estudantes autistas",
+   "resumo": "Previsibilidade, clareza e interesses",
+   "nivel": "intermediario",
+   "tags": [
+    "autismo",
+    "tea",
+    "adaptação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "atividade",
+     "rotulo": "Atividade original",
+     "tipo": "area",
+     "placeholder": "Descreva a atividade",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "necessidades",
+     "rotulo": "Necessidades observadas (sem nome)",
+     "tipo": "area",
+     "placeholder": "Ex.: precisa de instruções visuais; sensível a barulho; gosta de trens",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Adapte esta atividade considerando estas necessidades observadas: {{necessidades}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Atividade: {{atividade}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Versão adaptada com instruções em passos curtos e numerados, apoio visual descrito, sinal de início e fim, opção de pausa, uso do interesse do estudante quando fizer sentido, e o que observar. Mantenha o objetivo de aprendizagem."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "atividade": "Produção de um texto em grupo sobre uma notícia da semana, com apresentação oral no fim.",
+    "necessidades": "precisa de instruções visuais e antecipação das mudanças; incomoda-se com barulho; tem muito interesse por trens"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/adaptar-atividades",
+    "titulo": "Atividades e avaliações adaptadas: TDAH e TEA"
+   },
+   "guia": {
+    "quando": "Para estudantes autistas ou que precisam de previsibilidade.",
+    "adaptar": [
+     "Antecipe a rotina da aula.",
+     "Combine com o AEE."
+    ],
+    "erros": [
+     "Tirar o conteúdo e deixar só a atividade lúdica.",
+     "Generalizar: cada estudante é único."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "ic-tdah",
+   "titulo": "Atividade para atenção e agitação",
+   "resumo": "Blocos curtos, movimento e organização",
+   "nivel": "intermediario",
+   "tags": [
+    "tdah",
+    "atenção",
+    "adaptação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "atividade",
+     "rotulo": "Atividade original",
+     "tipo": "area",
+     "placeholder": "Descreva a atividade",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "necessidades",
+     "rotulo": "Necessidades observadas (sem nome)",
+     "tipo": "area",
+     "placeholder": "Ex.: perde o foco após 10 minutos; esquece etapas",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Adapte esta atividade para estas necessidades observadas: {{necessidades}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Atividade: {{atividade}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Atividade dividida em blocos curtos com checklist, momentos de movimento, apoios de organização (cronômetro visual, cores), retorno rápido do professor e estratégia para retomar o foco sem expor o aluno."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "atividade": "Lista de 15 exercícios de equações para resolver em 40 minutos.",
+    "necessidades": "perde o foco depois de uns 10 minutos; esquece etapas; levanta muito"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/desatencao",
+    "titulo": "Desatenção e agitação na sala"
+   },
+   "guia": {
+    "quando": "Para alunos com dificuldade de atenção ou muita agitação.",
+    "adaptar": [
+     "Combine sinais discretos.",
+     "Valorize o que foi feito, não só o que falta."
+    ],
+    "erros": [
+     "Mandar para fora da sala.",
+     "Reduzir conteúdo sem necessidade."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "ic-dislexia",
+   "titulo": "Material para estudantes com dislexia",
+   "resumo": "Leitura acessível e outras formas de responder",
+   "nivel": "intermediario",
+   "tags": [
+    "dislexia",
+    "leitura acessível",
+    "adaptação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "material",
+     "rotulo": "Material original",
+     "tipo": "area",
+     "placeholder": "Cole o texto ou a atividade",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Adapte este material para estudantes com dificuldades de leitura como a dislexia{{#turma}}, em {{turma}}{{/turma}}: {{material}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Texto com frases curtas, parágrafos curtos e palavras-chave destacadas, orientações de formatação (fonte sem serifa, tamanho, espaçamento), versão para ouvir, opções de resposta oral ou com esquema e o que manter igual para não reduzir o conteúdo."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "material": "Leia o texto sobre a Revolução Industrial e responda por escrito: 1) Quais foram as principais mudanças no trabalho? 2) Como era a vida nas cidades industriais?",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/adaptar-textos",
+    "titulo": "Adaptar textos: leitura acessível e dislexia"
+   },
+   "dica": "O livro Professor + IA tem um adaptador de texto com perfis.",
+   "guia": {
+    "quando": "Para estudantes com dificuldades persistentes de leitura.",
+    "adaptar": [
+     "Ofereça áudio a todos.",
+     "Avalie o conteúdo, não a ortografia, quando o objetivo for outro."
+    ],
+    "erros": [
+     "Infantilizar o texto.",
+     "Expor a dificuldade do aluno."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ic-visual",
+   "titulo": "Acessibilidade para deficiência visual",
+   "resumo": "Descrições, materiais táteis e leitores de tela",
+   "nivel": "avancado",
+   "tags": [
+    "deficiência visual",
+    "audiodescrição",
+    "material tátil"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "material",
+     "rotulo": "Material ou aula",
+     "tipo": "area",
+     "placeholder": "Descreva o material, com imagens e gráficos",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "nivel",
+     "rotulo": "Situação",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "baixa",
+       "rotulo": "baixa visão",
+       "valor": "estudante com baixa visão"
+      },
+      {
+       "id": "cego",
+       "rotulo": "cegueira",
+       "valor": "estudante cego que usa leitor de tela e materiais táteis"
+      }
+     ],
+     "padrao": "baixa"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Torne este material acessível para {{nivel}}: {{material}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Descrição de cada imagem e gráfico (audiodescrição), adaptações de formatação, sugestões de material tátil com itens baratos, como apresentar na aula e o que combinar com o AEE e com o estudante."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "material": "Aula de Geografia com mapa do Brasil dividido por regiões e um gráfico de barras da população de cada região.",
+    "nivel": "cego"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/dua",
+    "titulo": "Desenho Universal para a Aprendizagem"
+   },
+   "guia": {
+    "quando": "Para estudantes cegos ou com baixa visão.",
+    "adaptar": [
+     "Pergunte ao estudante o que funciona para ele.",
+     "Teste o material antes."
+    ],
+    "erros": [
+     "Descrição vaga como 'gráfico ilustrativo'.",
+     "Material que chega depois da aula."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ic-auditiva",
+   "titulo": "Acessibilidade para estudantes surdos",
+   "resumo": "Visualidade, Libras e intérprete",
+   "nivel": "avancado",
+   "tags": [
+    "surdez",
+    "libras",
+    "intérprete"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "aula",
+     "rotulo": "Aula",
+     "tipo": "area",
+     "placeholder": "Descreva a aula",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "contexto",
+     "rotulo": "Contexto",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "interprete",
+       "rotulo": "com intérprete",
+       "valor": "há intérprete de Libras na sala"
+      },
+      {
+       "id": "sem",
+       "rotulo": "sem intérprete",
+       "valor": "não há intérprete de Libras na sala"
+      }
+     ],
+     "padrao": "interprete"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Adapte esta aula para estudantes surdos usuários de Libras; {{contexto}}: {{aula}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Recursos visuais, organização da sala, como trabalhar com o intérprete (antecipar material, ritmo, posicionamento), português como segunda língua nos textos e nas avaliações, e combinados com o AEE."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "aula": "Aula expositiva de História sobre a Era Vargas, com vídeo narrado e debate.",
+    "contexto": "interprete"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/dua",
+    "titulo": "Desenho Universal para a Aprendizagem"
+   },
+   "guia": {
+    "quando": "Em turmas com estudantes surdos.",
+    "adaptar": [
+     "Envie o material ao intérprete antes.",
+     "Legendas em todos os vídeos."
+    ],
+    "erros": [
+     "Falar de costas para a turma.",
+     "Avaliar a escrita do português como se fosse primeira língua."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ic-altas",
+   "titulo": "Enriquecimento para altas habilidades",
+   "resumo": "Aprofundar sem só dar mais tarefa",
+   "nivel": "intermediario",
+   "tags": [
+    "altas habilidades",
+    "superdotação",
+    "enriquecimento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "perfil",
+     "rotulo": "Interesses e facilidades observadas (sem nome)",
+     "tipo": "area",
+     "placeholder": "Ex.: resolve rápido; se interessa por astronomia",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha um enriquecimento curricular sobre {{tema}} para um estudante com este perfil: {{perfil}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Projeto de aprofundamento, perguntas desafiadoras, conexões com outras áreas, mentoria possível, como apresentar o resultado e como manter o estudante integrado à turma."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "tema": "proporcionalidade",
+    "perfil": "resolve as atividades muito rápido; se interessa por astronomia e programação"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/dua",
+    "titulo": "Desenho Universal para a Aprendizagem"
+   },
+   "guia": {
+    "quando": "Para estudantes que precisam de mais desafio.",
+    "adaptar": [
+     "Ouça os interesses do estudante.",
+     "Converse com o AEE."
+    ],
+    "erros": [
+     "Dar mais exercícios iguais.",
+     "Isolar o estudante da turma."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "ic-pei",
+   "titulo": "Rascunho de PEI",
+   "resumo": "Metas observáveis, estratégias e acompanhamento",
+   "nivel": "avancado",
+   "tags": [
+    "pei",
+    "plano individualizado",
+    "educação especial"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "estudo",
+     "rotulo": "Resumo do estudo de caso (sem nome)",
+     "tipo": "area",
+     "placeholder": "Ex.: potencialidades, barreiras observadas, apoios já usados",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "periodo",
+     "rotulo": "Período do plano",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1º semestre"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como especialista em educação especial na perspectiva inclusiva."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Monte um rascunho de Plano Educacional Individualizado a partir deste estudo de caso: {{estudo}}.{{#turma}} Turma: {{turma}}.{{/turma}}{{#periodo}} Período: {{periodo}}.{{/periodo}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Potencialidades, barreiras, metas observáveis e mensuráveis por área (com prazo), estratégias e recursos, responsáveis, adaptações na avaliação, forma de acompanhamento e datas de revisão com a família."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família. Confira o conteúdo mínimo exigido pelas normas vigentes da sua rede [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "estudo": "Potencialidades: boa memória visual, gosta de desenhar, colabora com colegas. Barreiras: leitura de textos longos, organização das tarefas, ansiedade em avaliações. Apoios já usados: textos curtos, tempo extra.",
+    "turma": "5º ano",
+    "periodo": "1º semestre"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/pei-estrutura",
+    "titulo": "Estruturar o PEI"
+   },
+   "dica": "O livro Educação inclusiva tem um montador de PEI que confere o conteúdo mínimo.",
+   "guia": {
+    "quando": "Depois do estudo de caso, com a equipe.",
+    "adaptar": [
+     "Escreva metas que dá para observar.",
+     "Revise com a família."
+    ],
+    "erros": [
+     "Metas vagas como 'melhorar a leitura'.",
+     "PEI feito só pelo professor."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "ic-metas",
+   "titulo": "Metas observáveis para o PEI",
+   "resumo": "Transformar desejos vagos em metas",
+   "nivel": "intermediario",
+   "tags": [
+    "metas",
+    "pei",
+    "smart"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "metas",
+     "rotulo": "Metas atuais",
+     "tipo": "area",
+     "placeholder": "Ex.: melhorar a atenção; ler melhor",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Reescreva estas metas como metas observáveis e mensuráveis: {{metas}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada meta: quem, o quê (comportamento observável), em que condição, critério de sucesso, prazo e como registrar. Indique metas intermediárias."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "metas": "melhorar a atenção nas aulas; ler melhor; ter mais autonomia"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/pei-estrutura",
+    "titulo": "Estruturar o PEI"
+   },
+   "guia": {
+    "quando": "Ao escrever ou revisar um PEI.",
+    "adaptar": [
+     "Uma meta por área.",
+     "Defina como vai medir."
+    ],
+    "erros": [
+     "Metas impossíveis de observar.",
+     "Prazo indefinido."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "ic-aee",
+   "titulo": "Parceria com o AEE",
+   "resumo": "Planejar junto com o atendimento especializado",
+   "nivel": "intermediario",
+   "tags": [
+    "aee",
+    "parceria",
+    "educação especial"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Situação (sem nome)",
+     "tipo": "area",
+     "placeholder": "Ex.: estudante com baixa visão no 7º ano; quero alinhar materiais",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a preparar uma reunião com o professor do AEE sobre: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Pauta, informações que levo (observações de sala), perguntas para o AEE, decisões a tomar, como dividir responsabilidades e um modelo de registro da reunião."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "situacao": "estudante com baixa visão no 7º ano; quero alinhar materiais ampliados e a forma de avaliar"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/inclusao-hoje",
+    "titulo": "Inclusão hoje: o que a política nacional pede da escola"
+   },
+   "guia": {
+    "quando": "Para alinhar o trabalho da sala comum com o AEE.",
+    "adaptar": [
+     "Leve observações concretas.",
+     "Registre os combinados."
+    ],
+    "erros": [
+     "Delegar a inclusão só ao AEE.",
+     "Reunião sem registro."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "ic-sala-heterogenea",
+   "titulo": "Uma aula para níveis diferentes",
+   "resumo": "Mesma aula, apoios e desafios",
+   "nivel": "intermediario",
+   "tags": [
+    "heterogeneidade",
+    "diferenciação",
+    "camadas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "niveis",
+     "rotulo": "Como a turma está",
+     "tipo": "area",
+     "placeholder": "Ex.: um terço não lê com autonomia; um terço no esperado; um terço avançado",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma aula sobre {{tema}} para uma turma com estes níveis: {{niveis}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivo comum, atividade em camadas (base, intermediária, desafio), apoios (banco de palavras, exemplos resolvidos, áudio), como agrupar e como avaliar todos pelo mesmo objetivo."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "tema": "leitura de mapas",
+    "niveis": "um terço não lê com autonomia; um terço no esperado; um terço avançado"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/dua",
+    "titulo": "Desenho Universal para a Aprendizagem"
+   },
+   "guia": {
+    "quando": "Para turmas muito heterogêneas.",
+    "adaptar": [
+     "Deixe o aluno escolher a camada às vezes.",
+     "Avalie o mesmo objetivo."
+    ],
+    "erros": [
+     "Três aulas diferentes ao mesmo tempo.",
+     "Rotular grupos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ic-avaliacao",
+   "titulo": "Avaliação acessível",
+   "resumo": "Diferentes formas de mostrar o que aprendeu",
+   "nivel": "intermediario",
+   "tags": [
+    "avaliação acessível",
+    "inclusão",
+    "formas de expressão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "barreiras",
+     "rotulo": "Barreiras observadas",
+     "tipo": "area",
+     "placeholder": "Ex.: escrita lenta; ansiedade; leitura",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha formas acessíveis de avaliar {{tema}} considerando estas barreiras: {{barreiras}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "4 formatos alternativos (oral, visual, prático, digital) que avaliam o mesmo objetivo, critérios comuns, adaptações de aplicação (tempo, ambiente, leitura) e como registrar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "tema": "ciclo da água",
+    "barreiras": "escrita lenta, ansiedade em provas, dificuldade de leitura"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/adaptar-atividades",
+    "titulo": "Atividades e avaliações adaptadas: TDAH e TEA"
+   },
+   "guia": {
+    "quando": "Quando a prova escrita é a barreira.",
+    "adaptar": [
+     "Use os mesmos critérios.",
+     "Ofereça escolha quando possível."
+    ],
+    "erros": [
+     "Avaliação mais fácil em vez de acessível.",
+     "Adaptar sem combinar com a equipe."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  }
+ ]
+}

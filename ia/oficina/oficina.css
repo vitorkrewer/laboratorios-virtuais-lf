@@ -31,6 +31,7 @@
 .gp-field .help { font-size: .74rem; color: var(--faint); line-height: 1.4; }
 .gp-field input[type=text], .gp-field textarea, .gp-field select { width: 100%; padding: 9px 11px; color: var(--text); background: var(--bg2); border: 1px solid var(--line2); border-radius: 10px; font: 500 .88rem/1.5 var(--sans); transition: border-color .15s; }
 .gp-field textarea { min-height: 84px; resize: vertical; }
+.gp-field textarea.gp-grow { min-height: 0; height: auto; resize: none; overflow-y: auto; overflow-wrap: anywhere; }
 .gp-field input:focus, .gp-field textarea:focus, .gp-field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(129,140,248,.18); }
 .gp-field input::placeholder, .gp-field textarea::placeholder { color: var(--slate3); }
 .gp-seg { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -370,7 +371,7 @@ a.fr-tchip:hover { text-decoration: none; background: color-mix(in srgb, var(--c
 .mp-modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgba(2, 6, 23, .62); }
 .mp-modal[hidden] { display: none; }
 .mp-lock { overflow: hidden; }
-.mp-dlg { width: min(680px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 20px 22px; background: var(--bg2); border: 1px solid var(--line2); border-radius: 18px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.6); }
+.mp-dlg { width: min(860px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 20px 22px; background: var(--bg2); border: 1px solid var(--line2); border-radius: 18px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.6); }
 .mp-dh { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .mp-dh h2 { margin: 0; font-family: var(--head); font-size: 1.25rem; }
 .mp-x { width: 36px; height: 36px; flex: none; display: grid; place-items: center; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
@@ -379,9 +380,9 @@ a.fr-tchip:hover { text-decoration: none; background: color-mix(in srgb, var(--c
 .mp-fields { display: grid; gap: 10px; }
 .mp-f { display: grid; gap: 5px; }
 .mp-f span { font-size: .8rem; font-weight: 700; color: var(--text2); }
-.mp-f input, .mp-f textarea { width: 100%; padding: 10px 12px; font: 500 .9rem var(--sans); color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: 10px; resize: vertical; }
+.mp-f input, .mp-f textarea { width: 100%; min-height: 48px; padding: 10px 12px; font: 500 .92rem/1.5 var(--sans); overflow-wrap: anywhere; color: var(--text); background: var(--card); border: 1px solid var(--line2); border-radius: 10px; resize: vertical; }
 .mp-f input:focus, .mp-f textarea:focus { outline: none; border-color: var(--accent); }
-.mp-prev { margin-top: 14px; padding: 12px 14px; font-family: var(--mono); font-size: .82rem; line-height: 1.6; color: var(--text); background: var(--card); border: 1px dashed var(--line2); border-radius: 12px; white-space: pre-wrap; }
+.mp-prev { margin-top: 14px; padding: 12px 14px; font-family: var(--mono); font-size: .82rem; line-height: 1.6; color: var(--text); background: var(--card); border: 1px dashed var(--line2); border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .mp-dact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 @media (max-width: 560px) { .mp-grid { grid-template-columns: 1fr; } .mp-dlg { padding: 16px; } .mp-secs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; } .mp-secs .bl-chip { flex: none; } }
 
@@ -527,3 +528,21 @@ a.fr-tchip:hover { text-decoration: none; background: color-mix(in srgb, var(--c
 .pr-me b { font-family: var(--head); font-size: .98rem; }
 .pr-me span { font-size: .82rem; color: var(--text2); line-height: 1.45; }
 .pr-me + .pr-cta { margin-top: 0; }
+
+/* ---------- Etapas de ensino (Laboratório do Professor) ---------- */
+.bl-et { font-size: .72rem; font-weight: 700; color: var(--muted); }
+.bl-mmeta .bl-et { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; color: var(--text2); background: var(--card); border: 1px solid var(--line); border-radius: 99px; }
+.bl-mmeta .bl-et i { color: var(--accent); }
+.bl-etapas { margin-bottom: 10px; }
+
+/* ---------- Ferramentas de IA do Laboratório do Professor ---------- */
+.pfr-tool { scroll-margin-top: 90px; padding-top: 28px; border-top: 1px solid var(--line); }
+.pf-h { font-family: var(--head); font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 6px 0 10px; }
+.pf-gap { margin-top: 14px; }
+.pf-sub { margin: 24px 0 6px; font-family: var(--head); font-size: 1.1rem; }
+.pf-prompts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 10px; }
+.pf-prompt { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.pf-ph { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pf-ph b { color: var(--hi); font-size: .92rem; }
+.pf-prompt p { margin: 0; font: .84rem/1.55 var(--mono); color: var(--text2); }
+.pf-fontes { max-width: 900px; }

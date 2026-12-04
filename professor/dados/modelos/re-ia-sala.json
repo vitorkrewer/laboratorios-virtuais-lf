@@ -1,0 +1,665 @@
+{
+ "id": "re-ia-sala",
+ "titulo": "IA em sala com os alunos",
+ "icone": "fa-robot",
+ "cor": "#22d3ee",
+ "descricao": "Atividades de letramento em IA, uso crítico, verificação, autoria, política da turma e combinados para trabalhos com IA.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Confira a idade mínima de cada ferramenta e a política da escola antes de propor uso direto pelos alunos.",
+ "modelos": [
+  {
+   "id": "ia-letramento",
+   "titulo": "Aula de letramento em IA",
+   "resumo": "O que é, como funciona e limites",
+   "nivel": "iniciante",
+   "tags": [
+    "letramento em ia",
+    "cidadania digital",
+    "ia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2 aulas de 50 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma aula de introdução à inteligência artificial para {{turma}}{{#tempo}}, em {{tempo}}{{/tempo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivos, atividade desplugada (sem computador) para entender previsão de padrões, demonstração conduzida pelo professor, discussão sobre erros e vieses, e combinados de uso."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Respeite a idade mínima e os termos de cada ferramenta e as regras da escola. Com crianças, a interação com a IA deve ser feita pelo professor."
+    }
+   ],
+   "exemplo": {
+    "turma": "7º ano",
+    "tempo": "2 aulas de 50 minutos"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/ia-escola",
+    "titulo": "O que a IA faz (e não faz) pelo professor"
+   },
+   "guia": {
+    "quando": "Antes de qualquer uso de IA pela turma.",
+    "adaptar": [
+     "Comece sem tela.",
+     "Mostre um erro da IA."
+    ],
+    "erros": [
+     "Tratar a IA como fonte confiável.",
+     "Uso direto por crianças pequenas."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ia-verificar",
+   "titulo": "Checar o que a IA disse",
+   "resumo": "Atividade de verificação de informação",
+   "nivel": "intermediario",
+   "tags": [
+    "verificação",
+    "checagem",
+    "pensamento crítico"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "resposta",
+     "rotulo": "Resposta da IA para analisar",
+     "tipo": "area",
+     "placeholder": "Cole uma resposta gerada (pode conter erros)",
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma atividade em que os alunos verificam afirmações de uma IA sobre {{tema}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Resposta a analisar: {{resposta}}",
+     "se": "resposta"
+    },
+    {
+     "parte": "formato",
+     "texto": "Roteiro: separar afirmações, classificar (fato, opinião, número), buscar em duas fontes confiáveis, registrar o que estava certo, errado ou impreciso. Inclua uma tabela para os alunos preencherem e critérios de fonte confiável."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Respeite a idade mínima e os termos de cada ferramenta e as regras da escola. Com crianças, a interação com a IA deve ser feita pelo professor."
+    }
+   ],
+   "exemplo": {
+    "tema": "o sistema solar"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/ia-escola",
+    "titulo": "O que a IA faz (e não faz) pelo professor"
+   },
+   "guia": {
+    "quando": "Para formar leitores críticos de IA.",
+    "adaptar": [
+     "Use uma resposta com um erro plantado.",
+     "Discuta por que a IA errou."
+    ],
+    "erros": [
+     "Checar na própria IA.",
+     "Uma única fonte."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ia-politica",
+   "titulo": "Política de IA da turma",
+   "resumo": "O que pode, o que não pode e como declarar",
+   "nivel": "intermediario",
+   "tags": [
+    "política de ia",
+    "integridade",
+    "autoria"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva uma política de uso de IA para {{turma}}{{#disciplina}} em {{disciplina}}{{/disciplina}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Níveis de uso por tipo de atividade (proibido, permitido com declaração, incentivado), exemplos concretos, modelo de declaração de uso, consequências educativas e versão em linguagem dos alunos."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Respeite a idade mínima e os termos de cada ferramenta e as regras da escola. Com crianças, a interação com a IA deve ser feita pelo professor."
+    }
+   ],
+   "exemplo": {
+    "turma": "1ª série do Ensino Médio",
+    "disciplina": "Língua Portuguesa"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/cuidados",
+    "titulo": "Dados dos alunos, autoria e conferência"
+   },
+   "guia": {
+    "quando": "No início do ano ou do semestre.",
+    "adaptar": [
+     "Construa com a turma.",
+     "Revise após o primeiro trabalho."
+    ],
+    "erros": [
+     "Proibição total sem conversa.",
+     "Regras diferentes a cada atividade."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ia-declaracao",
+   "titulo": "Declaração de uso de IA nos trabalhos",
+   "resumo": "Formulário curto de transparência",
+   "nivel": "iniciante",
+   "tags": [
+    "declaração",
+    "transparência",
+    "autoria"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "trabalho",
+     "rotulo": "Trabalho",
+     "tipo": "texto",
+     "placeholder": "Ex.: redação argumentativa",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma declaração de uso de IA para os alunos preencherem ao entregar {{trabalho}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Perguntas: usou ou não; qual ferramenta; para quê; o que pediu; o que aproveitou e o que mudou; o que aprendeu. Inclua exemplo preenchido e orientação ao professor sobre como usar a declaração sem punir quem declara."
+    }
+   ],
+   "exemplo": {
+    "trabalho": "redação argumentativa"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/cuidados",
+    "titulo": "Dados dos alunos, autoria e conferência"
+   },
+   "guia": {
+    "quando": "Quando a IA é permitida em parte do trabalho.",
+    "adaptar": [
+     "Valorize a honestidade.",
+     "Peça o histórico quando fizer sentido."
+    ],
+    "erros": [
+     "Punir quem declarou.",
+     "Declaração sem pergunta sobre o que aprendeu."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ia-tutor",
+   "titulo": "IA como tutor que não dá a resposta",
+   "resumo": "Prompt para os alunos estudarem",
+   "nivel": "intermediario",
+   "tags": [
+    "tutor",
+    "estudo",
+    "socrático"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um prompt que os alunos{{#turma}} de {{turma}}{{/turma}} possam usar para estudar {{tema}} com uma IA que faz perguntas em vez de entregar respostas."
+    },
+    {
+     "parte": "formato",
+     "texto": "Prompt pronto para copiar, com papel de tutor socrático, regra de não resolver por eles, dicas graduais, checagem de compreensão no fim. Depois, orientações ao professor sobre como apresentar e acompanhar."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Respeite a idade mínima e os termos de cada ferramenta e as regras da escola. Com crianças, a interação com a IA deve ser feita pelo professor. Não compartilhar dados pessoais na conversa."
+    }
+   ],
+   "exemplo": {
+    "tema": "equações do 1º grau",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/trilhas-aprendizagem",
+    "titulo": "Trilhas de aprendizagem"
+   },
+   "guia": {
+    "quando": "Para estudo em casa ou monitorias.",
+    "adaptar": [
+     "Teste o prompt antes.",
+     "Peça print da conversa como evidência."
+    ],
+    "erros": [
+     "Prompt que permite pedir a resposta.",
+     "Uso sem combinados."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ia-debate",
+   "titulo": "Debate sobre ética da IA",
+   "resumo": "Dilemas, papéis e mediação",
+   "nivel": "intermediario",
+   "tags": [
+    "ética",
+    "debate",
+    "deepfake"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "foco",
+     "rotulo": "Foco",
+     "tipo": "texto",
+     "placeholder": "Ex.: deepfakes; IA nas notas; empregos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um debate sobre ética da inteligência artificial para {{turma}}{{#foco}}, com foco em {{foco}}{{/foco}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "3 dilemas realistas e fictícios, papéis (defensores, críticos, mediadores, plateia), regras, perguntas de mediação, roteiro de síntese e rubrica de argumentação."
+    }
+   ],
+   "exemplo": {
+    "turma": "9º ano",
+    "foco": "deepfakes e imagem das pessoas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/ia-escola",
+    "titulo": "O que a IA faz (e não faz) pelo professor"
+   },
+   "guia": {
+    "quando": "Em projetos de cidadania digital.",
+    "adaptar": [
+     "Use casos fictícios.",
+     "Feche com combinados práticos."
+    ],
+    "erros": [
+     "Debate só de opinião sem argumento.",
+     "Expor casos reais de colegas."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ia-prompt-aluno",
+   "titulo": "Ensinar os alunos a escrever pedidos",
+   "resumo": "Oficina de prompts para estudantes",
+   "nivel": "iniciante",
+   "tags": [
+    "prompt",
+    "oficina",
+    "letramento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema de prática",
+     "tipo": "texto",
+     "placeholder": "Ex.: pesquisa sobre biomas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma oficina para {{turma}} aprender a escrever bons pedidos para uma IA{{#tema}}, praticando com {{tema}}{{/tema}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Os elementos de um bom pedido (contexto, tarefa, formato, limites), 3 pares de pedido fraco e forte, exercício de reescrita, como avaliar a resposta e checklist para colar no caderno."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Respeite a idade mínima e os termos de cada ferramenta e as regras da escola. Com crianças, a interação com a IA deve ser feita pelo professor."
+    }
+   ],
+   "exemplo": {
+    "turma": "1ª série do Ensino Médio",
+    "tema": "pesquisa sobre biomas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "guia": {
+    "quando": "Depois da aula de introdução à IA.",
+    "adaptar": [
+     "Compare respostas de pedidos diferentes.",
+     "Ligue ao conteúdo da disciplina."
+    ],
+    "erros": [
+     "Oficina sem conteúdo.",
+     "Ensinar a 'burlar' a IA."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ia-trabalho-resistente",
+   "titulo": "Atividade que a IA não faz sozinha",
+   "resumo": "Processo, contexto local e autoria",
+   "nivel": "intermediario",
+   "tags": [
+    "autoria",
+    "processo",
+    "avaliação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "atividade",
+     "rotulo": "Atividade atual",
+     "tipo": "area",
+     "placeholder": "Ex.: resumo de um capítulo",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Redesenhe esta atividade{{#disciplina}} de {{disciplina}}{{/disciplina}} para valorizar o processo e a autoria: {{atividade}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "3 versões redesenhadas (com etapas em sala, dados locais, reflexão pessoal, apresentação oral ou produto), o que o aluno entrega em cada etapa e como avaliar o processo."
+    }
+   ],
+   "exemplo": {
+    "atividade": "resumo de um capítulo do livro didático",
+    "disciplina": "História"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/cuidados",
+    "titulo": "Dados dos alunos, autoria e conferência"
+   },
+   "guia": {
+    "quando": "Quando a atividade pode ser feita inteira pela IA.",
+    "adaptar": [
+     "Avalie etapas.",
+     "Use o contexto da escola."
+    ],
+    "erros": [
+     "Depender de detectores de IA.",
+     "Atividade só para dificultar."
+    ]
+   },
+   "etapas": [
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "ia-conversa-pais",
+   "titulo": "Explicar o uso de IA às famílias",
+   "resumo": "Comunicado e perguntas frequentes",
+   "nivel": "iniciante",
+   "tags": [
+    "famílias",
+    "comunicado",
+    "transparência"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "uso",
+     "rotulo": "Como a IA será usada",
+     "tipo": "area",
+     "placeholder": "Ex.: o professor usa para preparar materiais; os alunos não usam diretamente",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um comunicado às famílias de {{turma}} explicando como a IA será usada: {{uso}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Texto curto e claro, o que muda para o aluno, cuidados com dados, perguntas frequentes (5) e canal para dúvidas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Linguagem acessível, sem jargão técnico. Use [INSERIR] para contatos."
+    }
+   ],
+   "exemplo": {
+    "turma": "5º ano",
+    "uso": "o professor usa IA para preparar materiais e atividades; os alunos não usam diretamente"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/cuidados",
+    "titulo": "Dados dos alunos, autoria e conferência"
+   },
+   "guia": {
+    "quando": "Antes de começar projetos com IA.",
+    "adaptar": [
+     "Seja transparente.",
+     "Ofereça conversa."
+    ],
+    "erros": [
+     "Comunicado técnico.",
+     "Omitir uso pelos alunos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "ia-projeto",
+   "titulo": "Projeto investigativo com IA",
+   "resumo": "A turma investiga um problema usando IA como apoio",
+   "nivel": "avancado",
+   "tags": [
+    "projeto",
+    "investigação",
+    "ia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "problema",
+     "rotulo": "Problema a investigar",
+     "tipo": "texto",
+     "placeholder": "Ex.: desperdício de alimentos na escola",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4 semanas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um projeto investigativo sobre {{problema}}{{#turma}} para {{turma}}{{/turma}}{{#duracao}}, em {{duracao}}{{/duracao}}, usando IA como ferramenta de apoio."
+    },
+    {
+     "parte": "formato",
+     "texto": "Etapas semanais, onde a IA ajuda (ideias, organização de dados, revisão) e onde não entra (coleta, conclusões), entregas, registro de uso, produto final e rubrica."
+    },
+    {
+     "parte": "seguranca",
+     "texto": "Respeite a idade mínima e os termos de cada ferramenta e as regras da escola. Com crianças, a interação com a IA deve ser feita pelo professor. Não inserir dados pessoais coletados na pesquisa."
+    }
+   ],
+   "exemplo": {
+    "problema": "desperdício de alimentos na escola",
+    "turma": "2ª série do Ensino Médio",
+    "duracao": "4 semanas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/ia-escola",
+    "titulo": "O que a IA faz (e não faz) pelo professor"
+   },
+   "guia": {
+    "quando": "Para turmas que já têm letramento básico em IA.",
+    "adaptar": [
+     "Deixe claro o papel da IA.",
+     "Avalie o processo."
+    ],
+    "erros": [
+     "IA fazendo a pesquisa.",
+     "Dados de pessoas na ferramenta."
+    ]
+   },
+   "etapas": [
+    "medio",
+    "superior"
+   ]
+  }
+ ]
+}

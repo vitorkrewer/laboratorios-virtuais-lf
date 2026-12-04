@@ -1,0 +1,208 @@
+{
+ "sobre": "Índice da Biblioteca do professor (Laboratório do Professor).",
+ "niveis": [
+  {
+   "id": "iniciante",
+   "rotulo": "Iniciante",
+   "descricao": "Nunca usou ou usa pouco. Modelos curtos, com poucos campos."
+  },
+  {
+   "id": "intermediario",
+   "rotulo": "Intermediário",
+   "descricao": "Já usa no dia a dia. Modelos com estrutura, critérios e formatos."
+  },
+  {
+   "id": "avancado",
+   "rotulo": "Avançado",
+   "descricao": "Técnicas como exemplos, etapas, autocrítica e saídas estruturadas."
+  }
+ ],
+ "etapas": [
+  {
+   "id": "fund1",
+   "rotulo": "Fundamental I (1º ao 5º)",
+   "curto": "Fund. I"
+  },
+  {
+   "id": "fund2",
+   "rotulo": "Fundamental II (6º ao 9º)",
+   "curto": "Fund. II"
+  },
+  {
+   "id": "medio",
+   "rotulo": "Ensino Médio",
+   "curto": "Médio"
+  },
+  {
+   "id": "superior",
+   "rotulo": "Ensino Superior",
+   "curto": "Superior"
+  }
+ ],
+ "grupos": [
+  {
+   "id": "planejar",
+   "titulo": "Planejar",
+   "colecoes": [
+    "pl-aula",
+    "pl-sequencia",
+    "pl-curriculo"
+   ]
+  },
+  {
+   "id": "ensinar",
+   "titulo": "Ensinar",
+   "colecoes": [
+    "en-explicar",
+    "en-materiais",
+    "en-atividades",
+    "en-metodologias",
+    "en-leitura"
+   ]
+  },
+  {
+   "id": "avaliar",
+   "titulo": "Avaliar",
+   "colecoes": [
+    "av-provas",
+    "av-correcao",
+    "av-recuperacao"
+   ]
+  },
+  {
+   "id": "incluir",
+   "titulo": "Incluir e acompanhar",
+   "colecoes": [
+    "in-inclusao",
+    "in-convivencia"
+   ]
+  },
+  {
+   "id": "escola",
+   "titulo": "Escola e famílias",
+   "colecoes": [
+    "es-familias",
+    "es-gestao"
+   ]
+  },
+  {
+   "id": "superior",
+   "titulo": "Ensino superior",
+   "colecoes": [
+    "su-disciplina",
+    "su-pesquisa"
+   ]
+  },
+  {
+   "id": "recursos",
+   "titulo": "Recursos e IA",
+   "colecoes": [
+    "re-canva",
+    "re-ia-sala",
+    "re-rotina"
+   ]
+  }
+ ],
+ "colecoes": [
+  {
+   "id": "pl-aula",
+   "arquivo": "pl-aula.json",
+   "grupo": "planejar"
+  },
+  {
+   "id": "pl-sequencia",
+   "arquivo": "pl-sequencia.json",
+   "grupo": "planejar"
+  },
+  {
+   "id": "pl-curriculo",
+   "arquivo": "pl-curriculo.json",
+   "grupo": "planejar"
+  },
+  {
+   "id": "en-explicar",
+   "arquivo": "en-explicar.json",
+   "grupo": "ensinar"
+  },
+  {
+   "id": "en-materiais",
+   "arquivo": "en-materiais.json",
+   "grupo": "ensinar"
+  },
+  {
+   "id": "en-atividades",
+   "arquivo": "en-atividades.json",
+   "grupo": "ensinar"
+  },
+  {
+   "id": "en-metodologias",
+   "arquivo": "en-metodologias.json",
+   "grupo": "ensinar"
+  },
+  {
+   "id": "en-leitura",
+   "arquivo": "en-leitura.json",
+   "grupo": "ensinar"
+  },
+  {
+   "id": "av-provas",
+   "arquivo": "av-provas.json",
+   "grupo": "avaliar"
+  },
+  {
+   "id": "av-correcao",
+   "arquivo": "av-correcao.json",
+   "grupo": "avaliar"
+  },
+  {
+   "id": "av-recuperacao",
+   "arquivo": "av-recuperacao.json",
+   "grupo": "avaliar"
+  },
+  {
+   "id": "in-inclusao",
+   "arquivo": "in-inclusao.json",
+   "grupo": "incluir"
+  },
+  {
+   "id": "in-convivencia",
+   "arquivo": "in-convivencia.json",
+   "grupo": "incluir"
+  },
+  {
+   "id": "es-familias",
+   "arquivo": "es-familias.json",
+   "grupo": "escola"
+  },
+  {
+   "id": "es-gestao",
+   "arquivo": "es-gestao.json",
+   "grupo": "escola"
+  },
+  {
+   "id": "su-disciplina",
+   "arquivo": "su-disciplina.json",
+   "grupo": "superior"
+  },
+  {
+   "id": "su-pesquisa",
+   "arquivo": "su-pesquisa.json",
+   "grupo": "superior"
+  },
+  {
+   "id": "re-canva",
+   "arquivo": "re-canva.json",
+   "grupo": "recursos"
+  },
+  {
+   "id": "re-ia-sala",
+   "arquivo": "re-ia-sala.json",
+   "grupo": "recursos"
+  },
+  {
+   "id": "re-rotina",
+   "arquivo": "re-rotina.json",
+   "grupo": "recursos"
+  }
+ ]
+}

@@ -1,0 +1,663 @@
+{
+ "id": "in-convivencia",
+ "titulo": "Convivência e gestão de sala",
+ "icone": "fa-handshake",
+ "cor": "#34d399",
+ "descricao": "Combinados, rotina, prevenção de conflitos, crises, mediação, bullying, práticas restaurativas e clima da turma.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Em situações de risco, violência ou violação de direitos, siga o protocolo da escola e acione a rede de proteção.",
+ "modelos": [
+  {
+   "id": "cv-combinados",
+   "titulo": "Combinados da turma",
+   "resumo": "Construir regras com os alunos",
+   "nivel": "iniciante",
+   "tags": [
+    "combinados",
+    "regras",
+    "convivência"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "desafios",
+     "rotulo": "Desafios atuais",
+     "tipo": "texto",
+     "placeholder": "Ex.: conversas paralelas; atrasos; celular"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje uma aula para construir combinados com {{turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Desafios atuais: {{desafios}}.",
+     "se": "desafios"
+    },
+    {
+     "parte": "formato",
+     "texto": "Dinâmica de construção, perguntas para a turma, como transformar em poucos combinados positivos, consequências educativas (não punições humilhantes), como afixar e revisar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Linguagem positiva ('vamos...' em vez de 'é proibido')."
+    }
+   ],
+   "exemplo": {
+    "turma": "6º ano",
+    "desafios": "conversas paralelas, atrasos depois do intervalo, uso do celular"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/prevenir",
+    "titulo": "Prevenir: rotina, combinados e ambiente"
+   },
+   "guia": {
+    "quando": "No início do ano ou quando o clima piora.",
+    "adaptar": [
+     "Poucos combinados.",
+     "Revise com a turma."
+    ],
+    "erros": [
+     "Lista de proibições.",
+     "Combinados que só valem para os alunos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cv-rotina",
+   "titulo": "Rotina e transições",
+   "resumo": "Previsibilidade que reduz conflitos",
+   "nivel": "iniciante",
+   "tags": [
+    "rotina",
+    "transição",
+    "gestão de sala"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "momentos",
+     "rotulo": "Momentos difíceis",
+     "tipo": "texto",
+     "placeholder": "Ex.: volta do intervalo; troca de atividade"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte uma rotina de aula e de transições para {{turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Momentos difíceis: {{momentos}}.",
+     "se": "momentos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Rotina de início, meio e fim de aula; 5 estratégias de transição (sinais, contagem, tarefas de entrada); como ensinar a rotina nas primeiras semanas e quadro visual da rotina."
+    }
+   ],
+   "exemplo": {
+    "turma": "3º ano",
+    "momentos": "volta do intervalo; troca entre atividade em grupo e individual"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/prevenir",
+    "titulo": "Prevenir: rotina, combinados e ambiente"
+   },
+   "guia": {
+    "quando": "Para turmas agitadas ou dispersas.",
+    "adaptar": [
+     "Ensine a rotina como conteúdo.",
+     "Seja consistente."
+    ],
+    "erros": [
+     "Mudar a rotina toda semana.",
+     "Rotina só na cabeça do professor."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cv-conflito",
+   "titulo": "Mediar um conflito entre alunos",
+   "resumo": "Roteiro de conversa restaurativa",
+   "nivel": "intermediario",
+   "tags": [
+    "conflito",
+    "mediação",
+    "práticas restaurativas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Situação (sem nomes)",
+     "tipo": "area",
+     "placeholder": "Ex.: dois alunos brigaram no intervalo por causa de um apelido",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a mediar este conflito{{#turma}} entre alunos de {{turma}}{{/turma}}: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Passos da mediação (acalmar, ouvir cada lado, perguntas restaurativas, reparação, acordo), frases para o mediador, o que registrar e quando envolver famílias e coordenação."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se houver agressão grave, bullying recorrente ou risco, siga o protocolo da escola."
+    }
+   ],
+   "exemplo": {
+    "situacao": "dois alunos brigaram no intervalo por causa de um apelido que um deu ao outro",
+    "turma": "7º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/conflitos",
+    "titulo": "Conflitos entre alunos"
+   },
+   "guia": {
+    "quando": "Logo depois de um conflito, com os ânimos calmos.",
+    "adaptar": [
+     "Converse separadamente antes.",
+     "Foque na reparação."
+    ],
+    "erros": [
+     "Mediação em público.",
+     "Decidir quem está certo sem ouvir."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cv-crise",
+   "titulo": "Plano de apoio para crises",
+   "resumo": "Antes, durante e depois",
+   "nivel": "avancado",
+   "tags": [
+    "crise",
+    "regulação emocional",
+    "plano de apoio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "observacao",
+     "rotulo": "O que acontece (sem nome)",
+     "tipo": "area",
+     "placeholder": "Ex.: estudante se desorganiza com barulho, grita e sai correndo",
+     "obrigatorio": true,
+     "linhas": 3
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um rascunho de plano de apoio para crises a partir destas observações: {{observacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Sinais de alerta, prevenção (ambiente, rotina, pausas), o que fazer durante (segurança, poucas palavras, espaço), o que fazer depois (acolher, retomar, conversar), papel de cada adulto e registro."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família. Em risco físico, siga o protocolo da escola."
+    }
+   ],
+   "exemplo": {
+    "observacao": "estudante do 2º ano se desorganiza com barulho alto e mudanças inesperadas: grita, chora e às vezes sai correndo da sala"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/crises",
+    "titulo": "Crises e regulação emocional"
+   },
+   "dica": "O livro Educação inclusiva tem a ferramenta 'ciclo da crise'.",
+   "guia": {
+    "quando": "Para estudantes que entram em crise com frequência.",
+    "adaptar": [
+     "Monte com a equipe e a família.",
+     "Treine os adultos envolvidos."
+    ],
+    "erros": [
+     "Conter fisicamente sem necessidade.",
+     "Conversar durante o pico da crise."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cv-bullying",
+   "titulo": "Prevenir e enfrentar o bullying",
+   "resumo": "Aulas, protocolo e acompanhamento",
+   "nivel": "intermediario",
+   "tags": [
+    "bullying",
+    "cyberbullying",
+    "convivência"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "situacao",
+     "rotulo": "Situação (opcional, sem nomes)",
+     "tipo": "area",
+     "placeholder": "Ex.: apelidos recorrentes contra um colega",
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um plano de prevenção e enfrentamento do bullying{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Situação observada: {{situacao}}.",
+     "se": "situacao"
+    },
+    {
+     "parte": "formato",
+     "texto": "Duas aulas de prevenção, o que fazer ao identificar um caso (acolher a vítima, conversar com os envolvidos, registrar, comunicar famílias e coordenação), acompanhamento e como envolver os espectadores."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Leis e normas citadas: [VERIFICAR]. Casos graves seguem o protocolo da escola."
+    }
+   ],
+   "exemplo": {
+    "turma": "7º ano",
+    "situacao": "apelidos recorrentes contra um colega nas redes sociais da turma"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/conflitos",
+    "titulo": "Conflitos entre alunos"
+   },
+   "guia": {
+    "quando": "De forma preventiva e diante de casos.",
+    "adaptar": [
+     "Fale com a vítima em particular.",
+     "Acompanhe por semanas."
+    ],
+    "erros": [
+     "Expor a vítima.",
+     "Tratar como brincadeira."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cv-circulo",
+   "titulo": "Círculo de diálogo",
+   "resumo": "Roda de conversa para fortalecer a turma",
+   "nivel": "iniciante",
+   "tags": [
+    "círculo",
+    "roda de conversa",
+    "práticas restaurativas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: respeito; volta às aulas; luto de um colega",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Prepare um círculo de diálogo sobre {{tema}}{{#turma}} com {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivo, abertura, objeto da fala, 4 perguntas em ordem crescente de profundidade, combinados, encerramento e o que fazer se surgir um relato que precise de encaminhamento."
+    }
+   ],
+   "exemplo": {
+    "tema": "respeito às diferenças",
+    "turma": "5º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/conflitos",
+    "titulo": "Conflitos entre alunos"
+   },
+   "guia": {
+    "quando": "Para fortalecer vínculos e tratar temas da turma.",
+    "adaptar": [
+     "Participe também.",
+     "Respeite quem não quer falar."
+    ],
+    "erros": [
+     "Forçar exposição.",
+     "Ignorar relatos sérios."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cv-indisciplina",
+   "titulo": "Lidar com indisciplina recorrente",
+   "resumo": "Entender a função do comportamento",
+   "nivel": "intermediario",
+   "tags": [
+    "indisciplina",
+    "comportamento",
+    "registro abc"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "situacao",
+     "rotulo": "Comportamento (sem nome)",
+     "tipo": "area",
+     "placeholder": "Ex.: aluno interrompe a aula com piadas várias vezes",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a lidar com este comportamento{{#turma}} em {{turma}}{{/turma}}: {{situacao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Registro ABC (antecedente, comportamento, consequência), hipóteses sobre a função, estratégias de prevenção, respostas no momento, conversa individual e acompanhamento por 2 semanas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não faça diagnósticos nem use rótulos; descreva necessidades e barreiras observadas. Decisões seguem a equipe da escola, o AEE e a família."
+    }
+   ],
+   "exemplo": {
+    "situacao": "aluno interrompe a aula com piadas várias vezes, principalmente quando a tarefa é escrita",
+    "turma": "8º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/observar",
+    "titulo": "Observar e registrar sem rotular"
+   },
+   "dica": "O livro Educação inclusiva tem uma ferramenta de registro ABC.",
+   "guia": {
+    "quando": "Para comportamentos que se repetem.",
+    "adaptar": [
+     "Registre antes de concluir.",
+     "Reforce o comportamento desejado."
+    ],
+    "erros": [
+     "Punição em público.",
+     "Concluir sem observar."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cv-clima",
+   "titulo": "Diagnóstico do clima da turma",
+   "resumo": "Questionário e plano de ação",
+   "nivel": "intermediario",
+   "tags": [
+    "clima escolar",
+    "questionário",
+    "pertencimento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie um diagnóstico do clima da turma para {{turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Questionário anônimo de 10 itens (pertencimento, respeito, segurança, participação) com escala adequada à idade, como aplicar, como analisar e um plano de ação com 3 medidas."
+    }
+   ],
+   "exemplo": {
+    "turma": "9º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/prevenir",
+    "titulo": "Prevenir: rotina, combinados e ambiente"
+   },
+   "guia": {
+    "quando": "No início do ano e após mudanças na turma.",
+    "adaptar": [
+     "Garanta o anonimato.",
+     "Devolva os resultados à turma."
+    ],
+    "erros": [
+     "Questionário sem retorno.",
+     "Perguntas que identificam alunos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cv-boas-vindas",
+   "titulo": "Primeiros dias de aula",
+   "resumo": "Acolhimento e conhecimento da turma",
+   "nivel": "iniciante",
+   "tags": [
+    "primeiro dia",
+    "acolhimento",
+    "volta às aulas"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje as duas primeiras aulas com {{turma}}{{#disciplina}} em {{disciplina}}{{/disciplina}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Atividades de acolhimento, dinâmica para conhecer a turma, apresentação da disciplina e dos combinados, diagnóstico leve e uma atividade que dê vontade de voltar."
+    }
+   ],
+   "exemplo": {
+    "turma": "1º ano do Ensino Médio",
+    "disciplina": "Biologia"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/prevenir",
+    "titulo": "Prevenir: rotina, combinados e ambiente"
+   },
+   "guia": {
+    "quando": "No início do ano ou ao assumir uma turma.",
+    "adaptar": [
+     "Aprenda os nomes logo.",
+     "Mostre o que vão aprender."
+    ],
+    "erros": [
+     "Começar com prova.",
+     "Dinâmica que expõe."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "cv-socioemocional",
+   "titulo": "Competências socioemocionais na aula",
+   "resumo": "Atividade curta integrada ao conteúdo",
+   "nivel": "iniciante",
+   "tags": [
+    "socioemocional",
+    "competências",
+    "convivência"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "competencia",
+     "rotulo": "Competência",
+     "tipo": "texto",
+     "placeholder": "Ex.: empatia; persistência; trabalho em equipe",
+     "obrigatorio": true
+    },
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes"
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Crie uma atividade que desenvolva {{competencia}}{{#tema}} junto com o conteúdo {{tema}}{{/tema}}{{#turma}}, para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Atividade de 15 a 20 minutos, perguntas de reflexão, como o professor modela a competência e como observar o desenvolvimento sem dar nota."
+    }
+   ],
+   "exemplo": {
+    "competencia": "persistência",
+    "tema": "resolução de problemas de matemática",
+    "turma": "6º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/cerebro",
+    "titulo": "Como o cérebro aprende (e os neuromitos)"
+   },
+   "guia": {
+    "quando": "Para trabalhar habilidades socioemocionais sem aula avulsa.",
+    "adaptar": [
+     "Ligue ao conteúdo.",
+     "Repita ao longo do ano."
+    ],
+    "erros": [
+     "Discurso moralizante.",
+     "Atividade isolada uma vez por ano."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  }
+ ]
+}

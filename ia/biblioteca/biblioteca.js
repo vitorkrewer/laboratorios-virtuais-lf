@@ -10,7 +10,10 @@
     const ST = K.store(CFG.store || 'ia.biblioteca.v1');
     let IDX, COLS = [], ALL = [], S, cur = null, jump = () => {}, GUIAS = {};
     const COMO = CFG.comoUsar || (CFG.metaRoot ? CFG.metaRoot + 'como-usar/' : '../como-usar/');
-    const F = { q: '', nivel: 'todos', col: 'todas', grupo: 'todos', page: 1 };
+    const F = { q: '', nivel: 'todos', col: 'todas', grupo: 'todos', etapa: 'todas', page: 1 };
+    /* etapas de ensino (opcional): o índice traz "etapas": [{ id, rotulo }] e cada modelo "etapas": [ids]; modelo sem etapas vale para todas */
+    const etapaOk = m => F.etapa === 'todas' || !m.etapas || !m.etapas.length || m.etapas.includes(F.etapa);
+    const etapaLabel = id => ((IDX.etapas || []).find(e => e.id === id) || { curto: id }).curto || id;
     const PER = 24;
     let lastSig = '';
     const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -27,15 +30,18 @@
         return '<a class="bl-card" href="#m=' + keyOf(m) + '" style="--c:' + (m.cor || c.cor) + '">' +
             '<span class="bl-ic"><i class="fa-solid ' + (m.icone || c.icone) + '"></i></span>' +
             '<b>' + esc(m.titulo) + '</b><span class="bl-res">' + esc(m.resumo || '') + '</span>' +
-            '<span class="bl-meta"><span class="bl-lv ' + m.nivel + '">' + esc(nivelLabel(m.nivel)) + '</span><span>' + esc(c.titulo) + '</span></span></a>';
+            '<span class="bl-meta"><span class="bl-lv ' + m.nivel + '">' + esc(nivelLabel(m.nivel)) + '</span>' + (IDX.etapas && m.etapas && m.etapas.length ? '<span class="bl-et">' + m.etapas.map(e => esc(etapaLabel(e))).join(' · ') + '</span>' : '<span>' + esc(c.titulo) + '</span>') + '</span></a>';
     }
     function filtered() {
         const q = norm(F.q).split(/\s+/).filter(Boolean);
         return ALL.filter(m => (F.nivel === 'todos' || m.nivel === F.nivel) && (F.col === 'todas' || m.colecao === F.col) &&
-            (F.grupo === 'todos' || m._col._grupo === F.grupo) &&
+            (F.grupo === 'todos' || m._col._grupo === F.grupo) && etapaOk(m) &&
             q.every(w => m._txt.includes(w)));
     }
     function renderList() {
+        const be = $('#blEtapa');
+        if (be) { const es = IDX.etapas || []; be.hidden = !es.length;
+            be.innerHTML = es.length ? [['todas', 'Todas as etapas']].concat(es.map(e => [e.id, e.rotulo])).map(e => '<label class="' + (F.etapa === e[0] ? 'on' : '') + '"><input type="radio" name="blEtapa" value="' + e[0] + '"' + (F.etapa === e[0] ? ' checked' : '') + '>' + esc(e[1]) + '</label>').join('') : ''; }
         $('#blLevel').innerHTML = [['todos', 'Todos os níveis']].concat(IDX.niveis.map(n => [n.id, n.rotulo])).map(n => '<label class="' + (F.nivel === n[0] ? 'on' : '') + '" title="' + esc((IDX.niveis.find(x => x.id === n[0]) || {}).descricao || '') + '"><input type="radio" name="blLevel" value="' + n[0] + '"' + (F.nivel === n[0] ? ' checked' : '') + '>' + esc(n[1]) + '</label>').join('');
         const gs = IDX.grupos || [];
         $('#blGroups').hidden = !gs.length;
@@ -50,7 +56,7 @@
         $('#blColDesc').hidden = !$('#blColDesc').innerHTML;
         const list = filtered();
         $('#blCount').textContent = list.length ? list.length + (list.length === 1 ? ' modelo' : ' modelos') + (F.col !== 'todas' ? ' em ' + COLS.find(c => c.id === F.col).titulo : '') : '';
-        const sig = [F.q, F.nivel, F.col, F.grupo].join('|');
+        const sig = [F.q, F.nivel, F.col, F.grupo, F.etapa].join('|');
         if (sig !== lastSig) { F.page = 1; lastSig = sig; }
         const pages = Math.max(1, Math.ceil(list.length / PER));
         F.page = Math.min(Math.max(1, F.page), pages);
@@ -77,6 +83,7 @@
         $('#blMHead').innerHTML = '<a class="bl-chip on" href="#c=' + c.id + '" style="--c:' + c.cor + '"><i class="fa-solid ' + c.icone + '"></i>' + esc(c.titulo) + '</a>' +
             '<h1>' + esc(m.titulo) + '</h1><p>' + esc(m.descricao || m.resumo || '') + '</p>' +
             '<div class="bl-mmeta"><span class="bl-lv ' + m.nivel + '">' + esc(nivelLabel(m.nivel)) + '</span>' +
+            (IDX.etapas && m.etapas && m.etapas.length ? '<span class="bl-et"><i class="fa-solid fa-school"></i> ' + m.etapas.map(e => esc(etapaLabel(e))).join(' · ') + '</span>' : '') +
             (m.estude ? '<a href="' + m.estude.href + '"><i class="fa-solid fa-book"></i> Estude: ' + esc(m.estude.titulo) + '</a>' : '') + '</div>' +
             (c.aviso ? '<div class="lab-note bl-dica bl-aviso-m"><i class="fa-solid fa-triangle-exclamation"></i> ' + esc(c.aviso) + '</div>' : '') +
             (m.dica ? '<div class="lab-note bl-dica"><i class="fa-solid fa-lightbulb"></i> ' + esc(m.dica) + '</div>' : '') +
@@ -159,6 +166,8 @@
     }
     function start() {
         S = ST.get({ vals: {}, opts: {}, view: 'ann' }); S.pf = S.pf || {};
+        if (S.etapa && (IDX.etapas || []).some(e => e.id === S.etapa)) F.etapa = S.etapa;
+        const be = $('#blEtapa'); if (be) be.addEventListener('change', e => { F.etapa = e.target.value; S.etapa = F.etapa; save(); renderList(); });
         $('#blQ').addEventListener('input', e => { F.q = e.target.value; renderList(); });
         $('#blLevel').addEventListener('change', e => { F.nivel = e.target.value; renderList(); });
         const setHash = () => history.replaceState(null, '', F.col !== 'todas' ? '#c=' + F.col : F.grupo !== 'todos' ? '#g=' + F.grupo : location.pathname);
@@ -211,6 +220,7 @@
         cols.forEach(c => c.modelos.forEach(m => {
             K.prepare(m, c); m._col = c;
             m._txt = norm([m.titulo, m.resumo, m.descricao, c.titulo].concat(m.tags || []).join(' '));
+            m.etapas = m.etapas || c.etapas || null;
             ALL.push(m);
         }));
         start();

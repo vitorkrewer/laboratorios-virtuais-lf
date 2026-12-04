@@ -1,0 +1,637 @@
+{
+ "id": "es-gestao",
+ "titulo": "Coordenação, conselho e documentos",
+ "icone": "fa-building-columns",
+ "cor": "#94a3b8",
+ "descricao": "Conselho de classe, atas, relatórios, formação de professores, projeto político-pedagógico e documentos da escola.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "modelos": [
+  {
+   "id": "gs-conselho",
+   "titulo": "Preparar o conselho de classe",
+   "resumo": "Dados, casos e encaminhamentos",
+   "nivel": "intermediario",
+   "tags": [
+    "conselho de classe",
+    "dados",
+    "encaminhamentos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "dados",
+     "rotulo": "Dados da turma (sem nomes)",
+     "tipo": "area",
+     "placeholder": "Ex.: médias por componente, frequência, situações observadas",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a preparar o conselho de classe de {{turma}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Dados: {{dados}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Panorama da turma, pontos fortes, desafios por componente, estudantes que precisam de atenção (descritos por código, não por nome), propostas de encaminhamento e pauta para a reunião."
+    }
+   ],
+   "exemplo": {
+    "turma": "8º ano A",
+    "dados": "Média geral 6,4; Matemática 5,1; frequência média 88%; 4 estudantes com mais de 20% de faltas (E1 a E4); conversas paralelas frequentes"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/pei-aplicar",
+    "titulo": "Aplicar, acompanhar e documentar o PEI"
+   },
+   "guia": {
+    "quando": "Antes de cada conselho de classe.",
+    "adaptar": [
+     "Leve propostas, não só problemas.",
+     "Use códigos em vez de nomes."
+    ],
+    "erros": [
+     "Conselho que vira lista de reclamações.",
+     "Expor estudantes."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "gs-ata",
+   "titulo": "Ata de reunião pedagógica",
+   "resumo": "Registro claro de decisões",
+   "nivel": "iniciante",
+   "tags": [
+    "ata",
+    "reunião",
+    "registro"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "anotacoes",
+     "rotulo": "Anotações da reunião",
+     "tipo": "area",
+     "placeholder": "Cole suas anotações",
+     "obrigatorio": true,
+     "linhas": 6
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Tipo de reunião",
+     "tipo": "texto",
+     "placeholder": "Ex.: conselho de classe; reunião de área"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Transforme estas anotações em ata{{#tipo}} de {{tipo}}{{/tipo}}: {{anotacoes}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Data e participantes (deixe em branco para preencher), pauta, discussões resumidas, deliberações, encaminhamentos com responsável e prazo."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só o que está nas anotações; não invente decisões."
+    }
+   ],
+   "exemplo": {
+    "anotacoes": "reunião de área de ciências; decidimos fazer a feira em novembro; Ana cuida do cronograma; precisamos comprar materiais; próxima reunião dia 10",
+    "tipo": "reunião de área"
+   },
+   "guia": {
+    "quando": "Depois de reuniões pedagógicas.",
+    "adaptar": [
+     "Leia a ata em voz alta no fim.",
+     "Circule para aprovação."
+    ],
+    "erros": [
+     "Ata com decisões não tomadas.",
+     "Encaminhamentos sem responsável."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "gs-formacao",
+   "titulo": "Formação de professores",
+   "resumo": "Encontro de formação continuada",
+   "nivel": "avancado",
+   "tags": [
+    "formação continuada",
+    "coordenação",
+    "professores"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: avaliação formativa; uso de IA na escola",
+     "obrigatorio": true
+    },
+    {
+     "id": "publico",
+     "rotulo": "Público",
+     "tipo": "texto",
+     "placeholder": "Ex.: professores dos anos finais"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 2 horas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje um encontro de formação sobre {{tema}}{{#publico}} para {{publico}}{{/publico}}{{#tempo}}, com {{tempo}}{{/tempo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivos, aquecimento, estudo de caso ou situação real, momento de prática, compartilhamento, combinados para aplicar em sala e como acompanhar depois."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Autores e pesquisas citados: [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "tema": "avaliação formativa no dia a dia",
+    "publico": "professores dos anos finais",
+    "tempo": "2 horas"
+   },
+   "guia": {
+    "quando": "Para coordenadores e formadores.",
+    "adaptar": [
+     "Parta de problemas reais da escola.",
+     "Combine o que aplicar e acompanhe."
+    ],
+    "erros": [
+     "Palestra sem prática.",
+     "Formação sem continuidade."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "gs-observacao",
+   "titulo": "Observação de aula e devolutiva",
+   "resumo": "Roteiro e conversa formativa",
+   "nivel": "intermediario",
+   "tags": [
+    "observação de aula",
+    "coordenação",
+    "devolutiva"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "foco",
+     "rotulo": "Foco da observação",
+     "tipo": "texto",
+     "placeholder": "Ex.: participação dos alunos; uso do tempo",
+     "obrigatorio": true
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um roteiro de observação de aula com foco em {{foco}} e o roteiro da devolutiva ao professor."
+    },
+    {
+     "parte": "formato",
+     "texto": "Ficha de observação com evidências, perguntas para a conversa (começando pelo olhar do professor), um ponto forte, um ponto de desenvolvimento e um combinado com prazo."
+    }
+   ],
+   "exemplo": {
+    "foco": "participação dos alunos e uso do tempo"
+   },
+   "guia": {
+    "quando": "Para acompanhamento pedagógico.",
+    "adaptar": [
+     "Combine o foco antes com o professor.",
+     "Registre fatos, não opiniões."
+    ],
+    "erros": [
+     "Observação como fiscalização.",
+     "Devolutiva só de críticas."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "gs-ppp",
+   "titulo": "Revisar o projeto político-pedagógico",
+   "resumo": "Perguntas, consulta e redação",
+   "nivel": "avancado",
+   "tags": [
+    "ppp",
+    "projeto político-pedagógico",
+    "gestão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "parte",
+     "rotulo": "Parte do PPP",
+     "tipo": "texto",
+     "placeholder": "Ex.: concepção de avaliação; missão",
+     "obrigatorio": true
+    },
+    {
+     "id": "rascunho",
+     "rotulo": "Texto atual (opcional)",
+     "tipo": "area",
+     "placeholder": "Cole o texto atual",
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Me ajude a revisar a parte '{{parte}}' do projeto político-pedagógico da escola."
+    },
+    {
+     "parte": "material",
+     "texto": "Texto atual: {{rascunho}}.",
+     "se": "rascunho"
+    },
+    {
+     "parte": "formato",
+     "texto": "Perguntas para consultar professores, estudantes e famílias, critérios de qualidade do texto, sugestão de redação clara e coerente com a prática e como validar com a comunidade."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Normas e diretrizes citadas: [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "parte": "concepção de avaliação",
+    "rascunho": "A avaliação será contínua, processual e diagnóstica, visando ao desenvolvimento integral do educando."
+   },
+   "guia": {
+    "quando": "Na revisão anual do PPP.",
+    "adaptar": [
+     "Consulte a comunidade.",
+     "Escreva o que a escola realmente faz."
+    ],
+    "erros": [
+     "Texto bonito que não orienta a prática.",
+     "Documento feito só pela gestão."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "gs-relatorio",
+   "titulo": "Relatório de projeto ou de turma",
+   "resumo": "Resultados com evidências",
+   "nivel": "intermediario",
+   "tags": [
+    "relatório",
+    "resultados",
+    "gestão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "dados",
+     "rotulo": "Dados e registros",
+     "tipo": "area",
+     "placeholder": "Ex.: objetivos, atividades, participação, resultados",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "leitor",
+     "rotulo": "Para quem",
+     "tipo": "texto",
+     "placeholder": "Ex.: secretaria de educação; direção"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um relatório a partir destes registros: {{dados}}.{{#leitor}} Leitor: {{leitor}}.{{/leitor}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Resumo, objetivos, ações, resultados com evidências (números e exemplos), dificuldades, aprendizados e próximos passos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use só os dados fornecidos; não invente números."
+    }
+   ],
+   "exemplo": {
+    "dados": "Projeto de leitura no 4º ano, março a junho. 3 turmas, 85 alunos. Rodas de leitura semanais. Empréstimos da biblioteca passaram de 40 para 190 por mês. Avaliação de fluência: média passou de 62 para 81 palavras por minuto.",
+    "leitor": "direção e secretaria de educação"
+   },
+   "guia": {
+    "quando": "Para prestar contas de projetos e ações.",
+    "adaptar": [
+     "Inclua números e exemplos.",
+     "Mostre o que vem a seguir."
+    ],
+    "erros": [
+     "Relatório sem evidências.",
+     "Inventar resultados."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "gs-calendario",
+   "titulo": "Calendário pedagógico",
+   "resumo": "Datas, avaliações e eventos do ano",
+   "nivel": "iniciante",
+   "tags": [
+    "calendário",
+    "planejamento",
+    "gestão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "informacoes",
+     "rotulo": "Informações",
+     "tipo": "area",
+     "placeholder": "Ex.: início e fim dos bimestres, feriados, eventos, conselhos",
+     "obrigatorio": true,
+     "linhas": 4
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Organize um calendário pedagógico com estas informações: {{informacoes}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela mês a mês com semanas de avaliação, conselhos, reuniões, eventos e recessos; alertas de conflitos (duas atividades grandes na mesma semana) e versão resumida para as famílias."
+    }
+   ],
+   "exemplo": {
+    "informacoes": "Ano letivo de 3/2 a 11/12; bimestres terminam 18/4, 4/7, 26/9, 11/12; recesso de 7 a 18/7; feira de ciências em outubro; conselhos uma semana após cada bimestre"
+   },
+   "guia": {
+    "quando": "No início do ano letivo.",
+    "adaptar": [
+     "Confira o calendário oficial da rede.",
+     "Publique para todos."
+    ],
+    "erros": [
+     "Eventos em semanas de prova.",
+     "Calendário que muda sem aviso."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "gs-indicadores",
+   "titulo": "Indicadores da escola ou da turma",
+   "resumo": "Acompanhar aprendizagem e frequência",
+   "nivel": "avancado",
+   "tags": [
+    "indicadores",
+    "dados",
+    "gestão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivos",
+     "rotulo": "Objetivos",
+     "tipo": "area",
+     "placeholder": "Ex.: reduzir faltas; melhorar leitura no 5º ano",
+     "obrigatorio": true,
+     "linhas": 2
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Proponha indicadores para acompanhar estes objetivos: {{objetivos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Para cada indicador: o que mede, fórmula, fonte do dado, frequência, meta e alerta. Termine com uma planilha simples (colunas e fórmulas) para acompanhar."
+    }
+   ],
+   "exemplo": {
+    "objetivos": "reduzir faltas no 9º ano; melhorar a fluência leitora no 5º ano"
+   },
+   "guia": {
+    "quando": "Para coordenação e gestão escolar.",
+    "adaptar": [
+     "Poucos indicadores.",
+     "Discuta os dados com os professores."
+    ],
+    "erros": [
+     "Indicador que ninguém consegue medir.",
+     "Dados usados para expor turmas."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "gs-regimento",
+   "titulo": "Explicar uma regra ou documento oficial",
+   "resumo": "Resumo em linguagem simples",
+   "nivel": "iniciante",
+   "tags": [
+    "regimento",
+    "normas",
+    "linguagem simples"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "texto",
+     "rotulo": "Trecho do documento",
+     "tipo": "area",
+     "placeholder": "Cole o trecho do regimento, resolução ou norma",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem explicar",
+     "tipo": "texto",
+     "placeholder": "Ex.: estudantes; famílias; professores novos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique este trecho em linguagem simples{{#publico}} para {{publico}}{{/publico}}: {{texto}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "O que diz, o que muda na prática, exemplos e perguntas frequentes. Use só o texto colado."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não interprete além do texto; dúvidas jurídicas vão para a gestão ou a secretaria."
+    }
+   ],
+   "exemplo": {
+    "texto": "Art. 32. O aluno que não atingir a média mínima em até três componentes curriculares poderá ser promovido com progressão parcial, devendo cumprir plano de estudos no ano subsequente.",
+    "publico": "famílias"
+   },
+   "guia": {
+    "quando": "Para comunicar regras da escola.",
+    "adaptar": [
+     "Cole o texto oficial.",
+     "Valide com a gestão."
+    ],
+    "erros": [
+     "Interpretar além do texto.",
+     "Usar versão desatualizada."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  },
+  {
+   "id": "gs-projeto-escola",
+   "titulo": "Projeto institucional da escola",
+   "resumo": "Projeto para toda a escola ou para edital",
+   "nivel": "avancado",
+   "tags": [
+    "projeto institucional",
+    "edital",
+    "gestão"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema",
+     "tipo": "texto",
+     "placeholder": "Ex.: leitura em toda a escola; horta comunitária",
+     "obrigatorio": true
+    },
+    {
+     "id": "prazo",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1 ano letivo"
+    },
+    {
+     "id": "recursos",
+     "rotulo": "Recursos",
+     "tipo": "texto",
+     "placeholder": "Ex.: verba de R$ 5 mil; parceria com a prefeitura"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um projeto institucional sobre {{tema}}{{#prazo}} com duração de {{prazo}}{{/prazo}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Recursos: {{recursos}}.",
+     "se": "recursos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Justificativa, objetivos, público, ações por etapa, cronograma, responsáveis, orçamento, indicadores de resultado e formas de divulgação."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Dados do território e regras de editais: [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "tema": "horta escolar e educação alimentar",
+    "prazo": "1 ano letivo",
+    "recursos": "verba de R$ 5 mil e parceria com a secretaria de agricultura"
+   },
+   "guia": {
+    "quando": "Para projetos da escola toda ou para concorrer a editais.",
+    "adaptar": [
+     "Envolva professores desde o início.",
+     "Leia o edital com cuidado."
+    ],
+    "erros": [
+     "Projeto genérico que serve para qualquer escola.",
+     "Orçamento sem pesquisa de preço."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  }
+ ]
+}

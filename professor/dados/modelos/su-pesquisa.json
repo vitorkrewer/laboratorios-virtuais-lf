@@ -1,0 +1,703 @@
+{
+ "id": "su-pesquisa",
+ "titulo": "Pesquisa, TCC e extensão",
+ "icone": "fa-microscope",
+ "cor": "#a78bfa",
+ "descricao": "Orientação de TCC, projeto de pesquisa, revisão de literatura, metodologia, ética, extensão e escrita acadêmica.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "A IA não substitui a leitura das fontes. Toda referência sugerida precisa ser conferida na fonte original.",
+ "modelos": [
+  {
+   "id": "pq-problema",
+   "titulo": "Do tema ao problema de pesquisa",
+   "resumo": "Recorte, pergunta e objetivos",
+   "nivel": "intermediario",
+   "tags": [
+    "problema de pesquisa",
+    "tcc",
+    "objetivos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema de interesse",
+     "tipo": "texto",
+     "placeholder": "Ex.: uso de celular e sono em adolescentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "area",
+     "rotulo": "Área",
+     "tipo": "texto",
+     "placeholder": "Ex.: Saúde coletiva"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Ajude a transformar o tema {{tema}}{{#area}} (área: {{area}}){{/area}} em um problema de pesquisa."
+    },
+    {
+     "parte": "formato",
+     "texto": "3 recortes possíveis; para cada um: pergunta de pesquisa, objetivo geral, 3 objetivos específicos, tipo de estudo adequado e viabilidade para um TCC."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente autores, obras, dados ou referências; marque com [VERIFICAR] o que precisar de conferência."
+    }
+   ],
+   "exemplo": {
+    "tema": "uso de celular e sono em adolescentes",
+    "area": "Saúde coletiva"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "guia": {
+    "quando": "Na primeira orientação, com o tema ainda amplo.",
+    "adaptar": [
+     "Escolha o recorte mais viável.",
+     "Peça ao estudante para justificar a escolha."
+    ],
+    "erros": [
+     "Tema amplo demais.",
+     "Objetivos que são etapas do método."
+    ]
+   },
+   "etapas": [
+    "superior",
+    "medio"
+   ]
+  },
+  {
+   "id": "pq-projeto",
+   "titulo": "Estrutura do projeto de pesquisa",
+   "resumo": "Roteiro comentado para o orientando",
+   "nivel": "intermediario",
+   "tags": [
+    "projeto de pesquisa",
+    "orientação",
+    "metodologia"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pergunta",
+     "rotulo": "Pergunta e objetivos",
+     "tipo": "area",
+     "placeholder": "Cole a pergunta e os objetivos",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Tipo de estudo",
+     "tipo": "texto",
+     "placeholder": "Ex.: qualitativo com entrevistas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um roteiro comentado do projeto de pesquisa a partir de: {{pergunta}}{{#tipo}}. Tipo de estudo: {{tipo}}{{/tipo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Seções (introdução, justificativa, objetivos, referencial, método, ética, cronograma, orçamento, referências) com o que cada uma precisa responder, tamanho sugerido e perguntas de autoavaliação."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não escreva o projeto pelo estudante; entregue orientações. Não invente autores, obras, dados ou referências; marque com [VERIFICAR] o que precisar de conferência."
+    }
+   ],
+   "exemplo": {
+    "pergunta": "Como professores do ensino médio usam a IA no planejamento? Objetivos: descrever usos, identificar cuidados e dificuldades.",
+    "tipo": "qualitativo com entrevistas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "guia": {
+    "quando": "Para orientar a escrita do projeto.",
+    "adaptar": [
+     "Use como roteiro de reunião.",
+     "Revise seção por seção."
+    ],
+    "erros": [
+     "Projeto escrito pela IA.",
+     "Método que não responde à pergunta."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "pq-revisao",
+   "titulo": "Plano de revisão de literatura",
+   "resumo": "Bases, descritores e critérios",
+   "nivel": "avancado",
+   "tags": [
+    "revisão de literatura",
+    "descritores",
+    "bases"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pergunta",
+     "rotulo": "Pergunta de pesquisa",
+     "tipo": "area",
+     "placeholder": "Ex.: efeitos da tutoria entre pares no desempenho em matemática",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Tipo de revisão",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "narrativa",
+       "rotulo": "narrativa",
+       "valor": "revisão narrativa"
+      },
+      {
+       "id": "integrativa",
+       "rotulo": "integrativa",
+       "valor": "revisão integrativa"
+      },
+      {
+       "id": "sistematica",
+       "rotulo": "sistemática",
+       "valor": "revisão sistemática"
+      }
+     ],
+     "padrao": "integrativa"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o plano de uma {{tipo}} para a pergunta: {{pergunta}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Pergunta no formato adequado (PICO ou PCC, se couber), bases sugeridas por área, descritores em português e inglês com operadores booleanos, critérios de inclusão e exclusão, etapas de seleção e quadro de extração."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não cite estudos específicos; a busca deve ser feita nas bases. Confira descritores no DeCS/MeSH ou no tesauro da área [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "pergunta": "efeitos da tutoria entre pares no desempenho em matemática no ensino fundamental",
+    "tipo": "integrativa"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "guia": {
+    "quando": "Antes de o estudante começar a buscar artigos.",
+    "adaptar": [
+     "Teste a string de busca e ajuste.",
+     "Registre cada etapa."
+    ],
+    "erros": [
+     "Pedir à IA a lista de artigos.",
+     "Critérios definidos depois da busca."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "pq-instrumento",
+   "titulo": "Instrumento de coleta",
+   "resumo": "Questionário ou roteiro de entrevista",
+   "nivel": "intermediario",
+   "tags": [
+    "questionário",
+    "entrevista",
+    "coleta de dados"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "objetivos",
+     "rotulo": "Objetivos da pesquisa",
+     "tipo": "area",
+     "placeholder": "Cole os objetivos",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "tipo",
+     "rotulo": "Instrumento",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "questionario",
+       "rotulo": "questionário",
+       "valor": "questionário"
+      },
+      {
+       "id": "entrevista",
+       "rotulo": "entrevista",
+       "valor": "roteiro de entrevista semiestruturada"
+      },
+      {
+       "id": "observacao",
+       "rotulo": "observação",
+       "valor": "roteiro de observação"
+      }
+     ],
+     "padrao": "questionario"
+    },
+    {
+     "id": "publico",
+     "rotulo": "Participantes",
+     "tipo": "texto",
+     "placeholder": "Ex.: professores da rede municipal"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Elabore um {{tipo}} para estes objetivos: {{objetivos}}{{#publico}}. Participantes: {{publico}}{{/publico}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Itens agrupados por objetivo (mostre a ligação), escala ou tipo de resposta, instruções ao participante, tempo estimado e sugestões de pré-teste."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Evite perguntas indutoras ou duplas. Pesquisas com pessoas passam pelo Comitê de Ética em Pesquisa [VERIFICAR as exigências]."
+    }
+   ],
+   "exemplo": {
+    "objetivos": "descrever usos de IA no planejamento; identificar cuidados com dados dos alunos",
+    "tipo": "questionario",
+    "publico": "professores da rede municipal"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "guia": {
+    "quando": "Ao planejar a coleta.",
+    "adaptar": [
+     "Ligue cada item a um objetivo.",
+     "Faça pré-teste."
+    ],
+    "erros": [
+     "Perguntas que induzem a resposta.",
+     "Instrumento longo demais."
+    ]
+   },
+   "etapas": [
+    "superior",
+    "medio"
+   ]
+  },
+  {
+   "id": "pq-tcle",
+   "titulo": "Termo de consentimento em linguagem clara",
+   "resumo": "TCLE e TALE compreensíveis",
+   "nivel": "intermediario",
+   "tags": [
+    "tcle",
+    "ética em pesquisa",
+    "consentimento"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "pesquisa",
+     "rotulo": "Resumo da pesquisa",
+     "tipo": "area",
+     "placeholder": "Objetivo, procedimentos, riscos, benefícios",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "publico",
+     "rotulo": "Para quem",
+     "tipo": "seg",
+     "opcoes": [
+      {
+       "id": "adultos",
+       "rotulo": "adultos",
+       "valor": "participantes adultos (TCLE)"
+      },
+      {
+       "id": "menores",
+       "rotulo": "menores",
+       "valor": "adolescentes (TALE) e seus responsáveis (TCLE)"
+      }
+     ],
+     "padrao": "adultos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Escreva um rascunho de termo de consentimento para {{publico}} desta pesquisa: {{pesquisa}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Linguagem simples, frases curtas, todos os elementos exigidos (objetivo, procedimentos, riscos e como minimizar, benefícios, sigilo, voluntariedade, desistência, contatos) e espaço para assinatura."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Rascunho para revisão do pesquisador e do CEP; confira a resolução vigente [VERIFICAR]. Use [INSERIR] para contatos e dados da instituição."
+    }
+   ],
+   "exemplo": {
+    "pesquisa": "Entrevistas de 30 minutos com professores sobre uso de IA; gravação em áudio; risco de desconforto ao falar da prática; benefício indireto.",
+    "publico": "adultos"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/cuidados",
+    "titulo": "Dados dos alunos, autoria e conferência"
+   },
+   "guia": {
+    "quando": "Antes de submeter ao comitê de ética.",
+    "adaptar": [
+     "Leia em voz alta para testar a clareza.",
+     "Confira a resolução."
+    ],
+    "erros": [
+     "Termo cheio de jargão.",
+     "Esquecer o direito de desistir."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "pq-analise-qualitativa",
+   "titulo": "Roteiro de análise qualitativa",
+   "resumo": "Codificação e categorias",
+   "nivel": "avancado",
+   "tags": [
+    "análise qualitativa",
+    "categorias",
+    "codificação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "dados",
+     "rotulo": "Dados (anonimizados)",
+     "tipo": "area",
+     "placeholder": "Cole trechos de entrevistas ou descreva o material",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "referencial",
+     "rotulo": "Abordagem",
+     "tipo": "texto",
+     "placeholder": "Ex.: análise temática"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Mostre como analisar este material{{#referencial}} pela {{referencial}}{{/referencial}}: {{dados}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Passos da análise, exemplo de codificação de 3 trechos, proposta inicial de categorias com definição, como registrar decisões e cuidados de rigor."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "A IA apoia o exercício; a análise final é do pesquisador. Os dados devem estar anonimizados."
+    }
+   ],
+   "exemplo": {
+    "dados": "P1: 'Uso para fazer listas, mas sempre reviso.' P2: 'Tenho medo de colocar dados dos alunos.' P3: 'Economiza tempo no planejamento, mas a escola não orienta.'",
+    "referencial": "análise temática"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/cuidados",
+    "titulo": "Dados dos alunos, autoria e conferência"
+   },
+   "guia": {
+    "quando": "Para ensinar o orientando a analisar.",
+    "adaptar": [
+     "Codifique junto um trecho.",
+     "Registre as decisões."
+    ],
+    "erros": [
+     "Dados identificáveis.",
+     "Aceitar categorias sem voltar aos dados."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "pq-escrita",
+   "titulo": "Revisão de escrita acadêmica",
+   "resumo": "Coesão, argumentação e normas",
+   "nivel": "iniciante",
+   "tags": [
+    "escrita acadêmica",
+    "revisão",
+    "tcc"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "texto",
+     "rotulo": "Trecho do texto",
+     "tipo": "area",
+     "placeholder": "Cole um trecho do capítulo",
+     "obrigatorio": true,
+     "linhas": 6
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Revise este trecho de texto acadêmico: {{texto}}"
+    },
+    {
+     "parte": "formato",
+     "texto": "Problemas encontrados por tipo (argumento, coesão, clareza, citação), explicação curta de cada um, sugestão de reescrita de 2 frases e checklist para o estudante revisar o resto sozinho."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não reescreva o texto inteiro; o objetivo é ensinar a revisar."
+    }
+   ],
+   "exemplo": {
+    "texto": "A educação é muito importante. Segundo vários autores a tecnologia ajuda. Portanto, conclui-se que a IA deve ser usada nas escolas, pois é o futuro."
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "guia": {
+    "quando": "Na revisão de capítulos.",
+    "adaptar": [
+     "Peça a reescrita ao estudante.",
+     "Volte ao trecho na próxima orientação."
+    ],
+    "erros": [
+     "Texto reescrito pela IA e entregue.",
+     "Correções sem explicação."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "pq-cronograma",
+   "titulo": "Cronograma de orientação",
+   "resumo": "Etapas, entregas e reuniões",
+   "nivel": "iniciante",
+   "tags": [
+    "cronograma",
+    "orientação",
+    "tcc"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "prazo",
+     "rotulo": "Data de entrega final",
+     "tipo": "texto",
+     "placeholder": "Ex.: 30 de novembro",
+     "obrigatorio": true
+    },
+    {
+     "id": "etapa",
+     "rotulo": "Onde o estudante está",
+     "tipo": "texto",
+     "placeholder": "Ex.: projeto aprovado, coleta não iniciada"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte um cronograma de orientação de TCC até {{prazo}}{{#etapa}}, partindo de: {{etapa}}{{/etapa}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela por quinzena com etapa, entrega, reunião e critério de 'pronto'; margem de segurança; sinais de atraso e o que fazer."
+    }
+   ],
+   "exemplo": {
+    "prazo": "30 de novembro",
+    "etapa": "projeto aprovado, coleta não iniciada"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/rotina",
+    "titulo": "Sua rotina com IA: kit, tempo ganho e mitos"
+   },
+   "guia": {
+    "quando": "No começo da orientação.",
+    "adaptar": [
+     "Combine entregas parciais.",
+     "Reveja o cronograma a cada mês."
+    ],
+    "erros": [
+     "Tudo no último mês.",
+     "Sem critério de entrega."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "pq-extensao",
+   "titulo": "Projeto de extensão",
+   "resumo": "Ação com a comunidade e avaliação",
+   "nivel": "intermediario",
+   "tags": [
+    "extensão",
+    "comunidade",
+    "curricularização"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema da ação",
+     "tipo": "texto",
+     "placeholder": "Ex.: educação financeira para microempreendedores",
+     "obrigatorio": true
+    },
+    {
+     "id": "comunidade",
+     "rotulo": "Comunidade parceira",
+     "tipo": "texto",
+     "placeholder": "Ex.: associação de bairro"
+    },
+    {
+     "id": "curso",
+     "rotulo": "Curso",
+     "tipo": "texto",
+     "placeholder": "Ex.: Administração"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Elabore um projeto de extensão sobre {{tema}}{{#comunidade}} com {{comunidade}}{{/comunidade}}{{#curso}}, envolvendo estudantes de {{curso}}{{/curso}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Justificativa a partir da demanda da comunidade, objetivos, ações, papel dos estudantes, cronograma, indicadores de impacto, ligação com o ensino e a pesquisa, e como creditar a carga horária [VERIFICAR regras da curricularização]."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Construir com a comunidade, não para ela."
+    }
+   ],
+   "exemplo": {
+    "tema": "educação financeira para microempreendedores",
+    "comunidade": "associação de bairro",
+    "curso": "Administração"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Para propor ou renovar ações de extensão.",
+    "adaptar": [
+     "Ouça a comunidade antes.",
+     "Defina indicadores simples."
+    ],
+    "erros": [
+     "Ação assistencialista sem participação.",
+     "Projeto sem avaliação."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "pq-banca",
+   "titulo": "Preparar a defesa",
+   "resumo": "Simulado de banca e roteiro de apresentação",
+   "nivel": "iniciante",
+   "tags": [
+    "defesa",
+    "banca",
+    "apresentação"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "resumo",
+     "rotulo": "Resumo do trabalho",
+     "tipo": "area",
+     "placeholder": "Cole o resumo",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo de apresentação",
+     "tipo": "texto",
+     "placeholder": "Ex.: 20 minutos"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Ajude a preparar a defesa deste trabalho: {{resumo}}{{#tempo}}. Tempo de apresentação: {{tempo}}{{/tempo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Roteiro de slides com tempo por parte, 10 perguntas prováveis da banca (das fáceis às críticas), como responder sem fugir da limitação e checklist do dia."
+    }
+   ],
+   "exemplo": {
+    "resumo": "Estudo qualitativo com 12 professores sobre o uso de IA no planejamento. Resultados: ganho de tempo, receio com dados e falta de orientação institucional.",
+    "tempo": "20 minutos"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/pedido-professor",
+    "titulo": "O pedido do professor"
+   },
+   "guia": {
+    "quando": "Duas semanas antes da defesa.",
+    "adaptar": [
+     "Faça um simulado.",
+     "Assuma as limitações."
+    ],
+    "erros": [
+     "Slides com texto corrido.",
+     "Esconder limitações do estudo."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  }
+ ]
+}

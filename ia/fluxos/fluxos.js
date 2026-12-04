@@ -3,7 +3,10 @@
 (function () {
     'use strict';
     const K = window.PromptKit, MD = window.MeusDados || null, $ = K.$, $$ = K.$$, esc = K.esc;
-    const ST = K.store('ia.fluxos.v1');
+    /* outra página pode reaproveitar este arquivo: window.FL_CONFIG = { data, store, biblioteca, iaRoot, titulo } */
+    const CFG = window.FL_CONFIG || {};
+    const BIB = CFG.biblioteca || '../biblioteca/', IA = CFG.iaRoot || '../';
+    const ST = K.store(CFG.store || 'ia.fluxos.v1');
     const LIMITE = 12000;   /* caracteres de contexto: acima disso, avisar */
     let FL = [], S = {}, cur = null, tSave;
     const save = () => { ST.set(S); };
@@ -42,7 +45,7 @@
             const ok = !!st.feito[i], ctx = i > 0 && contexto(i);
             return '<article class="fl-step' + (ok ? ' done' : '') + '" id="et' + i + '"><div class="fl-n">' + (ok ? '<i class="fa-solid fa-check"></i>' : i + 1) + '</div><div class="fl-b">' +
                 '<h2>' + esc(e.titulo) + '</h2><p>' + esc(e.objetivo) + '</p>' +
-                '<div class="fl-act"><a class="btn small primary" href="../biblioteca/#m=' + e.modelo + '" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Abrir o modelo</a>' +
+                '<div class="fl-act"><a class="btn small primary" href="' + BIB + '#m=' + e.modelo + '" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Abrir o modelo</a>' +
                 (i > 0 ? '<button type="button" class="btn small" data-ctx="' + i + '"' + (ctx ? '' : ' disabled title="Cole a resposta de uma etapa anterior para gerar o contexto"') + '><i class="fa-regular fa-copy"></i> Copiar o contexto das etapas anteriores</button>' : '') + '</div>' +
                 (i > 0 && !ctx ? '<p class="fl-tip">Sem respostas coladas nas etapas anteriores, este modelo funciona sozinho; com elas, a IA mantém a coerência.</p>' : '') +
                 '<label class="fl-lbl" for="fr' + i + '">Resposta aprovada desta etapa <span>(cole só o que vai usar adiante)</span></label>' +
@@ -53,12 +56,12 @@
     function openFluxo(f) { cur = f; renderHead(); renderSteps(); $('#flList').hidden = true; $('#flView').hidden = false; document.title = f.titulo + ' | Fluxos encadeados'; window.scrollTo(0, 0); }
     function markdown() {
         const st = estado(cur.id);
-        return '# ' + cur.titulo + '\n\n' + cur.descricao + '\n\n' + cur.etapas.map((e, i) => '## Etapa ' + (i + 1) + ': ' + e.titulo + (st.feito[i] ? ' (concluída)' : '') + '\n\n_' + e.objetivo + '_\n\n' + (String(st.resp[i] || '').trim() || '(sem resposta registrada)')).join('\n\n') + '\n\n---\nGerado na Oficina de Prompts (learningfly.com.br). Revise antes de usar.\n';
+        return '# ' + cur.titulo + '\n\n' + cur.descricao + '\n\n' + cur.etapas.map((e, i) => '## Etapa ' + (i + 1) + ': ' + e.titulo + (st.feito[i] ? ' (concluída)' : '') + '\n\n_' + e.objetivo + '_\n\n' + (String(st.resp[i] || '').trim() || '(sem resposta registrada)')).join('\n\n') + '\n\n---\nGerado em learningfly.com.br. Revise antes de usar.\n';
     }
     function route() {
         const m = location.hash.match(/^#f=([\w-]+)$/), f = m && FL.find(x => x.id === m[1]);
         if (f) return openFluxo(f);
-        cur = null; $('#flView').hidden = true; $('#flList').hidden = false; document.title = 'Fluxos de prompts encadeados | Learning Fly'; renderList();
+        cur = null; $('#flView').hidden = true; $('#flList').hidden = false; document.title = (CFG.titulo || 'Fluxos de prompts encadeados') + ' | Learning Fly'; renderList();
     }
     function start() {
         S = ST.get({});
@@ -96,7 +99,7 @@
         $('.bl-back').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', location.pathname); route(); });
         window.addEventListener('hashchange', route);
         route();
-        if (MD) MD.lembrete('../');
+        if (MD) MD.lembrete(IA);
     }
-    K.loadJSON('../dados/fluxos.json').then(d => { FL = d.fluxos; start(); }).catch(err => K.loadError($('#flGrid'), err));
+    K.loadJSON(CFG.data || '../dados/fluxos.json').then(d => { FL = d.fluxos; start(); }).catch(err => K.loadError($('#flGrid'), err));
 })();

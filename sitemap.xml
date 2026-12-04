@@ -13,58 +13,6 @@
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://learningfly.com.br/design-thinking-build-projects/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/fisica/</loc>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/git-labs-simulator/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/graph-rag-lab/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/ia/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/juridico/</loc>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/kali-linux-labs-beginner/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/matematica/</loc>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/nlp-textlab/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/professor/</loc>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/quimica/</loc>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/sql-playground/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://learningfly.com.br/tabela-periodica-interativa/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
     <loc>https://learningfly.com.br/desenho-universal-engenharias/pages/desenho-projetivo.html</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
@@ -85,6 +33,10 @@
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
+    <loc>https://learningfly.com.br/design-thinking-build-projects/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
     <loc>https://learningfly.com.br/fisica/astronomia/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
@@ -98,6 +50,10 @@
   </url>
   <url>
     <loc>https://learningfly.com.br/fisica/glossario/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/fisica/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
@@ -119,6 +75,14 @@
   <url>
     <loc>https://learningfly.com.br/fisica/termodinamica/</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/git-labs-simulator/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/graph-rag-lab/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://learningfly.com.br/ia/1001/</loc>
@@ -165,6 +129,10 @@
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
+    <loc>https://learningfly.com.br/ia/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
     <loc>https://learningfly.com.br/ia/minha-area/</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
@@ -193,6 +161,10 @@
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
+    <loc>https://learningfly.com.br/juridico/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
     <loc>https://learningfly.com.br/juridico/pecas-processuais/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
@@ -203,6 +175,10 @@
   <url>
     <loc>https://learningfly.com.br/juridico/teoria/</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/kali-linux-labs-beginner/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://learningfly.com.br/kali-linux-labs-beginner/pages/about.html</loc>
@@ -265,8 +241,32 @@
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
+    <loc>https://learningfly.com.br/matematica/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
     <loc>https://learningfly.com.br/matematica/probabilidade/</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/nlp-textlab/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/professor/1001/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/professor/biblioteca/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/professor/ferramentas/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/professor/fluxos/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://learningfly.com.br/professor/glossario/</loc>
@@ -279,6 +279,10 @@
   <url>
     <loc>https://learningfly.com.br/professor/inclusiva/</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/professor/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://learningfly.com.br/professor/teoria/</loc>
@@ -297,7 +301,19 @@
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
+    <loc>https://learningfly.com.br/quimica/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
     <loc>https://learningfly.com.br/quimica/quimica-geral/</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/sql-playground/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://learningfly.com.br/tabela-periodica-interativa/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>

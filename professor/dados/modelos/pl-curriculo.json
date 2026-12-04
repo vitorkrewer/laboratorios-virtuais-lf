@@ -1,0 +1,750 @@
+{
+ "id": "pl-curriculo",
+ "titulo": "Currículo, BNCC e planejamento anual",
+ "icone": "fa-sitemap",
+ "cor": "#38bdf8",
+ "descricao": "Planejamento anual e bimestral, habilidades da BNCC, matrizes, competências gerais, itinerários e diretrizes do superior.",
+ "praticas": [
+  "perguntar",
+  "etapas",
+  "seguras",
+  "revisar"
+ ],
+ "praticasPadrao": {
+  "seguras": true
+ },
+ "aviso": "Códigos e textos da BNCC e de documentos oficiais devem ser conferidos na fonte oficial antes de usar.",
+ "modelos": [
+  {
+   "id": "cu-anual",
+   "titulo": "Planejamento anual",
+   "resumo": "Distribuir os conteúdos no ano letivo",
+   "nivel": "intermediario",
+   "tags": [
+    "planejamento anual",
+    "bncc",
+    "currículo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 7º ano",
+     "obrigatorio": true
+    },
+    {
+     "id": "conteudos",
+     "rotulo": "Conteúdos ou livro adotado",
+     "tipo": "area",
+     "placeholder": "Ex.: sumário do livro ou lista de conteúdos",
+     "linhas": 4
+    },
+    {
+     "id": "aulas",
+     "rotulo": "Aulas por semana",
+     "tipo": "texto",
+     "placeholder": "Ex.: 4"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte o planejamento anual de {{disciplina}} para {{turma}}.{{#aulas}} São {{aulas}} aulas por semana.{{/aulas}}"
+    },
+    {
+     "parte": "material",
+     "texto": "Conteúdos: {{conteudos}}.",
+     "se": "conteudos"
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela por bimestre ou trimestre com conteúdos, habilidades da BNCC relacionadas, número de aulas, avaliações e projetos. Reserve semanas para revisão, recuperação e imprevistos."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se citar códigos da BNCC, use o formato oficial e marque [VERIFICAR]: confiro no documento oficial antes de usar."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Matemática",
+    "turma": "7º ano",
+    "conteudos": "números inteiros, frações e decimais, equações, proporcionalidade, geometria, estatística",
+    "aulas": "4"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "No início do ano letivo.",
+    "adaptar": [
+     "Confira o calendário da escola.",
+     "Deixe folga para imprevistos."
+    ],
+    "erros": [
+     "Planejar 100% das aulas.",
+     "Copiar códigos sem conferir."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cu-bimestre",
+   "titulo": "Planejamento do bimestre",
+   "resumo": "Semanas, avaliações e recuperação",
+   "nivel": "iniciante",
+   "tags": [
+    "bimestre",
+    "planejamento",
+    "cronograma"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea",
+     "obrigatorio": true
+    },
+    {
+     "id": "conteudos",
+     "rotulo": "Conteúdos do bimestre",
+     "tipo": "area",
+     "placeholder": "Ex.: frações, decimais, porcentagem",
+     "obrigatorio": true,
+     "linhas": 2
+    },
+    {
+     "id": "semanas",
+     "rotulo": "Semanas",
+     "tipo": "texto",
+     "placeholder": "Ex.: 10"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Distribua os conteúdos do bimestre de {{disciplina}} para {{turma}}{{#semanas}} em {{semanas}} semanas{{/semanas}}: {{conteudos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela semanal com conteúdo, objetivo, atividade-chave e instrumento de avaliação; datas de avaliações; semana de recuperação; e como os resultados do diagnóstico podem mudar o plano."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Ciências",
+    "turma": "6º ano",
+    "conteudos": "células, níveis de organização, sistema digestório",
+    "semanas": "10"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Antes de cada bimestre ou trimestre.",
+    "adaptar": [
+     "Marque os feriados primeiro.",
+     "Revise na metade do bimestre."
+    ],
+    "erros": [
+     "Avaliações todas na mesma semana.",
+     "Sem tempo para recuperar."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cu-habilidade",
+   "titulo": "Entender uma habilidade da BNCC",
+   "resumo": "Desdobrar em objetivos e atividades",
+   "nivel": "iniciante",
+   "tags": [
+    "bncc",
+    "habilidade",
+    "objetivos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "habilidade",
+     "rotulo": "Código e texto da habilidade",
+     "tipo": "area",
+     "placeholder": "Cole o código e o texto copiados do documento oficial",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Explique esta habilidade da BNCC e ajude a planejar com ela: {{habilidade}}."
+    },
+    {
+     "parte": "contexto",
+     "texto": "Turma: {{turma}}.",
+     "se": "turma"
+    },
+    {
+     "parte": "formato",
+     "texto": "O que ela pede (verbo, objeto de conhecimento, contexto), o que o aluno precisa saber antes, 3 objetivos de aula que a desdobram, 2 atividades e como avaliar se foi desenvolvida."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Trabalhe só com o texto colado; não invente outro código."
+    }
+   ],
+   "exemplo": {
+    "habilidade": "(EF06MA07) Compreender, comparar e ordenar frações associadas às ideias de partes de inteiros e resultado de divisão, identificando frações equivalentes.",
+    "turma": "6º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/plano-bncc",
+    "titulo": "Planos de aula alinhados à BNCC"
+   },
+   "dica": "Copie o código e o texto da habilidade do site oficial da BNCC.",
+   "guia": {
+    "quando": "Quando a habilidade parece abstrata demais.",
+    "adaptar": [
+     "Cole o texto oficial.",
+     "Peça atividades para o nível da sua turma."
+    ],
+    "erros": [
+     "Pedir à IA o texto da habilidade de memória.",
+     "Confundir habilidade com conteúdo."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cu-mapa-bncc",
+   "titulo": "Relacionar aulas às habilidades",
+   "resumo": "Conferir o alinhamento do planejamento",
+   "nivel": "intermediario",
+   "tags": [
+    "bncc",
+    "alinhamento",
+    "currículo"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "planejamento",
+     "rotulo": "Seu planejamento",
+     "tipo": "area",
+     "placeholder": "Cole a lista de aulas ou conteúdos",
+     "obrigatorio": true,
+     "linhas": 5
+    },
+    {
+     "id": "habilidades",
+     "rotulo": "Habilidades do ano (texto oficial)",
+     "tipo": "area",
+     "placeholder": "Cole as habilidades do documento oficial",
+     "obrigatorio": true,
+     "linhas": 5
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Relacione o meu planejamento às habilidades da BNCC que colei."
+    },
+    {
+     "parte": "material",
+     "texto": "Planejamento: {{planejamento}}.\n\nHabilidades: {{habilidades}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela aula x habilidade, habilidades sem nenhuma aula (lacunas), aulas sem habilidade clara e sugestões para cobrir as lacunas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use apenas as habilidades coladas."
+    }
+   ],
+   "exemplo": {
+    "planejamento": "Aula 1: números inteiros na reta. Aula 2: soma de inteiros. Aula 3: frações. Aula 4: porcentagem no comércio.",
+    "habilidades": "(EF07MA03) Comparar e ordenar números inteiros em diferentes contextos... (EF07MA04) Resolver e elaborar problemas que envolvam operações com números inteiros."
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/plano-bncc",
+    "titulo": "Planos de aula alinhados à BNCC"
+   },
+   "guia": {
+    "quando": "Para conferir se o planejamento cobre o que o currículo pede.",
+    "adaptar": [
+     "Use o currículo do seu estado ou rede, se houver.",
+     "Trate as lacunas no próximo bimestre."
+    ],
+    "erros": [
+     "Forçar relação que não existe.",
+     "Não colar o texto oficial."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cu-competencias",
+   "titulo": "Competências gerais na prática",
+   "resumo": "Levar as 10 competências para a aula",
+   "nivel": "iniciante",
+   "tags": [
+    "competências gerais",
+    "bncc",
+    "formação integral"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações equivalentes",
+     "obrigatorio": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Mostre como trabalhar as competências gerais da BNCC numa aula sobre {{tema}}{{#turma}} para {{turma}}{{/turma}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Escolha as 3 competências mais pertinentes, explique por quê e proponha uma ação concreta para cada uma na aula, com como observar o desenvolvimento."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Use os nomes das competências gerais como aparecem no documento oficial e marque [VERIFICAR]."
+    }
+   ],
+   "exemplo": {
+    "tema": "uso consciente da água",
+    "turma": "5º ano"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/plano-bncc",
+    "titulo": "Planos de aula alinhados à BNCC"
+   },
+   "guia": {
+    "quando": "Para dar intencionalidade às competências gerais.",
+    "adaptar": [
+     "Escolha poucas por aula.",
+     "Registre evidências."
+    ],
+    "erros": [
+     "Listar as 10 em todo plano.",
+     "Competência só no papel."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cu-plano-ensino",
+   "titulo": "Plano de ensino de disciplina",
+   "resumo": "Ementa, objetivos, conteúdos, avaliação e bibliografia",
+   "nivel": "avancado",
+   "tags": [
+    "plano de ensino",
+    "ementa",
+    "ensino superior"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Estatística Aplicada",
+     "obrigatorio": true
+    },
+    {
+     "id": "ementa",
+     "rotulo": "Ementa oficial",
+     "tipo": "area",
+     "placeholder": "Cole a ementa do projeto pedagógico do curso",
+     "linhas": 3
+    },
+    {
+     "id": "carga",
+     "rotulo": "Carga horária",
+     "tipo": "texto",
+     "placeholder": "Ex.: 60 horas"
+    },
+    {
+     "id": "curso",
+     "rotulo": "Curso e semestre",
+     "tipo": "texto",
+     "placeholder": "Ex.: Administração, 3º semestre"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "papel",
+     "texto": "Atue como docente universitário experiente em planejamento de disciplinas."
+    },
+    {
+     "parte": "tarefa",
+     "texto": "Monte o plano de ensino de {{disciplina}}{{#curso}} para {{curso}}{{/curso}}{{#carga}}, carga horária de {{carga}}{{/carga}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Ementa: {{ementa}}.",
+     "se": "ementa"
+    },
+    {
+     "parte": "formato",
+     "texto": "Objetivo geral e específicos, competências do perfil do egresso, conteúdo programático por unidade, cronograma semanal, metodologia, avaliação (critérios e pesos) e bibliografia básica e complementar."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Não invente obras: indique o tipo de referência e marque [VERIFICAR]; confira na biblioteca da instituição."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Estatística Aplicada",
+    "ementa": "Estatística descritiva. Probabilidade. Distribuições. Amostragem. Inferência. Regressão linear simples.",
+    "carga": "60 horas",
+    "curso": "Administração, 3º semestre"
+   },
+   "guia": {
+    "quando": "No início do semestre ou ao assumir uma disciplina nova.",
+    "adaptar": [
+     "Respeite a ementa oficial do curso.",
+     "Alinhe com as diretrizes curriculares do curso."
+    ],
+    "erros": [
+     "Bibliografia inventada.",
+     "Cronograma que ignora o calendário acadêmico."
+    ]
+   },
+   "etapas": [
+    "superior"
+   ]
+  },
+  {
+   "id": "cu-itinerario",
+   "titulo": "Itinerário formativo e eletivas",
+   "resumo": "Planejar uma eletiva do Ensino Médio",
+   "nivel": "avancado",
+   "tags": [
+    "itinerário formativo",
+    "eletiva",
+    "ensino médio"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "eletiva",
+     "rotulo": "Tema da eletiva",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciência de dados no cotidiano",
+     "obrigatorio": true
+    },
+    {
+     "id": "area",
+     "rotulo": "Área de conhecimento",
+     "tipo": "texto",
+     "placeholder": "Ex.: Matemática e Ciências da Natureza"
+    },
+    {
+     "id": "duracao",
+     "rotulo": "Duração",
+     "tipo": "texto",
+     "placeholder": "Ex.: 1 semestre, 2 aulas por semana"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Planeje a eletiva {{eletiva}}{{#area}}, da área {{area}}{{/area}}{{#duracao}}, com duração de {{duracao}}{{/duracao}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Justificativa, objetivos, eixos estruturantes trabalhados, ementa, cronograma, produto final, avaliação e divulgação para os estudantes escolherem."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Regras de itinerários e eixos estruturantes variam por rede: marque [VERIFICAR] e confira no currículo do seu estado."
+    }
+   ],
+   "exemplo": {
+    "eletiva": "Ciência de dados no cotidiano",
+    "area": "Matemática e Ciências da Natureza",
+    "duracao": "1 semestre, 2 aulas por semana"
+   },
+   "guia": {
+    "quando": "Ao propor uma eletiva ou trilha de aprofundamento.",
+    "adaptar": [
+     "Confira o currículo da sua rede.",
+     "Ouça os interesses dos alunos."
+    ],
+    "erros": [
+     "Eletiva que repete a disciplina regular.",
+     "Sem produto final."
+    ]
+   },
+   "etapas": [
+    "medio"
+   ]
+  },
+  {
+   "id": "cu-progressao",
+   "titulo": "Progressão de um conteúdo entre anos",
+   "resumo": "Do mais simples ao mais complexo",
+   "nivel": "intermediario",
+   "tags": [
+    "progressão",
+    "currículo",
+    "pré-requisitos"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "tema",
+     "rotulo": "Tema ou conteúdo",
+     "tipo": "texto",
+     "placeholder": "Ex.: frações",
+     "obrigatorio": true
+    },
+    {
+     "id": "anos",
+     "rotulo": "Anos envolvidos",
+     "tipo": "texto",
+     "placeholder": "Ex.: do 3º ao 7º ano"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Mostre a progressão do ensino de {{tema}}{{#anos}} {{anos}}{{/anos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela por ano: o que o aluno já deve saber, o que se aprende, erros típicos e como o próximo ano retoma. Termine com sugestões para alunos que chegam com lacunas."
+    },
+    {
+     "parte": "restricoes",
+     "texto": "Se citar códigos da BNCC, use o formato oficial e marque [VERIFICAR]: confiro no documento oficial antes de usar."
+    }
+   ],
+   "exemplo": {
+    "tema": "frações",
+    "anos": "do 3º ao 7º ano"
+   },
+   "estude": {
+    "href": "../inclusiva/#/teoria/diagnostico",
+    "titulo": "Diagnóstico no início do semestre"
+   },
+   "guia": {
+    "quando": "Para entender lacunas de alunos que chegam de anos anteriores.",
+    "adaptar": [
+     "Converse com os professores dos outros anos.",
+     "Use no diagnóstico."
+    ],
+    "erros": [
+     "Ignorar o que vem antes.",
+     "Assumir que todos têm os pré-requisitos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cu-adaptar-livro",
+   "titulo": "Adaptar o livro didático",
+   "resumo": "Selecionar, cortar e complementar",
+   "nivel": "iniciante",
+   "tags": [
+    "livro didático",
+    "planejamento",
+    "seleção"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "capitulo",
+     "rotulo": "Sumário ou resumo do capítulo",
+     "tipo": "area",
+     "placeholder": "Cole o sumário ou descreva o capítulo",
+     "obrigatorio": true,
+     "linhas": 4
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "tipo": "texto",
+     "placeholder": "Ex.: 6º ano, 30 alunos, leitura heterogênea"
+    },
+    {
+     "id": "tempo",
+     "rotulo": "Tempo disponível",
+     "tipo": "texto",
+     "placeholder": "Ex.: 8 aulas"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Ajude a planejar o uso deste capítulo do livro didático{{#turma}} para {{turma}}{{/turma}}{{#tempo}} em {{tempo}}{{/tempo}}: {{capitulo}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "O que é essencial, o que pode ser tarefa de casa, o que cortar, o que complementar (atividade prática, texto atual, exercício de nível) e a ordem das aulas."
+    }
+   ],
+   "exemplo": {
+    "capitulo": "Capítulo 4: Ecossistemas. 4.1 Conceitos; 4.2 Cadeias e teias; 4.3 Biomas brasileiros; 4.4 Impactos humanos; exercícios; leitura complementar.",
+    "turma": "7º ano",
+    "tempo": "8 aulas"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/sequencia",
+    "titulo": "Sequência didática e planejamento do bimestre"
+   },
+   "guia": {
+    "quando": "Quando o livro tem mais conteúdo do que cabe no tempo.",
+    "adaptar": [
+     "Priorize o que o currículo exige.",
+     "Use o livro como apoio, não roteiro único."
+    ],
+    "erros": [
+     "Seguir o livro página a página sem planejar.",
+     "Cortar pré-requisitos."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio"
+   ]
+  },
+  {
+   "id": "cu-matriz",
+   "titulo": "Matriz de referência de uma avaliação",
+   "resumo": "O que será avaliado e com que peso",
+   "nivel": "avancado",
+   "tags": [
+    "matriz de referência",
+    "avaliação",
+    "descritores"
+   ],
+   "formato": "texto",
+   "campos": [
+    {
+     "id": "disciplina",
+     "rotulo": "Componente ou disciplina",
+     "tipo": "texto",
+     "placeholder": "Ex.: Ciências",
+     "obrigatorio": true
+    },
+    {
+     "id": "conteudos",
+     "rotulo": "Conteúdos ou habilidades",
+     "tipo": "area",
+     "placeholder": "Liste o que será avaliado",
+     "obrigatorio": true,
+     "linhas": 3
+    },
+    {
+     "id": "questoes",
+     "rotulo": "Número de questões",
+     "tipo": "texto",
+     "placeholder": "Ex.: 20"
+    }
+   ],
+   "blocos": [
+    {
+     "parte": "tarefa",
+     "texto": "Monte a matriz de referência de uma avaliação de {{disciplina}}{{#questoes}} com {{questoes}} questões{{/questoes}}."
+    },
+    {
+     "parte": "material",
+     "texto": "Conteúdos ou habilidades: {{conteudos}}."
+    },
+    {
+     "parte": "formato",
+     "texto": "Tabela com descritor, nível cognitivo (Bloom), número de questões, tipo de questão e peso, com o total conferido. Explique como a matriz garante equilíbrio entre os níveis."
+    }
+   ],
+   "exemplo": {
+    "disciplina": "Geografia",
+    "conteudos": "clima, relevo, hidrografia, leitura de mapas",
+    "questoes": "20"
+   },
+   "estude": {
+    "href": "../ia-docente/#/teoria/banco-questoes",
+    "titulo": "Banco de questões com gabarito comentado"
+   },
+   "guia": {
+    "quando": "Antes de montar provas e simulados.",
+    "adaptar": [
+     "Construa a matriz antes das questões.",
+     "Compartilhe com os alunos o que será avaliado."
+    ],
+    "erros": [
+     "Prova só com questões de memorização.",
+     "Peso que não reflete o tempo de aula."
+    ]
+   },
+   "etapas": [
+    "fund1",
+    "fund2",
+    "medio",
+    "superior"
+   ]
+  }
+ ]
+}
